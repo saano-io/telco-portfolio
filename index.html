@@ -62,9 +62,8 @@ a{color:inherit}
 .nav::-webkit-scrollbar{display:none}
 .nav a{font-family:var(--mono); font-size:12px; color:var(--dim); text-decoration:none; padding:6px 9px; border-radius:8px; white-space:nowrap}
 .nav a:hover{color:var(--ink); background:var(--panel)}
-.star{flex:none; display:inline-flex; align-items:center; gap:6px; margin-left:auto; border:1.5px solid var(--amber); color:var(--amber); font-size:12.5px; font-weight:600; padding:5px 10px; border-radius:8px; text-decoration:none; white-space:nowrap}
-.star:hover{background:var(--amber); color:var(--on)}
-@media (max-width:620px){.star span{display:none} .star{padding:7px 9px}}
+.star{flex:none; display:inline-flex; align-items:center; gap:6px; margin-left:auto; border:1.5px solid var(--green); color:var(--green); font-size:12.5px; font-weight:600; padding:5px 10px; border-radius:8px; text-decoration:none; white-space:nowrap}
+.star:hover{background:var(--green); color:var(--on)}
 .theme{flex:none; border:1.5px solid var(--line); background:transparent; color:var(--dim); font:inherit; font-size:12.5px; padding:5px 9px; cursor:pointer; border-radius:8px}
 
 /* hero */
@@ -77,7 +76,7 @@ h1 .hl{color:var(--accent)}
 .ctas{display:flex; flex-wrap:wrap; gap:10px; margin:24px 0 0}
 .btn{display:inline-flex; align-items:center; gap:8px; background:var(--accent); color:var(--on); font-weight:700; font-size:15.5px; padding:12px 16px; border-radius:11px; text-decoration:none}
 .btn.ghost{background:transparent; color:var(--ink); border:1.5px solid var(--line)}
-.btn.amber{background:var(--amber); color:#1A1000}
+.btn.amber{background:var(--amber); color:var(--on)}
 .facts{display:flex; flex-wrap:wrap; gap:8px 18px; margin:22px 0 0; padding:0; list-style:none; font-family:var(--mono); font-size:12.5px; color:var(--dim)}
 .facts b{color:var(--ink); font-weight:600}
 .me{position:relative; aspect-ratio:1/1.02; border:1.5px solid var(--line); border-radius:22px; overflow:hidden;
@@ -244,7 +243,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent); outline-of
 @media (max-width:620px){
   .g3,.g2,.panel .cols,.cases{grid-template-columns:1fr}
   .tl{grid-template-columns:1fr 1fr}
-  .nav{display:none}
+  .top .wrap{flex-wrap:wrap; height:auto; gap:0 10px; padding-top:8px} .mark{flex:1; padding:8px 0} .nav{order:9; flex:1 0 100%; justify-content:space-between; gap:0; margin:0 -5px}
+  .nav a,.top .nav a{padding:12px 5px; font-size:13px; color:var(--ink)} .star,.theme{min-height:38px; display:inline-flex; align-items:center}
   .tabs{flex-wrap:nowrap; overflow-x:auto; scrollbar-width:thin}
   .mecol{max-width:300px; margin:0 auto}
   .panel{padding:16px}
@@ -267,7 +267,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent); outline-of
 .way b{position:absolute; inset:0; background:var(--accent); transform:scaleX(0); transform-origin:0 50%}
 .way i{position:absolute; top:-3px; width:9px; height:9px; margin-left:-4.5px; border-radius:50%; background:var(--bg); border:2px solid var(--line); transition:border-color .3s,background .3s}
 .way i.on{background:var(--accent); border-color:var(--accent)} .way i.bad{background:#C5301F; border-color:#C5301F}
-.leg{position:relative; min-height:clamp(330px,52vh,470px); display:flex; align-items:center; margin-top:26px}
+.leg{position:relative; min-height:clamp(270px,38vh,350px); display:flex; align-items:center; margin-top:26px}
 .leg-t{position:relative; width:min(380px,100%)}
 .leg:nth-of-type(odd) .leg-t{margin-left:0}
 .leg.r .leg-t{margin-left:auto}
@@ -281,7 +281,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent); outline-of
 main section{position:relative}
 .nav a{padding:6px 5px}
 
-section[id]:not(.tour),.leg,#prices,#g-send{scroll-margin-top:70px} body{overflow-x:clip} .tour{scroll-margin-top:55px}
+section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margin-top:106px} body{overflow-x:clip} .tour{scroll-margin-top:55px}
 /* the question */
 .guide{padding-top:44px}
 .asks{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px 14px; margin-top:20px}
@@ -314,7 +314,7 @@ section[id]:not(.tour),.leg,#prices,#g-send{scroll-margin-top:70px} body{overflo
 .dock button{flex:none; width:40px; height:40px; border:0; border-radius:10px; background:transparent; color:var(--dim); font-size:20px; line-height:1; cursor:pointer}
 @media (max-width:620px){ .dock{left:10px; right:10px; bottom:max(10px,env(safe-area-inset-bottom)); max-width:none; gap:8px; padding:7px 5px 7px 12px} .dock span{flex:1; font-size:13px} }
 @media (max-width:920px){ .asks{grid-template-columns:1fr} .asks h3{margin-top:6px} .sheet{grid-template-columns:1fr} .sheet .right{border-left:0; border-top:1.5px solid var(--line)} }
-@media (max-width:699px){ .leg,.leg.up{min-height:396px; align-items:flex-start; padding-top:18px} .leg.r .leg-t{margin-left:0} .leg-t{width:auto; padding-left:10px} .leg-s{min-height:4.35em} .guide{padding-top:30px} .asks{gap:4px} .asks button{min-height:50px; padding:10px 13px; margin-bottom:7px; font-size:15.5px} .sheet>div{padding:18px 16px} }
+@media (max-width:699px){ .leg,.leg.up{min-height:336px; align-items:flex-start; padding-top:18px} .leg.r .leg-t{margin-left:0} .leg-t{width:auto; padding-left:10px} .leg-s{min-height:4.35em} .guide{padding-top:30px} .asks{gap:4px} .asks button{min-height:50px; padding:10px 13px; margin-bottom:7px; font-size:15.5px} .sheet>div{padding:18px 16px} }
 /* each part of the page arrives its own way */
 @supports (animation-timeline:view()){ @media (prefers-reduced-motion:no-preference){
   @keyframes packet{from{transform:translateX(-46px)}to{transform:none}} @keyframes rack{from{transform:translateY(38px) scale(.965)}to{transform:none}} @keyframes beam{from{transform:rotate(-2.2deg) translateY(30px)}to{transform:none}} @keyframes tone{from{transform:scaleY(.72)}to{transform:none}} @keyframes hop{from{transform:translateY(calc(16px + var(--n,0)*9px))}to{transform:none}}
@@ -326,6 +326,17 @@ section[id]:not(.tour),.leg,#prices,#g-send{scroll-margin-top:70px} body{overflo
 }}
 @media print{#line,.leg,.dock,.way,.guide{display:none!important}}
 /* the introduction video: a picture and one line first; the film opens in the same place when Play is pressed */
+.nav a{font-size:13px}
+/* prices, all in one place */
+.ladder.prices{gap:14px} .prices .rung{display:flex; flex-direction:column; gap:8px} .prices .rung::before{content:none} .prices .rung h3{margin:0}
+.cost{color:var(--dim)} .cost b{display:block; font-stretch:112%; font-weight:750; font-size:20px; line-height:1.25; color:var(--ink)} .prices .rung .btn{margin-top:auto; justify-content:center; min-height:44px; padding:9px 12px; font-size:15px}
+.rung.all{grid-column:1/-1; border-color:var(--accent)} @media (min-width:921px){ .prices .rung.all{display:grid; grid-template-columns:.8fr 1fr 1.5fr auto; gap:20px; align-items:center} .prices .rung.all .btn{margin:0} }
+.rung.all.yours{order:0}
+/* folds */
+#saano .about{padding:0 0 18px} #saano .lead{margin-top:14px} .fold{border-top:1.5px solid var(--line)} .fold:last-of-type{border-bottom:1.5px solid var(--line)}
+.fold summary{display:flex; align-items:center; justify-content:space-between; gap:14px; min-height:60px; padding:12px 2px; cursor:pointer; list-style:none; font-stretch:112%; font-weight:700; font-size:18px; line-height:1.25} .fold summary::-webkit-details-marker{display:none}
+.fold summary::after{content:""; flex:none; width:10px; height:10px; margin:-6px 6px 0 0; border:solid var(--accent); border-width:0 2.5px 2.5px 0; transform:rotate(45deg); transition:transform .2s} .fold[open] summary::after{transform:rotate(-135deg); margin-top:6px} .fold summary:hover{color:var(--accent)} .fold summary:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+.fold-in{padding:0 0 26px} .fold-in>:first-child{margin-top:4px} .fold{scroll-margin-top:70px}
 .tour{position:relative; padding:0; background:var(--panel); border-bottom:1px solid var(--line)}
 .tour .wrap{display:grid; grid-template:auto auto/auto minmax(0,1fr); gap:0 28px; align-items:end; padding-top:14px; padding-bottom:14px}
 .tour-v{grid-row:1/3; position:relative; display:block; width:160px; aspect-ratio:4/5; border-radius:12px; overflow:hidden; background:#0A1A33}
@@ -354,6 +365,11 @@ section[id]:not(.tour),.leg,#prices,#g-send{scroll-margin-top:70px} body{overflo
   .tour.on .wrap{grid-template:none/minmax(0,1fr); gap:10px} .tour.on .tour-v,.tour.on .tour-c{grid-row:auto; grid-column:1} .tour.on .tour-c{margin-top:4px}
   .tour-c{grid-template-columns:minmax(0,1fr); margin-top:12px} .tour-c b{grid-column:1; grid-row:auto; margin-top:7px} .tour-c strong{font-size:18.5px} .tour.on .tour-v{width:min(100%,calc((100svh - 80px)*.8)); margin:0 auto}
 }
+@media (max-width:620px){
+  section[id]:not(.tour),.leg,#prices,#g-send,.fold{scroll-margin-top:112px} .tour{scroll-margin-top:96px}
+  #prices{scroll-margin-top:148px} .ladder.prices{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:370px){ .top .wrap{gap:0 6px} .mark{font-size:11.5px; letter-spacing:.02em} .star,.theme{font-size:11.5px; padding:5px 7px} .nav a,.top .nav a{font-size:11.5px; padding:12px 3px; letter-spacing:-.02em} }
 @media print{.tour{display:none!important}}
 @media (prefers-reduced-motion:reduce){.tour-v b{transition:none}}
 </style>
@@ -663,17 +679,17 @@ section[id]:not(.tour),.leg,#prices,#g-send{scroll-margin-top:70px} body{overflo
 <body>
 <header class="top"><div class="wrap">
   <a class="mark" href="#tour">SAANO <b>AI Networks</b></a>
-  <nav class="nav" aria-label="Sections">
-    <a href="#guide">Start here</a><a href="tools/#catalogue">Catalogue</a><a href="#for">For you</a><a href="#now">Building now</a><a href="#ai">AI skills</a><a href="#proof">Proof</a><a href="#career">Career</a><a href="answers/">Answers</a><a href="#work">Work with me</a>
+  <nav class="nav" aria-label="Main">
+    <a href="#guide">Start here</a><a href="tools/#catalogue">Catalogue</a><a href="#prices">Prices</a><a href="answers/">Answers</a><a href="#saano">About</a>
   </nav>
-  <a class="star" href="https://github.com/saano-io/SectorMap" target="_blank" rel="noopener" aria-label="Star SectorMap on GitHub, opens in a new tab"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 .75l2.16 4.38 4.84.7-3.5 3.41.83 4.82L8 11.78l-4.33 2.28.83-4.82L1 5.83l4.84-.7z"/></svg><span>Star on GitHub</span></a>
+  <a class="star" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20am%20on%20the%20SAANO%20website%20and%20I%20have%20a%20question.">WhatsApp</a>
   <button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button>
 </div><div class="way" aria-hidden="true"><b></b><i style="left:10%"></i><i style="left:30%"></i><i style="left:50%"></i><i style="left:70%"></i><i style="left:90%"></i></div></header>
 
 <section class="tour" id="tour" aria-label="Introduction video"><div class="wrap">
   <a class="tour-v" href="/watch/" data-tour aria-label="Play the introduction video, 1 minute 35 seconds"><img src="/watch/tour-small.webp" width="432" height="540" alt="" fetchpriority="high"><b></b></a>
-  <div><strong>Watch this first, then browse with ease</strong><p>95 seconds round the site: break the network, get a first check for your problem, and run a tool on its sample.</p></div>
-  <div class="tour-go"><a class="btn" href="/watch/" data-tour>Play the video</a><a href="/watch/">Open it on its own page</a></div>
+  <div><strong>Watch this first, then browse with ease</strong><p>SAANO finds why a network or a service fails, and writes down the fix. This 95-second film shows you round.</p></div>
+  <div class="tour-go"><a class="btn ghost" href="/watch/" data-tour>Play the video</a></div>
   <a class="tour-c" href="tools/#catalogue"><strong>All 235 tools and their products</strong><span>Every tool is open to run. Products are concepts, not built yet.</span><b>Open the full catalogue</b></a>
 </div></section>
 
@@ -717,7 +733,7 @@ section[id]:not(.tour),.leg,#prices,#g-send{scroll-margin-top:70px} body{overflo
       <div><h3>Banks, payments and insurance</h3><button type="button" data-g="pay">Payments fail</button><button type="button" data-g="otp">OTP codes arrive late or never</button><button type="button" data-g="claims">Claims cost more than premiums</button></div>
       <div><h3>Utilities, public services and transport</h3><button type="button" data-g="water">Water is supplied but never billed</button><button type="button" data-g="app">An app or online service keeps failing</button><button type="button" data-g="bus">Buses run late or bunch up</button></div>
     </div>
-    <p class="skipline"><button type="button" data-g="other">Something else</button> &nbsp;·&nbsp; <a href="tools/">Try any open tool free for 3 days</a> &nbsp;·&nbsp; <a href="#leg-0">Skip, just follow the call</a></p>
+    <p class="skipline"><button type="button" data-g="other">Something else</button> &nbsp;·&nbsp; <a href="tools/#catalogue">See all 235 tools</a></p>
   </div>
   <div class="sheet" id="g-out" hidden>
     <div class="left">
@@ -725,7 +741,7 @@ section[id]:not(.tour),.leg,#prices,#g-send{scroll-margin-top:70px} body{overflo
       <p class="where" id="g-where"></p>
       <h4>Your first check</h4>
       <ol id="g-list"></ol>
-      <div class="row"><a class="btn" id="g-run" href="tools/"></a><button type="button" class="keep" id="g-keep">Keep this list</button></div>
+      <div class="row"><a class="btn" id="g-run" href="tools/#catalogue"></a><button type="button" class="keep" id="g-keep">Keep this list</button></div>
       <p class="small"><span id="g-more"></span></p>
       <p class="small"><span id="g-proof"></span></p>
       <p class="skipline"><button type="button" id="g-change">Change my answer</button></p><!--fol--><div class="fol"><p>The next answer, tool and episode:</p><a href="https://www.linkedin.com/company/saano-ai-networks/" target="_blank" rel="noopener">Follow SAANO on LinkedIn</a><a href="https://www.youtube.com/channel/UC08ML4lmmLkpsr9o-29PZ_Q?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div><!--/fol-->
@@ -743,31 +759,6 @@ section[id]:not(.tour),.leg,#prices,#g-send{scroll-margin-top:70px} body{overflo
 </section>
 
 <div class="leg r" id="leg-0"><div class="leg-t"><h2 class="leg-n">Phone</h2><p class="leg-s">The call starts here. The phone registers for voice, then asks the network for a call.</p><button type="button">Break it here</button></div></div>
-
-<div class="about">
-  <div>
-    <a class="ann" href="answers/"><b>New</b> Field answers · VoLTE, EPS fallback, 3G switch-off <span>Read</span></a>
-    <p class="eyebrow">SAANO AI Networks · Kigali, Rwanda · in live networks since 2007</p>
-    <p class="lead">18+ years in Rwanda's mobile core networks at MTN, Tigo, Airtel and Ericsson Managed Services. Since March 2026 I build <b>Isaano</b>, a root-cause engine that must cite evidence for every cause, and <b>235 telecom tools</b>, <a href="tools/">all open to run here</a>, with further checks for banks, insurers, utilities, transport and government.</p>
-    <p class="lead" style="font-size:14.5px;margin-top:10px">Full version of the tools open on this site: <b>RWF 300,000 a month</b> per organisation, USD 200 outside Rwanda, cancel any month.</p>
-    <div class="ctas">
-      <a class="btn ghost" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20saw%20your%20portfolio%20and%20would%20like%20a%203-day%20trial%20code.">WhatsApp me</a>
-      <a class="btn ghost" href="Frutos_Kamanzi_Portfolio_v3.0_17Oct2026.pdf">Portfolio PDF</a>
-    </div>
-    <ul class="facts">
-      <li><b>99.95%</b> CS core availability, sustained</li>
-      <li><b>4 h → 15 min</b> diagnosis and RCA</li>
-      <li><b>72,430</b> verified counters</li>
-      <li><b>EN · FR · SW · RW</b></li>
-    </ul>
-  </div>
-  <div class="mecol">
-    <div class="me" role="img" aria-label="Portrait of Frutos Kamanzi"><img loading="lazy" src="frutos.webp" width="738" height="751" alt=""></div>
-    
-  </div>
-</div>
-
-<div class="leg " id="leg-1"><div class="leg-t"><h2 class="leg-n">Radio</h2><p class="leg-s">The cell takes the call and gives it a voice bearer of its own.</p><button type="button">Break it here</button></div></div>
 
 <section id="for">
   <p class="kicker">By sector</p>
@@ -885,12 +876,73 @@ section[id]:not(.tour),.leg,#prices,#g-send{scroll-margin-top:70px} body{overflo
   </div>
 </section>
 
+<div class="leg " id="leg-1"><div class="leg-t"><h2 class="leg-n">Radio</h2><p class="leg-s">The cell takes the call and gives it a voice bearer of its own.</p><button type="button">Break it here</button></div></div>
+
+<section id="work">
+  <p class="kicker">Prices</p>
+  <h2 id="prices">Try it free, then pay a fixed price</h2>
+  <p class="intro">Every sample runs free. Each telecom tool also takes your own files three times: they are read in your browser and never uploaded. After that, a 3-day code is free too.</p>
+  <div class="ctas"><a class="btn amber" href="tools/#catalogue">Open the full catalogue</a><a class="btn ghost" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20Please%20send%20me%20a%203-day%20trial%20code.">Ask for a 3-day code</a></div>
+  <div class="ladder prices">
+    <div class="rung all" id="r-lic"><h3>All the tools</h3><p class="cost"><b>RWF 300,000 a month</b>USD 200 outside Rwanda</p><p>For your whole organisation, with unlimited runs on your own files. Cancel any month.</p><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20We%20would%20like%20the%20full%20version%20of%20the%20tools%20open%20on%20your%20site%20(RWF%20300%2C000%20a%20month).">Start on WhatsApp</a></div>
+    <div class="rung" id="r-rca"><h3>Incident root cause</h3><p class="cost"><b>RWF 1,500,000</b>USD 1,000 outside Rwanda</p><p>3 working days: the first deviation on a UTC timeline, the fix with its rollback and the checks that prove it held.</p><a class="btn ghost" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20We%20would%20like%20to%20order%3A%20Incident%20root%20cause%20%28RWF%201%2C500%2C000%29.">Order on WhatsApp</a></div>
+    <div class="rung" id="r-pilot"><h3>VoLTE and 3G switch-off pilot</h3><p class="cost"><b>RWF 2,500,000</b>USD 1,700 outside Rwanda</p><p>One cluster, 5 working days, read-only; nothing leaves the network.</p><a class="btn ghost" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20We%20would%20like%20to%20order%3A%20VoLTE%20and%203G%20switch-off%20pilot%20%28RWF%202%2C500%2C000%29.">Order on WhatsApp</a></div>
+    <div class="rung"><h3>Energy baseline and MRV</h3><p class="cost"><b>RWF 5,000,000</b>USD 3,300 outside Rwanda</p><p>Up to 50 sites, 10 working days: a measured energy and emissions baseline per site.</p><a class="btn ghost" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20We%20would%20like%20to%20order%3A%20Energy%20baseline%20and%20MRV%20%28RWF%205%2C000%2C000%29.">Order on WhatsApp</a></div>
+    <div class="rung"><h3>5G hands-on training</h3><p class="cost"><b>RWF 2,000,000</b>USD 1,300 outside Rwanda</p><p>2 days for up to 12 people, with my own lab and tooling.</p><a class="btn ghost" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20We%20would%20like%20to%20order%3A%205G%20hands-on%20training%20%28RWF%202%2C000%2C000%29.">Order on WhatsApp</a></div>
+  </div>
+  <p class="intro">Need a tool set to your own limits, or your full records read for you? Say what you need and you get the scope and the price in writing before any work starts.</p>
+</section>
+
 <div class="leg  up" id="leg-2"><div class="leg-t"><h2 class="leg-n">Transport</h2><p class="leg-s">The voice crosses the backhaul links as RTP packets, many calls side by side.</p><button type="button">Break it here</button></div></div>
 
-<section id="now">
-  <p class="kicker">Building now</p>
-  <h2>What I am building</h2>
-  <p class="intro">Each one started as a problem I met in production. The last line gives its result or status.</p>
+<section id="proof">
+  <p class="kicker">Proof</p>
+  <h2>Production figures and public answers</h2>
+  <div class="nums">
+    <div class="num"><b>99.95%</b><span>CS core network availability, sustained on a 1+1 estate</span></div>
+    <div class="num"><b>−35%</b><span>recurring P2/P3 incidents after a process redesign</span></div>
+    <div class="num"><b>665,000</b><span>Erlang of traffic on a 54-node Ericsson CS core</span></div>
+    <div class="num"><b>25,000+</b><span>words of public diagnosis: 135 answers in 56 threads</span></div>
+  </div>
+  <div class="cases">
+    <a class="case" href="https://telecomhall.net/t/36930"><span class="st">Advised</span><span>Roaming subscriber receives no SMS or OTP<em>36930</em></span></a>
+    <a class="case" href="https://telecomhall.net/t/37073"><span class="st c">Narrowed</span><span>Data stops after the 4G to 2G change<em>37073</em></span></a>
+    <a class="case" href="https://telecomhall.net/t/36843"><span class="st c">Corrected</span><span>SRVCC B2 thresholds that did not add up<em>36843</em></span></a>
+    <a class="case" href="https://telecomhall.net/t/36955"><span class="st">Resolved</span><span>Handover fails, re-establishment succeeds<em>36955</em></span></a>
+    <a class="case" href="https://telecomhall.net/t/36820"><span class="st">Answered</span><span>Shortage of NR TDD 5 MHz channels<em>36820</em></span></a>
+    <a class="case" href="https://osmocom.org/issues/7048"><span class="st">Reported</span><span>SIGTRAN security defect in an open-source stack<em>Osmocom #7048</em></span></a>
+  </div>
+</section>
+
+<div class="leg " id="leg-3"><div class="leg-t"><h2 class="leg-n">Core</h2><p class="leg-s">The policy server allows the voice, and the call gets its QCI 1 bearer.</p><button type="button">Break it here</button></div></div>
+
+<section id="saano">
+  <div class="about">
+    <div>
+      <p class="kicker">About</p>
+      <h2>Frutos Kamanzi founded SAANO after 18+ years in Rwanda's mobile networks</h2>
+      <p class="lead">Core networks at MTN, Tigo, Airtel and Ericsson Managed Services since 2007, on Ericsson and ZTE equipment. SAANO AI Networks is registered in Kigali. It builds <b>Isaano</b>, a root-cause engine that must cite evidence for every cause, and the 235 tools on this site.</p>
+      <ul class="facts">
+        <li><b>4 h → 15 min</b> diagnosis and RCA</li>
+        <li><b>72,430</b> verified counters</li>
+        <li><b>English, French, Swahili, Kinyarwanda</b></li>
+      </ul>
+      <div class="ctas"><a class="btn ghost" href="Frutos_Kamanzi_Portfolio_v3.0_17Oct2026.pdf">Portfolio PDF</a><a class="btn ghost" href="https://www.linkedin.com/in/frutos-kamanzi">LinkedIn</a></div>
+    </div>
+    <div class="mecol"><div class="me" role="img" aria-label="Portrait of Frutos Kamanzi"><img loading="lazy" src="frutos.webp" width="738" height="751" alt=""></div></div>
+  </div>
+  <details class="fold" id="career"><summary>Career, radio to core, since 2007</summary><div class="fold-in">
+<ol class="tl">
+    <li><span class="y">2007–2013</span><b>Switch engineer, core and RF</b><span>MTN Rwanda · Tigo Rwanda</span></li>
+    <li><span class="y">2013–2015</span><b>Standards and international roaming engineer</b><span>Ericsson Rwanda</span></li>
+    <li><span class="y">2015–2023</span><b>Core network engineer, acting operations manager</b><span>Airtel Rwanda</span></li>
+    <li><span class="y">2023–2025</span><b>CS core SME lead, acting operations manager</b><span>Ericsson Managed Services · MTN Rwanda</span></li>
+    <li><span class="y">2025–2026</span><b>Senior core network expert (L6)</b><span>ZTE core · Airtel Rwanda</span></li>
+    <li><span class="y">2026 →</span><b>Independent engineer and builder</b><span>Kigali · worldwide</span></li>
+  </ol>
+  </div></details>
+  <details class="fold" id="now"><summary>What I am building</summary><div class="fold-in">
+<p class="intro">Each one started as a problem I met in production. The last line gives its result or status.</p>
   <div class="grid g3">
     <article class="card">
       <span class="status">In daily use</span>
@@ -905,11 +957,11 @@ section[id]:not(.tour),.leg,#prices,#g-send{scroll-margin-top:70px} body{overflo
       <p class="proofline"><b>72,430</b> verified counters and <b>1,255</b> alarm codes, up from 18,131 counters in version 1 (2023–2025).</p>
     </article>
     <article class="card">
-      <span class="status">Live · trials open</span>
+      <span class="status">Live · open to run</span>
       <h3>Self-serve diagnostic toolkit</h3>
       <p>Each tool reads one CSV export in your browser (the file is not uploaded) and returns a verdict, the evidence behind it and a summary for management: payment failures, reconciliation, OTP delivery, USSD journeys, call failure causes, power reliability, water losses, portfolio at risk, motor loss ratio, bus headways and more.</p>
-      <p class="proofline">Every number is computed from your file. Sample runs are free; your own file opens with a <b>3-day code</b>.</p>
-      <a class="go" href="tools/">Open the trials →</a>
+      <p class="proofline">Every number is computed from your file. Sample runs are free.</p>
+      <a class="go" href="tools/#catalogue">Open the full catalogue</a>
     </article>
     <article class="card">
       <span class="status">Running</span>
@@ -926,18 +978,13 @@ section[id]:not(.tour),.leg,#prices,#g-send{scroll-margin-top:70px} body{overflo
     <article class="card">
       <span class="status">Built</span>
       <h3>Field and RAN tooling</h3>
-      <p>SectorMap, a cell-sector KPI map for radio teams; an RF drive-test toolchain with 3GPP validity ranges and PCI conflict checks; a read-only network-element access and evidence tool; signalling log triage.</p>
+      <p><a class="gh" href="https://github.com/saano-io/SectorMap" target="_blank" rel="noopener" aria-label="Star SectorMap on GitHub, opens in a new tab">SectorMap</a>, a cell-sector KPI map for radio teams; an RF drive-test toolchain with 3GPP validity ranges and PCI conflict checks; a read-only network-element access and evidence tool; signalling log triage.</p>
       <p class="proofline">Drive-test toolchain <b>27 tests</b> · NE evidence tool <b>21/21 tests</b> · cause values across <b>17 protocol families</b>.</p>
     </article>
   </div>
-</section>
-
-<div class="leg " id="leg-3"><div class="leg-t"><h2 class="leg-n">Core</h2><p class="leg-s">The policy server allows the voice, and the call gets its QCI 1 bearer.</p><button type="button">Break it here</button></div></div>
-
-<section id="ai">
-  <p class="kicker">AI skills</p>
-  <h2>How the automation is checked</h2>
-  <p class="intro">Retrieval quotes the manual, checks reject a cause without evidence, and I approve everything that is sent.</p>
+  </div></details>
+  <details class="fold" id="ai"><summary>How the automation is checked</summary><div class="fold-in">
+<p class="intro">Retrieval quotes the manual, checks reject a cause without evidence, and I approve everything that is sent.</p>
   <div class="split">
     <div class="log" aria-label="Abridged run log">
       <div class="bar"><i></i><i></i><i></i>&nbsp;Isaano · run log, abridged</div>
@@ -960,85 +1007,28 @@ section[id]:not(.tour),.leg,#prices,#g-send{scroll-margin-top:70px} body{overflo
       <li><b>Teaching it</b><span><i>AI for Telecom Core Operations</i>, a five-volume handbook (184 pages); 18 incident playbooks with fix paths and verification gates.</span></li>
     </ul>
   </div>
+  </div></details>
+  <details class="fold" id="company"><summary>The company, the book and the video series</summary><div class="fold-in">
+<p class="intro"><b>SAANO AI Networks</b> (SAANO AI NETWORKS LTD, registered in Kigali, Rwanda on 4 November 2026) finds the root cause of telecom network faults end to end: device and SIM, radio, transport, core, IMS and VoLTE, signalling, interconnect and site energy. It builds <b>Isaano</b>, an evidence-locked root-cause engine, and the browser tools on this site. Frutos Kamanzi founded SAANO and leads it, after 18+ years in Rwanda's mobile networks at MTN, Tigo and Airtel, mainly on Ericsson and ZTE equipment, with Nokia in managed services and adjacent Huawei exposure.</p>
+  <p class="intro">Read the <a href="answers/">field answers</a> on VoLTE setup failures, EPS fallback, 5G registration rejects, the 3G switch-off and RCA evidence, or see the <a href="#prices">5G hands-on training</a>. The book <a href="https://leanpub.com/telecom-rca-field-guide" rel="me">The Evidence-Locked Telecom RCA Field Guide</a> is on Leanpub, with a list to join for its release. Watch the SAANO series on YouTube, starting with the <a href="https://www.youtube.com/watch?v=2EOKXFVzFeQ">Season 2 teaser</a>. Follow <a href="https://www.linkedin.com/company/saano-ai-networks/" rel="me">SAANO AI Networks on LinkedIn</a>.</p>
+  </div></details>
 </section>
 
 <div class="leg  up" id="leg-4"><div class="leg-t"><h2 class="leg-n">Voice</h2><p class="leg-s">One voice server answers. The other phone rings.</p><button type="button">Break it here</button></div></div>
 
-<section id="saano">
-  <p class="kicker">About SAANO</p>
-  <h2>SAANO AI Networks, the company behind Isaano</h2>
-  <p class="intro"><b>SAANO AI Networks</b> (SAANO AI NETWORKS LTD, registered in Kigali, Rwanda on 4 November 2026) finds the root cause of telecom network faults end to end: device and SIM, radio, transport, core, IMS and VoLTE, signalling, interconnect and site energy. It builds <b>Isaano</b>, an evidence-locked root-cause engine, and the browser tools on this site. Frutos Kamanzi founded SAANO and leads it, after 18+ years in Rwanda's mobile networks at MTN, Tigo and Airtel, mainly on Ericsson and ZTE equipment, with Nokia in managed services and adjacent Huawei exposure.</p>
-  <p class="intro">Read the <a href="answers/">field answers</a> on VoLTE setup failures, EPS fallback, 5G registration rejects, the 3G switch-off and RCA evidence, or see the <a href="#prices">5G hands-on training</a>. The book <a href="https://leanpub.com/telecom-rca-field-guide" rel="me">The Evidence-Locked Telecom RCA Field Guide</a> is on Leanpub, with a list to join for its release. Watch the SAANO series on YouTube, starting with the <a href="https://www.youtube.com/watch?v=2EOKXFVzFeQ">Season 2 teaser</a>. Follow <a href="https://www.linkedin.com/company/saano-ai-networks/" rel="me">SAANO AI Networks on LinkedIn</a>.</p>
-</section>
-
-
-
-
-
 <!--ep--><link rel="stylesheet" href="/ep/ep.css"><div class="epw" role="region" aria-label="Matching video and offer"><div class="ep a solo"><a class="ep-v" href="https://www.youtube.com/watch?v=2EOKXFVzFeQ" data-ep="2EOKXFVzFeQ" data-title="Is the Network&#x27;s AI Reading Your Messages?" rel="noopener"><img src="/ep/2EOKXFVzFeQ.webp" width="656" height="369" alt="" loading="lazy" decoding="async"><b>Play<span style="position:absolute;clip-path:inset(50%)"> Is the Network&#x27;s AI Reading Your Messages?</span></b></a><div class="ep-h"><span>Season 2 teaser</span><strong>Is the Network&#x27;s AI Reading Your Messages?</strong></div><div class="ep-w"><p>The network has an AI that sees every fault before it happens. Every fault but one.</p><a class="ep-s" href="https://www.youtube.com/channel/UC08ML4lmmLkpsr9o-29PZ_Q?sub_confirmation=1" target="_blank" rel="noopener">Subscribe to the channel</a></div></div></div><!--/ep-->
-
-<section id="proof">
-  <p class="kicker">Proof</p>
-  <h2>Production figures and public answers</h2>
-  <div class="nums">
-    <div class="num"><b>99.95%</b><span>CS core network availability, sustained on a 1+1 estate</span></div>
-    <div class="num"><b>−35%</b><span>recurring P2/P3 incidents after a process redesign</span></div>
-    <div class="num"><b>665,000</b><span>Erlang of traffic on a 54-node Ericsson CS core</span></div>
-    <div class="num"><b>25,000+</b><span>words of public diagnosis: 135 answers in 56 threads</span></div>
-  </div>
-  <div class="cases">
-    <a class="case" href="https://telecomhall.net/t/36930"><span class="st">Advised</span><span>Roaming subscriber receives no SMS or OTP<em>36930</em></span></a>
-    <a class="case" href="https://telecomhall.net/t/37073"><span class="st c">Narrowed</span><span>Data stops after the 4G to 2G change<em>37073</em></span></a>
-    <a class="case" href="https://telecomhall.net/t/36843"><span class="st c">Corrected</span><span>SRVCC B2 thresholds that did not add up<em>36843</em></span></a>
-    <a class="case" href="https://telecomhall.net/t/36955"><span class="st">Resolved</span><span>Handover fails, re-establishment succeeds<em>36955</em></span></a>
-    <a class="case" href="https://telecomhall.net/t/36820"><span class="st">Answered</span><span>Shortage of NR TDD 5 MHz channels<em>36820</em></span></a>
-    <a class="case" href="https://osmocom.org/issues/7048"><span class="st">Reported</span><span>SIGTRAN security defect in an open-source stack<em>Osmocom #7048</em></span></a>
-  </div>
-</section>
-
-<section id="career">
-  <p class="kicker">Career</p>
-  <h2>Radio to core, operator to vendor, since 2007</h2>
-  <ol class="tl">
-    <li><span class="y">2007–2013</span><b>Switch engineer, core and RF</b><span>MTN Rwanda · Tigo Rwanda</span></li>
-    <li><span class="y">2013–2015</span><b>Standards and international roaming engineer</b><span>Ericsson Rwanda</span></li>
-    <li><span class="y">2015–2023</span><b>Core network engineer, acting operations manager</b><span>Airtel Rwanda</span></li>
-    <li><span class="y">2023–2025</span><b>CS core SME lead, acting operations manager</b><span>Ericsson Managed Services · MTN Rwanda</span></li>
-    <li><span class="y">2025–2026</span><b>Senior core network expert (L6)</b><span>ZTE core · Airtel Rwanda</span></li>
-    <li><span class="y">2026 →</span><b>Independent engineer and builder</b><span>Kigali · worldwide</span></li>
-  </ol>
-</section>
-
-<section id="work">
-  <p class="kicker">Work with me</p>
-  <h2>Trial, fixed-scope work, licence or training</h2>
-  <div class="ladder">
-    <div class="rung"><h3>Trial</h3><p>Three days, free. Ask for a code on WhatsApp and run any tool open on this site on your own export; the file never leaves your browser.</p></div>
-    <div class="rung"><h3>Read</h3><p>Your full records, read with evidence: the cause, the fix order and the money at stake. Fixed scope and price, 10 working days.</p></div>
-    <div class="rung" id="r-lic"><h3>Licence</h3><p>Keep the tool for your team, set to your thresholds, with a monthly read-out for management.</p></div>
-    <div class="rung"><h3>Train</h3><p>Hands-on 5G core and VoLTE training with my own lab and tooling; days and hours set with each team.</p></div>
-  </div>
-  <h3 id="prices">Fixed prices</h3>
-  <div class="ladder">
-    <div class="rung" id="r-rca"><h3>Incident root cause</h3><p><b>RWF 1,500,000</b> · USD 1,000 outside Rwanda. 3 working days: the first deviation on a UTC timeline, the fix with its rollback and the checks that prove it held. <a href="https://wa.me/250788312423?text=Muraho%20Frutos.%20We%20would%20like%20to%20order%3A%20Incident%20root%20cause%20%28RWF%201%2C500%2C000%29.">Order on WhatsApp</a></p></div>
-    <div class="rung" id="r-pilot"><h3>VoLTE and 3G switch-off pilot</h3><p><b>RWF 2,500,000</b> · USD 1,700 outside Rwanda. One cluster, 5 working days, read-only; nothing leaves the network. <a href="https://wa.me/250788312423?text=Muraho%20Frutos.%20We%20would%20like%20to%20order%3A%20VoLTE%20and%203G%20switch-off%20pilot%20%28RWF%202%2C500%2C000%29.">Order on WhatsApp</a></p></div>
-    <div class="rung"><h3>Energy baseline and MRV</h3><p><b>RWF 5,000,000</b> · USD 3,300 outside Rwanda. Up to 50 sites, 10 working days: a measured energy and emissions baseline per site. <a href="https://wa.me/250788312423?text=Muraho%20Frutos.%20We%20would%20like%20to%20order%3A%20Energy%20baseline%20and%20MRV%20%28RWF%205%2C000%2C000%29.">Order on WhatsApp</a></p></div>
-    <div class="rung"><h3>5G hands-on training</h3><p><b>RWF 2,000,000</b> · USD 1,300 outside Rwanda. 2 days for up to 12 people, with my own lab and tooling. <a href="https://wa.me/250788312423?text=Muraho%20Frutos.%20We%20would%20like%20to%20order%3A%205G%20hands-on%20training%20%28RWF%202%2C000%2C000%29.">Order on WhatsApp</a></p></div>
-  </div>
-</section>
 
 <div class="contact" id="contact">
   <div>
-    <h2>Send your export</h2>
-    <p>WhatsApp <b>+250 788 312 423</b> · call <b>+250 731 000 163</b> · <a href="mailto:saanoainetworks@gmail.com">saanoainetworks@gmail.com</a></p>
+    <h2>Tell SAANO what is going wrong</h2>
+    <p>WhatsApp <b>+250 788 312 423</b> · call <b>+250 731 000 163</b> · <a href="mailto:saanoainetworks@gmail.com">saanoainetworks@gmail.com</a><br>Write in English, French, Swahili or Kinyarwanda.</p>
   </div>
   <div class="ctas">
-    <a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20Please%20send%20me%20a%203-day%20trial%20code.">WhatsApp for a code</a>
+    <a class="btn wa" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20Our%20problem%3A%20">Write on WhatsApp</a>
     <a class="btn ghost" href="tel:+250731000163">Call</a>
-    <a class="btn ghost" href="https://www.linkedin.com/in/frutos-kamanzi">LinkedIn</a>
   </div>
 </div>
-<p class="foot">Prepared by Frutos · Kigali, Rwanda · <a href="tools/">Trial tools</a> · <a href="https://www.upwork.com/freelancers/~018bb6f1b429dae3f6">Upwork</a> · <a href="https://github.com/saano-io">GitHub</a> · © 2026 Frutos Kamanzi · <a href="/privacy/">Privacy</a></p>
+<p class="foot">Prepared by Frutos · Kigali, Rwanda · <a href="tools/#catalogue">Catalogue</a> · <a href="/watch/">Introduction video</a> · <a href="https://www.upwork.com/freelancers/~018bb6f1b429dae3f6">Upwork</a> · <a href="https://github.com/saano-io">GitHub</a> · © 2026 Frutos Kamanzi · <a href="/privacy/">Privacy</a></p>
 </main>
 
 <div class="dock" id="dock" hidden><span id="dock-t"></span><a class="btn" id="dock-b" href="#guide"></a><button type="button" id="dock-x" aria-label="Hide this">×</button></div>
@@ -1070,6 +1060,9 @@ section[id]:not(.tour),.leg,#prices,#g-send{scroll-margin-top:70px} body{overflo
       if(e.key==="ArrowLeft"){ e.preventDefault(); show(tabs[(i-1+tabs.length)%tabs.length],true); }
     });
   });
+  /* old addresses such as #career and #now open their fold */
+  function unfold(){ var e=document.getElementById((location.hash||"#").slice(1)), d=e&&e.closest?e.closest("details"):null; if(d&&!d.open){ d.open=true; setTimeout(function(){ e.scrollIntoView(); },120); } }
+  addEventListener("hashchange",unfold); unfold();
   var h=(location.hash||"").slice(1);
   var pick=document.getElementById("t-"+h);
   if(pick){ show(pick,false); var sec=document.getElementById("for"); if(sec) sec.scrollIntoView(); }
@@ -1393,7 +1386,7 @@ section[id]:not(.tour),.leg,#prices,#g-send{scroll-margin-top:70px} body{overflo
   function pick(id,user){ var g=G[id]; if(!g) return; cur=id; want="order"; ran=false; gone=false; var p=P[g.offer];
     $("g-q").textContent=g.q; var ol=$("g-list"); ol.textContent=""; g.c.forEach(function(s){ ol.appendChild(el("li","",s)); });
     var m=$("g-more"); m.textContent=""; m.appendChild(link(g.more[0],g.more[1]));
-    $("g-run").textContent=g.tool[0]?"Run "+g.tool[1]+" on sample data":"Open the trials"; $("g-run").href="tools/"+(g.tool[0]?g.tool[0]+"/":"");
+    $("g-run").textContent=g.tool[0]?"Run "+g.tool[1]+" on sample data":"Open the full catalogue"; $("g-run").href="tools/"+(g.tool[0]?g.tool[0]+"/":"#catalogue");
     var pr=$("g-proof"); pr.textContent=""; pr.appendChild(link(g.proof[0],g.proof[1]));
     $("g-pn").textContent=p.n; $("g-pp").textContent=p.p; $("g-po").textContent=" · "+p.o; $("g-pd").textContent=p.d;
     $("g-where").textContent=g.f<0?"":g.tab==="op"?"The call below now breaks at the "+J.NAME[g.f]+". Follow the red line to see it found.":"The same method on a phone call: the line below now breaks at the "+J.NAME[g.f]+". Follow it to see the cause found.";
@@ -1414,7 +1407,7 @@ section[id]:not(.tour),.leg,#prices,#g-send{scroll-margin-top:70px} body{overflo
     if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function(){ done("Copied"); },old); else old(); });
   /* one next step, on screen only while neither the question nor the prices are */
   var hideFor=[$("guide"),$("work"),document.querySelector(".contact"),document.querySelector(".open")], seen=[], dt=$("dock-t"), db=$("dock-b");
-  function dockit(){ var g=G[cur], hide=gone||seen.some(function(x){ return x; }); dock.hidden=hide; document.body.classList.toggle("docked",!hide); if(!g){ dt.textContent="Not sure where to start?"; db.textContent="What is going wrong?"; db.href="#guide"; return; }
+  function dockit(){ var g=G[cur], hide=gone||!g||seen.some(function(x){ return x; }); dock.hidden=hide; document.body.classList.toggle("docked",!hide); if(!g) return;
     dt.textContent=g.q; if(ran||!g.tool[0]){ db.textContent="See the message"; db.href="#g-send"; } else { db.textContent="Run the free sample"; db.href="tools/"+g.tool[0]+"/"; } }
   db.addEventListener("click",function(){ if(/^tools/.test(db.getAttribute("href"))){ ran=true; setTimeout(dockit,400); } });
   $("dock-x").addEventListener("click",function(){ gone=true; dockit(); });

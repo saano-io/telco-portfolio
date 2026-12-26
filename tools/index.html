@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8"><script>(function(r,t){try{if(localStorage.getItem("saano_theme")==="light")t="light"}catch(e){}r.setAttribute("data-theme",t);addEventListener("beforeprint",function(){t=r.getAttribute("data-theme");r.setAttribute("data-theme","light")});addEventListener("afterprint",function(){r.setAttribute("data-theme",t)})})(document.documentElement,"dark")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Trial tools · SAANO · Frutos Kamanzi</title>
+<title>All 235 tools and their products · SAANO · Frutos Kamanzi</title>
 <meta name="description" content="All 235 SAANO telecom tools, open to run: radio, core, voice, charging, security, regulation and operations. Each opens on a worked example and reads your own export in your browser; the file is not uploaded. More checks for banks, insurers, government, utilities and transport. Prepared by Frutos Kamanzi, Founder, SAANO AI NETWORKS.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://saano-io.pages.dev/tools/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="235 tools in the catalogue, trials open here · SAANO">
+<meta property="og:title" content="235 telecom tools and their products, open to run · SAANO">
 <meta property="og:description" content="235 telecom tools, open to run in your browser, plus checks for banks, insurers, government, utilities and transport. Every sample is free.">
 <meta property="og:image" content="https://saano-io.pages.dev/tools/payment-decoder/preview.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -44,25 +44,12 @@ body{
 }
 a{color:inherit}
 .wrap{max-width:1100px; margin:0 auto; padding:22px 16px 40px}
-.head{border:1.5px solid var(--ink); background:var(--panel)}
-.head-top{display:flex; justify-content:space-between; align-items:flex-start; gap:14px; padding:18px 18px 16px}
-.brandline{font-family:var(--mono); font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin:0 0 8px}
-h1{font-stretch:125%; font-weight:700; font-size:clamp(28px,5.2vw,44px); line-height:1.03; letter-spacing:-.012em; margin:0}
-.sub{margin:10px 0 0; font-size:16.5px; color:var(--dim); max-width:62ch}
-.theme{flex:none; border:1.5px solid var(--line); background:transparent; color:var(--dim); font:inherit; font-size:13px; padding:6px 10px; cursor:pointer; border-radius:8px}
-.head-grid{display:grid; grid-template-columns:repeat(3,1fr); border-top:1.5px solid var(--ink); margin:0}
-.head-grid>div{padding:10px 18px; border-right:1px solid var(--line); min-width:0}
-.head-grid>div:last-child{border-right:0}
-.head-grid dt{font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--dim)}
-.head-grid dd{margin:3px 0 0; font-weight:600; font-size:15px}
-.head-grid dd a{text-decoration:none; border-bottom:1px solid var(--line)}
-.steps{display:grid; grid-template-columns:repeat(3,1fr); margin:14px 0 0; border:1.5px solid var(--line); background:var(--panel)}
-.step{padding:12px 16px; border-right:1px solid var(--line)}
-.step:last-child{border-right:0}
-.step b{display:block; font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); margin-bottom:2px}
-.step p{margin:0; font-size:14.5px}
-.pricebar{margin:10px 0 0; padding:10px 16px; border:1.5px solid var(--accent); background:var(--panel); font-size:14.5px}
-.pricebar b{color:var(--accent)}
+.thd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;align-items:center}
+h1{font-stretch:125%;font-weight:700;font-size:clamp(27px,4.6vw,42px);line-height:1.05;letter-spacing:-.012em;margin:12px 0 0;grid-column:1/-1;text-wrap:balance}
+.tcr{margin:0;font-size:15px;color:var(--dim)}.tcr a{display:inline-block;padding:11px 0;color:var(--accent);font-weight:700;text-underline-offset:4px}.tcr i{font-style:normal;margin:0 5px}
+.sub{grid-column:1/-1;margin:10px 0 0;font-size:17px;color:var(--dim);max-width:64ch}
+.theme{border:1.5px solid var(--line);background:transparent;color:var(--dim);font:inherit;font-size:14px;min-height:44px;padding:6px 12px;cursor:pointer;border-radius:10px}
+.pline{grid-column:1/-1;margin:14px 0 0;padding:0 0 0 13px;border-left:3px solid var(--accent);font-size:15px;line-height:1.55;max-width:86ch}.pline a{color:var(--accent);text-underline-offset:3px}
 .filters{display:flex; flex-wrap:wrap; gap:8px; margin:20px 0 14px}
 .filters button{font-family:var(--mono); font-size:12px; letter-spacing:.03em; padding:7px 12px; border:1.5px solid var(--line); border-radius:999px; background:transparent; color:var(--dim); cursor:pointer}
 .filters button[aria-pressed="true"]{border-color:var(--accent); color:var(--ink); background:color-mix(in srgb, var(--accent) 16%, transparent)}
@@ -85,7 +72,6 @@ h1{font-stretch:125%; font-weight:700; font-size:clamp(28px,5.2vw,44px); line-he
 .whyc a{color:var(--dim)}
 .fnote{margin:-4px 0 14px; font-family:var(--mono); font-size:11.5px; color:var(--dim)}
 .codebar{margin:14px 0 0; border:1.5px solid var(--accent); background:var(--panel); padding:10px 14px; font-weight:600}
-.step a{color:var(--accent)}
 .go{margin-top:auto; align-self:flex-start; display:inline-block; background:var(--c); color:var(--on); font-weight:700; font-size:15px; padding:10px 14px; border-radius:10px; text-decoration:none}
 .cta{margin-top:18px; border:1.5px solid var(--ink); background:var(--panel); padding:18px; display:flex; flex-wrap:wrap; gap:14px 24px; align-items:center; justify-content:space-between}
 .cta h2{margin:0; font-stretch:125%; font-weight:700; font-size:22px; line-height:1.15}
@@ -96,16 +82,14 @@ h1{font-stretch:125%; font-weight:700; font-size:clamp(28px,5.2vw,44px); line-he
 .foot{font-family:var(--mono); font-size:11.5px; color:var(--dim); margin:18px 0 0; line-height:1.6}
 button:focus-visible,a:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
 @media (max-width:700px){
-  .head-grid{grid-template-columns:1fr} .head-grid>div{border-right:0; border-bottom:1px solid var(--line)} .head-grid>div:last-child{border-bottom:0}
-  .steps{grid-template-columns:1fr} .step{border-right:0; border-bottom:1px solid var(--line)} .step:last-child{border-bottom:0}
-  .grid{grid-template-columns:1fr} .head-top{padding:14px}
+  .grid{grid-template-columns:1fr} .sub{font-size:16px}
 }
 /*cat*/
 .cat{margin:26px 0 34px;scroll-margin-top:14px}.cat>h2{font-stretch:125%;font-weight:700;font-size:clamp(23px,3.4vw,32px);line-height:1.12;margin:0;text-wrap:balance}
-.cfind{display:grid;grid-template-columns:auto minmax(0,420px) 1fr;gap:6px 14px;align-items:center;margin:0 0 14px}
+.cfind{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:auto minmax(0,420px) 1fr auto;gap:6px 14px;align-items:center;margin:0 0 6px;padding:10px 0;background:var(--bg)}.cat.deep .cfind{box-shadow:0 1.5px 0 var(--line)}.cup{display:none;align-items:center;min-height:44px;font-size:15px;color:var(--accent);text-underline-offset:4px;white-space:nowrap}.cat.deep .cup{display:flex}
 .cfind label{font-weight:700;font-size:18px}.cfind input{min-height:48px;border:1.5px solid var(--ink);background:var(--panel);color:var(--ink);font:inherit;padding:8px 14px;border-radius:10px;width:100%}.cfind p{margin:0;color:var(--dim);font-size:15px}
 .cidx{display:flex;flex-wrap:wrap;gap:2px 18px;border-block:1.5px solid var(--line);padding:8px 0}.cidx a{padding:9px 0;font-size:15px;text-underline-offset:4px;text-decoration-color:var(--line)}.cidx i{font:12.5px var(--mono);color:var(--dim)}
-.fam{margin:34px 0 0;scroll-margin-top:12px}.fam h2{font-stretch:125%;font-weight:700;font-size:24px;line-height:1.15;margin:0}.fl{margin:4px 0 14px;color:var(--dim)}
+.cidx{scroll-margin-top:78px}.fam{margin:34px 0 0;scroll-margin-top:84px}.fam h2{font-stretch:125%;font-weight:700;font-size:24px;line-height:1.15;margin:0}.fl{margin:4px 0 14px;color:var(--dim)}
 .fg{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
 .secth{margin:44px 0 12px;font-size:26px;scroll-margin-top:20px}.tc{display:flex;flex-direction:column;min-width:0;border:1.5px solid var(--line);background:var(--panel);color:var(--ink)}.tc:hover{border-color:var(--accent)}.tc[hidden]{display:none}
 .tt{display:flex;flex-direction:column;flex:1 0 auto;min-width:0;text-decoration:none}.tt:hover b,.tp:hover b{text-decoration:underline;text-underline-offset:3px}
@@ -119,14 +103,14 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent); outline-of
 [data-theme="dark"] .ti img{filter:invert(.9) hue-rotate(180deg)}[data-theme="dark"] .ti img[src*="cause-decoder"]{filter:none}[data-theme="dark"] .ti{background:#1a1a1a}
 .cat.q .fg{grid-template-columns:repeat(2,minmax(0,1fr))!important}.cat.q .fam{display:block;border-top:0}.fam[hidden]{display:none!important}
 @media (max-width:900px){.fg,.fam.v2 .fg,.fam.v4 .fg{grid-template-columns:repeat(2,minmax(0,1fr))}.fam.v3{display:block}}
-@media (max-width:640px){.cfind{grid-template-columns:1fr}.cidx{gap:0 16px}.fg,.fam .fg,.fam.v1 .fg,.fam.v2 .fg,.fam.v3 .fg,.cat.q .fg{grid-template-columns:1fr!important}.fam.v0 .tt,.fam.v3 .tt{flex-direction:row}.fam.v0 .tt,.fam.v3 .tt{padding:12px 0 12px 12px}.fam.v0 .ti,.fam.v3 .ti{flex:0 0 104px;border:1.5px solid var(--line);align-self:flex-start}.fam.v0 .tx,.fam.v3 .tx{padding-top:0;padding-bottom:0}.fam.v1 .ti{flex-basis:104px}.fam.v1 .tp{margin-left:118px}.fam.v2 .tc:first-child{grid-column:auto;grid-row:auto}.fam.v2 .tc:not(:first-child) .ti,.fam.v4 .tc:not(:first-child) .ti{display:none}}
+@media (max-width:640px){.cfind{grid-template-columns:minmax(0,1fr) auto;gap:6px 0}.cup{margin-left:14px}.cfind label{position:absolute;clip-path:inset(50%)}.cfind p{display:none}.cat.q .cfind p{display:block;grid-column:1/-1;grid-row:2}.cidx{gap:0 16px}.fg,.fam .fg,.fam.v1 .fg,.fam.v2 .fg,.fam.v3 .fg,.cat.q .fg{grid-template-columns:1fr!important}.fam.v0 .tt,.fam.v3 .tt{flex-direction:row}.fam.v0 .tt,.fam.v3 .tt{padding:12px 0 12px 12px}.fam.v0 .ti,.fam.v3 .ti{flex:0 0 104px;border:1.5px solid var(--line);align-self:flex-start}.fam.v0 .tx,.fam.v3 .tx{padding-top:0;padding-bottom:0}.fam.v1 .ti{flex-basis:104px}.fam.v1 .tp{margin-left:118px}.fam.v2 .tc:first-child{grid-column:auto;grid-row:auto}.fam.v2 .tc:not(:first-child) .ti,.fam.v4 .tc:not(:first-child) .ti{display:none}}
 /*/cat*/
 </style>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
  "@type": "WebPage",
- "name": "Trial tools · SAANO",
+ "name": "All 235 tools and their products · SAANO",
  "url": "https://saano-io.pages.dev/tools/",
  "publisher": {
   "@type": "Organization",
@@ -177,35 +161,19 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent); outline-of
 </head>
 <body>
 <main class="wrap"><script>Date.now()<1799272800000&&(document.currentScript.insertAdjacentHTML("afterend",'<div id="fest" data-s="t-index" style="position:relative;overflow:hidden;border-radius:14px;background:#0b1424;height:clamp(116px,21vw,236px);margin:0 0 18px"></div>'),document.head.appendChild(document.createElement("script")).src="/fest/f.js")</script>
-  <header class="head">
-    <div class="head-top">
-      <div>
-        <p class="brandline">Trial tools · 2026</p>
-        <h1>235 telecom tools, all open here.</h1>
-        <p class="sub">Every tool opens on a worked example, so you see the answer before you bring a file. Then add your own export: it is read in your browser and never uploaded.</p>
-        <p class="sub">Below them: checks for <a href="#sectors">banks, insurers, government, utilities, contact centres and transport</a>.</p>
-      </div>
-      <button class="theme" id="theme" type="button" aria-label="Switch light or dark">&#9680; Theme</button>
-    </div>
-    <dl class="head-grid">
-      <div><dt>Prepared by</dt><dd>Frutos Kamanzi · Founder, SAANO AI NETWORKS</dd></div>
-      <div><dt>Your data</dt><dd>Read in your browser, never uploaded</dd></div>
-      <div><dt>Talk to me</dt><dd><a href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20saw%20your%20trial%20tools%20and%20I%27d%20like%20to%20talk%20about%20the%20full%20version." target="_blank" rel="noopener">WhatsApp</a> · <a href="tel:+250731000163">+250 731 000 163</a></dd></div>
-    </dl>
-  </header><!--ep--><link rel="stylesheet" href="/ep/ep.css"><div class="epw" role="region" aria-label="Matching video and offer"><div class="ep e"><a class="ep-v" href="https://www.youtube.com/watch?v=PQYVxXnH-SI" data-ep="PQYVxXnH-SI" data-title="Two Gigabytes at Scale" rel="noopener"><img src="/ep/PQYVxXnH-SI.webp" width="656" height="369" alt="" loading="lazy" decoding="async"><b>Play<span style="position:absolute;clip-path:inset(50%)"> Two Gigabytes at Scale</span></b></a><div class="ep-h"><span>SAANO series · Season 1, episode 11</span><strong>Two Gigabytes at Scale</strong></div><div class="ep-w"><p>Twelve thousand data bundles are empty before lunch. One line, traced end to end, shows why.</p><a class="ep-s" href="https://www.youtube.com/channel/UC08ML4lmmLkpsr9o-29PZ_Q?sub_confirmation=1" target="_blank" rel="noopener">Subscribe to the channel</a></div><div class="ep-o"><strong>The tools on your own files</strong><p>3 days free on your own file. Then RWF 300,000 a month for all the tools open on this page, or USD 200 outside Rwanda; cancel any month.</p><a class="ep-b" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20Please%20send%20a%203-day%20trial%20code%20for%20your%20trial%20tools." target="_blank" rel="noopener">Get a 3-day code</a></div></div></div><!--/ep-->
-  <section class="steps" aria-label="How the trials work">
-    <div class="step"><b>1 · Open</b><p>Pick the check that matches the problem you have today.</p></div>
-    <div class="step"><b>2 · Run</b><p>The samples run free. Each telecom tool also takes your own files three times. After that, and for the sector checks, use a 3-day trial code: <a href="https://wa.me/250788312423?text=Muraho%20Frutos.%20Please%20send%20a%203-day%20trial%20code%20for%20your%20trial%20tools%20for%20my%20organisation." target="_blank" rel="noopener">ask for one on WhatsApp</a>.</p></div>
-    <div class="step"><b>3 · Share</b><p>Copy the ready-made summary or save it as a PDF for your team or your supplier.</p></div>
-  </section>
-  <p class="pricebar" id="prices"><b>Full version:</b> RWF 300,000 a month per organisation, USD 200 outside Rwanda. All the tools open on this page, unlimited runs on your own data, cancel any month. <a href="https://wa.me/250788312423?text=Muraho%20Frutos.%20We%20would%20like%20the%20full%20version%20of%20your%20tools%20for%20our%20organisation." target="_blank" rel="noopener">Start on WhatsApp</a></p>
+  <header class="thd">
+    <p class="tcr"><a href="/">SAANO</a> <i>/</i> <span aria-current="page">All tools</span></p><button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button>
+    <h1>235 telecom tools, all open here</h1>
+    <p class="sub">Each one opens with its answer already worked out on a sample. Then add your own file or figures: it is read in your browser and never uploaded.</p>
+    <p class="pline" id="prices"><b>Free to try:</b> every sample, three runs on your own files, then a <a href="https://wa.me/250788312423?text=Muraho%20Frutos.%20Please%20send%20a%203-day%20trial%20code%20for%20your%20tools%20for%20my%20organisation." target="_blank" rel="noopener">free 3-day code</a>. <b>To keep them all:</b> RWF 300,000 a month per organisation, USD 200 outside Rwanda, cancel any month. <a href="https://wa.me/250788312423?text=Muraho%20Frutos.%20We%20would%20like%20the%20full%20version%20of%20your%20tools%20for%20our%20organisation." target="_blank" rel="noopener">Start on WhatsApp</a></p>
+  </header>
   <p class="codebar" id="codebar" hidden>Your trial code is ready: open any tool below and your own file unlocks for 3 days.</p>
 <!--cat-->
   <section class="cat" id="catalogue" aria-labelledby="cat-h">
   <h2 id="cat-h">Full catalogue: 235 tools and their products</h2>
   <p class="fl">Every tool is open to run. Under it is the product it could become: a concept, not built yet.</p>
-  <div class="cfind"><label for="tq">Find a tool or product</label><input id="tq" type="search" placeholder="paging, SIM swap, KPI, backup…" autocomplete="off" spellcheck="false"><p id="tn" role="status">235 tools, each with its product</p></div>
-  <nav class="cidx" aria-label="Tool families"><a href="#fam-co">Core network <i>19</i></a><a href="#fam-voice">VoLTE and VoNR <i>10</i></a><a href="#fam-bil">Charging and billing <i>5</i></a><a href="#fam-sms">Messaging <i>9</i></a><a href="#fam-uss">USSD and mobile money <i>3</i></a><a href="#fam-lc">SIM and subscriber life <i>9</i></a><a href="#fam-cdr">Call record analysis <i>10</i></a><a href="#fam-cmp">Compliance and regulation <i>18</i></a><a href="#fam-au">Network audit <i>10</i></a><a href="#fam-cyb">Network security <i>12</i></a><a href="#fam-rf">Radio planning <i>8</i></a><a href="#fam-op">Radio performance <i>10</i></a><a href="#fam-cf">Network configuration <i>6</i></a><a href="#fam-prb">Radio capacity sharing <i>6</i></a><a href="#fam-alm">Alarms and faults <i>6</i></a><a href="#fam-om">Operations and sites <i>6</i></a><a href="#fam-pt">Daily patrol <i>10</i></a><a href="#fam-pgs">Paging <i>6</i></a><a href="#fam-seg">Overload and priority <i>6</i></a><a href="#fam-int">Core integration <i>10</i></a><a href="#fam-in">Prepaid voice and CAMEL <i>5</i></a><a href="#fam-vas">Value added services <i>5</i></a><a href="#fam-cld">Telco cloud <i>6</i></a><a href="#fam-air">Network automation <i>6</i></a><a href="#fam-fes">Peak season <i>6</i></a><a href="#fam-ito">Restore and changeover <i>3</i></a><a href="#fam-exe">Executive desk <i>6</i></a><a href="#fam-mg">Management view <i>7</i></a><a href="#fam-ex">Value briefs <i>2</i></a><a href="#fam-dec">Quick checks <i>10</i></a></nav>
+  <div class="cfind"><label for="tq">Find a tool or product</label><input id="tq" type="search" placeholder="Search: paging, SIM swap, KPI…" autocomplete="off" spellcheck="false"><p id="tn" role="status">235 tools, each with its product</p><a class="cup" href="#groups">All groups</a></div>
+  <nav class="cidx" id="groups" aria-label="Tool families"><a href="#fam-co">Core network <i>19</i></a><a href="#fam-voice">VoLTE and VoNR <i>10</i></a><a href="#fam-bil">Charging and billing <i>5</i></a><a href="#fam-sms">Messaging <i>9</i></a><a href="#fam-uss">USSD and mobile money <i>3</i></a><a href="#fam-lc">SIM and subscriber life <i>9</i></a><a href="#fam-cdr">Call record analysis <i>10</i></a><a href="#fam-cmp">Compliance and regulation <i>18</i></a><a href="#fam-au">Network audit <i>10</i></a><a href="#fam-cyb">Network security <i>12</i></a><a href="#fam-rf">Radio planning <i>8</i></a><a href="#fam-op">Radio performance <i>10</i></a><a href="#fam-cf">Network configuration <i>6</i></a><a href="#fam-prb">Radio capacity sharing <i>6</i></a><a href="#fam-alm">Alarms and faults <i>6</i></a><a href="#fam-om">Operations and sites <i>6</i></a><a href="#fam-pt">Daily patrol <i>10</i></a><a href="#fam-pgs">Paging <i>6</i></a><a href="#fam-seg">Overload and priority <i>6</i></a><a href="#fam-int">Core integration <i>10</i></a><a href="#fam-in">Prepaid voice and CAMEL <i>5</i></a><a href="#fam-vas">Value added services <i>5</i></a><a href="#fam-cld">Telco cloud <i>6</i></a><a href="#fam-air">Network automation <i>6</i></a><a href="#fam-fes">Peak season <i>6</i></a><a href="#fam-ito">Restore and changeover <i>3</i></a><a href="#fam-exe">Executive desk <i>6</i></a><a href="#fam-mg">Management view <i>7</i></a><a href="#fam-ex">Value briefs <i>2</i></a><a href="#fam-dec">Quick checks <i>10</i></a></nav>
   <section class="fam v0" id="fam-co"><h2>Core network</h2><p class="fl">Signalling, sessions, security and capacity of the packet and circuit core.</p><div class="fg"><div class="tc" data-q="co-01 saano cause decoder ranks a day of call and session failures by cause  says what each code means in the standard and where to look first. failure cause codes from your switch  core or logs core network tell me why when something fails on your phone  you get the likely reason in one sentence  in your language."><a class="tt" href="cause-decoder/"><span class="ti"><img src="cause-decoder/thumb.webp" alt="" width="400" height="230" loading="lazy" decoding="async"></span><span class="tx"><b>SAANO Cause Decoder</b><span>Ranks a day of call and session failures by cause, says what each code means in the standard and where to look first.</span><small>You need: failure cause codes from your switch, core or logs</small></span></a><a class="tp" href="cause-decoder/#product"><small>Product concept</small><b>Tell Me Why</b><span>When something fails on your phone, you get the likely reason in one sentence, in your language.</span></a></div>
 <div class="tc" data-q="co-02 saano call flow ladder finds the first message that was refused or never answered in a packet capture  and draws the exchange around it node by node. interface captures core network disputed call timeline a signed second-by-second story of one call  for when two companies disagree."><a class="tt" href="call-flow-ladder/"><span class="ti"><img src="call-flow-ladder/thumb.webp" alt="" width="400" height="230" loading="lazy" decoding="async"></span><span class="tx"><b>SAANO Call Flow Ladder</b><span>Finds the first message that was refused or never answered in a packet capture, and draws the exchange around it node by node.</span><small>You need: interface captures</small></span></a><a class="tp" href="call-flow-ladder/#product"><small>Product concept</small><b>Disputed Call Timeline</b><span>A signed second-by-second story of one call, for when two companies disagree.</span></a></div>
 <div class="tc" data-q="co-03 saano core kpi dashboard works out the success rate of every core procedure on every function from your counter exports  and puts the function that fell furthest below its own past at the top. mobility management pm core network callers you lost a shop sees how many customers tried to call and never got through  and why."><a class="tt" href="core-kpi-dashboard/"><span class="ti"><img src="core-kpi-dashboard/thumb.webp" alt="" width="400" height="230" loading="lazy" decoding="async"></span><span class="tx"><b>SAANO Core KPI Dashboard</b><span>Works out the success rate of every core procedure on every function from your counter exports, and puts the function that fell furthest below its own past at the top.</span><small>You need: mobility management PM</small></span></a><a class="tp" href="core-kpi-dashboard/#product"><small>Product concept</small><b>Callers You Lost</b><span>A shop sees how many customers tried to call and never got through, and why.</span></a></div>
@@ -457,7 +425,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent); outline-of
       <p class="who"><span class="chip">Banks</span><span class="chip">Mobile money</span><span class="chip">Fintechs</span><span class="chip">Microfinance</span></p>
       <p class="need"><span>You need</span> One export of payment attempts with their response codes</p>
       <p class="whyc"><span>Why now</span> On 9 Oct 2026 the central bank said it is tracing delayed eKash transfers with both institutions; failed funds should be returned. <a href="https://www.ktpress.rw/2026/10/bnr-moves-to-tackle-delayed-ekash-transfers/" target="_blank" rel="noopener">KT Press, 9 Oct 2026&nbsp;&#8599;</a></p>
-      <a class="go" href="payment-decoder/index.html" aria-label="Open the Payment Failure Decoder trial">Open the trial <span aria-hidden="true">&rarr;</span></a>
+      <a class="go" href="payment-decoder/index.html" aria-label="Open the Payment Failure Decoder">Open the tool <span aria-hidden="true">&rarr;</span></a>
     </div>
   </article>
   <article class="tcard" data-tags="fin ins gov util" style="--cd:#60A5FA;--cl:#1D4ED8">
@@ -469,7 +437,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent); outline-of
       <p class="who"><span class="chip">Utilities</span><span class="chip">Schools</span><span class="chip">Insurers</span><span class="chip">SACCOs</span><span class="chip">Retail</span></p>
       <p class="need"><span>You need</span> Your mobile-money or bank statement and your ledger</p>
       <p class="whyc"><span>Why now</span> eKash now carries 28.9 million transactions a month, up from 1.9 million a year earlier: more payments arriving to match against invoices. <a href="https://www.ktpress.rw/2026/10/bnr-moves-to-tackle-delayed-ekash-transfers/" target="_blank" rel="noopener">KT Press, 9 Oct 2026&nbsp;&#8599;</a></p>
-      <a class="go" href="reconciler/index.html" aria-label="Open the Collections Reconciler trial">Open the trial <span aria-hidden="true">&rarr;</span></a>
+      <a class="go" href="reconciler/index.html" aria-label="Open the Collections Reconciler">Open the tool <span aria-hidden="true">&rarr;</span></a>
     </div>
   </article>
   <article class="tcard" data-tags="fin ops" style="--cd:#2DD4BF;--cl:#0F766E">
@@ -481,7 +449,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent); outline-of
       <p class="who"><span class="chip">Banks</span><span class="chip">Mobile money</span><span class="chip">Operators</span><span class="chip">Aggregators</span></p>
       <p class="need"><span>You need</span> Your daily totals and your partner&rsquo;s report</p>
       <p class="whyc"><span>Why now</span> eKash now carries 28.9 million transactions a month, and the central bank is resolving transfers that stalled between institutions. <a href="https://www.ktpress.rw/2026/10/bnr-moves-to-tackle-delayed-ekash-transfers/" target="_blank" rel="noopener">KT Press, 9 Oct 2026&nbsp;&#8599;</a></p>
-      <a class="go" href="settlement/index.html" aria-label="Open the Settlement Checker trial">Open the trial <span aria-hidden="true">&rarr;</span></a>
+      <a class="go" href="settlement/index.html" aria-label="Open the Settlement Checker">Open the tool <span aria-hidden="true">&rarr;</span></a>
     </div>
   </article>
   <article class="tcard" data-tags="fin" style="--cd:#CBD5E1;--cl:#334155">
@@ -493,7 +461,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent); outline-of
       <p class="who"><span class="chip">Banks</span><span class="chip">Mobile money</span><span class="chip">E-money issuers</span><span class="chip">Fintechs</span><span class="chip">SACCOs</span></p>
       <p class="need"><span>You need</span> One export of SIM-swap, device, PIN-reset and transfer events</p>
       <p class="whyc"><span>Why now</span> On 18 June 2026, Kenya's High Court upheld an order for an operator and a bank to cover KES 4.4M lost to a SIM swap. <a href="https://tech-ish.com/2026/07/13/safaricom-dtb-sim-swap-ruling/" target="_blank" rel="noopener">tech-ish.com, 13 Jul 2026&nbsp;&#8599;</a></p>
-      <a class="go" href="sim-swap-window/index.html" aria-label="Open the SIM-Swap Risk Window trial">Open the trial <span aria-hidden="true">&rarr;</span></a>
+      <a class="go" href="sim-swap-window/index.html" aria-label="Open the SIM-Swap Risk Window">Open the tool <span aria-hidden="true">&rarr;</span></a>
     </div>
   </article>
   <article class="tcard" data-tags="fin ops" style="--cd:#86EFAC;--cl:#15803D">
@@ -505,7 +473,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent); outline-of
       <p class="who"><span class="chip">Mobile-money operators</span><span class="chip">Banks</span><span class="chip">SACCOs</span><span class="chip">Super-agents</span><span class="chip">Aggregators</span></p>
       <p class="need"><span>You need</span> One export of agent transactions with the e-float balance after each</p>
       <p class="whyc"><span>Why now</span> By 5 Aug 2026, eKash had processed over 10.5 million transactions worth over FRW 960 billion since its 14 July launch. <a href="https://www.bnr.rw/documents/Press_Release-_Update_on_the_Performance_of_eKash_Aug_2026.pdf" target="_blank" rel="noopener">National Bank of Rwanda, 5 Aug 2026&nbsp;&#8599;</a></p>
-      <a class="go" href="agent-float/index.html" aria-label="Open the Agent Float Lens trial">Open the trial <span aria-hidden="true">&rarr;</span></a>
+      <a class="go" href="agent-float/index.html" aria-label="Open the Agent Float Lens">Open the tool <span aria-hidden="true">&rarr;</span></a>
     </div>
   </article>
   <article class="tcard" data-tags="fin ops" style="--cd:#FB7185;--cl:#BE123C">
@@ -517,7 +485,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent); outline-of
       <p class="who"><span class="chip">Banks</span><span class="chip">SACCOs</span><span class="chip">Credit societies</span><span class="chip">ATM deployers</span></p>
       <p class="need"><span>You need</span> An ATM out-of-service log with start, end and reason</p>
       <p class="whyc"><span>Why now</span> Since 14 July 2026, eKash links every bank and e-money issuer for transfers and merchant payments. <a href="https://techafricanews.com/2026/07/13/rwanda-launches-full-interoperability-on-ekash-national-payment-system/" target="_blank" rel="noopener">TechAfrica News, 13 Jul 2026&nbsp;&#8599;</a></p>
-      <a class="go" href="atm-uptime/index.html" aria-label="Open the ATM Uptime Lens trial">Open the trial <span aria-hidden="true">&rarr;</span></a>
+      <a class="go" href="atm-uptime/index.html" aria-label="Open the ATM Uptime Lens">Open the tool <span aria-hidden="true">&rarr;</span></a>
     </div>
   </article>
   <article class="tcard" data-tags="fin" style="--cd:#E9C46A;--cl:#8A6100">
@@ -529,7 +497,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent); outline-of
       <p class="who"><span class="chip">SACCOs</span><span class="chip">Microfinance</span><span class="chip">SME lending</span><span class="chip">Agriculture lending</span></p>
       <p class="need"><span>You need</span> One export of active loans with days past due</p>
       <p class="whyc"><span>Why now</span> New lending to agriculture rose 177% in the first half of 2026, to RWF 57 billion, central bank figures show. <a href="https://www.ktpress.rw/2026/08/rwandas-financial-sector-grows-to-rwf17-5-trillion-agriculture-lending-jumps-177/" target="_blank" rel="noopener">KT Press, 27 Aug 2026&nbsp;&#8599;</a></p>
-      <a class="go" href="par-lens/index.html" aria-label="Open the Portfolio at Risk Lens trial">Open the trial <span aria-hidden="true">&rarr;</span></a>
+      <a class="go" href="par-lens/index.html" aria-label="Open the Portfolio at Risk Lens">Open the tool <span aria-hidden="true">&rarr;</span></a>
     </div>
   </article>
   <article class="tcard" data-tags="util fin gov" style="--cd:#F0ABFC;--cl:#A21CAF">
@@ -541,7 +509,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent); outline-of
       <p class="who"><span class="chip">Schools</span><span class="chip">School-fee platforms</span><span class="chip">Utilities</span><span class="chip">Landlords</span><span class="chip">Member organisations</span></p>
       <p class="need"><span>You need</span> One export of bills with amounts billed and paid, and their dates</p>
       <p class="whyc"><span>Why now</span> The 2026/27 school year opened on 7 September 2026; its first term closes on 17 December. <a href="https://allafrica.com/stories/202607290303.html" target="_blank" rel="noopener">The New Times via allAfrica, 29 Jul 2026&nbsp;&#8599;</a></p>
-      <a class="go" href="collection-rate/index.html" aria-label="Open the Billing Collection Lens trial">Open the trial <span aria-hidden="true">&rarr;</span></a>
+      <a class="go" href="collection-rate/index.html" aria-label="Open the Billing Collection Lens">Open the tool <span aria-hidden="true">&rarr;</span></a>
     </div>
   </article>
   <article class="tcard" data-tags="ins" style="--cd:#FF8A65;--cl:#C2410C">
@@ -553,7 +521,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent); outline-of
       <p class="who"><span class="chip">General insurers</span><span class="chip">Medical schemes</span><span class="chip">Brokers</span><span class="chip">Claims administrators</span></p>
       <p class="need"><span>You need</span> One claims export with policy start, loss and report dates</p>
       <p class="whyc"><span>Why now</span> Rwanda's insurers' association said on 12 Oct 2026 a claim should be settled within five days of complete documents. <a href="https://www.newtimes.co.rw/article/39627/news/rwanda/rising-repair-claims-costs-push-insurers-to-review-motor-premiums/amp" target="_blank" rel="noopener">The New Times, 12 Oct 2026&nbsp;&#8599;</a></p>
-      <a class="go" href="claims-flags/index.html" aria-label="Open the Claims Red-Flag Scanner trial">Open the trial <span aria-hidden="true">&rarr;</span></a>
+      <a class="go" href="claims-flags/index.html" aria-label="Open the Claims Red-Flag Scanner">Open the tool <span aria-hidden="true">&rarr;</span></a>
     </div>
   </article>
   <article class="tcard" data-tags="ins fin" style="--cd:#C4B5FD;--cl:#6D28D9">
@@ -565,7 +533,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent); outline-of
       <p class="who"><span class="chip">Motor insurers</span><span class="chip">Brokers</span><span class="chip">Bancassurance teams</span><span class="chip">Reinsurers</span></p>
       <p class="need"><span>You need</span> One export of motor policies with earned premium and incurred claims</p>
       <p class="whyc"><span>Why now</span> Insurers say motor third-party premiums could rise 20-30%: repair costs doubled while tariffs stood still. <a href="https://www.newtimes.co.rw/article/39627/news/rwanda/rising-repair-costs-claims-push-insurers-to-review-motor-premiums/amp" target="_blank" rel="noopener">The New Times, 12 Oct 2026&nbsp;&#8599;</a></p>
-      <a class="go" href="loss-ratio/index.html" aria-label="Open the Motor Loss Ratio Lens trial">Open the trial <span aria-hidden="true">&rarr;</span></a>
+      <a class="go" href="loss-ratio/index.html" aria-label="Open the Motor Loss Ratio Lens">Open the tool <span aria-hidden="true">&rarr;</span></a>
     </div>
   </article>
   <article class="tcard" data-tags="fin ins gov util" style="--cd:#FB923C;--cl:#C2410C">
@@ -577,7 +545,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent); outline-of
       <p class="who"><span class="chip">Banks</span><span class="chip">Insurers</span><span class="chip">Government</span><span class="chip">Utilities</span></p>
       <p class="need"><span>You need</span> A case log with opened and closed dates</p>
       <p class="whyc"><span>Why now</span> BNR allows 15 days to resolve a complaint and one working day to acknowledge it; the third-quarter report is due on 20 October 2026. <a href="https://bnr.rw/laws-and-regulations/regulatory-digest-market-consultation/regulatory-digest/financial-complaints-handling-regulation" target="_blank" rel="noopener">BNR, Regulation No. 56/2022&nbsp;&#8599;</a></p>
-      <a class="go" href="turnaround/index.html" aria-label="Open the Turnaround &amp; Backlog Lens trial">Open the trial <span aria-hidden="true">&rarr;</span></a>
+      <a class="go" href="turnaround/index.html" aria-label="Open the Turnaround &amp; Backlog Lens">Open the tool <span aria-hidden="true">&rarr;</span></a>
     </div>
   </article>
   <article class="tcard" data-tags="cc fin ins ops util" style="--cd:#E879F9;--cl:#A21CAF">
@@ -589,7 +557,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent); outline-of
       <p class="who"><span class="chip">Banks</span><span class="chip">Operators</span><span class="chip">Utilities</span><span class="chip">Insurers</span><span class="chip">Airlines</span></p>
       <p class="need"><span>You need</span> Calls per hour or half hour, with your schedule if you have it</p>
       <p class="whyc"><span>Why now</span> 3G switches off on 30 June 2027, with pilot shutdowns in 2026: every customer who needs a new phone or SIM must be reached. <a href="https://www.ktpress.rw/2026/07/rwanda-to-phase-out-2g-and-3g-networks-by-2027/" target="_blank" rel="noopener">KT Press, 28 Jul 2026&nbsp;&#8599;</a></p>
-      <a class="go" href="staffing-lens/index.html" aria-label="Open the Contact Centre Staffing Lens trial">Open the trial <span aria-hidden="true">&rarr;</span></a>
+      <a class="go" href="staffing-lens/index.html" aria-label="Open the Contact Centre Staffing Lens">Open the tool <span aria-hidden="true">&rarr;</span></a>
     </div>
   </article>
   <article class="tcard" data-tags="fin gov" style="--cd:#A78BFA;--cl:#6D4FD8">
@@ -601,7 +569,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent); outline-of
       <p class="who"><span class="chip">Banks</span><span class="chip">Fintechs</span><span class="chip">E-government</span><span class="chip">Airlines</span></p>
       <p class="need"><span>You need</span> One export of SMS delivery receipts</p>
       <p class="whyc"><span>Why now</span> In April 2026 a national e-government portal reported login OTPs and SMS notifications failing to arrive. <a href="https://status.irembo.gov.rw/incidents/3q53t5dm19rd" target="_blank" rel="noopener">Portal status page, 11 Apr 2026&nbsp;&#8599;</a></p>
-      <a class="go" href="otp-lens/index.html" aria-label="Open the OTP &amp; SMS Delivery Lens trial">Open the trial <span aria-hidden="true">&rarr;</span></a>
+      <a class="go" href="otp-lens/index.html" aria-label="Open the OTP &amp; SMS Delivery Lens">Open the tool <span aria-hidden="true">&rarr;</span></a>
     </div>
   </article>
   <article class="tcard" data-tags="fin gov ops" style="--cd:#38BDF8;--cl:#0369A1">
@@ -613,7 +581,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent); outline-of
       <p class="who"><span class="chip">Banks</span><span class="chip">Fintechs</span><span class="chip">E-government</span><span class="chip">E-commerce</span></p>
       <p class="need"><span>You need</span> A day or a week of API or web-server logs</p>
       <p class="whyc"><span>Why now</span> From 2 to 8 July 2026 a national e-government portal reported unstable applications for every service that needs National ID data. <a href="https://status.irembo.gov.rw/incidents/8ys56kmllrjt" target="_blank" rel="noopener">Portal status page, Jul 2026&nbsp;&#8599;</a></p>
-      <a class="go" href="api-health/index.html" aria-label="Open the API &amp; App Health Lens trial">Open the trial <span aria-hidden="true">&rarr;</span></a>
+      <a class="go" href="api-health/index.html" aria-label="Open the API &amp; App Health Lens">Open the tool <span aria-hidden="true">&rarr;</span></a>
     </div>
   </article>
   <article class="tcard" data-tags="fin ins gov util" style="--cd:#39D98A;--cl:#15935A">
@@ -625,7 +593,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent); outline-of
       <p class="who"><span class="chip">Banks</span><span class="chip">Mobile money</span><span class="chip">Utilities</span><span class="chip">Insurers</span></p>
       <p class="need"><span>You need</span> One day of USSD or app session records</p>
       <p class="whyc"><span>Why now</span> Since RURA&rsquo;s January 2026 directive, every USSD short code must work the same way on all networks. <a href="https://www.ktpress.rw/2026/01/no-more-confusion-on-ussd-codes-rwanda-moves-to-end-telecom-barriers-for-essential-services/" target="_blank" rel="noopener">KT Press, Jan 2026&nbsp;&#8599;</a></p>
-      <a class="go" href="channel-xray/index.html" aria-label="Open the Channel Journey X-ray trial">Open the trial <span aria-hidden="true">&rarr;</span></a>
+      <a class="go" href="channel-xray/index.html" aria-label="Open the Channel Journey X-ray">Open the tool <span aria-hidden="true">&rarr;</span></a>
     </div>
   </article>
   <article class="tcard" data-tags="ops" style="--cd:#FDBA74;--cl:#C2410C">
@@ -637,7 +605,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent); outline-of
       <p class="who"><span class="chip">Mobile operators</span><span class="chip">Fraud teams</span><span class="chip">Revenue assurance</span><span class="chip">Interconnect</span></p>
       <p class="need"><span>You need</span> Voice calling records, test-call results, or both</p>
       <p class="whyc"><span>Why now</span> On 13 Feb 2026 the ITU-T approved E.371: SIM boxes, call masking and refiling named as impermissible traffic. <a href="https://www.itu.int/rec/dologin_pub.asp?lang=e&amp;id=T-REC-E.371-202602-I%21%21PDF-E&amp;type=items" target="_blank" rel="noopener">ITU-T E.371, Feb 2026&nbsp;&#8599;</a></p>
-      <a class="go" href="sim-box-finder/index.html" aria-label="Open the SIM-Box Finder trial">Open the trial <span aria-hidden="true">&rarr;</span></a>
+      <a class="go" href="sim-box-finder/index.html" aria-label="Open the SIM-Box Finder">Open the tool <span aria-hidden="true">&rarr;</span></a>
     </div>
   </article>
   <article class="tcard" data-tags="ops gov" style="--cd:#9DB4FF;--cl:#3451D1">
@@ -649,7 +617,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent); outline-of
       <p class="who"><span class="chip">Operators</span><span class="chip">Regulator</span><span class="chip">Interconnect carriers</span><span class="chip">Revenue assurance</span></p>
       <p class="need"><span>You need</span> Voice calling records, test-call results, or both</p>
       <p class="whyc"><span>Why now</span> On 21 Aug 2026 Congo&rsquo;s regulator dismantled its sixth SIM-box network of 2026: 422,000+ minutes rerouted. <a href="https://techafricanews.com/2026/08/28/arpce-dismantles-sixth-sim-box-fraud-network-in-brazzaville/" target="_blank" rel="noopener">TechAfrica News, 28 Aug 2026&nbsp;&#8599;</a></p>
-      <a class="go" href="bypass-lens/index.html" aria-label="Open the International Bypass Lens trial">Open the trial <span aria-hidden="true">&rarr;</span></a>
+      <a class="go" href="bypass-lens/index.html" aria-label="Open the International Bypass Lens">Open the tool <span aria-hidden="true">&rarr;</span></a>
     </div>
   </article>
   <article class="tcard" data-tags="ops cc" style="--cd:#A3E635;--cl:#4D7C0F">
@@ -661,7 +629,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent); outline-of
       <p class="who"><span class="chip">Operators</span><span class="chip">ISPs</span><span class="chip">Voice carriers</span><span class="chip">Contact-centre platforms</span></p>
       <p class="need"><span>You need</span> Failure cause codes from your switch, core or logs</p>
       <p class="whyc"><span>Why now</span> 3G switches off on 30 June 2027: voice moves to 4G and IMS, so call-failure causes need watching through the migration. <a href="https://minict.gov.rw/news-detail/rwanda-to-switch-off-3g-networks-on-30-june-2027" target="_blank" rel="noopener">MINICT announcement&nbsp;&#8599;</a></p>
-      <a class="go" href="cause-decoder/index.html" aria-label="Open the SAANO Cause Decoder trial">Open the trial <span aria-hidden="true">&rarr;</span></a>
+      <a class="go" href="cause-decoder/index.html" aria-label="Open the SAANO Cause Decoder">Open the tool <span aria-hidden="true">&rarr;</span></a>
     </div>
   </article>
   <article class="tcard" data-tags="ops gov fin util fleet" style="--cd:#BEF264;--cl:#4D7C0F">
@@ -673,7 +641,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent); outline-of
       <p class="who"><span class="chip">Operators</span><span class="chip">Regulator</span><span class="chip">Banks (POS)</span><span class="chip">Utilities (meters)</span><span class="chip">Fleet tracking</span></p>
       <p class="need"><span>You need</span> Weekly device-capability counts per district or cell</p>
       <p class="whyc"><span>Why now</span> 3G switches off nationwide on 30 June 2027, with pilot shutdowns in 2026; 2G is retired later. <a href="https://www.ktpress.rw/2026/07/rwanda-to-phase-out-2g-and-3g-networks-by-2027/" target="_blank" rel="noopener">KT Press, 28 Jul 2026&nbsp;&#8599;</a></p>
-      <a class="go" href="sunset-readiness/index.html" aria-label="Open the 3G Switch-off Readiness trial">Open the trial <span aria-hidden="true">&rarr;</span></a>
+      <a class="go" href="sunset-readiness/index.html" aria-label="Open the 3G Switch-off Readiness">Open the tool <span aria-hidden="true">&rarr;</span></a>
     </div>
   </article>
   <article class="tcard" data-tags="gov fin util ops fleet" style="--cd:#D9F99D;--cl:#3F6212">
@@ -685,7 +653,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent); outline-of
       <p class="who"><span class="chip">Government</span><span class="chip">Banks (POS, ATMs)</span><span class="chip">Utilities (meters)</span><span class="chip">Health</span><span class="chip">Fleet tracking</span></p>
       <p class="need"><span>You need</span> One list of connected devices with their network</p>
       <p class="whyc"><span>Why now</span> The ICT ministry asks every organisation to list equipment that relies on 2G or 3G and test replacements before 3G goes off on 30 June 2027. <a href="https://minict.gov.rw/news-detail/rwanda-to-switch-off-3g-networks-on-30-june-2027" target="_blank" rel="noopener">MINICT, 28 Jul 2026&nbsp;&#8599;</a></p>
-      <a class="go" href="device-census/index.html" aria-label="Open the 3G Device Census trial">Open the trial <span aria-hidden="true">&rarr;</span></a>
+      <a class="go" href="device-census/index.html" aria-label="Open the 3G Device Census">Open the tool <span aria-hidden="true">&rarr;</span></a>
     </div>
   </article>
   <article class="tcard" data-tags="ops" style="--cd:#7DD3FC;--cl:#075985">
@@ -697,7 +665,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent); outline-of
       <p class="who"><span class="chip">Operators</span><span class="chip">MVNOs</span><span class="chip">eSIM and entitlement teams</span></p>
       <p class="need"><span>You need</span> SMS PDUs from the SMSC, OTA platform or a phone log, plus entitlement answers if you have them</p>
       <p class="whyc"><span>Why now</span> Operators spend the rest of 2026 improving VoLTE reliability and finding the devices that still depend on 2G and 3G, before 3G goes off on 30 June 2027. <a href="https://www.newtimes.co.rw/article/37861/news/rwanda/inside-rwandas-roadmap-for-2g-3g-switch-off/amp" target="_blank" rel="noopener">The New Times, 2 Aug 2026&nbsp;&#8599;</a></p>
-      <a class="go" href="onboarding-decoder/index.html" aria-label="Open the SIM Onboarding Decoder trial">Open the trial <span aria-hidden="true">&rarr;</span></a>
+      <a class="go" href="onboarding-decoder/index.html" aria-label="Open the SIM Onboarding Decoder">Open the tool <span aria-hidden="true">&rarr;</span></a>
     </div>
   </article>
   <article class="tcard" data-tags="ops gov" style="--cd:#FDA4AF;--cl:#9F1239">
@@ -709,7 +677,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent); outline-of
       <p class="who"><span class="chip">Operators</span><span class="chip">Regulator</span></p>
       <p class="need"><span>You need</span> The monthly KPI export, one row per area</p>
       <p class="whyc"><span>Why now</span> RURA's Regulation 21/2026 prices each failed quality KPI at FRW 5,000,000, with the return due five working days after month end. <a href="https://www.rura.rw/fileadmin/user_upload/RURA/Documents/Sectors/ICT/Regulatory_Instruments/ICT_Regulations_and_Guidelines/Regulation_Governing_Mobile_and_Fixed_Networks_Quality_of_service_in_Rwanda.pdf" target="_blank" rel="noopener">RURA, 12 Aug 2026&nbsp;&#8599;</a></p>
-      <a class="go" href="qos-return/index.html" aria-label="Open the QoS Return Check trial">Open the trial <span aria-hidden="true">&rarr;</span></a>
+      <a class="go" href="qos-return/index.html" aria-label="Open the QoS Return Check">Open the tool <span aria-hidden="true">&rarr;</span></a>
     </div>
   </article>
   <article class="tcard" data-tags="fin gov ops" style="--cd:#22D3EE;--cl:#0E7490">
@@ -721,7 +689,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent); outline-of
       <p class="who"><span class="chip">Banks</span><span class="chip">Government</span><span class="chip">Hospitals</span><span class="chip">Hotels</span><span class="chip">Retail chains</span></p>
       <p class="need"><span>You need</span> One month of link outages from monitoring or tickets</p>
       <p class="whyc"><span>Why now</span> In April 2026 RURA ordered an internet provider to compensate customers for a week of disruption and pay daily penalties until compliant. <a href="https://www.ecofinagency.com/news-digital/2904-55122-rwanda-canalbox-restores-services-under-regulator-pressure-offers-compensation" target="_blank" rel="noopener">Ecofin, 29 Apr 2026&nbsp;&#8599;</a></p>
-      <a class="go" href="link-sla/index.html" aria-label="Open the Link SLA Auditor trial">Open the trial <span aria-hidden="true">&rarr;</span></a>
+      <a class="go" href="link-sla/index.html" aria-label="Open the Link SLA Auditor">Open the tool <span aria-hidden="true">&rarr;</span></a>
     </div>
   </article>
   <article class="tcard" data-tags="util energy" style="--cd:#FACC15;--cl:#A16207">
@@ -733,7 +701,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent); outline-of
       <p class="who"><span class="chip">Utilities</span><span class="chip">Mini-grids</span><span class="chip">Tower companies</span><span class="chip">Industrial parks</span></p>
       <p class="need"><span>You need</span> One month of outage records</p>
       <p class="whyc"><span>Why now</span> On 10 September 2026 senators raised frequent power interruptions reported by schools and health facilities. <a href="https://www.newtimes.co.rw/article/38862/news/energy/mps-demand-answers-from-reg-over-power-outages/amp" target="_blank" rel="noopener">The New Times, 10 Sep 2026&nbsp;&#8599;</a></p>
-      <a class="go" href="power-reliability/index.html" aria-label="Open the Power Reliability Index trial">Open the trial <span aria-hidden="true">&rarr;</span></a>
+      <a class="go" href="power-reliability/index.html" aria-label="Open the Power Reliability Index">Open the tool <span aria-hidden="true">&rarr;</span></a>
     </div>
   </article>
   <article class="tcard" data-tags="energy ops util" style="--cd:#FCD34D;--cl:#B45309">
@@ -745,7 +713,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent); outline-of
       <p class="who"><span class="chip">Tower companies</span><span class="chip">Mobile operators</span><span class="chip">Data centres</span><span class="chip">Banks with branch and ATM sites</span><span class="chip">Hospitals</span></p>
       <p class="need"><span>You need</span> One alarm log with mains fail, site down and generator alarms</p>
       <p class="whyc"><span>Why now</span> On 10 Sep 2026 senators raised frequent power interruptions with the national utility. <a href="https://www.newtimes.co.rw/article/38862/news/energy/mps-demand-answers-from-reg-over-power-outages/amp" target="_blank" rel="noopener">The New Times, 10 Sep 2026&nbsp;&#8599;</a></p>
-      <a class="go" href="backup-autonomy/index.html" aria-label="Open the Backup Autonomy Lens trial">Open the trial <span aria-hidden="true">&rarr;</span></a>
+      <a class="go" href="backup-autonomy/index.html" aria-label="Open the Backup Autonomy Lens">Open the tool <span aria-hidden="true">&rarr;</span></a>
     </div>
   </article>
   <article class="tcard" data-tags="energy ops" style="--cd:#F2A93B;--cl:#B86A0B">
@@ -757,7 +725,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent); outline-of
       <p class="who"><span class="chip">Tower companies</span><span class="chip">Operators</span><span class="chip">Data centres</span><span class="chip">Branch networks</span></p>
       <p class="need"><span>You need</span> One month of site fuel and grid records</p>
       <p class="whyc"><span>Why now</span> RURA&rsquo;s 6 June 2026 review capped diesel at RWF 2,927 a litre, 33% above the early-April cap. <a href="https://ynews.digital/top-stories/rwanda-fuel-prices-higher-than-kenya-2026/" target="_blank" rel="noopener">ynews.digital, 7 Jun 2026&nbsp;&#8599;</a></p>
-      <a class="go" href="site-energy/index.html" aria-label="Open the Site Energy Baseline trial">Open the trial <span aria-hidden="true">&rarr;</span></a>
+      <a class="go" href="site-energy/index.html" aria-label="Open the Site Energy Baseline">Open the tool <span aria-hidden="true">&rarr;</span></a>
     </div>
   </article>
   <article class="tcard" data-tags="energy ops fin gov" style="--cd:#5EEAD4;--cl:#0F766E">
@@ -769,7 +737,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent); outline-of
       <p class="who"><span class="chip">Data centres</span><span class="chip">Cloud and hosting</span><span class="chip">Banks</span><span class="chip">Government</span><span class="chip">Universities</span></p>
       <p class="need"><span>You need</span> Interval meter readings for the facility and the IT load</p>
       <p class="whyc"><span>Why now</span> An MoU reported on 3 June 2026 plans a new Tier III data centre in Rwanda, co-funded by a Rwandan internet provider. <a href="https://www.datacenterdynamics.com/en/news/omantels-otech-signs-mou-to-build-data-center-in-rwanda/" target="_blank" rel="noopener">DCD, 3 Jun 2026&nbsp;&#8599;</a></p>
-      <a class="go" href="pue-lens/index.html" aria-label="Open the Data Centre PUE Lens trial">Open the trial <span aria-hidden="true">&rarr;</span></a>
+      <a class="go" href="pue-lens/index.html" aria-label="Open the Data Centre PUE Lens">Open the tool <span aria-hidden="true">&rarr;</span></a>
     </div>
   </article>
   <article class="tcard" data-tags="util energy ops" style="--cd:#818CF8;--cl:#4338CA">
@@ -781,7 +749,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent); outline-of
       <p class="who"><span class="chip">Electricity utilities</span><span class="chip">Water utilities</span><span class="chip">Private water operators</span><span class="chip">Industrial parks</span></p>
       <p class="need"><span>You need</span> Monthly reads or consumption per meter</p>
       <p class="whyc"><span>Why now</span> In April 2026 the regulator put non-revenue water, illegal connections and billing gaps included, at about 35%. <a href="https://umunota.com/en/rura-addresses-water-pricing-concerns-losses-and-smart-metering-rollout/" target="_blank" rel="noopener">Umunota, 24 Apr 2026&nbsp;&#8599;</a></p>
-      <a class="go" href="meter-loss/index.html" aria-label="Open the Meter Loss Finder trial">Open the trial <span aria-hidden="true">&rarr;</span></a>
+      <a class="go" href="meter-loss/index.html" aria-label="Open the Meter Loss Finder">Open the tool <span aria-hidden="true">&rarr;</span></a>
     </div>
   </article>
   <article class="tcard" data-tags="util ops" style="--cd:#7DD3FC;--cl:#0369A1">
@@ -793,7 +761,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent); outline-of
       <p class="who"><span class="chip">Water utilities</span><span class="chip">Private water operators</span><span class="chip">Industrial parks</span><span class="chip">Campuses</span></p>
       <p class="need"><span>You need</span> Monthly system input and billed volumes per zone</p>
       <p class="whyc"><span>Why now</span> In the year to June 2025, 37.8% of the water the national utility produced earned no revenue. <a href="https://www.ktpress.rw/2026/06/heres-why-construction-of-kigalis-planned-central-sewer-system-has-been-put-on-hold/" target="_blank" rel="noopener">KT Press, 26 Jun 2026&nbsp;&#8599;</a></p>
-      <a class="go" href="water-balance/index.html" aria-label="Open the Water Loss Balance trial">Open the trial <span aria-hidden="true">&rarr;</span></a>
+      <a class="go" href="water-balance/index.html" aria-label="Open the Water Loss Balance">Open the tool <span aria-hidden="true">&rarr;</span></a>
     </div>
   </article>
   <article class="tcard" data-tags="fleet util gov" style="--cd:#F472B6;--cl:#BE185D">
@@ -805,7 +773,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent); outline-of
       <p class="who"><span class="chip">Logistics</span><span class="chip">Bus operators</span><span class="chip">Utilities</span><span class="chip">Government fleets</span></p>
       <p class="need"><span>You need</span> Fill-up records with odometer readings</p>
       <p class="whyc"><span>Why now</span> RURA&rsquo;s 6 June 2026 review capped diesel at RWF 2,927 a litre, 33% above the early-April cap. <a href="https://ynews.digital/top-stories/rwanda-fuel-prices-higher-than-kenya-2026/" target="_blank" rel="noopener">ynews.digital, 7 Jun 2026&nbsp;&#8599;</a></p>
-      <a class="go" href="fleet-fuel/index.html" aria-label="Open the Fleet Fuel Leak Finder trial">Open the trial <span aria-hidden="true">&rarr;</span></a>
+      <a class="go" href="fleet-fuel/index.html" aria-label="Open the Fleet Fuel Leak Finder">Open the tool <span aria-hidden="true">&rarr;</span></a>
     </div>
   </article>
   <article class="tcard" data-tags="gov ops fleet" style="--cd:#93C5FD;--cl:#1D4ED8">
@@ -817,10 +785,11 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent); outline-of
       <p class="who"><span class="chip">Bus operators</span><span class="chip">City transport authorities</span><span class="chip">Transport cooperatives</span><span class="chip">Fleet managers</span></p>
       <p class="need"><span>You need</span> One export of scheduled and actual departures</p>
       <p class="whyc"><span>Why now</span> Kigali's weekday bus riders rose to nearly 230,000 after bus lanes opened in late April 2026. <a href="https://www.newtimes.co.rw/article/35921/news/infrastructure/public-transport-users-up-by-30000-in-less-than-a-month/amp" target="_blank" rel="noopener">The New Times, 22 May 2026&nbsp;&#8599;</a></p>
-      <a class="go" href="bus-ontime/index.html" aria-label="Open the Bus On-Time &amp; Headway Lens trial">Open the trial <span aria-hidden="true">&rarr;</span></a>
+      <a class="go" href="bus-ontime/index.html" aria-label="Open the Bus On-Time &amp; Headway Lens">Open the tool <span aria-hidden="true">&rarr;</span></a>
     </div>
   </article>
   </section>
+<!--ep--><link rel="stylesheet" href="/ep/ep.css"><div class="epw" role="region" aria-label="Matching video and offer"><div class="ep e"><a class="ep-v" href="https://www.youtube.com/watch?v=PQYVxXnH-SI" data-ep="PQYVxXnH-SI" data-title="Two Gigabytes at Scale" rel="noopener"><img src="/ep/PQYVxXnH-SI.webp" width="656" height="369" alt="" loading="lazy" decoding="async"><b>Play<span style="position:absolute;clip-path:inset(50%)"> Two Gigabytes at Scale</span></b></a><div class="ep-h"><span>SAANO series · Season 1, episode 11</span><strong>Two Gigabytes at Scale</strong></div><div class="ep-w"><p>Twelve thousand data bundles are empty before lunch. One line, traced end to end, shows why.</p><a class="ep-s" href="https://www.youtube.com/channel/UC08ML4lmmLkpsr9o-29PZ_Q?sub_confirmation=1" target="_blank" rel="noopener">Subscribe to the channel</a></div><div class="ep-o"><strong>The tools on your own files</strong><p>3 days free on your own file. Then RWF 300,000 a month for all the tools open on this page, or USD 200 outside Rwanda; cancel any month.</p><a class="ep-b" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20Please%20send%20a%203-day%20trial%20code%20for%20your%20trial%20tools." target="_blank" rel="noopener">Get a 3-day code</a></div></div></div><!--/ep-->
   <section class="cta">
     <div>
       <h2>Want it on your live data?</h2>
@@ -831,7 +800,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent); outline-of
       <a class="btn ghost" href="tel:+250731000163">Call +250 731 000 163</a>
     </div>
   </section>
-  <p class="foot">Sample runs use anonymous sample data (Network A, Zone K, Route 108, masked payers), not anyone's real records. Your own files open with a 3-day trial code and are read in your browser only. Full version: RWF 300,000 a month per organisation (USD 200 outside Rwanda), all the tools open on this page, cancel any month. © 2026 Frutos · Kigali · <a href="/privacy/">Privacy</a></p>
+  <p class="foot">Sample runs use anonymous sample data (Network A, Zone K, Route 108, masked payers), not anyone's real records. Your own files are read in your browser only. Full version: RWF 300,000 a month per organisation (USD 200 outside Rwanda), all the tools open on this page, cancel any month. © 2026 Frutos · Kigali · <a href="/privacy/">Privacy</a></p>
 
 
 <!--fol--><div class="fol"><p>The next tool and episode:</p><a href="https://www.linkedin.com/company/saano-ai-networks/" target="_blank" rel="noopener">Follow SAANO on LinkedIn</a><a href="https://www.youtube.com/channel/UC08ML4lmmLkpsr9o-29PZ_Q?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div><!--/fol-->
@@ -859,7 +828,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent); outline-of
   }catch(e){}
 /*cat*/
   var tq=document.getElementById("tq"); if(tq){ var tts=[].slice.call(document.querySelectorAll(".tc")), tcs=[].slice.call(document.querySelectorAll(".tcard")), fs=[].slice.call(document.querySelectorAll(".fam")), cat=document.getElementById("catalogue"), tn=document.getElementById("tn"), t0=tn.textContent;
-    var find=function(){ var w=tq.value.toLowerCase().replace(/[^a-z0-9 .-]+/g," ").trim().split(/\s+/).filter(Boolean), n=0; tts.forEach(function(t){ var q=t.getAttribute("data-q"), ok=w.every(function(x){ return q.indexOf(x)>=0; }); t.hidden=!ok; if(ok) n++; }); fs.forEach(function(f){ f.hidden=!f.querySelector(".tc:not([hidden])"); }); if(w.length) tcs.forEach(function(t){ var q=t.textContent.toLowerCase(), ok=w.every(function(x){ return q.indexOf(x)>=0||q.replace(/-/g," ").indexOf(x)>=0; }); t.hidden=!ok; if(ok&&!t.querySelector('a[href^="cause-decoder/"]')) n++; }); else { var fb=document.querySelector('.filters [aria-pressed="true"]'); tcs.forEach(function(t){ t.hidden=false; }); if(fb) fb.click(); } cat.classList.toggle("q",w.length>0); tn.textContent=w.length?(n+(n===1?" tool fits":" tools fit")):t0; document.getElementById("tnone").hidden=n>0; };
+    var find=function(){ var w=tq.value.toLowerCase().replace(/[^a-z0-9 .-]+/g," ").trim().split(/\s+/).filter(Boolean), n=0; tts.forEach(function(t){ var q=t.getAttribute("data-q"), ok=w.every(function(x){ return q.indexOf(x)>=0; }); t.hidden=!ok; if(ok) n++; }); fs.forEach(function(f){ f.hidden=!f.querySelector(".tc:not([hidden])"); }); if(w.length) tcs.forEach(function(t){ var q=t.textContent.toLowerCase(), ok=w.every(function(x){ return q.indexOf(x)>=0||q.replace(/-/g," ").indexOf(x)>=0; }); t.hidden=!ok; if(ok&&!t.querySelector('a[href^="cause-decoder/"]')) n++; }); else { var fb=document.querySelector('.filters [aria-pressed="true"]'); tcs.forEach(function(t){ t.hidden=false; }); if(fb) fb.click(); } cat.classList.toggle("q",w.length>0); tn.textContent=w.length?(n+(n===1?" tool fits":" tools fit")):t0; document.getElementById("tnone").hidden=n>0; if(w.length&&cat.classList.contains("deep")) cat.scrollIntoView(); };
+    if("IntersectionObserver" in window) new IntersectionObserver(function(e){ cat.classList.toggle("deep",!e[0].isIntersecting&&e[0].boundingClientRect.top<0); },{rootMargin:"0px 0px 99999px 0px"}).observe(document.getElementById("groups"));
     tq.addEventListener("input",find); try{ var qq=new URLSearchParams(location.search).get("q"); if(qq){ tq.value=qq; find(); } }catch(e){} }
 /*/cat*/
   var btns=document.querySelectorAll(".filters button"), cards=document.querySelectorAll(".tcard");
