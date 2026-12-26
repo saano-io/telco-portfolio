@@ -281,7 +281,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent); outline-of
 main section{position:relative}
 .nav a{padding:6px 5px}
 
-section[id]:not(.tour),.leg,#prices,#g-send{scroll-margin-top:70px} body{overflow-x:clip} .tour{scroll-margin-top:55px}
+section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margin-top:106px} body{overflow-x:clip} .tour{scroll-margin-top:55px}
 /* the question */
 .guide{padding-top:44px}
 .asks{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px 14px; margin-top:20px}
@@ -367,6 +367,7 @@ section[id]:not(.tour),.leg,#prices,#g-send{scroll-margin-top:70px} body{overflo
 }
 @media (max-width:620px){
   section[id]:not(.tour),.leg,#prices,#g-send,.fold{scroll-margin-top:112px} .tour{scroll-margin-top:96px}
+  #prices{scroll-margin-top:148px} .ladder.prices{grid-template-columns:minmax(0,1fr)}
 }
 @media print{.tour{display:none!important}}
 @media (prefers-reduced-motion:reduce){.tour-v b{transition:none}}
