@@ -333,11 +333,12 @@ const kp=document.getElementById('kp'),q=document.getElementById('q'),ww=documen
 D.kpis.forEach(k=>{const o=document.createElement('option');o.value=k.name;o.textContent=k.name;if(k.name===D.rank)o.selected=true;kp.appendChild(o)});
 const f=(v,u)=>v==null||!isFinite(v)?'incomplete':(u==='%'?v.toFixed(2)+' %':(Math.abs(v)>=100?Math.round(v):v.toFixed(1))+(u?' '+u:''));
 function spark(a){const v=a.filter(isFinite);if(v.length<2)return'';const lo=Math.min(...v),hi=Math.max(...v),r=hi-lo||1;return'<svg width="90" height="22" viewBox="0 0 90 22"><polyline fill="none" stroke="#05878C" stroke-width="2" points="'+a.map((x,i)=>isFinite(x)?(i*90/(a.length-1)).toFixed(1)+','+(20-18*(x-lo)/r).toFixed(1):'').filter(Boolean).join(' ')+'"/></svg>'}
+const E=v=>String(v==null?'':v).replace(/[&<>"']/g,m=>'&#'+m.charCodeAt(0)+';');
 function draw(){const k=D.kpis.find(x=>x.name===kp.value),u=k.unit,s=k.better==='lower'?-1:1,t=q.value.trim().toLowerCase();
 hd.innerHTML=['Cell','Site','Cluster','Vendor','Today','Last week','Change','Traffic',kp.value===D.rank?'7 days':''].map((h,i)=>'<th data-i="'+i+'">'+h+(sortI===i?(asc?' ▲':' ▼'):'')+'</th>').join('');
 let rows=D.cells.map(c=>{const e=c.k[k.name]||[NaN,NaN,0];return{c,e,d:e[0]-e[1],w:s*(e[1]-e[0])}}).filter(r=>!t||(r.c.c+' '+r.c.s+' '+r.c.cl).toLowerCase().includes(t)).filter(r=>!ww.checked||r.w>0);
 const key=[r=>r.c.c,r=>r.c.s,r=>r.c.cl,r=>r.c.v,r=>r.e[0],r=>r.e[1],r=>r.w,r=>r.e[2]][sortI]||(r=>r.w);rows.sort((a,b)=>{const x=key(a),y=key(b);const c=typeof x==='number'&&typeof y==='number'?(isFinite(x)?x:-1e9)-(isFinite(y)?y:-1e9):String(x).localeCompare(String(y),undefined,{numeric:true});return asc?c:-c});
-bd.innerHTML=rows.map(r=>'<tr><td>'+r.c.c+'</td><td>'+r.c.s+'</td><td>'+r.c.cl+'</td><td>'+r.c.v+'</td><td>'+f(r.e[0],u)+'</td><td>'+f(r.e[1],u)+'</td><td class="'+(r.w>0?'w':r.w<0?'b':'i')+'">'+(isFinite(r.d)?(r.d>0?'+':r.d<0?'−':'±')+Math.abs(r.d).toFixed(u==='%'?2:1)+(u==='%'?' pt':''):'–')+'</td><td>'+(r.e[2]||0)+'</td><td>'+(k.name===D.rank?spark(r.c.sp):'')+'</td></tr>').join('')}
+bd.innerHTML=rows.map(r=>'<tr><td>'+E(r.c.c)+'</td><td>'+E(r.c.s)+'</td><td>'+E(r.c.cl)+'</td><td>'+E(r.c.v)+'</td><td>'+E(f(r.e[0],u))+'</td><td>'+E(f(r.e[1],u))+'</td><td class="'+(r.w>0?'w':r.w<0?'b':'i')+'">'+(isFinite(r.d)?(r.d>0?'+':r.d<0?'−':'±')+Math.abs(r.d).toFixed(u==='%'?2:1)+(u==='%'?' pt':''):'–')+'</td><td>'+(r.e[2]||0)+'</td><td>'+(k.name===D.rank?spark(r.c.sp):'')+'</td></tr>').join('')}
 hd.addEventListener('click',e=>{const th=e.target.closest('th');if(!th)return;const i=+th.dataset.i;asc=sortI===i?!asc:false;sortI=i;draw()});[kp,q,ww].forEach(x=>x.addEventListener('input',draw));draw();<\/script></body></html>`;
   }
   function summaryDoc(res) {

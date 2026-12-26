@@ -34,17 +34,21 @@ async function isPage(p, context) {
   if (p === '/not-found') return true;
   if (!/^\/[A-Za-z0-9_./-]{0,90}$/.test(p) || p.startsWith('/t/')) return false;
   if (known.has(p)) return true;
-  const r = await context.env.ASSETS.fetch(new Request(new URL(p, context.request.url), { method: 'HEAD' }));
+  /* one spelling per page: "/a/../", "//a" and the like are not counted */
+  const u = new URL(p, context.request.url);
+  if (u.pathname !== p || u.host !== new URL(context.request.url).host || p.includes('//')) return false;
+  const r = await context.env.ASSETS.fetch(new Request(u, { method: 'HEAD' }));
   if (r.status !== 200 || !/text\/html/.test(r.headers.get('content-type') || '')) return false;
   known.add(p);
   return true;
 }
 
 export async function onRequestPost(context) {
-  const { request, env } = context, h = request.headers, done = () => new Response(null, { status: 204 });
+  const { request, env } = context, h = request.headers, done = () => new Response(null, { status: 204, headers: { 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' } });
   try {
     if (h.get('sec-gpc') === '1' || h.get('dnt') === '1') return done();
     if (h.get('origin') !== new URL(request.url).origin) return done();
+    if (Number(h.get('content-length') || 0) > 400) return done();
     const text = await request.text();
     if (text.length > 400) return done();
     const e = JSON.parse(text), p = String(e.p || '');

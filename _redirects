@@ -54,3 +54,8 @@
 /5g/ /#prices 302
 /s/promo /s/ 302
 /s/promo/ /s/ 302
+# Working files of the repository, not pages.
+/wrangler.toml / 302
+/README.md / 302
+/UNDO-COUNTING.md / 302
+/.github/* / 302

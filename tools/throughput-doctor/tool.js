@@ -294,7 +294,7 @@ TK.ran.cid = (s) => { const t = String(s == null ? "" : s).trim(); const last = 
       while (boxes.some((b) => x0 < b.x + b.w && x0 + tw > b.x && Math.abs(y - b.y) < 16)) y += 16;
       boxes.push({ x: x0, y, w: tw });
       if (Math.abs(y - (Y(c.v.cqi) + 4)) > 1) s += `<line x1="${X(c.v.prb)}" y1="${Y(c.v.cqi)}" x2="${left ? x0 + tw + 2 : x0 - 2}" y2="${y - 4}" stroke="${col}" stroke-width="1"/>`;
-      s += `<text x="${x0}" y="${y}" class="vl" style="${HALO}">${txt}</text>`;
+      s += `<text x="${x0}" y="${y}" class="vl" style="${HALO}">${TK.esc(txt)}</text>`;
     });
     return TK.viz.svg(w, h, s);
   }

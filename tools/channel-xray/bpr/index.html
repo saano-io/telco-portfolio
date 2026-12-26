@@ -562,7 +562,7 @@ var G=(function(H){
     else { cause = "<b>"+toPct+"%</b> of sessions timed out"; }
     var where=[];
     if(worstNet && bestNet && worstNet.name!==bestNet.name && (bestNet.r-worstNet.r)>0.12){
-      where.push("completion on "+cap(worstNet.name)+" is far lower ("+Math.round(worstNet.r*100)+"% vs "+Math.round(bestNet.r*100)+"%)");
+      where.push("completion on "+esc(cap(worstNet.name))+" is far lower ("+Math.round(worstNet.r*100)+"% vs "+Math.round(bestNet.r*100)+"%)");
     }
     if(worstHour!==null && worstC<compPct/100-0.08){
       where.push("and the "+hh12(worstHour)+" peak drops to "+Math.round(worstC*100)+"%");

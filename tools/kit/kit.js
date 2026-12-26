@@ -5,6 +5,19 @@ const TK = (typeof window !== "undefined" ? (window.TK = window.TK || {}) : (glo
 TK.$ = (sel, el) => (el || document).querySelector(sel);
 TK.$$ = (sel, el) => Array.from((el || document).querySelectorAll(sel));
 
+/* Markup made by the tools passes through here before it reaches the page: only drawing and text elements, no scripts, no event attributes, no links. */
+TK.safeHtml = (s) => {
+  s = String(s === null || s === undefined ? "" : s);
+  if (!/<(?!\/?(?:svg|g|rect|text|tspan|line|title|desc|path|polyline|polygon|circle|ellipse|defs|clipPath|pattern|marker|linearGradient|radialGradient|stop|b|i|em|strong|br|span|div|p)(?=[\s\/>]))[a-z!?\/]|[\s"'\/]on[a-z]+\s*=|(?:href|src|srcdoc|action)\s*=/i.test(s)) return s;
+  const t = document.createElement("template"); t.innerHTML = s;
+  const OK = /^(?:svg|g|rect|text|tspan|line|title|desc|path|polyline|polygon|circle|ellipse|defs|clippath|pattern|marker|lineargradient|radialgradient|stop|b|i|em|strong|br|span|div|p)$/i;
+  Array.from(t.content.querySelectorAll("*")).forEach((e) => {
+    if (!OK.test(e.localName)) { e.replaceWith(document.createTextNode(e.textContent)); return; }
+    Array.from(e.attributes).forEach((a) => { if (/^on/i.test(a.name) || /^(?:xlink:)?href$|^src|^action$|^formaction$/i.test(a.name)) e.removeAttribute(a.name); });
+  });
+  return t.innerHTML;
+};
+
 /* Hyperscript DOM builder: h("div.card#id", {attrs}, child, ...) */
 TK.h = function (tag, attrs, ...kids) {
   const m = /^([a-z0-9]+)?((?:[.#][\w-]+)*)$/i.exec(tag) || [];
@@ -20,7 +33,7 @@ TK.h = function (tag, attrs, ...kids) {
     const v = attrs[k];
     if (v === null || v === undefined || v === false) continue;
     if (k.startsWith("on") && typeof v === "function") el.addEventListener(k.slice(2), v);
-    else if (k === "html") el.innerHTML = v;
+    else if (k === "html") el.innerHTML = TK.safeHtml(v);
     else if (k === "style" && typeof v === "object") Object.assign(el.style, v);
     else if (k === "class") el.className = v;
     else el.setAttribute(k, v === true ? "" : v);
@@ -333,10 +346,12 @@ TK.csv = {
     }
     return 0;
   },
+  /* "=..." and the like would run as a formula in a spreadsheet, so a leading apostrophe keeps it as text; signed numbers, with or without a unit, stay as they are */
+  plain: (s) => (/^[=@\t\r]/.test(s) || (/^[+-]./.test(s) && !/^[+-]\s?[\d.,][\d.,\s:]*(?:e[+-]?\d+)?\s*[a-z%/°µ²]*(?:\/[a-z]+)?$/i.test(s)) ? "'" + s : s),
   stringify(headers, rows) {
     const q = (v) => {
       if (v === null || v === undefined) return "";
-      const s = typeof v === "number" ? (Number.isFinite(v) ? String(Math.round(v * 1e6) / 1e6) : "") : String(v);
+      const s = typeof v === "number" ? (Number.isFinite(v) ? String(Math.round(v * 1e6) / 1e6) : "") : TK.csv.plain(String(v));
       return /[",\n\r;]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
     };
     return [headers.map(q).join(",")].concat(rows.map((r) => r.map(q).join(","))).join("\r\n") + "\r\n";
@@ -378,15 +393,20 @@ TK.crc32 = (() => {
 
 /* ---------- ZIP ---------- */
 TK.zip = {
+  MAX: 512 * 1048576,
+  async drain(stream) {
+    const rd = stream.getReader(), parts = []; let n = 0;
+    for (;;) { const { done, value } = await rd.read(); if (done) break; n += value.length; if (n > TK.zip.MAX) { rd.cancel().catch(() => {}); throw new Error("This file unpacks to more than 512 MB. Split it into smaller files."); } parts.push(value); }
+    const out = new Uint8Array(n); let o = 0; for (const p of parts) { out.set(p, o); o += p.length; } return out;
+  },
   async inflateRaw(u8) {
     if (typeof DecompressionStream === "undefined") throw new Error("This browser cannot unpack compressed files; use a current Chrome, Edge, Firefox or Safari.");
     const ds = new DecompressionStream("deflate-raw");
-    const out = new Response(new Blob([u8]).stream().pipeThrough(ds));
-    return new Uint8Array(await out.arrayBuffer());
+    return TK.zip.drain(new Blob([u8]).stream().pipeThrough(ds));
   },
   async inflate(u8) {   // zlib-wrapped
     const ds = new DecompressionStream("deflate");
-    return new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(ds)).arrayBuffer());
+    return TK.zip.drain(new Blob([u8]).stream().pipeThrough(ds));
   },
   read(buf) {
     const u8 = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
@@ -457,7 +477,7 @@ TK.attrs = (s) => { const o = {}; String(s).replace(/([\w:.-]+)\s*=\s*("([^"]*)"
 
 /* ---------- XLSX read ---------- */
 TK.xlsx = {
-  colIndex(ref) { const m = /^([A-Z]+)/.exec(ref); let n = 0; for (const ch of m ? m[1] : "A") n = n * 26 + ch.charCodeAt(0) - 64; return n - 1; },
+  colIndex(ref) { const m = /^([A-Z]+)/.exec(ref); let n = 0; for (const ch of m ? m[1] : "A") n = n * 26 + ch.charCodeAt(0) - 64; if (n > 16384) throw new Error("This workbook has a cell address outside Excel's limits."); return n - 1; },
   colName(i) { let s = ""; i++; while (i > 0) { const r = (i - 1) % 26; s = String.fromCharCode(65 + r) + s; i = Math.floor((i - 1) / 26); } return s; },
   async read(buf) {
     const entries = TK.zip.read(buf);
@@ -821,7 +841,7 @@ TK.htmlReport = (rep, imgs) => {
     else if (x.img && x.img.dataUrl) b += `<figure><img src="${x.img.dataUrl}" alt="${e(x.img.caption || "chart")}"><figcaption>${e(x.img.caption || "")}</figcaption></figure>`;
   }
   const meta = (rep.meta || []).map(([k, v]) => `<tr><th>${e(k)}</th><td>${e(v)}</td></tr>`).join("");
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${e(rep.title)}</title><style>
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${e(rep.title)}</title><style>
 :root{--bg:#F6F4EF;--fg:#1A1F26;--navy:#0E2A47;--teal:#05878C;--line:#D0D5DD;--muted:#5B6573;--red:#B42318;--amber:#B54708;--green:#1A7F37}
 @media (prefers-color-scheme:dark){:root{--bg:#0F151C;--fg:#E7EBF0;--navy:#9CC3E8;--teal:#4CC5C9;--line:#2C3845;--muted:#9AA6B4;--red:#F97066;--amber:#FDB022;--green:#47CD89;color-scheme:dark}}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
@@ -2076,6 +2096,7 @@ TK.boot = function () {
   async function addFiles(id, list) {
     if (!list || !list.length) return;
     Object.keys(S.files).forEach((k) => { S.files[k] = S.files[k].filter((f) => !f.sample); });
+    const big = Array.from(list).find((f) => f.size > 512 * 1048576); if (big) { TK.toast(`${big.name} is larger than 512 MB. Split it into smaller files.`); return; }
     for (const f of Array.from(list)) S.files[id].push(new TK.File(f.name, new Uint8Array(await f.arrayBuffer()), false));
     drawChips();
   }
