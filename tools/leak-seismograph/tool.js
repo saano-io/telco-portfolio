@@ -87,7 +87,7 @@
       const d = drum(res); el.append(TK.ui.card("The trace, one needle per hand-over", d, { svg: d, png: "leak_seismograph", src: "up: more is lost than on a normal day like it" }));
       if (res.quakes.length) {
         const Q = res.quakes.slice(0, 8), o = { svg: close(res, Q[0]), png: "quake_close_up" }, box = TK.h("div.vizbox", { html: o.svg }), cap = TK.h("p.note"), tell = (q) => { cap.textContent = `Quake ${q.no}: ${pair(q)}, ${T(q.start)} to ${T(q.end + H)}. ${q.kind === "value" ? "Look at the price tables and zero-rating rules loaded before that hour." : q.late ? "The files were late, not lost. Check that the late ones were billed at the right date." : `Ask the owner of the hand-over from ${q.from} to ${q.to} for rejected and stuck files of these hours.`}`; };
-        const bs = Q.map((q) => TK.h("button.btn.small", { type: "button", onclick: () => { o.svg = close(res, q); box.innerHTML = o.svg; tell(q); bs.forEach((b, i) => mark(b, Q[i] === q)); } }, `Quake ${q.no}`)); mark(bs[0], true); tell(Q[0]); el.append(TK.ui.card("Close to the quake", TK.h("div", TK.h("div", { style: { display: "flex", gap: "8px", flexWrap: "wrap", margin: "0 0 10px" } }, bs), box, cap), o));
+        const bs = Q.map((q) => TK.h("button.btn.small", { type: "button", onclick: () => { o.svg = close(res, q); box.safeHTML = o.svg; tell(q); bs.forEach((b, i) => mark(b, Q[i] === q)); } }, `Quake ${q.no}`)); mark(bs[0], true); tell(Q[0]); el.append(TK.ui.card("Close to the quake", TK.h("div", TK.h("div", { style: { display: "flex", gap: "8px", flexWrap: "wrap", margin: "0 0 10px" } }, bs), box, cap), o));
         el.append(TK.ui.card("Quakes, costliest first", TK.ui.table(QH, qr(res), { max: 25 })));
       }
     },
