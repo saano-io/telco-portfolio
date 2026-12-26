@@ -2184,7 +2184,7 @@ TK.boot = function () {
     const p = document.querySelector(".verdict p:last-child"); if (!p) return;
     try { await navigator.clipboard.writeText(`${p.textContent.trim()}\n${name}, ${body.dataset.run === "own" ? "my own data" : "made-up sample data"}\n${location.origin}${location.pathname}`); TK.toast("Copied. Paste it into a message or a ticket."); } catch (e) { TK.toast("This browser did not allow copying. Select the text instead."); } });
   TK.gate.init(body.dataset.slug, name);
-  if (d.autoSample !== false) { const go = () => loadSample(true); if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 900 }); else setTimeout(go, 60); }
+  if (d.autoSample !== false) { let moved = false; ["wheel", "touchstart", "keydown", "pointerdown"].forEach((e) => addEventListener(e, () => { moved = true; }, { once: true, passive: true })); const go = () => loadSample(true).then(() => { const t = !moved && location.hash.length > 1 && location.hash !== "#product" && $(location.hash.slice(1)); if (t) t.scrollIntoView({ behavior: "instant", block: "start" }); }); /* the result makes the page longer: go back to the part the link asked for */ if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 900 }); else setTimeout(go, 60); }
 };
 
 /* ---------- common report scaffolding ---------- */
