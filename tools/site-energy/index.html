@@ -473,7 +473,7 @@ var G=(function(H){
   ["dragenter","dragover"].forEach(function(ev){ drop.addEventListener(ev,function(e){ e.preventDefault(); drop.classList.add("over"); }); });
   ["dragleave","drop"].forEach(function(ev){ drop.addEventListener(ev,function(e){ e.preventDefault(); drop.classList.remove("over"); }); });
   drop.addEventListener("drop",function(e){ var f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0]; if(f) readFile(f); });
-  function readFile(f){ var r=new FileReader(); r.onload=function(){ isSampleRun=false; go(String(r.result)); }; r.onerror=function(){ showErr("Could not read that file."); }; r.readAsText(f); }
+  function readFile(f){ if(f.size>268435456){ showErr("This file is larger than 256 MB. Split it into smaller files."); return; } var r=new FileReader(); r.onload=function(){ isSampleRun=false; go(String(r.result)); }; r.onerror=function(){ showErr("Could not read that file."); }; r.readAsText(f); }
   function showErr(m){ errEl.textContent=m; errEl.hidden=false; }
 
   function parseCSV(text){
@@ -513,6 +513,12 @@ var G=(function(H){
 
   function fmt(n,d){ return Number(n).toLocaleString(undefined,{maximumFractionDigits:d||0, minimumFractionDigits:d||0}); }
   function rwf(n){ return n>=1e6?("RWF "+fmt(n/1e6,1)+"M"):("RWF "+fmt(n)); }
+/* The result passes here before it reaches the page: only the tags and attributes these reports use, so nothing in a file can add its own. */
+  function safe(h){ var OK=/^(div|span|b|i|em|strong|p|small|br|h3|pre|button|table|thead|tbody|tr|th|td|details|summary|dl|dt|dd|ul|ol|li|code)$/, AT=/^(class|style|title|id|type|hidden|open|colspan|role|aria-[a-z]+)$/;
+  var t=document.createElement("template"); t.innerHTML=h;
+  Array.prototype.forEach.call(t.content.querySelectorAll("*"),function(e){ if(!OK.test(e.localName)){ if(e.parentNode) e.parentNode.replaceChild(document.createTextNode(e.textContent),e); return; }
+    Array.prototype.slice.call(e.attributes).forEach(function(a){ if(!AT.test(a.name)) e.removeAttribute(a.name); }); });
+  return t.content; }
   function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
   function tile(k,v,s,cls){ var m=String(v).match(/^(.*?)\s(L|kWh|t)$/); var vv=m?esc(m[1])+'<small class="u">\u00a0'+m[2]+'</small>':esc(v); return '<div class="tile"><div class="k">'+esc(k)+'</div><div class="v '+(cls||'')+'">'+vv+'</div><div class="s">'+esc(s)+'</div></div>'; }
 
@@ -573,7 +579,7 @@ var G=(function(H){
     sm.push("Factors: diesel 2.68 kg CO2/L; grid 0.461 kg CO2/kWh (IFI v2.0). Price and tariff are user inputs.");
     sm.push("Note: a trial read. Figures are indicative until run on your full records.");
     H+='<div class="summary"><div class="summary-h"><h3>Board-ready summary</h3><button class="copy" id="copy" type="button">Copy</button></div><pre id="smtext">'+esc(sm.join("\n"))+'</pre></div>';
-    $("report").innerHTML=H; $("report").hidden=false;
+    $("report").textContent=""; $("report").appendChild(safe(H)); $("report").hidden=false;
     var cp=$("copy");
     cp.addEventListener("click",function(){
       var t=$("smtext").textContent;

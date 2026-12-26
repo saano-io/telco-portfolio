@@ -17,6 +17,8 @@ TK.safeHtml = (s) => {
   });
   return t.innerHTML;
 };
+/* el.safeHTML = markup: the same filter for a drawing that is replaced later. */
+Object.defineProperty(Element.prototype, "safeHTML", { configurable: true, set(v) { this.innerHTML = TK.safeHtml(v); } });
 
 /* Hyperscript DOM builder: h("div.card#id", {attrs}, child, ...) */
 TK.h = function (tag, attrs, ...kids) {
