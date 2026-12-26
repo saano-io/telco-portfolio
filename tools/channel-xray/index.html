@@ -428,7 +428,7 @@ var G=(function(H){
     if(f) readFile(f);
   });
   function readFile(f){
-    var r = new FileReader();
+    if(f.size>268435456){ showErr("This file is larger than 256 MB. Split it into smaller files."); return; } var r=new FileReader();
     r.onload = function(){ isSampleRun=false; go(String(r.result), false); };
     r.onerror = function(){ showErr("Could not read that file. Try another CSV."); };
     r.readAsText(f);
@@ -630,7 +630,7 @@ var G=(function(H){
     var sm = buildSummary(inst_v, a, compPct, toPct, biggest, worstNet, bestNet, worstHour, worstC, p95);
     H+='<div class="summary"><div class="summary-h"><h3>Operator-ready summary</h3><button class="copy" id="copy" type="button">Copy</button></div><pre id="smtext">'+esc(sm)+'</pre></div>';
 
-    $("report").innerHTML = H;
+    $("report").textContent=""; $("report").appendChild(safe(H));
     $("report").hidden = false;
 
     var cp=$("copy");
@@ -651,6 +651,12 @@ var G=(function(H){
   function tile(k,v,s,cls){ return '<div class="tile"><div class="k">'+esc(k)+'</div><div class="v '+(cls||'')+'">'+esc(v)+'</div><div class="s">'+esc(s)+'</div></div>'; }
   function cap(s){ return String(s).trim().split(/\s+/).map(function(w){ return w.length<=3 ? w.toUpperCase() : w.charAt(0).toUpperCase()+w.slice(1).toLowerCase(); }).join(" "); }
   function hh12(h){ if(h==null) return "—"; var ap=h<12?"am":"pm"; var hr=h%12; if(hr===0)hr=12; return hr+ap; }
+/* The result passes here before it reaches the page: only the tags and attributes these reports use, so nothing in a file can add its own. */
+  function safe(h){ var OK=/^(div|span|b|i|em|strong|p|small|br|h3|pre|button|table|thead|tbody|tr|th|td|details|summary|dl|dt|dd|ul|ol|li|code)$/, AT=/^(class|style|title|id|type|hidden|open|colspan|role|aria-[a-z]+)$/;
+  var t=document.createElement("template"); t.innerHTML=h;
+  Array.prototype.forEach.call(t.content.querySelectorAll("*"),function(e){ if(!OK.test(e.localName)){ if(e.parentNode) e.parentNode.replaceChild(document.createTextNode(e.textContent),e); return; }
+    Array.prototype.slice.call(e.attributes).forEach(function(a){ if(!AT.test(a.name)) e.removeAttribute(a.name); }); });
+  return t.content; }
   function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
   function heat(r,n){
     if(r===null||!n) return "var(--panel2)";
