@@ -2070,14 +2070,14 @@ TK.boot = function () {
   d.inputs.forEach((inp) => {
     if (inp.choice) {
       S.opts[inp.id] = inp.choice[0][0];
-      const sel = TK.h("select", { id: "o_" + inp.id, onchange: (e) => { S.opts[inp.id] = e.target.value; TK.rerun(); } }, inp.choice.map(([v, t]) => TK.h("option", { value: v }, t)));
+      const sel = TK.h("select", { id: "o_" + inp.id, onchange: (e) => { S.opts[inp.id] = e.target.value; S.touched = true; TK.rerun(); } }, inp.choice.map(([v, t]) => TK.h("option", { value: v }, t)));
       setEl.appendChild(TK.h("div.set", TK.h("label", { for: "o_" + inp.id }, inp.name), sel, TK.h("p", inp.fmt || inp.get)));
       return;
     }
     if (inp.field) {
       const f = inp.field, isNum = f.type !== "text", read = (v) => (isNum ? TK.num(v) : String(v || "").trim()); S.opts[inp.id] = read(f.value);
       const el = TK.h("input", { id: "o_" + inp.id, type: isNum ? "number" : "text", step: isNum ? f.step || "any" : null, min: f.min, max: f.max, value: f.value !== undefined && f.value !== null ? String(f.value) : "", placeholder: f.placeholder || (isNum ? "your value" : ""), spellcheck: "false" });
-      el.addEventListener("change", () => { S.opts[inp.id] = read(el.value); TK.rerun(); });
+      el.addEventListener("change", () => { S.opts[inp.id] = read(el.value); S.touched = true; TK.rerun(); });
       setEl.appendChild(TK.h("div.set", TK.h("label", { for: "o_" + inp.id }, inp.name, f.unit ? TK.h("i", f.unit) : null), el, TK.h("p", (f.sample ? "Sample value: put in yours. " : "") + (inp.fmt || inp.get))));
       return;
     }
@@ -2164,10 +2164,10 @@ TK.boot = function () {
     try {
       const res = await d.run(ctx); S.res = res; S.lastSig = sig(); const el = TK.h("div.res"); d.render(res, el, ctx);
       let v = d.verdict ? d.verdict(res, ctx) : ""; if (!v) { const f = el.querySelector(".findings li .t"); v = f ? f.textContent : ""; }
-      const vd = TK.h("div.verdict", { role: "status" }, TK.h("p.vh", S.sample ? "What the sample shows · made-up data" : "What your files show")); if (v) vd.appendChild(TK.h("p", { html: TK.esc(v).replace(/&lt;(\/?)b&gt;/g, "<$1b>") }));
+      const vd = TK.h("div.verdict", { role: "status" }, TK.h("p.vh", S.sample || (!hasFiles && !S.touched) ? "What the sample shows · made-up data" : hasFiles ? "What your files show" : "What your figures show")); if (v) vd.appendChild(TK.h("p", { html: TK.esc(v).replace(/&lt;(\/?)b&gt;/g, "<$1b>") }));
       const ld = $("lead"); if (ld) { ld.innerHTML = ""; ld.append(vd); const tl = body.dataset.layout === "hero" && el.querySelector(".tiles"); if (tl) ld.append(tl); }
-      rep.innerHTML = ""; if (!ld) rep.append(vd); rep.append(el); rep.hidden = false; rep.dataset.kind = body.dataset.run = S.sample ? "sample" : "own";
-      if (!S.sample && !again) { TK.gate.count(); S.ownDone = true; TK.toast("Done. The result and the downloads below are from your files."); }
+      rep.innerHTML = ""; if (!ld) rep.append(vd); rep.append(el); rep.hidden = false; rep.dataset.kind = body.dataset.run = S.sample || (!hasFiles && !S.touched) ? "sample" : "own";
+      if (!S.sample && !again) { TK.gate.count(); S.ownDone = true; TK.toast(hasFiles ? "Done. The result and the downloads below are from your files." : S.touched ? "Done. The result and the downloads below are from your figures." : "These are still the sample figures. Change one to see your own answer."); }
       drawDeliver(); drawValue(); log("Done.", "o");
       if (!again && !boot) (S.sample ? rep : ld || rep).scrollIntoView({ behavior: "smooth", block: "start" });
     } catch (e) {
@@ -2180,7 +2180,7 @@ TK.boot = function () {
   }
   const cp = $("copy"); if (cp) cp.addEventListener("click", async () => {   // the finding in words, with the page it came from
     const p = document.querySelector(".verdict p:last-child"); if (!p) return;
-    try { await navigator.clipboard.writeText(`${p.textContent.trim()}\n${name}, ${S.sample ? "made-up sample data" : "my own data"}\n${location.origin}${location.pathname}`); TK.toast("Copied. Paste it into a message or a ticket."); } catch (e) { TK.toast("This browser did not allow copying. Select the text instead."); } });
+    try { await navigator.clipboard.writeText(`${p.textContent.trim()}\n${name}, ${body.dataset.run === "own" ? "my own data" : "made-up sample data"}\n${location.origin}${location.pathname}`); TK.toast("Copied. Paste it into a message or a ticket."); } catch (e) { TK.toast("This browser did not allow copying. Select the text instead."); } });
   TK.gate.init(body.dataset.slug, name);
   if (d.autoSample !== false) { const go = () => loadSample(true); if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 900 }); else setTimeout(go, 60); }
 };
