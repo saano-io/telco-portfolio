@@ -14,6 +14,9 @@ Anyone on the internet, with no account. The pages are static files on Cloudflar
 ## How to treat input
 
 - Every file a visitor opens is untrusted. Show its contents as text or through the page's escaping helper, never as raw HTML, and stop cleanly on a broken or very large file.
+- Markup made by a tool goes in with `el.safeHTML = ...` or `TK.h(..., { html })`, never `innerHTML`. The older one-page tools pass their result through `U.safe` or `safe`. A saved CSV goes through `TK.csv.plain` (or `csvText`), so no cell runs as a formula.
+- A page people download carries its own Content-Security-Policy line, because `_headers` doesn't travel with it.
+- `verify-site` fails on a tool page that misses any of these.
 - Mask personal numbers (phone, subscriber, account) before they reach the screen or a saved report.
 - The counter accepts only the names on its own lists. Keep it so.
 

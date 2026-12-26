@@ -119,6 +119,33 @@ def main():
     needed = ["content-security-policy:", "x-frame-options:", "x-content-type-options:", "referrer-policy:", "permissions-policy:"]
     report("response headers", len(needed), [f"_headers has no {name}" for name in needed if name not in headers])
 
+    # A tool may show or save what a visitor's file holds only through the shared filters. docs/SECURITY.md says how.
+    first = next((line.strip() for line in headers.splitlines() if line.strip() and not line.startswith("#")), "")
+    wrong = [] if first == "/*" and not re.search(r"^\s+!", headers, re.M) else ["_headers must send its lines with every address (/*), and take none off"]
+    kit = (root / "tools/kit/kit.js").read_text(encoding="utf-8")
+    wrong += [f"tools/kit/kit.js: no {name}" for name in ("TK.safeHtml = ", '"safeHTML"', "TK.csv.plain(", "TK.zip.drain(", "larger than 512 MB") if name not in kit]
+    guarded = 0
+    for rel, text in tools.items():
+        guarded += 1
+        if not rel.endswith("/index.html") and rel != "tools/index.html" and "Content-Security-Policy" not in text[:1500]:
+            wrong.append(f"{rel}: a page people download must carry its own Content-Security-Policy, high in the head")
+        if "/tools/kit/kit.js" in text or not re.search(r"FileReader|\.arrayBuffer\(\)|\.files\b", text):
+            continue
+        if "U.pick=function" in text:
+            good = "rep.appendChild(U.safe(H))" in text and "rep.innerHTML=" not in text and "f.size>" in text
+        elif "function safe(h)" in text:
+            good = "appendChild(safe(H))" in text and ".innerHTML=H" not in text and "f.size>" in text
+        else:
+            good = "XLSX.read(capBook(" in text and "size>CAP" in text and ("join(\",\")" not in text or "csvText(" in text)
+        if not good:
+            wrong.append(f"{rel}: opens a file without the shared filters and size limit")
+    for p in root.glob("tools/*/tool.js"):
+        guarded += 1
+        # kpi-dashboard draws a table from text it escapes itself
+        if p.parent.name != "kpi-dashboard" and re.search(r"\.innerHTML\s*\+?=(?!\s*\"\")|insertAdjacentHTML|document\.write", p.read_text(encoding="utf-8")):
+            wrong.append(f"{p.relative_to(root).as_posix()}: use el.safeHTML or TK.h, not innerHTML")
+    report("tools without the shared filters and limits", guarded, wrong)
+
     wrong, texts = [], 0
     for p in files:
         if p.suffix.lower() in {".html", ".js", ".json", ".txt", ".md", ".toml", ".xml", ".yml", ".csv", ""}:
