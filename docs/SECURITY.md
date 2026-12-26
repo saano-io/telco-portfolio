@@ -21,13 +21,15 @@ Anyone on the internet, with no account. The pages are static files on Cloudflar
 
 - A tool page sends nothing out, with one exception that is already there: the trial-code check, which carries a hash of the code, the tool and the time, never the file. The `verify-site` skill fails on any other call.
 - Don't add trackers, session recording, fingerprinting, or a script from another site.
+- `_headers` on `site` sets what a page may load and who may show it in a frame. A new outside source has to be listed there, so ask first. No `onclick=` and the like in the HTML: the headers block them. Attach events in the script.
+- The spreadsheet reader is our own copy, `tools/kit/xlsx-0.20.3.full.min.js`, with its licence beside it. To update it, change the file name and the `integrity` value in the six download files.
 - Never commit a key, a password or a working trial code, and never write down which organisation holds one.
 - Pushing to `site` publishes at once, so it waits for the owner's yes.
 
 ## Accepted on purpose
 
 - There is no login and no rate limit on the static pages. Don't add either.
-- Fonts load from Google Fonts, and a few pages load one library from cdnjs. Don't add other outside sources.
+- Fonts load from Google Fonts, and the episode player from youtube-nocookie.com. Don't add other outside sources.
 
 ## Reporting a problem
 

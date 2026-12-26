@@ -107,6 +107,18 @@ def main():
     wrong += [f"{p.relative_to(root).as_posix()}: {hit.group(0).strip()}" for p in code for hit in SENDS.finditer(p.read_text(encoding="utf-8"))]
     report("tool pages and their scripts that could send data out", len(tools) + len(code), wrong)
 
+    wrong = []
+    for rel, text in pages.items():
+        for attrs, _ in SCRIPT.findall(text):
+            src = re.search(r'\bsrc=["\']([^"\']+)', attrs)
+            if src and urlsplit(urljoin(BASE + rel, unescape(src[1]))).netloc != HOST:
+                wrong.append(f"{rel}: {src[1]}")
+    report("pages that load a script from another site", len(pages), wrong)
+
+    headers = (root / "_headers").read_text(encoding="utf-8").lower() if (root / "_headers").is_file() else ""
+    needed = ["content-security-policy:", "x-frame-options:", "x-content-type-options:", "referrer-policy:", "permissions-policy:"]
+    report("response headers", len(needed), [f"_headers has no {name}" for name in needed if name not in headers])
+
     wrong, texts = [], 0
     for p in files:
         if p.suffix.lower() in {".html", ".js", ".json", ".txt", ".md", ".toml", ".xml", ".yml", ".csv", ""}:
