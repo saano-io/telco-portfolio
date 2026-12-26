@@ -1722,7 +1722,7 @@ V.heat = (rows, cols, vals, txt, o) => {
     cols.forEach((c, j) => {
       const v = vals[i][j]; const x = lw + j * cw, y = T + i * rh;
       s += `<rect x="${x + 2}" y="${y + 2}" width="${cw - 4}" height="${rh - 4}" rx="6" fill="${col(v)}"/>`;
-      if (txt && txt[i] && txt[i][j] !== undefined) s += `<text x="${x + cw / 2}" y="${y + rh / 2 + 5}" text-anchor="middle" class="${Number.isFinite(v) ? "vh" : "vs"}">${V.e(txt[i][j])}</text>`;
+      if (txt && txt[i] && txt[i][j] !== undefined) s += `<text x="${x + cw / 2}" y="${y + rh / 2 + 5}" text-anchor="middle" class="${Number.isFinite(v) ? "vh" : "vs"}"${v < 0.87 ? ' fill="var(--lo)"' : ""}>${V.e(txt[i][j])}</text>`;
       if (o.marks && o.marks.some((m) => m.r === i && m.c === j)) s += `<rect x="${x + 1}" y="${y + 1}" width="${cw - 2}" height="${rh - 2}" rx="7" fill="none" stroke="${V.C.ink}" stroke-width="2.5"/>`;
     });
   });
