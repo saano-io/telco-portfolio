@@ -30,7 +30,8 @@ for (const tool of tools) {
     quiet.on("jsdomError", (e) => { if (!/Not implemented|Could not load/.test(e.message)) errors.push(e.message); });
     // The catalogue tools share /tools/kit/kit.js and keep their own code in tool.js: put both into the page, as jsdom loads no files.
     const folder = join(resolve(root), "tools", path, "..");
-    const html = readFileSync(join(resolve(root), "tools", path), "utf8").replace(/<script src="(\/tools\/kit\/[\w.-]+\.js|tool\.js)" defer><\/script>/g,
+    // Each page is served with the sample's finding already in it: take that out, so the check waits for the tool's own result.
+    const html = readFileSync(join(resolve(root), "tools", path), "utf8").replace(/<div class="verdict" data-still>[\s\S]*?<\/div>/, "").replace(/<script src="(\/tools\/kit\/[\w.-]+\.js|tool\.js)" defer><\/script>/g,
       (tag, src) => "<script>" + readFileSync(src[0] === "/" ? join(resolve(root), src) : join(folder, src), "utf8").replace(/<\/script/gi, "<\\/script") + "</script>");
     const dom = new JSDOM(html, {
       url: "https://saano-io.pages.dev/tools/" + path.replace(/index\.html$/, ""),
