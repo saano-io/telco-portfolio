@@ -126,7 +126,7 @@ h1 span{color:var(--accent)}
 .quote{border:1px solid var(--line);background:var(--soft);padding:10px 12px;font-size:14px}.quote .src{font:12px var(--font-mono);color:var(--muted);margin-top:4px}
 mark{background:color-mix(in srgb,var(--amber) 32%,transparent);color:inherit}
 .log{max-height:200px;overflow:auto;font:12.8px/1.6 var(--font-mono);background:var(--soft);padding:10px 12px;margin-top:12px;white-space:pre-wrap}.log .w{color:var(--amber)}.log .e{color:var(--red)}.log .o{color:var(--green)}
-:root:not([data-theme="dark"]) :is(.pill.red,.log .e){color:#A93026}:root:not([data-theme="dark"]) :is(.pill.amber,.log .w){color:#7F5508}:root:not([data-theme="dark"]) :is(.pill.green,.log .o){color:#0E6B41}
+:root:not([data-theme="dark"]) :is(.pill.red,.log .e,.tile.bad .d){color:#A93026}:root:not([data-theme="dark"]) :is(.pill.amber,.log .w,.tile.warn .d){color:#7F5508}:root:not([data-theme="dark"]) :is(.pill.green,.log .o,.tile.good .d){color:#0E6B41}
 .ask{display:grid;gap:10px}.ask .q{display:flex;gap:8px;flex-wrap:wrap}.ask input[type=text]{flex:1 1 240px;min-height:44px;border:1.5px solid var(--line);border-radius:8px;padding:8px 11px;background:var(--surface);min-width:0}
 .card textarea{width:100%;font:13.5px var(--font-mono);background:var(--panel2);color:var(--ink);border:1.5px solid var(--line);border-radius:8px;padding:9px}
 .res input[type=text],.res input[type=number],.res select{min-height:44px;border:1.5px solid var(--line);background:var(--surface);border-radius:8px;padding:6px 9px;max-width:100%}
