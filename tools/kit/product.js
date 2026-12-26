@@ -352,5 +352,29 @@ function page() {
     hold2.observe(D.body); ["wheel", "touchstart", "keydown", "pointerdown"].forEach(function (n) { addEventListener(n, away, { once: true, passive: true }); }); setTimeout(away, 6000);
   }
 }
-if (typeof document !== "undefined" && document.getElementById) { if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", page); else page(); }
+/* ---------- the product card: a five-scene GIF (problem, how it works, business, customer, product) in place of the drawing. If the card cannot be loaded, the drawing is shown ---------- */
+function card(slug) {
+  var D = document, sec = D.getElementById("product"), box = sec.querySelector(".pr-in"), fig = sec.querySelector(".pr-fig"), stop = sec.querySelector(".pr-stop"), name = sec.querySelector("#prod-h");
+  if (!box || !name) return page();
+  var gif = "/tools/kit/cards/" + slug + ".gif", jpg = "/tools/kit/cards/" + slug + ".jpg", still = matchMedia("(prefers-reduced-motion: reduce)").matches, test = new Image();
+  test.onerror = page;
+  test.onload = function () {
+    var img = D.createElement("img"), side = D.createElement("div"), b = stop || D.createElement("button"), play = false, txt = [].map.call(sec.querySelectorAll(".pr-s span"), function (s) { return s.textContent; });
+    img.width = 1080; img.height = 1350; img.src = jpg; img.alt = "Card for " + name.textContent + ". Today: " + (txt[0] || "") + " With it: " + (txt[1] || "");
+    var st = D.createElement("div"), cs = sec.querySelectorAll(".pr-s"); st.className = "pr-st"; [].forEach.call(cs, function (n) { st.appendChild(n); });
+    [].forEach.call(sec.querySelectorAll(".pr-ctl,.pr-bar,.pr-tag,.pr-pair"), function (n) { n.remove(); });
+    [].forEach.call(st.querySelectorAll("button.pr-s"), function (n) { var d = D.createElement("div"); d.className = "pr-s"; while (n.firstChild) d.appendChild(n.firstChild); n.replaceWith(d); });
+    var figs = sec.querySelectorAll(".pr-fig"); fig = D.createElement("div"); fig.className = "pr-fig"; [].forEach.call(figs, function (n) { n.remove(); });
+    side.className = "pr-all"; var top = sec.querySelector(".pr-top"), p = sec.querySelector(".pr-p"); [top, name, p].forEach(function (n) { if (n) side.appendChild(n); });
+    [st, sec.querySelector(".pr-f"), sec.querySelector(".pr-go")].forEach(function (n) { if (n) side.appendChild(n); });
+    box.textContent = ""; b.type = "button"; b.className = "pr-stop"; b.hidden = false; fig.appendChild(img); fig.appendChild(b); box.appendChild(fig); box.appendChild(side); sec.setAttribute("data-ly", "card");
+    function set(on) { play = on; img.src = on ? gif : jpg; b.textContent = on ? "Pause" : "Play"; b.setAttribute("aria-label", (on ? "Pause" : "Play") + " the moving card"); }
+    set(false); b.addEventListener("click", function () { set(!play); });
+    if (!still) { if ("IntersectionObserver" in window) { var io = new IntersectionObserver(function (a) { if (a.some(function (x) { return x.isIntersecting; })) { io.disconnect(); set(true); } }, { threshold: .3 }); io.observe(fig); } else set(true); }
+    if (location.hash === "#product" && "ResizeObserver" in window) { var ro = new ResizeObserver(function () { sec.scrollIntoView({ behavior: "instant", block: "start" }); }), away = function () { ro.disconnect(); }; ro.observe(D.body); ["wheel", "touchstart", "keydown", "pointerdown"].forEach(function (n) { addEventListener(n, away, { once: true, passive: true }); }); setTimeout(away, 6000); }
+  };
+  test.src = jpg;
+}
+function start() { var m = location.pathname.match(/\/tools\/([\w-]+)\//); if (m && document.getElementById("product")) card(m[1]); else page(); }
+if (typeof document !== "undefined" && document.getElementById) { if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start(); }
 })(typeof window === "undefined" ? globalThis : window);

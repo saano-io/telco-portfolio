@@ -152,3 +152,13 @@ button.pr-s{cursor:pointer}
 }
 [data-ly] .pr-pair canvas{aspect-ratio:5/4!important}
 @media print{.pr-ctl,.pr-stop{display:none}}
+
+/* 13 card: the product's five-scene GIF beside the words */
+[data-ly="card"] .pr-fig{width:min(100%,520px);margin-inline:auto}
+[data-ly="card"] .pr-fig img{display:block;width:100%;height:auto;aspect-ratio:4/5;border-radius:18px}
+[data-ly="card"] .pr-stop{position:static;display:block;margin:4px 0 0 auto}
+[data-ly="card"] .pr-all{display:grid;gap:16px;align-content:center}
+@container prod (min-width:780px){
+ [data-ly="card"] .pr-in{grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:16px 40px;align-items:center}
+ [data-ly="card"] .pr-all .pr-st,[data-ly="card"] .pr-all .pr-f{grid-template-columns:minmax(0,1fr)}
+}
