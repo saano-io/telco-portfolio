@@ -2165,11 +2165,11 @@ TK.boot = function () {
       const res = await d.run(ctx); S.res = res; S.lastSig = sig(); const el = TK.h("div.res"); d.render(res, el, ctx);
       let v = d.verdict ? d.verdict(res, ctx) : ""; if (!v) { const f = el.querySelector(".findings li .t"); v = f ? f.textContent : ""; }
       const vd = TK.h("div.verdict", { role: "status" }, TK.h("p.vh", S.sample ? "What the sample shows · made-up data" : "What your files show")); if (v) vd.appendChild(TK.h("p", { html: TK.esc(v).replace(/&lt;(\/?)b&gt;/g, "<$1b>") }));
-      const ld = $("lead"); if (ld) { ld.innerHTML = ""; ld.append(vd); const tl = el.querySelector(".tiles"); if (tl) ld.append(tl); }
-      rep.innerHTML = ""; if (!ld) rep.append(vd); rep.append(el); rep.hidden = false; rep.dataset.kind = S.sample ? "sample" : "own";
+      const ld = $("lead"); if (ld) { ld.innerHTML = ""; ld.append(vd); const tl = body.dataset.layout === "hero" && el.querySelector(".tiles"); if (tl) ld.append(tl); }
+      rep.innerHTML = ""; if (!ld) rep.append(vd); rep.append(el); rep.hidden = false; rep.dataset.kind = body.dataset.run = S.sample ? "sample" : "own";
       if (!S.sample && !again) { TK.gate.count(); S.ownDone = true; TK.toast("Done. The result and the downloads below are from your files."); }
       drawDeliver(); drawValue(); log("Done.", "o");
-      if (!again && !boot) rep.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (!again && !boot) (S.sample ? rep : ld || rep).scrollIntoView({ behavior: "smooth", block: "start" });
     } catch (e) {
       const known = e instanceof TK.FailClosed; if (!known) console.error(e); S.res = null; rep.innerHTML = ""; if ($("lead")) $("lead").innerHTML = ""; rep.hidden = true; drawDeliver(); errEl.innerHTML = "";
       errEl.append(TK.h("b", known ? "More is needed before this can run. " : "These files could not be read. "), TK.h("span", e.message));
@@ -2178,6 +2178,9 @@ TK.boot = function () {
     }
     body.classList.remove("busy"); S.busy = false;
   }
+  const cp = $("copy"); if (cp) cp.addEventListener("click", async () => {   // the finding in words, with the page it came from
+    const p = document.querySelector(".verdict p:last-child"); if (!p) return;
+    try { await navigator.clipboard.writeText(`${p.textContent.trim()}\n${name}, ${S.sample ? "made-up sample data" : "my own data"}\n${location.origin}${location.pathname}`); TK.toast("Copied. Paste it into a message or a ticket."); } catch (e) { TK.toast("This browser did not allow copying. Select the text instead."); } });
   TK.gate.init(body.dataset.slug, name);
   if (d.autoSample !== false) { const go = () => loadSample(true); if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 900 }); else setTimeout(go, 60); }
 };
