@@ -1,0 +1,4 @@
+<!doctype html><meta charset=utf-8><title>phone width test</title><meta name=robots content=noindex><body style="margin:0;background:#777;display:flex;gap:10px"><script>
+var q=new URLSearchParams(location.search),w=q.get("w")||390,h=q.get("h")||780;try{localStorage.setItem("saano_visits","off");if(q.get("t"))localStorage.setItem("saano_theme",q.get("t"))}catch(e){}
+q.getAll("u").forEach(function(u){var f=document.createElement("iframe");f.src=u;f.width=w;f.height=h;f.style.border=0;f.onload=function(){var y=q.get("y");if(y)setTimeout(function(){f.contentWindow.scrollTo({top:+y,behavior:"instant"})},400)};document.body.appendChild(f)})
+</script>
