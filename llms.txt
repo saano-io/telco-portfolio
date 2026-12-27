@@ -27,7 +27,7 @@
 - VoLTE and 3G switch-off readiness pilot, one cluster, 5 working days: RWF 2,500,000 (USD 1,700)
 - Network energy baseline and MRV, up to 50 sites, 10 working days: RWF 5,000,000 (USD 3,300)
 - 5G hands-on training, 2 days, up to 12 people: RWF 2,000,000 (USD 1,300)
-- Toolkit full version: RWF 300,000 a month (USD 200 outside Rwanda); free 3-day trial code
+- Toolkit full version: RWF 300,000 a month (USD 200 outside Rwanda); each tool takes your own files three times free, then a free 3-day trial code
 - Order: WhatsApp +250 788 312 423 or email; prices on https://saano-io.pages.dev/#prices
 
 ## Company
