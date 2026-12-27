@@ -15,7 +15,7 @@
   } catch (e) {}
   if (mode === "off" || !N.sendBeacon || !/^https?:$/.test(L.protocol)) return;
 
-  var missing = me && me.getAttribute("data-page") === "not-found", sent = {};
+  var missing = me && me.getAttribute("data-page") === "not-found", sent = {}, run = "";
   var page = missing ? "/not-found" : L.pathname.replace(/index\.html$/, "");
   function send(o) {
     o.p = page; if (mode === "own") o.own = 1; if (N.webdriver) o.auto = 1;
@@ -45,8 +45,13 @@
     if (es[0].isIntersecting) { ob.disconnect(); step("prices-seen"); }
   }).observe(pr);
 
-  /* Home page: the problem picked, the sector opened and the introduction video started, as plain daily totals */
-  document.addEventListener("saano-step", function (e) { if (/^(need|for)-[a-z]{2,8}$|^list-kept$|^(video|tour)-play$/.test(e.detail || "")) step(e.detail); });
+  /* Home page: the problem picked, the sector opened and the introduction video started. Tools: a figure changed, rows typed or pasted, a failure code read,
+     the page sent to a computer. Plain daily totals: never the figure, the rows or the code. */
+  document.addEventListener("saano-step", function (e) {
+    if (!/^(need|for)-[a-z]{2,8}$|^list-kept$|^(video|tour)-play$|^own-(figure|rows)$|^code-read$|^to-computer$/.test(e.detail || "")) return;
+    if (e.detail === "own-rows") run = "own";
+    step(e.detail);
+  });
 
   /* Contact and price links */
   function onLink(ev) {
@@ -73,7 +78,7 @@
   });
 
   /* Tools: sample or own file, and whether a result came out */
-  var $ = function (id) { return document.getElementById(id); }, run = "", told = false;
+  var $ = function (id) { return document.getElementById(id); }, told = false;
   var box = $("unlock"), rep = $("report"), err = $("err"), gate = $("gate"), runs = $("runs"), main = $("main");
   var classic = !!(box && rep && $("sample")), panel = !classic && !!($("rail") && main);
   if (!classic && !panel) return;
@@ -95,7 +100,11 @@
     if (b.id === "pdf" || b.id === "copy") step("saved");
   }, true);
   function own() { run = "own"; step("own-file"); }
-  document.addEventListener("change", function (e) { var t = e.target; if (t && t.type === "file" && t.files && t.files.length) own(); }, true);
+  document.addEventListener("change", function (e) {
+    var t = e.target; if (!t) return;
+    if (t.type === "file") { if (t.files && t.files.length) own(); }
+    else if (/^(number|range)$/.test(t.type) && t.closest && t.closest("#report,.assume")) step("own-figure");
+  }, true);
   document.addEventListener("drop", function (e) { var d = e.dataTransfer; if (d && d.files && d.files.length) own(); }, true);
   if (!window.MutationObserver) return;
   if (panel) {

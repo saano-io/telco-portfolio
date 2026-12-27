@@ -708,7 +708,7 @@ section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margi
  ]
 }
 </script>
-</head>
+<link rel="stylesheet" href="/codes.css"><style>.codes{padding-top:34px}</style></head>
 <body>
 <header class="top"><div class="wrap">
   <a class="mark" href="#tour">SAANO <b>AI Networks</b></a>
@@ -757,6 +757,10 @@ section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margi
 </section></div>
 
 <main class="wrap">
+<section class="codes" id="code" aria-labelledby="cd-h"><h2 id="cd-h">Have a failure code in front of you?</h2>
+    <form data-codes="home" autocomplete="off"><label for="cd-in">Type it and see what it means and where to look first: SIP, Q.850, Diameter, GTPv2, 5GMM, or a card or transfer code. Nothing you type is sent.</label><div class="cd-r"><input id="cd-in" name="q" type="text" maxlength="80" placeholder="the code you see" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><button class="btn" type="submit">Read it</button></div>
+    <p class="cd-e">For example <button type="button" data-c="SIP 503">SIP 503</button> <button type="button" data-c="Diameter 5012">Diameter 5012</button> <button type="button" data-c="Card 91">Card 91</button></p><div role="status"></div></form></section>
+
 <section class="decide" id="decide" aria-labelledby="d-h">
   <h2 id="d-h">For the people who decide</h2>
   <dl class="five">
@@ -1507,6 +1511,7 @@ section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margi
 })();
 </script>
 <script src="/ep/ep.js" defer></script>
+<script src="/codes.js" defer></script>
 <script src="/visits.js" defer></script>
 </body>
 </html>

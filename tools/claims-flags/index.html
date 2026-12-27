@@ -201,10 +201,16 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
   .intake,.gate,.unlock,#theme,.copy,.pdf,.foot{display:none!important}
   .card,.tiles,.verdict,.summary{break-inside:avoid}
 }
+.crumb{font-size:13px; color:var(--dim); margin:0 0 12px} .crumb a{color:inherit}
+.first{margin-top:16px} #lead{scroll-margin-top:12px} .first .verdict{margin-top:0} .first .verdict p:last-child{font-size:18.5px}
+.ask{display:flex; align-items:center; gap:14px 18px; padding:14px 16px; border:1.5px solid var(--ink); border-top:0; background:var(--panel2)}
+.ask p{margin:0; font-size:14.5px; line-height:1.5; flex:1 1 280px} .ask a:not(.btn){color:var(--accent)} .ask .btn{text-decoration:none; flex:none} .ask-o,body[data-run="own"] .ask-s{display:none} body[data-run="own"] .ask-o{display:flex}
+@media (max-width:560px){.ask{flex-wrap:wrap} .ask .btn{flex:1 1 100%; text-align:center}}
+@media print{.ask,.crumb{display:none!important}}
 </style>
 </head>
 <body>
-<main class="wrap"><script>Date.now()<1799272800000&&(document.currentScript.insertAdjacentHTML("afterend",'<div id="fest" data-s="claims-flags" style="position:relative;overflow:hidden;border-radius:14px;background:#0b1424;height:clamp(116px,21vw,236px);margin:0 0 18px"></div>'),document.head.appendChild(document.createElement("script")).src="/fest/f.js")</script>
+<main class="wrap"><nav class="crumb" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/#catalogue">All tools</a> / Insurance claims</nav><script>Date.now()<1799272800000&&(document.currentScript.insertAdjacentHTML("afterend",'<div id="fest" data-s="claims-flags" style="position:relative;overflow:hidden;border-radius:14px;background:#0b1424;height:clamp(116px,21vw,236px);margin:0 0 18px"></div>'),document.head.appendChild(document.createElement("script")).src="/fest/f.js")</script>
   <header class="head">
     <div class="head-top">
       <div>
@@ -221,9 +227,13 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
       <div><dt>Prepared by</dt><dd>Frutos Kamanzi · Founder, SAANO AI NETWORKS</dd></div>
     </dl>
   </header>
-  <section class="intake">
+  <section class="first" aria-label="What the sample shows"><div id="lead" aria-live="polite"><div class="verdict" data-still><p class="vh">What the sample shows · made-up data</p><p>Of <b>1,504</b> claims worth <b>RWF 1.27bn</b>, <b>393</b> (<b>26.1%</b>) carry at least one red flag, worth <b>RWF 398.4M</b> (<b>RWF 340.6M</b> of it already paid). The most common flag is <b>early claim</b>: <b>180</b> losses within 30 days of the start of cover. Audit <b>Garage 7</b> first: its average claim of <b>RWF 1.8M</b> is <b>2.6×</b> the median of its peers, over <b>42</b> claims. <b>24</b> claims closely match another and may be duplicates.</p></div></div>
+    <div class="ask ask-s"><a class="btn" href="#intake">Use my own file</a><p>You need: a claims export as a CSV. Read in your browser only. Your own file opens with a free 3-day code: <a href="https://wa.me/250788312423?text=Muraho%20Frutos.%20Please%20send%20a%203-day%20trial%20code%20for%20Claims%20Red-Flag%20Scanner." target="_blank" rel="noopener">ask for one</a>. To keep it: <a href="/#prices">RWF 300,000 a month for all the tools</a>.</p></div>
+    <div class="ask ask-o"><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20ran%20Claims%20Red-Flag%20Scanner%20on%20our%20own%20data%20and%20we%20would%20like%20to%20order%20all%20the%20tools%20%28RWF%20300%2C000%20a%20month%2C%20USD%20200%20outside%20Rwanda%29." target="_blank" rel="noopener">Order on WhatsApp</a><p><b>This answer is from your own file.</b> <a href="/#prices">RWF 300,000 a month</a> for all the tools, cancel any month.</p></div>
+  </section>
+  <section class="intake" id="intake">
     <div class="intake-in">
-      <div class="drop" id="drop0"><h2>Drop in a claims export</h2><p>A CSV of claims with the policy start, loss and report dates and the amount claimed. It is read in your browser and never leaves this page; insured and vehicle identifiers are masked on screen.</p><div class="btns"><button class="btn" id="pick0" type="button">Choose a CSV file</button><button class="btn ghost" id="sample" type="button">Run an illustrative sample</button></div><input id="file0" type="file" accept=".csv,text/csv" hidden></div>
+      <div class="drop" id="drop0"><h2>Drop in a claims export</h2><p>A CSV of claims with the policy start, loss and report dates and the amount claimed. It is read in your browser and never leaves this page; insured and vehicle identifiers are masked on screen.</p><div class="btns"><button class="btn" id="pick0" type="button">Choose a CSV file</button><button class="btn ghost" id="sample" type="button">Run the sample again</button></div><input id="file0" type="file" accept=".csv,text/csv" hidden></div>
       <p class="hint">Expected columns (any order, matched loosely): <b>claim</b>, <b>policy</b>, <b>insured</b>, <b>inception_date</b>, <b>loss_date</b>, <b>report_date</b>, <b>amount</b>; optional <b>paid</b>, <b>provider</b> (garage, hospital or assessor), <b>vehicle</b> and <b>class</b> or cause. Dates as YYYY-MM-DD or DD/MM/YYYY. Red flags: a loss within your window of the start of cover; a report more than 30 days after the loss; the same insured or vehicle with an amount within 1% and losses within 90 days; an insured with 3 or more claims; a provider with 5 or more claims averaging over twice the median of the providers in its class. Amounts in exact multiples of RWF 100,000 are a weak flag and never count on their own.</p>
       <div class="assume"><label>Early-claim window, days<input data-in="early" type="number" step="any" value="30"></label></div>
       <div class="runs" id="runs" aria-live="polite"></div>
@@ -241,7 +251,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
       <p class="err" id="err" hidden></p>
     </div>
   </section>
-  <section id="report" class="report" hidden aria-live="polite"></section>
+  <section id="report" class="report" hidden aria-label="The full result"></section>
   
   
   <!--fol--><link rel="stylesheet" href="/ep/ep.css"><div class="fol"><p>The next tool and episode:</p><a href="https://www.linkedin.com/company/saano-ai-networks/" target="_blank" rel="noopener">Follow SAANO on LinkedIn</a><a href="https://www.youtube.com/channel/UC08ML4lmmLkpsr9o-29PZ_Q?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div><!--/fol-->
@@ -650,19 +660,21 @@ function go(arr){
   lastParsed=ps; draw(R); if(!isSample) G.ran();
 }
 document.querySelectorAll("[data-in]").forEach(function(el){ el.addEventListener("change",function(){
-  if(!lastParsed) return; try{ draw(TOOL.analyse(lastParsed, inputs(), U)); }catch(e){} }); });
+  if(!lastParsed) return; first=true; try{ draw(TOOL.analyse(lastParsed, inputs(), U)); }catch(e){} first=false; }); });
 
+var first=false;
 function draw(R){
   var out=TOOL.render(R, inputs(), U, {name:name(), sample:isSample});
-  var H='<div class="verdict"><p class="vh">What the data shows'+(isSample?' · illustrative sample, not your data':'')+'</p><p>'+out.verdict+'</p></div>';
+  var V0='<div class="verdict"><p class="vh">'+(isSample?'What the sample shows · made-up data':'What your data shows')+'</p><p>'+out.verdict+'</p></div>', H='';
   if(out.tiles&&out.tiles.length) H+='<div class="tiles">'+out.tiles.join("")+'</div>';
   (out.sections||[]).forEach(function(s){ H+='<div class="card"><h3>'+U.esc(s.title)+'</h3>'+(s.cap?'<p class="cap">'+U.esc(s.cap)+'</p>':'')+s.html+'</div>'; });
   H+='<div class="summary"><div class="summary-h"><h3>'+U.esc(CFG.summaryTitle)+'</h3><span class="acts"><button class="copy pdf" id="pdf" type="button">Save PDF</button><button class="copy" id="copy" type="button">Copy</button></span></div><pre id="smtext">'+U.esc(out.summary)+'</pre></div>';
+  $("lead").textContent=""; $("lead").appendChild(U.safe(V0)); document.body.dataset.run=isSample?"sample":"own";
   var rep=$("report"); rep.textContent=""; rep.appendChild(U.safe(H)); rep.hidden=false;
   var cp=$("copy"); cp.addEventListener("click",function(){ var t=$("smtext").textContent;
     if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(function(){ cp.textContent="Copied"; cp.classList.add("done"); }); } });
   $("pdf").addEventListener("click",function(){ window.print(); });
-  rep.scrollIntoView({behavior:"smooth",block:"start"});
+  if(!first) $("lead").scrollIntoView({behavior:"smooth",block:"start"});
 }
 function gate(){
   var v=name();
@@ -671,6 +683,7 @@ function gate(){
   $("gate").scrollIntoView({behavior:"smooth",block:"center"});
 }
 $("foot").textContent=CFG.foot;
+first=true; isSample=true; go(SAMPLES); first=false;
 G.init();
 })();
 </script>

@@ -169,10 +169,16 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
   .intake,.gate,.unlock,#theme,.copy,.pdf,.foot{display:none!important}
   .card,.tiles,.verdict,.summary{break-inside:avoid}
 }
+.crumb{font-size:13px; color:var(--dim); margin:0 0 12px} .crumb a{color:inherit}
+.first{margin-top:16px} #lead{scroll-margin-top:12px} .first .verdict{margin-top:0} .first .verdict p:last-child{font-size:18.5px}
+.ask{display:flex; align-items:center; gap:14px 18px; padding:14px 16px; border:1.5px solid var(--ink); border-top:0; background:var(--panel2)}
+.ask p{margin:0; font-size:14.5px; line-height:1.5; flex:1 1 280px} .ask a:not(.btn){color:var(--accent)} .ask .btn{text-decoration:none; flex:none} .ask-o,body[data-run="own"] .ask-s{display:none} body[data-run="own"] .ask-o{display:flex}
+@media (max-width:560px){.ask{flex-wrap:wrap} .ask .btn{flex:1 1 100%; text-align:center}}
+@media print{.ask,.crumb{display:none!important}}
 </style>
 </head>
 <body>
-<main class="wrap"><script>Date.now()<1799272800000&&(document.currentScript.insertAdjacentHTML("afterend",'<div id="fest" data-s="channel-xray" style="position:relative;overflow:hidden;border-radius:14px;background:#0b1424;height:clamp(116px,21vw,236px);margin:0 0 18px"></div>'),document.head.appendChild(document.createElement("script")).src="/fest/f.js")</script>
+<main class="wrap"><nav class="crumb" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/#catalogue">All tools</a> / Channel Assurance</nav><script>Date.now()<1799272800000&&(document.currentScript.insertAdjacentHTML("afterend",'<div id="fest" data-s="channel-xray" style="position:relative;overflow:hidden;border-radius:14px;background:#0b1424;height:clamp(116px,21vw,236px);margin:0 0 18px"></div>'),document.head.appendChild(document.createElement("script")).src="/fest/f.js")</script>
   <header class="head">
     <div class="head-top">
       <div>
@@ -188,16 +194,20 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
       <div><dt>Prepared for</dt><dd><input class="inst-field" id="inst" value="your institution" aria-label="Institution name" spellcheck="false"></dd></div>
       <div><dt>Prepared by</dt><dd>Frutos Kamanzi · Founder, SAANO AI NETWORKS</dd></div>
     </dl>
-  </header><!--ep--><link rel="stylesheet" href="/ep/ep.css"><div class="epw" role="region" aria-label="Matching video and offer"><div class="ep c"><a class="ep-v" href="https://www.youtube.com/@SAANOAINetworks" target="_blank" rel="noopener"><img src="/ep/c1.webp" width="656" height="369" alt="" loading="lazy" decoding="async"><b>Episodes</b></a><div class="ep-h"><span>SAANO on YouTube</span><strong>Network faults, solved on screen</strong></div><div class="ep-w"><p>Each episode starts with something a customer notices and ends with the cause.</p><a class="ep-s" href="https://www.youtube.com/channel/UC08ML4lmmLkpsr9o-29PZ_Q?sub_confirmation=1" target="_blank" rel="noopener">Subscribe to the channel</a></div><div class="ep-o"><strong>See where your own sessions drop</strong><p>3 days free on your own file. Then RWF 300,000 a month for all the tools open on this site, or USD 200 outside Rwanda; cancel any month.</p><a class="ep-b" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20Please%20send%20a%203-day%20trial%20code%20for%20Channel%20Journey%20X-ray." target="_blank" rel="noopener">Get a 3-day code</a></div></div></div><!--/ep-->
+  </header>
 
-  <section class="intake">
+  <section class="first" aria-label="What the sample shows"><div id="lead" aria-live="polite"><div class="verdict" data-still><p class="vh">What the sample shows · made-up data</p><p>Of <b>1,935</b> sessions, <b>58%</b> completed. The journey leaks most between <b>PIN</b> and <b>Confirm</b>, where 13% fall away, completion on Network C is far lower (27% vs 60%), and the 7pm peak drops to 34%.</p></div></div>
+    <div class="ask ask-s"><a class="btn" href="#intake">Use my own file</a><p>You need: a session log as a CSV. Read in your browser only. Your own file opens with a free 3-day code: <a href="https://wa.me/250788312423?text=Muraho%20Frutos.%20Please%20send%20a%203-day%20trial%20code%20for%20Channel%20Journey%20X-ray." target="_blank" rel="noopener">ask for one</a>. To keep it: <a href="/#prices">RWF 300,000 a month for all the tools</a>.</p></div>
+    <div class="ask ask-o"><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20ran%20Channel%20Journey%20X-ray%20on%20our%20own%20data%20and%20we%20would%20like%20to%20order%20all%20the%20tools%20%28RWF%20300%2C000%20a%20month%2C%20USD%20200%20outside%20Rwanda%29." target="_blank" rel="noopener">Order on WhatsApp</a><p><b>This answer is from your own file.</b> <a href="/#prices">RWF 300,000 a month</a> for all the tools, cancel any month.</p></div>
+  </section>
+  <section class="intake" id="intake">
     <div class="intake-in">
       <div class="drop" id="drop">
         <h2>Drop in a session log</h2>
         <p>A CSV export of USSD or app sessions. It is read in your browser and never leaves this page.</p>
         <div class="btns">
           <button class="btn" id="pick" type="button">Choose a CSV file</button>
-          <button class="btn ghost" id="sample" type="button">Run an illustrative sample</button>
+          <button class="btn ghost" id="sample" type="button">Run the sample again</button>
         </div>
         <input id="file" type="file" accept=".csv,text/csv" hidden>
       </div>
@@ -218,7 +228,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
     </div>
   </section>
 
-  <section id="report" class="report" hidden aria-live="polite"></section>
+  <section id="report" class="report" hidden aria-label="The full result"></section>
+<!--ep--><link rel="stylesheet" href="/ep/ep.css"><div class="epw" role="region" aria-label="Matching video and offer"><div class="ep c"><a class="ep-v" href="https://www.youtube.com/@SAANOAINetworks" target="_blank" rel="noopener"><img src="/ep/c1.webp" width="656" height="369" alt="" loading="lazy" decoding="async"><b>Episodes</b></a><div class="ep-h"><span>SAANO on YouTube</span><strong>Network faults, solved on screen</strong></div><div class="ep-w"><p>Each episode starts with something a customer notices and ends with the cause.</p><a class="ep-s" href="https://www.youtube.com/channel/UC08ML4lmmLkpsr9o-29PZ_Q?sub_confirmation=1" target="_blank" rel="noopener">Subscribe to the channel</a></div><div class="ep-o"><strong>See where your own sessions drop</strong><p>3 days free on your own file. Then RWF 300,000 a month for all the tools open on this site, or USD 200 outside Rwanda; cancel any month.</p><a class="ep-b" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20Please%20send%20a%203-day%20trial%20code%20for%20Channel%20Journey%20X-ray." target="_blank" rel="noopener">Get a 3-day code</a></div></div></div><!--/ep-->
 
   
   
@@ -413,6 +424,7 @@ var G=(function(H){
   });
 
   // intake wiring
+  var first=false;
   $("pick").addEventListener("click", function(){ $("file").click(); });
   $("file").addEventListener("change", function(e){
     var f = e.target.files && e.target.files[0];
@@ -576,7 +588,7 @@ var G=(function(H){
     var verdict = lead+cause+(where.length?", "+where.join(", "):"")+".";
 
     var H='';
-    H+='<div class="verdict"><p class="vh">What the log shows'+(isSampleRun?' · illustrative sample, not your data':'')+'</p><p>'+verdict+'</p></div>';
+    var V0='<div class="verdict"><p class="vh">'+(isSampleRun?'What the sample shows · made-up data':'What your data shows')+'</p><p>'+verdict+'</p></div>';
 
     // tiles
     H+='<div class="tiles">';
@@ -632,7 +644,8 @@ var G=(function(H){
     var sm = buildSummary(inst_v, a, compPct, toPct, biggest, worstNet, bestNet, worstHour, worstC, p95);
     H+='<div class="summary"><div class="summary-h"><h3>Operator-ready summary</h3><button class="copy" id="copy" type="button">Copy</button></div><pre id="smtext">'+esc(sm)+'</pre></div>';
 
-    $("report").textContent=""; $("report").appendChild(safe(H));
+    $("lead").textContent=""; $("lead").appendChild(safe(V0)); document.body.dataset.run=isSampleRun?"sample":"own";
+  $("report").textContent=""; $("report").appendChild(safe(H));
     $("report").hidden = false;
 
     var cp=$("copy");
@@ -647,7 +660,7 @@ var G=(function(H){
         s.removeAllRanges();
       }
     });
-    $("report").scrollIntoView({behavior:"smooth", block:"start"});
+    if(!first) $("lead").scrollIntoView({behavior:"smooth",block:"start"});
   }
 
   function tile(k,v,s,cls){ return '<div class="tile"><div class="k">'+esc(k)+'</div><div class="v '+(cls||'')+'">'+esc(v)+'</div><div class="s">'+esc(s)+'</div></div>'; }
@@ -713,6 +726,7 @@ var G=(function(H){
   }
 
   $("foot").textContent="Read entirely in your browser · your file is not uploaded · personal numbers are masked on sight. 3-day trial with a code. © 2026 Frutos.";
+  first=true; isSampleRun=true; go(SAMPLE,true); first=false;
   G.init();
 })();
 </script>

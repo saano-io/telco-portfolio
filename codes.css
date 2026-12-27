@@ -1,0 +1,7 @@
+/* The box that reads one failure code: front page, Cause Decoder, Payment Decoder */
+.codes h2{margin:0 0 6px}.codes form{margin:0}.codes label{display:block;font-size:15px;line-height:1.45;margin:0 0 9px;max-width:64ch}
+.cd-r{display:flex;gap:9px;max-width:520px}.cd-r input{flex:1 1 auto;min-width:0;min-height:48px;border:1.5px solid var(--ink);border-radius:10px;background:var(--panel);color:var(--ink);padding:8px 13px;font-family:var(--mono,monospace);font-size:17px}.cd-r button{flex:none;min-height:48px;border:0;cursor:pointer;font-family:inherit}
+.cd-e{margin:6px 0 0;font-size:14.5px;color:var(--dim)}.cd-e button{font:inherit;color:var(--accent);background:none;border:0;padding:10px 5px;min-height:44px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.codes ul{list-style:none;margin:10px 0 0;padding:0;max-width:78ch}.codes li{border-top:1.5px solid var(--line);padding:11px 0}.codes li b{display:block;font-size:17px;line-height:1.35}.codes li span{display:block;font-size:15.5px;line-height:1.5;margin-top:2px}.codes li small{display:block;font-size:13.5px;color:var(--dim);margin-top:3px}
+.codes [role=status] p{margin:12px 0 0;font-size:15.5px;line-height:1.5}.codes [role=status] a{color:var(--accent);text-underline-offset:3px}
+@media print{.codes{display:none!important}}

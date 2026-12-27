@@ -181,6 +181,12 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
   .intake,.gate,.unlock,#theme,.copy,.pdf,.foot{display:none!important}
   .card,.tiles,.verdict,.summary{break-inside:avoid}
 }
+.crumb{font-size:13px; color:var(--dim); margin:0 0 12px} .crumb a{color:inherit}
+.first{margin-top:16px} #lead{scroll-margin-top:12px} .first .verdict{margin-top:0} .first .verdict p:last-child{font-size:18.5px}
+.ask{display:flex; align-items:center; gap:14px 18px; padding:14px 16px; border:1.5px solid var(--ink); border-top:0; background:var(--panel2)}
+.ask p{margin:0; font-size:14.5px; line-height:1.5; flex:1 1 280px} .ask a:not(.btn){color:var(--accent)} .ask .btn{text-decoration:none; flex:none} .ask-o,body[data-run="own"] .ask-s{display:none} body[data-run="own"] .ask-o{display:flex}
+@media (max-width:560px){.ask{flex-wrap:wrap} .ask .btn{flex:1 1 100%; text-align:center}}
+@media print{.ask,.crumb{display:none!important}}
 </style>
 <script type="application/ld+json">
 {
@@ -235,7 +241,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 </script>
 </head>
 <body>
-<main class="wrap"><script>Date.now()<1799272800000&&(document.currentScript.insertAdjacentHTML("afterend",'<div id="fest" data-s="site-energy" style="position:relative;overflow:hidden;border-radius:14px;background:#0b1424;height:clamp(116px,21vw,236px);margin:0 0 18px"></div>'),document.head.appendChild(document.createElement("script")).src="/fest/f.js")</script>
+<main class="wrap"><nav class="crumb" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/#catalogue">All tools</a> / Site Energy</nav><script>Date.now()<1799272800000&&(document.currentScript.insertAdjacentHTML("afterend",'<div id="fest" data-s="site-energy" style="position:relative;overflow:hidden;border-radius:14px;background:#0b1424;height:clamp(116px,21vw,236px);margin:0 0 18px"></div>'),document.head.appendChild(document.createElement("script")).src="/fest/f.js")</script>
   <header class="head">
     <div class="head-top">
       <div>
@@ -251,16 +257,20 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
       <div><dt>Prepared for</dt><dd><input class="inst-field" id="inst" value="your estate" aria-label="Organisation name" spellcheck="false"></dd></div>
       <div><dt>Prepared by</dt><dd>Frutos Kamanzi · Founder, SAANO AI NETWORKS</dd></div>
     </dl>
-  </header><!--ep--><link rel="stylesheet" href="/ep/ep.css"><div class="epw" role="region" aria-label="Matching video and offer"><div class="ep c"><a class="ep-v" href="https://www.youtube.com/@SAANOAINetworks" target="_blank" rel="noopener"><img src="/ep/c2.webp" width="656" height="369" alt="" loading="lazy" decoding="async"><b>Episodes</b></a><div class="ep-h"><span>SAANO on YouTube</span><strong>Network faults, solved on screen</strong></div><div class="ep-w"><p>Each episode starts with something a customer notices and ends with the cause.</p><a class="ep-s" href="https://www.youtube.com/channel/UC08ML4lmmLkpsr9o-29PZ_Q?sub_confirmation=1" target="_blank" rel="noopener">Subscribe to the channel</a></div><div class="ep-o"><strong>A measured baseline for up to 50 sites</strong><p>Energy baseline and MRV in 10 working days: RWF 5,000,000, or USD 3,300 outside Rwanda.</p><a class="ep-b" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20We%20would%20like%20to%20order%3A%20Energy%20baseline%20and%20MRV%20%28RWF%205%2C000%2C000%29." target="_blank" rel="noopener">Order on WhatsApp</a></div></div></div><!--/ep-->
+  </header>
 
-  <section class="intake">
+  <section class="first" aria-label="What the sample shows"><div id="lead" aria-live="polite"><div class="verdict" data-still><p class="vh">What the sample shows · made-up data</p><p>Across <b>44</b> sites the log shows <b>29,637 litres</b> of diesel and <b>43,873 kWh</b> from the grid, about <b>99.7 tonnes of CO₂</b>. <b>3 sites burn</b> far more fuel per running hour than the fleet — roughly <b>2,379 litres</b> (RWF 3.8M) unexplained by load. Diesel is <b>80%</b> of the emissions.</p></div></div>
+    <div class="ask ask-s"><a class="btn" href="#intake">Use my own file</a><p>You need: a site energy log as a CSV. Read in your browser only. Your own file opens with a free 3-day code: <a href="https://wa.me/250788312423?text=Muraho%20Frutos.%20Please%20send%20a%203-day%20trial%20code%20for%20Site%20Energy%20Baseline." target="_blank" rel="noopener">ask for one</a>. To keep it: <a href="/#prices">RWF 300,000 a month for all the tools</a>.</p></div>
+    <div class="ask ask-o"><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20ran%20Site%20Energy%20Baseline%20on%20our%20own%20data%20and%20we%20would%20like%20to%20order%20all%20the%20tools%20%28RWF%20300%2C000%20a%20month%2C%20USD%20200%20outside%20Rwanda%29." target="_blank" rel="noopener">Order on WhatsApp</a><p><b>This answer is from your own file.</b> <a href="/#prices">RWF 300,000 a month</a> for all the tools, cancel any month.</p></div>
+  </section>
+  <section class="intake" id="intake">
     <div class="intake-in">
       <div class="drop" id="drop">
         <h2>Drop in a site energy log</h2>
         <p>A CSV of daily or monthly records per site. It is read in your browser and never leaves this page.</p>
         <div class="btns">
           <button class="btn" id="pick" type="button">Choose a CSV file</button>
-          <button class="btn ghost" id="sample" type="button">Run an illustrative sample</button>
+          <button class="btn ghost" id="sample" type="button">Run the sample again</button>
         </div>
         <input id="file" type="file" accept=".csv,text/csv" hidden>
       </div>
@@ -286,7 +296,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
     </div>
   </section>
 
-  <section id="report" class="report" hidden aria-live="polite"></section>
+  <section id="report" class="report" hidden aria-label="The full result"></section>
+<!--ep--><link rel="stylesheet" href="/ep/ep.css"><div class="epw" role="region" aria-label="Matching video and offer"><div class="ep c"><a class="ep-v" href="https://www.youtube.com/@SAANOAINetworks" target="_blank" rel="noopener"><img src="/ep/c2.webp" width="656" height="369" alt="" loading="lazy" decoding="async"><b>Episodes</b></a><div class="ep-h"><span>SAANO on YouTube</span><strong>Network faults, solved on screen</strong></div><div class="ep-w"><p>Each episode starts with something a customer notices and ends with the cause.</p><a class="ep-s" href="https://www.youtube.com/channel/UC08ML4lmmLkpsr9o-29PZ_Q?sub_confirmation=1" target="_blank" rel="noopener">Subscribe to the channel</a></div><div class="ep-o"><strong>A measured baseline for up to 50 sites</strong><p>Energy baseline and MRV in 10 working days: RWF 5,000,000, or USD 3,300 outside Rwanda.</p><a class="ep-b" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20We%20would%20like%20to%20order%3A%20Energy%20baseline%20and%20MRV%20%28RWF%205%2C000%2C000%29." target="_blank" rel="noopener">Order on WhatsApp</a></div></div></div><!--/ep-->
 
   
   
@@ -469,6 +480,7 @@ var G=(function(H){
 });
 
   inst.addEventListener("input",function(){ $("gate-inst").textContent=inst.value.trim()||"your estate"; });
+  var first=false;
   $("pick").addEventListener("click",function(){ $("file").click(); });
   $("file").addEventListener("change",function(e){ var f=e.target.files&&e.target.files[0]; if(f) readFile(f); });
   $("sample").addEventListener("click",function(){ isSampleRun=true; go(SAMPLE); });
@@ -536,7 +548,7 @@ var G=(function(H){
     var v='Across <b>'+a.sites.length+'</b> sites the log shows <b>'+fmt(L)+' litres</b> of diesel and <b>'+fmt(g)+' kWh</b> from the grid, about <b>'+fmt(co2,1)+' tonnes of CO₂</b>. ';
     if(flagged.length) v+='<b>'+flagged.length+' site'+(flagged.length>1?'s burn':' burns')+'</b> far more fuel per running hour than the fleet — roughly <b>'+fmt(exL)+' litres</b> ('+rwf(exCost)+') unexplained by load. ';
     v+='Diesel is <b>'+dShare+'%</b> of the emissions.';
-    var H='<div class="verdict"><p class="vh">What the log shows'+(isSampleRun?' · illustrative sample, not your data':'')+'</p><p>'+v+'</p></div>';
+    var V0='<div class="verdict"><p class="vh">'+(isSampleRun?'What the sample shows · made-up data':'What your data shows')+'</p><p>'+v+'</p></div>', H='';
     H+='<div class="tiles">';
     H+=tile("Diesel", fmt(L)+" L", rwf(costD));
     H+=tile("Grid", fmt(g)+" kWh", rwf(costG));
@@ -581,13 +593,14 @@ var G=(function(H){
     sm.push("Factors: diesel 2.68 kg CO2/L; grid 0.461 kg CO2/kWh (IFI v2.0). Price and tariff are user inputs.");
     sm.push("Note: a trial read. Figures are indicative until run on your full records.");
     H+='<div class="summary"><div class="summary-h"><h3>Board-ready summary</h3><button class="copy" id="copy" type="button">Copy</button></div><pre id="smtext">'+esc(sm.join("\n"))+'</pre></div>';
-    $("report").textContent=""; $("report").appendChild(safe(H)); $("report").hidden=false;
+    $("lead").textContent=""; $("lead").appendChild(safe(V0)); document.body.dataset.run=isSampleRun?"sample":"own";
+  $("report").textContent=""; $("report").appendChild(safe(H)); $("report").hidden=false;
     var cp=$("copy");
     cp.addEventListener("click",function(){
       var t=$("smtext").textContent;
       if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(function(){ cp.textContent="Copied"; cp.classList.add("done"); }); }
     });
-    $("report").scrollIntoView({behavior:"smooth",block:"start"});
+    if(!first) $("lead").scrollIntoView({behavior:"smooth",block:"start"});
   }
 
   var last=null;
@@ -607,6 +620,7 @@ var G=(function(H){
     $("gate").scrollIntoView({behavior:"smooth",block:"center"});
   }
   $("foot").textContent="Read entirely in your browser · your file is not uploaded · personal numbers are masked on sight. 3-day trial with a code. © 2026 Frutos.";
+  first=true; isSampleRun=true; go(SAMPLE); first=false;
   G.init();
 })();
 </script>

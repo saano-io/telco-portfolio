@@ -201,10 +201,16 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
   .intake,.gate,.unlock,#theme,.copy,.pdf,.foot{display:none!important}
   .card,.tiles,.verdict,.summary{break-inside:avoid}
 }
+.crumb{font-size:13px; color:var(--dim); margin:0 0 12px} .crumb a{color:inherit}
+.first{margin-top:16px} #lead{scroll-margin-top:12px} .first .verdict{margin-top:0} .first .verdict p:last-child{font-size:18.5px}
+.ask{display:flex; align-items:center; gap:14px 18px; padding:14px 16px; border:1.5px solid var(--ink); border-top:0; background:var(--panel2)}
+.ask p{margin:0; font-size:14.5px; line-height:1.5; flex:1 1 280px} .ask a:not(.btn){color:var(--accent)} .ask .btn{text-decoration:none; flex:none} .ask-o,body[data-run="own"] .ask-s{display:none} body[data-run="own"] .ask-o{display:flex}
+@media (max-width:560px){.ask{flex-wrap:wrap} .ask .btn{flex:1 1 100%; text-align:center}}
+@media print{.ask,.crumb{display:none!important}}
 </style>
 </head>
 <body>
-<main class="wrap"><script>Date.now()<1799272800000&&(document.currentScript.insertAdjacentHTML("afterend",'<div id="fest" data-s="bypass-lens" style="position:relative;overflow:hidden;border-radius:14px;background:#0b1424;height:clamp(116px,21vw,236px);margin:0 0 18px"></div>'),document.head.appendChild(document.createElement("script")).src="/fest/f.js")</script>
+<main class="wrap"><nav class="crumb" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/#catalogue">All tools</a> / Interconnect assurance</nav><script>Date.now()<1799272800000&&(document.currentScript.insertAdjacentHTML("afterend",'<div id="fest" data-s="bypass-lens" style="position:relative;overflow:hidden;border-radius:14px;background:#0b1424;height:clamp(116px,21vw,236px);margin:0 0 18px"></div>'),document.head.appendChild(document.createElement("script")).src="/fest/f.js")</script>
   <header class="head">
     <div class="head-top">
       <div>
@@ -221,9 +227,13 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
       <div><dt>Prepared by</dt><dd>Frutos Kamanzi · Founder, SAANO AI NETWORKS</dd></div>
     </dl>
   </header>
-  <section class="intake">
+  <section class="first" aria-label="What the sample shows"><div id="lead" aria-live="polite"><div class="verdict" data-still><p class="vh">What the sample shows · made-up data</p><p><b>30</b> of <b>351</b> international test calls (<b>8.5%</b>) reached the called phone showing a local number instead of the caller's: they were ended as local calls, which is bypass, through <b>Carrier C</b> and <b>Carrier E</b>. <b>10</b> more arrived with no caller ID or a changed one, which hides where they came from. The calling records show <b>30</b> SIMs working like SIM-box lines at <b>3</b> sites, <b>20</b> of them caught relaying the test calls, plus <b>1</b> caught SIM the signs did not flag; <b>6</b> use satellite access from outside the country. Together they relay about <b>5,202 minutes a day</b>, <b>RWF 265.8M a year</b> in termination revenue at the rates below. Bar the <b>21</b> caught SIMs first and send <b>Carrier C</b> its test-call evidence.</p></div></div>
+    <div class="ask ask-s"><a class="btn" href="#intake">Use my own files</a><p>You need: calling records or test calls as a CSV. Read in your browser only. Your own files open with a free 3-day code: <a href="https://wa.me/250788312423?text=Muraho%20Frutos.%20Please%20send%20a%203-day%20trial%20code%20for%20International%20Bypass%20Lens." target="_blank" rel="noopener">ask for one</a>. To keep it: <a href="/#prices">RWF 300,000 a month for all the tools</a>.</p></div>
+    <div class="ask ask-o"><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20ran%20International%20Bypass%20Lens%20on%20our%20own%20data%20and%20we%20would%20like%20to%20order%20all%20the%20tools%20%28RWF%20300%2C000%20a%20month%2C%20USD%20200%20outside%20Rwanda%29." target="_blank" rel="noopener">Order on WhatsApp</a><p><b>This answer is from your own files.</b> <a href="/#prices">RWF 300,000 a month</a> for all the tools, cancel any month.</p></div>
+  </section>
+  <section class="intake" id="intake">
     <div class="intake-in">
-      <div class="drops two"><div class="drop" id="drop0"><h2>1 · Voice calling records</h2><p>A CSV of calls on your network, one row per call: who called whom, when, how long, from which device and cell. Read in your browser, never uploaded.</p><div class="btns"><button class="btn" id="pick0" type="button">Choose a CSV file</button></div><input id="file0" type="file" accept=".csv,text/csv" hidden><p class="fname" id="fn0"></p></div><div class="drop" id="drop1"><h2>2 · International test calls</h2><p>A CSV from your test-call platform: route, caller ID sent and caller ID received. Optional: either file runs alone, both together link each bypassed test call to the SIM that relayed it.</p><div class="btns"><button class="btn" id="pick1" type="button">Choose a CSV file</button></div><input id="file1" type="file" accept=".csv,text/csv" hidden><p class="fname" id="fn1"></p></div></div><div class="runrow"><button class="btn" id="runbtn" type="button" disabled>Read my files</button><button class="btn ghost" id="sample" type="button">Run an illustrative sample</button></div>
+      <div class="drops two"><div class="drop" id="drop0"><h2>1 · Voice calling records</h2><p>A CSV of calls on your network, one row per call: who called whom, when, how long, from which device and cell. Read in your browser, never uploaded.</p><div class="btns"><button class="btn" id="pick0" type="button">Choose a CSV file</button></div><input id="file0" type="file" accept=".csv,text/csv" hidden><p class="fname" id="fn0"></p></div><div class="drop" id="drop1"><h2>2 · International test calls</h2><p>A CSV from your test-call platform: route, caller ID sent and caller ID received. Optional: either file runs alone, both together link each bypassed test call to the SIM that relayed it.</p><div class="btns"><button class="btn" id="pick1" type="button">Choose a CSV file</button></div><input id="file1" type="file" accept=".csv,text/csv" hidden><p class="fname" id="fn1"></p></div></div><div class="runrow"><button class="btn" id="runbtn" type="button" disabled>Read my files</button><button class="btn ghost" id="sample" type="button">Run the sample again</button></div>
       <p class="hint">Calling records (any order, matched loosely): <b>time</b>, <b>a_number</b> (caller), <b>b_number</b> (called), <b>duration_s</b>, and for the calling SIM <b>imei</b>, <b>cell</b>, <b>access</b> (RAT type, e.g. 4G or NR_LEO) and <b>ue_location</b> (inside or outside, from network-verified location). Test calls: <b>route</b>, <b>sent_cli</b>, <b>received_cli</b>, <b>result</b>. Numbers are masked on screen. Method: a test call placed abroad that arrives showing a local number was ended as a local call (bypass); a SIM is a suspect when it is busy and one-way and shows at least three of: many different people called, one or two cells, a shared device, night calls.</p>
       <div class="assume"><label>Country code<input data-in="cc" type="number" step="any" value="250"></label><label>SIM calls a day to flag<input data-in="vol" type="number" step="any" value="30"></label><label>Termination rate, RWF a minute<input data-in="term" type="number" step="any" value="150"></label><label>Local rate earned, RWF a minute<input data-in="lrate" type="number" step="any" value="10"></label><label>Levy, RWF a minute<input data-in="levy" type="number" step="any" value="0"></label></div>
       <div class="runs" id="runs" aria-live="polite"></div>
@@ -241,7 +251,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
       <p class="err" id="err" hidden></p>
     </div>
   </section>
-  <section id="report" class="report" hidden aria-live="polite"></section>
+  <section id="report" class="report" hidden aria-label="The full result"></section>
   
   
   <!--fol--><link rel="stylesheet" href="/ep/ep.css"><div class="fol"><p>The next tool and episode:</p><a href="https://www.linkedin.com/company/saano-ai-networks/" target="_blank" rel="noopener">Follow SAANO on LinkedIn</a><a href="https://www.youtube.com/channel/UC08ML4lmmLkpsr9o-29PZ_Q?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div><!--/fol-->
@@ -775,19 +785,21 @@ function go(arr){
   lastParsed=ps; draw(R); if(!isSample) G.ran();
 }
 document.querySelectorAll("[data-in]").forEach(function(el){ el.addEventListener("change",function(){
-  if(!lastParsed) return; try{ draw(TOOL.analyse(lastParsed, inputs(), U)); }catch(e){} }); });
+  if(!lastParsed) return; first=true; try{ draw(TOOL.analyse(lastParsed, inputs(), U)); }catch(e){} first=false; }); });
 
+var first=false;
 function draw(R){
   var out=TOOL.render(R, inputs(), U, {name:name(), sample:isSample});
-  var H='<div class="verdict"><p class="vh">What the data shows'+(isSample?' · illustrative sample, not your data':'')+'</p><p>'+out.verdict+'</p></div>';
+  var V0='<div class="verdict"><p class="vh">'+(isSample?'What the sample shows · made-up data':'What your data shows')+'</p><p>'+out.verdict+'</p></div>', H='';
   if(out.tiles&&out.tiles.length) H+='<div class="tiles">'+out.tiles.join("")+'</div>';
   (out.sections||[]).forEach(function(s){ H+='<div class="card"><h3>'+U.esc(s.title)+'</h3>'+(s.cap?'<p class="cap">'+U.esc(s.cap)+'</p>':'')+s.html+'</div>'; });
   H+='<div class="summary"><div class="summary-h"><h3>'+U.esc(CFG.summaryTitle)+'</h3><span class="acts"><button class="copy pdf" id="pdf" type="button">Save PDF</button><button class="copy" id="copy" type="button">Copy</button></span></div><pre id="smtext">'+U.esc(out.summary)+'</pre></div>';
+  $("lead").textContent=""; $("lead").appendChild(U.safe(V0)); document.body.dataset.run=isSample?"sample":"own";
   var rep=$("report"); rep.textContent=""; rep.appendChild(U.safe(H)); rep.hidden=false;
   var cp=$("copy"); cp.addEventListener("click",function(){ var t=$("smtext").textContent;
     if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(function(){ cp.textContent="Copied"; cp.classList.add("done"); }); } });
   $("pdf").addEventListener("click",function(){ window.print(); });
-  rep.scrollIntoView({behavior:"smooth",block:"start"});
+  if(!first) $("lead").scrollIntoView({behavior:"smooth",block:"start"});
 }
 function gate(){
   var v=name();
@@ -796,6 +808,7 @@ function gate(){
   $("gate").scrollIntoView({behavior:"smooth",block:"center"});
 }
 $("foot").textContent=CFG.foot;
+first=true; isSample=true; go(SAMPLES); first=false;
 G.init();
 })();
 </script>

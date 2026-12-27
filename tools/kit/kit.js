@@ -1902,6 +1902,9 @@ TK.save = async function (filename, data) {
     return { ok: true, name: filename };
   } catch (e) { return { ok: false, msg: "This browser did not save the file. Try Chrome, Edge, Firefox or Safari." }; }
 };
+/* a plain "this happened" for the daily totals (visits.js): never a value, a file name or a row */
+TK.tell = (what) => { try { document.dispatchEvent(new CustomEvent("saano-step", { detail: what })); } catch (e) { /* counting never affects the page */ } };
+TK.cells = (line, sep) => (TK.csv.parse(line, sep).rows[0] || []).map((x) => String(x).trim());
 TK.toast = (msg) => { const t = TK.h("div.toast", { role: "status" }, msg); document.body.appendChild(t); setTimeout(() => t.remove(), 3200); };
 /* ---------- uploaded file wrapper ---------- */
 TK.File = class {
@@ -2061,7 +2064,7 @@ TK.gate = (() => {
 TK.tool = function (def) { TK.def = def; if (typeof document === "undefined" || !document.getElementById) return; if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => TK.boot()); else TK.boot(); };
 
 TK.boot = function () {
-  const d = TK.def, S = (TK.S = { files: {}, opts: {}, sample: false, res: null, ctx: null }), $ = (id) => document.getElementById(id), body = document.body;
+  const d = TK.def, S = (TK.S = { files: {}, opts: {}, sample: false, res: null, ctx: null, rows: {} }), $ = (id) => document.getElementById(id), body = document.body;
   const isSetting = (i) => !!(i.choice || i.field), name = "SAANO " + (body.dataset.name || d.name);
   if (body.dataset.accent) TK.EXPORT_TOKENS["--teal"] = TK.EXPORT_TOKENS["--accent"] = body.dataset.accent;
   const theme = $("theme"); if (theme) theme.addEventListener("click", () => { const r = document.documentElement, n = r.getAttribute("data-theme") === "dark" ? "light" : "dark"; r.setAttribute("data-theme", n); try { localStorage.setItem("saano_theme", n); } catch (e) { /* not kept */ } });
@@ -2069,24 +2072,72 @@ TK.boot = function () {
 
   /* files and settings */
   const filesEl = TK.h("div.inputs"), setEl = TK.h("div.settings"), chipsFor = {}, resets = [];
+  /* no file at hand: paste cells from a spreadsheet, type a few rows, or paste the text of a log. It becomes a file of the visitor's own. */
+  const rowsPart = (inp) => {
+    const btn = TK.h("button.glink.rwo", { type: "button", hidden: true, "aria-expanded": "false" }), pan = TK.h("div.rows", { hidden: true }), wrap = TK.h("div.rw", btn, pan); let drawn = false;
+    btn.addEventListener("click", () => { if (!drawn) { drawn = true; drawRows(inp, pan); } pan.hidden = !pan.hidden; btn.setAttribute("aria-expanded", String(!pan.hidden)); if (!pan.hidden) { const f = pan.querySelector("textarea,td input"); if (f) f.focus({ preventScroll: true }); } });
+    S.rows[inp.id] = (smp) => { const k = shape(smp); wrap.k = k; if (!k) return; btn.textContent = k.head ? "No file? Paste or type rows" : "No file? Paste the text"; btn.hidden = false; };
+    return wrap;
+  };
+  const shape = (f) => {   // what the sample file looks like: a table, a text, or something that cannot be typed
+    if (!f || typeof f.data !== "string") return null; const l = f.data.replace(/^\uFEFF/, "").split(/\r?\n/).filter((x) => x.trim()), n = (l[0].match(/,/g) || []).length;
+    const table = l.length > 1 && !/^\s*[{<\[]/.test(l[0]) && l.slice(1, 4).every((x) => (x.match(/,/g) || []).length >= n) && (n > 0 || /\.csv$/i.test(f.name));
+    return table ? { head: TK.cells(l[0], ","), like: l.slice(1, 4).map((x) => TK.cells(x, ",")), rows: l.length - 1, name: f.name } : { text: l.slice(0, 3).join("\n").slice(0, 400), name: f.name };
+  };
+  function drawRows(inp, pan) {
+    const k = pan.parentNode.k, id = inp.id, need = Number(body.dataset.rows) || 0, use = TK.h("button.btn.small.rwu", { type: "button" }, k.head ? "Use these rows" : "Use this text");
+    const put = async (name, text) => {
+      Object.keys(S.files).forEach((x) => { S.files[x] = S.files[x].filter((f) => !f.sample && !(x === id && f.typed)); });
+      const f = new TK.File(name, TK.utf8(text), false); f.typed = true; S.files[id].push(f); drawChips(); TK.tell("own-rows");
+      const miss = d.inputs.filter((i) => !isSetting(i) && !i.optional && !S.files[i.id].length);
+      if (miss.length) { TK.toast("Added. Still needed: " + miss.map((i) => i.name).join(", ") + "."); return; }
+      if (runBtn.disabled) return; run(false);
+    };
+    if (!k.head) {
+      const ta = TK.h("textarea", { rows: 6, spellcheck: "false", "aria-label": inp.name + ", pasted text", placeholder: k.text });
+      use.addEventListener("click", () => { if (!ta.value.trim()) { TK.toast("Paste some text first."); ta.focus(); return; } put("pasted" + (/\.[a-z0-9]{1,5}$/i.exec(k.name) || [".txt"])[0], ta.value); });
+      pan.append(TK.h("p", "Paste it as it is. The grey lines come from the sample."), ta, use); return;
+    }
+    let head = k.head.slice(), big = null; const tb = TK.h("tbody"), th = TK.h("thead"), box = TK.h("div.rwt", TK.h("table", th, tb)), info = TK.h("p.rwi", { role: "status", hidden: true });
+    const drawHead = () => { th.innerHTML = ""; th.append(TK.h("tr", head.map((x) => TK.h("th", { scope: "col" }, x)))); };
+    const row = (vals) => { const n = tb.children.length, like = k.like[n % k.like.length] || []; tb.append(TK.h("tr", head.map((x, c) => TK.h("td", TK.h("input", { type: "text", value: vals ? vals[c] || "" : "", placeholder: head.length === k.head.length ? like[c] || "" : "", spellcheck: "false", autocapitalize: "off", "aria-label": `${x}, row ${n + 1}` }))))); };
+    const fresh = (rows) => { tb.innerHTML = ""; drawHead(); (rows || []).forEach(row); while (tb.children.length < 3) row(); };
+    box.addEventListener("paste", (e) => {
+      const t = ((e.clipboardData && e.clipboardData.getData("text")) || "").replace(/\r\n?/g, "\n").replace(/\n+$/, ""); if (!/[\t\n]/.test(t) && !(t.match(/,/g) || []).length) return; e.preventDefault();
+      const l0 = t.split("\n")[0], sep = /\t/.test(l0) ? "\t" : /;/.test(l0) && !/,/.test(l0) ? ";" : ",", g = TK.csv.parse(t, sep).rows.map((r) => r.map((x) => String(x).trim())).filter((r) => r.some((x) => x)), low = (x) => String(x).toLowerCase().replace(/[^a-z0-9]+/g, "");
+      const known = new Set(k.head.map(low)), named = g[0].every((x) => x && !/^[\d.,:%\s+-]+$/.test(x)) && (g[0].some((x) => known.has(low(x))) || (g.length > 1 && g[1].some((x) => /\d/.test(x)) && !g[0].some((x) => /\d{2}/.test(x))));
+      if (named) { head = g[0]; g.shift(); big = null; }
+      const at = named ? [0, 0] : [Math.max(0, Array.from(tb.children).indexOf(e.target.closest("tr"))), Math.max(0, e.target.closest("td") ? e.target.closest("td").cellIndex : 0)];
+      if (g.length > 40) { big = named ? g : g.map((r) => Array(at[1]).fill("").concat(r)); fresh(big.slice(0, 3)); info.textContent = `${TK.fmt(big.length)} rows pasted. The first three are shown.`; info.hidden = false; return; }
+      big = null; info.hidden = true; if (named) { fresh(g); return; }
+      g.forEach((r, i) => { while (tb.children.length <= at[0] + i) row(); const c = tb.children[at[0] + i].querySelectorAll("input"); r.forEach((v, j) => { if (c[at[1] + j]) c[at[1] + j].value = v; }); });
+    });
+    use.addEventListener("click", () => {
+      const typed = Array.from(tb.children).map((r) => Array.from(r.querySelectorAll("input")).map((x) => x.value.trim())), rows = (big ? typed.slice(0, 3).concat(big.slice(3)) : typed).filter((r) => r.some((x) => x));
+      if (!rows.length) { TK.toast("Fill in at least one row. The grey figures are only the sample's."); tb.querySelector("input").focus(); return; }
+      const q = (v) => (/[",\n]/.test(v) ? '"' + String(v).replace(/"/g, '""') + '"' : v); put("typed_rows.csv", [head].concat(rows).map((r) => r.map((v) => q(v === undefined ? "" : v)).join(",")).join("\n"));
+    });
+    const more = TK.h("button.glink", { type: "button", onclick: () => row() }, "Add a row");
+    fresh(); pan.append(TK.h("p", "Copy cells from a spreadsheet and paste them into the first box, with or without the column names, or type your own. The grey figures are the sample's." + (need > 3 ? ` This tool needs about ${need} rows to say anything.` : "")), box, info, TK.h("div.rwb", use, more));
+  }
   d.inputs.forEach((inp) => {
     if (inp.choice) {
       S.opts[inp.id] = inp.choice[0][0];
-      const sel = TK.h("select", { id: "o_" + inp.id, onchange: (e) => { S.opts[inp.id] = e.target.value; S.touched = true; TK.rerun(); } }, inp.choice.map(([v, t]) => TK.h("option", { value: v }, t)));
+      const sel = TK.h("select", { id: "o_" + inp.id, onchange: (e) => { S.opts[inp.id] = e.target.value; S.touched = true; TK.tell("own-figure"); TK.rerun(); } }, inp.choice.map(([v, t]) => TK.h("option", { value: v }, t)));
       setEl.appendChild(TK.h("div.set", TK.h("label", { for: "o_" + inp.id }, inp.name), sel, TK.h("p", inp.fmt || inp.get)));
       return;
     }
     if (inp.field) {
       const f = inp.field, isNum = f.type !== "text", read = (v) => (isNum ? TK.num(v) : String(v || "").trim()); S.opts[inp.id] = read(f.value);
       const el = TK.h("input", { id: "o_" + inp.id, type: isNum ? "number" : "text", step: isNum ? f.step || "any" : null, min: f.min, max: f.max, value: f.value !== undefined && f.value !== null ? String(f.value) : "", placeholder: f.placeholder || (isNum ? "your value" : ""), spellcheck: "false" });
-      el.addEventListener("change", () => { S.opts[inp.id] = read(el.value); S.touched = true; TK.rerun(); });
+      el.addEventListener("change", () => { S.opts[inp.id] = read(el.value); S.touched = true; TK.tell("own-figure"); TK.rerun(); });
       setEl.appendChild(TK.h("div.set", TK.h("label", { for: "o_" + inp.id }, inp.name, f.unit ? TK.h("i", f.unit) : null), el, TK.h("p", (f.sample ? "Sample value: put in yours. " : "") + (inp.fmt || inp.get))));
       return;
     }
     const chips = TK.h("div.chips"); chipsFor[inp.id] = chips;
     const fileIn = TK.h("input", { type: "file", multiple: inp.multiple !== false, accept: inp.accept || "", id: "f_" + inp.id, "aria-label": inp.name });
     fileIn.addEventListener("change", async () => { await addFiles(inp.id, Array.from(fileIn.files)); fileIn.value = ""; });   // cleared, so the same file can be chosen again after a correction
-    const card = TK.h("div.inp", TK.h("div.ih", TK.h("h3", inp.name), TK.h("span", inp.optional ? "optional" : "needed")), TK.h("p", TK.h("b", "Where from: "), inp.get), TK.h("p", TK.h("b", "What it holds: "), inp.fmt), TK.h("label.drop", { for: "f_" + inp.id }, "Drop a file or ", TK.h("u", "choose one"), fileIn), chips);
+    const card = TK.h("div.inp", TK.h("div.ih", TK.h("h3", inp.name), TK.h("span", inp.optional ? "optional" : "needed")), TK.h("p", TK.h("b", "Where from: "), inp.get), TK.h("p", TK.h("b", "What it holds: "), inp.fmt), TK.h("label.drop", { for: "f_" + inp.id }, TK.h("span.dk", "Drop a file or "), TK.h("u", TK.h("span.dk", "choose one"), TK.h("span.ph", "Choose a file on this device")), fileIn), chips, rowsPart(inp));
     ["dragenter", "dragover"].forEach((ev) => card.addEventListener(ev, (e) => { e.preventDefault(); card.classList.add("drag"); }));
     ["dragleave", "drop"].forEach((ev) => card.addEventListener(ev, (e) => { e.preventDefault(); card.classList.remove("drag"); }));
     card.addEventListener("drop", (e) => addFiles(inp.id, e.dataTransfer.files));
@@ -2151,10 +2202,11 @@ TK.boot = function () {
   async function loadSample(boot) {
     const smp = await d.sample(); Object.keys(S.files).forEach((k) => { S.files[k] = []; });
     for (const [id, l] of Object.entries(smp || {})) for (const f of l) if (S.files[id]) S.files[id].push(new TK.File(f.name, typeof f.data === "string" ? TK.utf8(f.data) : f.data, true));
+    Object.keys(S.rows).forEach((id) => { if (smp && smp[id]) S.rows[id](smp[id][0]); });
     drawChips(); await run(true, false, boot);
   }
   const sig = () => Object.entries(S.files).map(([k, a]) => k + ":" + a.map((f) => f.name + "/" + f.size).join(",")).join("|");
-  TK.rerun = () => { if (S.res && S.lastSig === sig() && (hasFiles || S.sample || TK.gate.ok() || S.ownDone)) return run(S.sample && hasFiles, true); };
+  TK.rerun = () => { if (S.busy) { S.pend = true; return; } if ((S.res || S.sample) && S.lastSig === sig() && (hasFiles || S.sample || TK.gate.ok() || S.ownDone)) return run(S.sample && hasFiles, true); };
   async function run(isSample, again, boot) {
     if (S.busy) return; if (!isSample && !again && !TK.gate.allowed()) { TK.gate.ask(() => run(false)); return; }
     S.busy = true; S.sample = isSample || (hasFiles && Object.values(S.files).flat().every((f) => f.sample)); errEl.hidden = true; body.classList.add("busy");
@@ -2166,7 +2218,7 @@ TK.boot = function () {
     try {
       const res = await d.run(ctx); S.res = res; S.lastSig = sig(); const el = TK.h("div.res"); d.render(res, el, ctx);
       let v = d.verdict ? d.verdict(res, ctx) : ""; if (!v) { const f = el.querySelector(".findings li .t"); v = f ? f.textContent : ""; }
-      const vd = TK.h("div.verdict", { role: "status" }, TK.h("p.vh", S.sample || (!hasFiles && !S.touched) ? "What the sample shows · made-up data" : hasFiles ? "What your files show" : "What your figures show")); if (v) vd.appendChild(TK.h("p", { html: TK.esc(v).replace(/&lt;(\/?)b&gt;/g, "<$1b>") }));
+      const vd = TK.h("div.verdict", { role: "status" }, TK.h("p.vh", S.sample && S.touched && hasFiles ? "The sample, worked out with your figure · made-up data" : S.sample || (!hasFiles && !S.touched) ? "What the sample shows · made-up data" : hasFiles ? "What your files show" : "What your figures show")); if (v) vd.appendChild(TK.h("p", { html: TK.esc(v).replace(/&lt;(\/?)b&gt;/g, "<$1b>") }));
       const ld = $("lead"); if (ld) { ld.innerHTML = ""; ld.append(vd); const tl = body.dataset.layout === "hero" && el.querySelector(".tiles"); if (tl) ld.append(tl); }
       rep.innerHTML = ""; if (!ld) rep.append(vd); rep.append(el); rep.hidden = false; rep.dataset.kind = body.dataset.run = S.sample || (!hasFiles && !S.touched) ? "sample" : "own";
       if (!S.sample && !again) { TK.gate.count(); S.ownDone = true; TK.toast(hasFiles ? "Done. The result and the downloads below are from your files." : S.touched ? "Done. The result and the downloads below are from your figures." : "These are still the sample figures. Change one to see your own answer."); }
@@ -2176,17 +2228,32 @@ TK.boot = function () {
       const known = e instanceof TK.FailClosed; if (!known) console.error(e); S.res = null; rep.innerHTML = ""; if ($("lead")) $("lead").innerHTML = ""; rep.hidden = true; drawDeliver(); errEl.innerHTML = "";
       errEl.append(TK.h("b", known ? "More is needed before this can run. " : "These files could not be read. "), TK.h("span", e.message));
       if (known && e.request) errEl.append(TK.h("ul", e.request.map((r) => TK.h("li", TK.h("b", r.what + ": "), r.how))));
-      errEl.append(TK.h("p", "Nothing was guessed, and a run that stops does not use one of your free runs.")); errEl.hidden = false; log("Stopped: " + e.message, "e"); if (!boot) errEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      errEl.append(TK.h("p", "Nothing was guessed, and a run that stops does not use one of your free runs.")); errEl.hidden = false; log("Stopped: " + e.message, "e");
+      if (again && $("lead")) $("lead").append(TK.h("div.verdict", { role: "status" }, TK.h("p.vh", "No answer with that figure"), TK.h("p", e.message)));
+      else if (!boot) errEl.scrollIntoView({ behavior: "smooth", block: "center" });
     }
-    body.classList.remove("busy"); S.busy = false;
+    body.classList.remove("busy"); S.busy = false; if (S.pend) { S.pend = false; TK.rerun(); }
   }
+  const tr = $("tryit"), own = tr && $("o_" + tr.dataset.id);
+  if (own) {   // the same setting as in the list further down: both boxes always show the same figure
+    const box = tr.querySelector("input,select"), st = Number(tr.dataset.step) || 1; let tm = 0;
+    if (box.tagName === "SELECT") Array.from(own.options).forEach((o) => box.append(TK.h("option", { value: o.value }, o.textContent))); box.value = own.value;
+    const send = () => { if (own.value === box.value) return; own.value = box.value; own.dispatchEvent(new Event("change", { bubbles: true })); };
+    box.addEventListener("change", () => { clearTimeout(tm); send(); }); own.addEventListener("change", () => { if (box.value !== own.value) box.value = own.value; });
+    tr.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+      let v = (TK.num(box.value) || 0) + st * Number(b.dataset.d); if (own.min !== "") v = Math.max(v, Number(own.min)); if (own.max !== "") v = Math.min(v, Number(own.max));
+      box.value = String(Math.round(v * 1e6) / 1e6); clearTimeout(tm); tm = setTimeout(send, 250); }));
+  }
+  const desk = $("todesk"); if (desk) desk.addEventListener("click", async () => {
+    const url = `${location.origin}${location.pathname}?via=to-computer`, text = `${name}: open it on the computer that holds the file.`; TK.tell("to-computer");
+    try { if (navigator.share) { await navigator.share({ title: name, text, url }); return; } } catch (e) { if (e && e.name === "AbortError") return; }
+    try { await navigator.clipboard.writeText(url); TK.toast("Link copied. Paste it into a message to yourself."); } catch (e) { location.href = `mailto:?subject=${encodeURIComponent(name)}&body=${encodeURIComponent(text + "\n" + url)}`; } });
   const cp = $("copy"); if (cp) cp.addEventListener("click", async () => {   // the finding in words, with the page it came from
     const p = document.querySelector(".verdict p:last-child"); if (!p) return;
     try { await navigator.clipboard.writeText(`${p.textContent.trim()}\n${name}, ${body.dataset.run === "own" ? "my own data" : "made-up sample data"}\n${location.origin}${location.pathname}`); TK.toast("Copied. Paste it into a message or a ticket."); } catch (e) { TK.toast("This browser did not allow copying. Select the text instead."); } });
   TK.gate.init(body.dataset.slug, name);
   if (d.autoSample !== false) { let moved = false; ["wheel", "touchstart", "keydown", "pointerdown"].forEach((e) => addEventListener(e, () => { moved = true; }, { once: true, passive: true })); const go = () => loadSample(true).then(() => { const t = !moved && location.hash.length > 1 && location.hash !== "#product" && $(location.hash.slice(1)); if (t) t.scrollIntoView({ behavior: "instant", block: "start" }); }); /* the result makes the page longer: go back to the part the link asked for */ if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 900 }); else setTimeout(go, 60); }
 };
-
 /* ---------- common report scaffolding ---------- */
 TK.reportMeta = (ctx, extra) => {
   const d = TK.def; const all = Object.values(ctx.files).flat();
