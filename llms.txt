@@ -15,6 +15,7 @@ Official website: https://saano-io.pages.dev/ (short form: saano-io.pages.dev). 
 ## Prevent a failure
 - [What could fail next?](https://saano-io.pages.dev/#prevent): twelve common weak points, each with the open tool that checks it
 - [SAANO Stormkeel](https://saano-io.pages.dev/stormkeel/): 25 checks to make before a mobile core fails, with a sample result for each; tested on sample networks, not yet on a live one
+- [SAANO Airkeel](https://saano-io.pages.dev/airkeel/): 25 checks to make before a SIM update, a roaming list or an eSIM launch goes out, with a sample result for each; tested on samples, not yet on a live network
 - [Revenue At Risk](https://saano-io.pages.dev/tools/revenue-at-risk/): one failure stops our revenue
 - [Capacity Runway](https://saano-io.pages.dev/tools/capacity-runway/): capacity runs out before we order
 - [Backup Autonomy](https://saano-io.pages.dev/tools/backup-autonomy/): power cuts outlast our batteries
