@@ -708,7 +708,7 @@ section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margi
  ]
 }
 </script>
-</head>
+<link rel="stylesheet" href="/codes.css"><style>.guide .codes{margin-top:16px}.guide .codes h3,.g-or{margin:0 0 6px;font-size:19px}.g-or{margin-top:26px}.g-or+div .intro{margin-top:0}</style></head>
 <body>
 <header class="top"><div class="wrap">
   <a class="mark" href="#tour">SAANO <b>AI Networks</b></a>
@@ -793,6 +793,10 @@ section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margi
 
 <section class="guide" id="guide" aria-labelledby="g-h">
   <h2 id="g-h">What is going wrong?</h2>
+  <section class="codes" id="code" aria-labelledby="cd-h"><h3 id="cd-h">You have a failure code</h3>
+    <form data-codes="home" autocomplete="off"><label for="cd-in">Type it to see what it means and where to look first: SIP, Q.850, Diameter, GTPv2, 5GMM, or a card or transfer code. Nothing you type is sent.</label><div class="cd-r"><input id="cd-in" name="q" type="text" maxlength="80" placeholder="the code you see" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><button class="btn" type="submit">Read it</button></div>
+    <p class="cd-e">For example <button type="button" data-c="SIP 503">SIP 503</button> <button type="button" data-c="Diameter 5012">Diameter 5012</button> <button type="button" data-c="Card 91">Card 91</button></p><div role="status"></div></form></section>
+  <h3 class="g-or">Or you know only what people notice</h3>
   <div id="g-ask">
     <p class="intro">Pick the closest one. You get a first check to run today, the tool for it and a fixed price.</p>
     <div class="asks">
@@ -1507,6 +1511,7 @@ section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margi
 })();
 </script>
 <script src="/ep/ep.js" defer></script>
+<script src="/codes.js" defer></script>
 <script src="/visits.js" defer></script>
 </body>
 </html>

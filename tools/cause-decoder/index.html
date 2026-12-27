@@ -262,7 +262,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
  ]
 }
 </script>
-<link rel="stylesheet" href="/tools/kit/product.css"></head>
+<link rel="stylesheet" href="/tools/kit/product.css"><link rel="stylesheet" href="/codes.css"><style>.codes{margin:22px 0 4px}.codes h2{font-size:21px}</style></head>
 <body>
 <main class="wrap"><nav class="crumb" aria-label="Where you are"><a href="/">SAANO</a> / <a href="/tools/#catalogue">All tools</a> / Network assurance</nav><script>Date.now()<1799272800000&&(document.currentScript.insertAdjacentHTML("afterend",'<div id="fest" data-s="cause-decoder" style="position:relative;overflow:hidden;border-radius:14px;background:#0b1424;height:clamp(116px,21vw,236px);margin:0 0 18px"></div>'),document.head.appendChild(document.createElement("script")).src="/fest/f.js")</script>
   <header class="head">
@@ -286,6 +286,9 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
     <div class="ask ask-o"><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20ran%20the%20SAANO%20Cause%20Decoder%20on%20our%20own%20causes%20and%20we%20would%20like%20to%20order%20all%20the%20tools%20%28RWF%20300%2C000%20a%20month%2C%20USD%20200%20outside%20Rwanda%29." target="_blank" rel="noopener">Order on WhatsApp</a><p><a href="#prices">RWF 300,000 a month</a> for all 235 tools, cancel any month. The ranked causes are below.</p></div>
     <p class="lim"><b>Its limit:</b> A cause shows where a failure was declared, not always where it began.</p>
   </section>
+  <section class="codes" id="code" aria-labelledby="cd-h"><h2 id="cd-h">Only one code? Read it here</h2>
+    <form data-codes="net" autocomplete="off"><label for="cd-in">A SIP, Q.850, Diameter, GTPv2 or 5GMM code. Free, as often as you like, and nothing you type is sent.</label><div class="cd-r"><input id="cd-in" name="q" type="text" maxlength="80" placeholder="the code you see" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><button class="btn" type="submit">Read it</button></div>
+    <p class="cd-e">For example <button type="button" data-c="SIP 503">SIP 503</button> <button type="button" data-c="Q.850 34">Q.850 34</button> <button type="button" data-c="Diameter 5012">Diameter 5012</button> <button type="button" data-c="5GMM 22">5GMM 22</button></p><div role="status"></div></form></section>
   <section class="intake" id="intake">
     <div class="intake-in">
       <div class="drop" id="drop0"><h2>Drop in a failure-cause export</h2><p>A CSV of cause codes from your switch, core or session logs, with counts if you have them. It is read in your browser and never leaves this page.</p><div class="btns"><button class="btn" id="pick0" type="button">Choose a CSV file</button><button class="btn ghost" id="sample" type="button">Run the sample again</button></div><input id="file0" type="file" accept=".csv,text/csv" hidden></div>
@@ -744,6 +747,7 @@ first=true; isSample=true; go(SAMPLES); first=false;
 
 <script src="/ep/ep.js" defer></script>
 <script src="/line.js" data-l="twin key reply" defer></script>
+<script src="/codes.js" defer></script>
 <script src="/visits.js" defer></script>
 <script src="/tools/kit/product.js" defer></script>
 </body>
