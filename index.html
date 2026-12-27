@@ -5,14 +5,14 @@
 <meta charset="utf-8"><script>(function(r,t){try{if(localStorage.getItem("saano_theme")==="dark")t="dark"}catch(e){}r.setAttribute("data-theme",t);addEventListener("beforeprint",function(){t=r.getAttribute("data-theme");r.setAttribute("data-theme","light")});addEventListener("afterprint",function(){r.setAttribute("data-theme",t)})})(document.documentElement,"light")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SAANO AI Networks · Telecom root cause, radio to core · Frutos Kamanzi</title>
-<meta name="description" content="SAANO AI Networks, Kigali: Isaano, an evidence-locked root-cause engine, and 235 telecom tools, all open to run on the site. Founded by Frutos Kamanzi, 18+ years in Rwanda&#x27;s mobile networks.">
+<meta name="description" content="When a network or a payment fails, SAANO AI Networks (Kigali) puts in writing what broke, the evidence and the fix, at a fixed price. 235 telecom tools, all open to run.">
 <meta name="author" content="Frutos Kamanzi">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://saano-io.pages.dev/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SAANO AI Networks">
 <meta property="og:title" content="SAANO AI Networks · Telecom root cause, radio to core · Frutos Kamanzi">
-<meta property="og:description" content="SAANO AI Networks: written root cause from your own export, radio to core. Isaano engine and 235 telecom tools, all open to run on the site.">
+<meta property="og:description" content="What broke, what it cost and how to stop it happening again: a written root cause from your own records, for networks and payments. 235 telecom tools, all open to run.">
 <meta property="og:url" content="https://saano-io.pages.dev/">
 <meta property="og:image" content="https://saano-io.pages.dev/preview-dec2026.jpg">
 <meta property="og:image:width" content="1200">
@@ -186,7 +186,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent); outline-of
 .stage canvas{position:absolute; inset:0; width:100%; height:100%; z-index:-1; display:block}
 .stage-in{display:grid; grid-template-columns:minmax(0,1.32fr) minmax(0,.68fr); gap:20px 40px; align-items:start; padding-top:clamp(20px,4.5vh,44px)}
 .stage h1{font-size:clamp(31px,4.1vw,50px); line-height:1.03; text-wrap:balance}
-.stage .sub{margin:16px 0 0; max-width:46ch; font-size:clamp(16px,1.7vw,18.5px); color:var(--ink)}
+.stage .sub{text-wrap:pretty; margin:16px 0 0; max-width:46ch; font-size:clamp(16px,1.7vw,18.5px); color:var(--ink)}
 .stage .ctas{margin-top:20px}
 .scene-gap{flex:1 1 auto; min-height:210px}
 .parts{position:relative; padding:0 0 18px}
@@ -282,6 +282,12 @@ main section{position:relative}
 .nav a{padding:6px 5px}
 
 section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margin-top:106px} body{overflow-x:clip} .tour{scroll-margin-top:55px}
+/* for the people who decide: five answers, then a way in for each seat */
+.decide{padding-top:44px} .five{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:0 22px; margin:20px 0 0} .five div{border-top:2px solid var(--ink); padding:12px 0 6px} .five dt{font-size:14px; font-weight:600; color:var(--dim)} .five dd{margin:6px 0 0; font-size:15px; line-height:1.5} .five b{display:block; font-stretch:108%; font-weight:700; font-size:17px; line-height:1.25; margin-bottom:4px} .five a{color:var(--accent); text-underline-offset:3px}
+.seat-h{margin:28px 0 0; font-stretch:115%; font-weight:750; font-size:20px; line-height:1.2} .seat{list-style:none; margin:10px 0 0; padding:0; border-bottom:1.5px solid var(--line)} .seat li{display:grid; grid-template-columns:210px minmax(0,1fr) auto; gap:4px 22px; align-items:center; border-top:1.5px solid var(--line); padding:7px 0} .seat span{font-size:14.5px; color:var(--dim)} .seat p{margin:0; font-weight:650; font-size:17px; line-height:1.3; text-wrap:pretty} .seat div{display:flex; flex-wrap:wrap; gap:0 18px} .seat a{display:inline-flex; align-items:center; min-height:44px; font-size:15px; color:var(--accent); text-underline-offset:3px}
+@media (max-width:920px){ .five{grid-template-columns:repeat(2,minmax(0,1fr))} .seat li{grid-template-columns:minmax(0,1fr); gap:1px; padding:11px 0 3px} }
+@media (max-width:620px){ .decide{padding-top:30px} .five{grid-template-columns:minmax(0,1fr)} .five div{border-top:1.5px solid var(--line); padding:10px 0} .five div:first-child{border-top:2px solid var(--ink)} .five dd{margin-top:2px} .five b{margin-bottom:2px} .stage .ctas .btn{flex:1 1 auto; justify-content:center; padding:12px 10px; font-size:15px} }
+.stage .btn.ghost{background:var(--panel)}
 /* the question */
 .guide{padding-top:44px}
 .asks{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px 14px; margin-top:20px}
@@ -320,7 +326,7 @@ section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margi
   @keyframes packet{from{transform:translateX(-46px)}to{transform:none}} @keyframes rack{from{transform:translateY(38px) scale(.965)}to{transform:none}} @keyframes beam{from{transform:rotate(-2.2deg) translateY(30px)}to{transform:none}} @keyframes tone{from{transform:scaleY(.72)}to{transform:none}} @keyframes hop{from{transform:translateY(calc(16px + var(--n,0)*9px))}to{transform:none}}
   #now .card{animation:packet linear both; animation-timeline:view(); animation-range:entry 0% cover 26%} #now .card:nth-child(3n+2){animation-range:entry 8% cover 32%} #now .card:nth-child(3n){animation-range:entry 16% cover 38%}
   #ai .skills li{animation:rack linear both; animation-timeline:view(); animation-range:entry 0% cover 24%}
-  #for .panel{animation:beam linear both; transform-origin:100% 0; animation-timeline:view(); animation-range:entry 0% cover 24%}
+  #for .panel{animation:beam linear both; transform-origin:100% 0; animation-timeline:view(); animation-range:entry 0% cover 24%} @media (max-width:620px){ #for .panel{animation-name:rack; transform-origin:50% 0} }
   #proof .num{animation:tone linear both; transform-origin:50% 100%; animation-timeline:view(); animation-range:entry 0% cover 22%}
   #career .tl li{animation:hop linear both; animation-timeline:view(); animation-range:entry 0% cover 26%} .tl li:nth-child(2){--n:1}.tl li:nth-child(3){--n:2}.tl li:nth-child(4){--n:3}.tl li:nth-child(5){--n:4}.tl li:nth-child(6){--n:5}
 }}
@@ -329,7 +335,7 @@ section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margi
 .nav a{font-size:13px}
 /* prices, all in one place */
 .ladder.prices{gap:14px} .prices .rung{display:flex; flex-direction:column; gap:8px} .prices .rung::before{content:none} .prices .rung h3{margin:0}
-.cost{color:var(--dim)} .cost b{display:block; font-stretch:112%; font-weight:750; font-size:20px; line-height:1.25; color:var(--ink)} .prices .rung .btn{margin-top:auto; justify-content:center; min-height:44px; padding:9px 12px; font-size:15px}
+.prices .rung p b{color:var(--ink); font-weight:650} .cost{color:var(--dim)} .cost b{display:block; font-stretch:112%; font-weight:750; font-size:20px; line-height:1.25; color:var(--ink)} .prices .rung .btn{margin-top:auto; justify-content:center; min-height:44px; padding:9px 12px; font-size:15px}
 .rung.all{grid-column:1/-1; border-color:var(--accent)} @media (min-width:921px){ .prices .rung.all{display:grid; grid-template-columns:.8fr 1fr 1.5fr auto; gap:20px; align-items:center} .prices .rung.all .btn{margin:0} }
 .rung.all.yours{order:0}
 /* folds */
@@ -649,7 +655,7 @@ section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margi
    "@id": "https://saano-io.pages.dev/#webpage",
    "url": "https://saano-io.pages.dev/",
    "name": "SAANO AI Networks · Telecom root cause, radio to core · Frutos Kamanzi",
-   "description": "SAANO AI Networks, Kigali: Isaano, an evidence-locked root-cause engine, and 235 telecom tools, all open to run on the site. Founded by Frutos Kamanzi, 18+ years in Rwanda's mobile networks.",
+   "description": "When a network or a payment fails, SAANO AI Networks (Kigali) puts in writing what broke, the evidence and the fix, at a fixed price. 235 telecom tools, all open to run.",
    "isPartOf": {
     "@id": "https://saano-io.pages.dev/#website"
    },
@@ -657,7 +663,7 @@ section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margi
     "@id": "https://saano-io.pages.dev/#saano"
    },
    "primaryImageOfPage": "https://saano-io.pages.dev/preview-dec2026.jpg",
-   "dateModified": "2026-11-23"
+   "dateModified": "2026-12-27"
   },
   {
    "@type": "Book",
@@ -700,9 +706,9 @@ section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margi
 <div class="wrap">
   <div class="stage-in">
     <div class="say">
-      <h1 id="h1">From your own export to the <span class="hl">root cause</span>, with the evidence attached.</h1>
-      <p class="sub">Break any part of this network. Watch the first thing that went wrong get found, proven and fixed.</p>
-      <div class="ctas"><a class="btn" href="#guide">What is going wrong?</a></div>
+      <h1 id="h1">Know <span class="hl">what broke</span>, what it cost and how to stop it happening again.</h1>
+      <p class="sub">SAANO finds the root cause of network and payment failures in your own records, and puts it in writing with the evidence and the fix.</p>
+      <div class="ctas"><a class="btn" href="#guide">What is going wrong?</a><a class="btn ghost" href="#decide">For executives</a></div>
     </div>
     <div class="find" id="find" data-s="ok">
       <p class="state"><i></i><span id="f-state">The call is up. Pick a part to break.</span></p>
@@ -719,12 +725,33 @@ section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margi
     <div class="grid5" role="group" aria-label="Break a part of the network">
       <button type="button" aria-pressed="false">Phone</button><button type="button" aria-pressed="false">Radio</button><button type="button" aria-pressed="false">Transport</button><button type="button" aria-pressed="false">Core</button><button type="button" aria-pressed="false">Voice</button>
     </div>
-    <p class="cap"><span><b>Press one to break it.</b> SAANO traces the call from the phone onward.</span><span>Illustration with example data</span></p>
+    <p class="cap"><span><b>Press one to break it.</b> Watch SAANO trace the call from the phone to the first thing that went wrong.</span><span>Illustration with example data</span></p>
   </div>
 </div>
 </section></div>
 
 <main class="wrap">
+<section class="decide" id="decide" aria-labelledby="d-h">
+  <h2 id="d-h">For the people who decide</h2>
+  <dl class="five">
+    <div><dt>What you receive</dt><dd><b>One written report.</b> What failed first, the evidence, the fix with its rollback, and the checks that prove it held.</dd></div>
+    <div><dt>When, and for how much</dt><dd><b>3 working days, RWF&nbsp;1,500,000</b> for an incident (USD 1,000 outside Rwanda). Other work has <a href="#prices">its price here</a>, or gets one in writing before it starts.</dd></div>
+    <div><dt>What you risk</dt><dd><b>No change to your systems.</b> The work reads and reports; your people decide. Files opened in the tools stay in your browser.</dd></div>
+    <div><dt>If the evidence is thin</dt><dd><b>You are told so.</b> Each cause is marked proven, supported or unproven, and the report names what is missing.</dd></div>
+    <div><dt>Who answers for it</dt><dd><b>Frutos Kamanzi, founder.</b> 18+ years in mobile networks: MTN, Tigo, Airtel, Ericsson, ZTE. <a href="#proof">Check the record</a>.</dd></div>
+  </dl>
+  <h3 class="seat-h">Start from your own question</h3>
+  <ul class="seat">
+    <li><span>Chief executive</span><p>Which single failure would stop our revenue?</p><div><a href="tools/revenue-at-risk/">Revenue At Risk</a><a href="tools/board-risk-register/">Board Risk Register</a></div></li>
+    <li><span>Finance</span><p>What must we buy, by when, and what can we stop paying for?</p><div><a href="tools/capex-planner/">Capex Planner</a><a href="tools/license-value-ledger/">License Value Ledger</a></div></li>
+    <li><span>Technology and operations</span><p>Are we meeting our targets, and what did each outage cost?</p><div><a href="tools/network-scorecard/">Network Scorecard</a><a href="tools/outage-cost/">Outage Cost</a></div></li>
+    <li><span>Payments and banking</span><p>Why do payments fail, on whose side, and for how much?</p><div><a href="tools/payment-decoder/">Payment Decoder</a><a href="tools/settlement/">Settlement</a></div></li>
+    <li><span>Risk and regulation</span><p>What could an incident cost us, and do we meet our licence?</p><div><a href="tools/ciso-risk-board/">CISO Risk Board</a><a href="tools/rura-obligation-map/">RURA Obligation Map</a></div></li>
+    <li><span>Engineering</span><p>I have a trace or an export open and need the cause.</p><div><a href="tools/cause-decoder/">Cause Decoder</a><a href="tools/#catalogue">All 235 tools</a></div></li>
+  </ul>
+  <p class="intro">Each opens with its answer on sample data, free and with no sign-up.</p>
+</section>
+
 <section class="guide" id="guide" aria-labelledby="g-h">
   <h2 id="g-h">What is going wrong?</h2>
   <div id="g-ask">
@@ -763,8 +790,8 @@ section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margi
 
 <section id="for">
   <p class="kicker">By sector</p>
-  <h2>What I would do first for you</h2>
-  <p class="intro">The method is the same for each: your own export, the first deviation, the cause with its evidence, the fix order and the money at stake.</p>
+  <h2>What is at stake in your sector, and what I would do first</h2>
+  <p class="intro">In every sector the work ends the same way: the cause with its evidence, the order of the fixes and the money at stake, all from your own export.</p>
   <div class="tabs" role="tablist" aria-label="Audiences">
     <button role="tab" aria-selected="true" aria-controls="p-op" id="t-op">Operators</button>
     <button role="tab" aria-selected="false" aria-controls="p-ven" id="t-ven">Network vendors</button>
@@ -781,7 +808,7 @@ section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margi
     <p class="who">Mobile operators</p>
     <h3>The 3G switch-off is set for 30 June 2027, and it goes ahead only once VoLTE, emergency calls included, works reliably.<a href="https://minict.gov.rw/news-detail/rwanda-to-switch-off-3g-networks-on-30-june-2027">MINICT, 27 Jul 2026</a></h3>
     <div class="cols">
-      <div><h4>What I bring</h4><p>VoLTE, IMS and core root-cause work across Ericsson and ZTE, device readiness by segment, and backup power at the sites.</p></div>
+      <div><h4>What you get</h4><p>A count of the customers, services and areas that would lose calls, and what to fix before the date. Behind it: VoLTE, IMS and core root-cause work across Ericsson and ZTE, device readiness by segment, and backup power at the sites.</p></div>
       <div><h4>Try first</h4><div class="chips"><a href="tools/sunset-readiness/">Sunset Readiness</a><a href="tools/cause-decoder/">Cause Decoder</a><a href="tools/backup-autonomy/">Backup Autonomy</a><a href="tools/site-energy/">Site Energy</a><a href="tools/link-sla/">Link SLA</a><a href="tools/bypass-lens/">Bypass Lens</a><a href="tools/sim-box-finder/">SIM-Box Finder</a></div></div>
       <div><h4>Proof</h4><p>CS core lead on a 54-node Ericsson estate; xGW, uMAC and DSC on cloud-native ZTE platforms in production; SRVCC and VoLTE cases solved in public.</p></div>
     </div>
@@ -792,7 +819,7 @@ section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margi
     <p class="who">Ericsson, ZTE, Huawei, Nokia and their partners</p>
     <h3>A core engineer in Kigali for delivery, acceptance and managed services, working from the manual for your exact release.</h3>
     <div class="cols">
-      <div><h4>What I bring</h4><p>Hands-on work on Ericsson and ZTE cores; standards-based work (3GPP, IETF, ITU) with other vendors; acceptance evidence for customer sign-off.</p></div>
+      <div><h4>What you get</h4><p>Acceptance evidence that your customer can sign. Hands-on work on Ericsson and ZTE cores; standards-based work (3GPP, IETF, ITU) with other vendors.</p></div>
       <div><h4>Try first</h4><div class="chips"><a href="tools/cause-decoder/">Cause Decoder</a><a href="tools/sunset-readiness/">Sunset Readiness</a><a href="tools/link-sla/">Link SLA</a><a href="tools/pue-lens/">PUE Lens</a><a href="tools/backup-autonomy/">Backup Autonomy</a></div></div>
       <div><h4>Proof</h4><p>CS core SME lead in Ericsson Managed Services; ZTE iCX and iMG on TECS; a counter dictionary built from vendor manuals; open-source fixes and a security report upstream.</p></div>
     </div>
@@ -803,7 +830,7 @@ section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margi
     <p class="who">Banks, wallets, payment service providers, SACCOs</p>
     <h3>Since 14 July 2026, eKash links every bank and e-money issuer for transfers and merchant payments: more counterparties to reconcile, every day.<a href="https://techafricanews.com/2026/07/13/rwanda-launches-full-interoperability-on-ekash-national-payment-system/">TechAfrica News, 13 Jul 2026</a></h3>
     <div class="cols">
-      <div><h4>What I bring</h4><p>18+ years on the networks that carry your payments, OTPs and USSD sessions. I sort the failures by cause.</p></div>
+      <div><h4>What you get</h4><p>Failures sorted by cause, by side and by value, so you know what is yours to fix and what to take to a partner. 18+ years on the networks that carry your payments, OTPs and USSD sessions.</p></div>
       <div><h4>Try first</h4><div class="chips"><a href="tools/payment-decoder/">Payment Decoder</a><a href="tools/reconciler/">Reconciler</a><a href="tools/settlement/">Settlement</a><a href="tools/otp-lens/">OTP Lens</a><a href="tools/channel-xray/">Channel X-ray</a><a href="tools/atm-uptime/">ATM Uptime</a><a href="tools/agent-float/">Agent Float</a><a href="tools/sim-swap-window/">SIM-Swap Window</a><a href="tools/par-lens/">PAR Lens</a></div></div>
       <div><h4>Proof</h4><p>Roaming SMS and OTP loss traced to subscriber state on the HLR and HSS, in public (thread 36930); signalling, Diameter and SMS paths from the core side.</p></div>
     </div>
@@ -814,7 +841,7 @@ section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margi
     <p class="who">Insurers and brokers</p>
     <h3>Motor third-party premiums could rise 20-30%: repair costs have more than doubled while tariffs stood still for five years.<a href="https://www.newtimes.co.rw/article/39627/news/rwanda/rising-repair-costs-claims-push-insurers-to-review-motor-premiums/amp">The New Times, 12 Oct 2026</a></h3>
     <div class="cols">
-      <div><h4>What I bring</h4><p>Loss ratios by segment, claims flagged with the exact row that triggered each flag, and the time each claim takes to settle.</p></div>
+      <div><h4>What you get</h4><p>The segments that lose money, before you change a tariff: loss ratios by segment, claims flagged with the exact row that triggered each flag, and the time each claim takes to settle.</p></div>
       <div><h4>Try first</h4><div class="chips"><a href="tools/loss-ratio/">Loss Ratio Lens</a><a href="tools/claims-flags/">Claims Flags</a><a href="tools/turnaround/">Turnaround</a><a href="tools/collection-rate/">Collection Rate</a><a href="tools/staffing-lens/">Staffing Lens</a></div></div>
       <div><h4>Proof</h4><p>Every finding is traced to its source line, and every number is recomputed a second way.</p></div>
     </div>
@@ -825,7 +852,7 @@ section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margi
     <p class="who">Power, water and energy companies; industrial parks</p>
     <h3>On 10 September 2026 senators raised frequent power interruptions after visiting schools and health facilities.<a href="https://www.newtimes.co.rw/article/38862/news/energy/mps-demand-answers-from-reg-over-power-outages/amp">The New Times, 10 Sep 2026</a></h3>
     <div class="cols">
-      <div><h4>What I bring</h4><p>Reliability indices by feeder, losses split between leaks and metering gaps, and backup sized from measured outages rather than nameplates.</p></div>
+      <div><h4>What you get</h4><p>A ranking you can budget from: reliability indices by feeder, losses split between leaks and metering gaps, and backup sized from measured outages rather than nameplates.</p></div>
       <div><h4>Try first</h4><div class="chips"><a href="tools/power-reliability/">Power Reliability</a><a href="tools/meter-loss/">Meter Loss</a><a href="tools/water-balance/">Water Balance</a><a href="tools/collection-rate/">Collection Rate</a><a href="tools/backup-autonomy/">Backup Autonomy</a><a href="tools/pue-lens/">PUE Lens</a><a href="tools/fleet-fuel/">Fleet Fuel</a></div></div>
       <div><h4>Proof</h4><p>IEEE 1366 indices, the IWA water balance and ISO/IEC 30134-2 PUE built into the tools; an energy baseline method sized for a 1,467-site tower estate.</p></div>
     </div>
@@ -836,7 +863,7 @@ section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margi
     <p class="who">Ministries, agencies, digital public services</p>
     <h3>A digital public service depends on three steps: the SMS code arrives, the API answers and the case is closed.</h3>
     <div class="cols">
-      <div><h4>What I bring</h4><p>Each step measured, from the SMS gateway to the back office, with a target for each team.</p></div>
+      <div><h4>What you get</h4><p>The step where citizens are held up, and a target for each team. Every step is measured, from the SMS gateway to the back office.</p></div>
       <div><h4>Try first</h4><div class="chips"><a href="tools/api-health/">API Health</a><a href="tools/otp-lens/">OTP Lens</a><a href="tools/turnaround/">Turnaround</a><a href="tools/staffing-lens/">Staffing Lens</a><a href="tools/channel-xray/">Channel X-ray</a><a href="tools/bypass-lens/">Bypass Lens</a></div></div>
       <div><h4>Proof</h4><p>Author of a national 5G governance framework submitted to MINICT and MININFRA; a current-state verification matrix across five institutions.</p></div>
     </div>
@@ -847,7 +874,7 @@ section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margi
     <p class="who">Bus operators, logistics, fleets</p>
     <h3>Weekday bus riders in Kigali rose from about 200,000 to nearly 230,000 after the bus lanes opened.<a href="https://www.newtimes.co.rw/article/35921/news/infrastructure/public-transport-users-up-by-30000-in-less-than-a-month/amp">The New Times, 22 May 2026</a></h3>
     <div class="cols">
-      <div><h4>What I bring</h4><p>Excess waiting time and bunching per route, the timetable changes that cut them, and fuel that can be traced to the litre.</p></div>
+      <div><h4>What you get</h4><p>The timetable changes that cut waiting and bunching, route by route, and fuel that can be traced to the litre.</p></div>
       <div><h4>Try first</h4><div class="chips"><a href="tools/bus-ontime/">Bus On-Time</a><a href="tools/fleet-fuel/">Fleet Fuel</a><a href="tools/turnaround/">Turnaround</a></div></div>
       <div><h4>Proof</h4><p>The measure London Buses uses for high-frequency routes (excess wait time), built into the tool and computed from your own departures.</p></div>
     </div>
@@ -858,7 +885,7 @@ section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margi
     <p class="who">Development banks, funds, lenders</p>
     <h3>Technical checks before you fund a tower estate, a fibre route or a fintech.</h3>
     <div class="cols">
-      <div><h4>What I bring</h4><p>Technical due diligence on telecom, energy and payment assets, and measured baselines that make efficiency and climate finance verifiable.</p></div>
+      <div><h4>What you get</h4><p>What could cost you after signing, found before it: technical due diligence on telecom, energy and payment assets, and measured baselines that make efficiency and climate finance verifiable.</p></div>
       <div><h4>Try first</h4><div class="chips"><a href="tools/site-energy/">Site Energy</a><a href="tools/backup-autonomy/">Backup Autonomy</a><a href="tools/par-lens/">PAR Lens</a><a href="tools/collection-rate/">Collection Rate</a><a href="tools/power-reliability/">Power Reliability</a></div></div>
       <div><h4>Proof</h4><p>Climate-finance briefs for a lender, a development finance institution and a national green fund; 18+ years operating telecom networks.</p></div>
     </div>
@@ -869,7 +896,7 @@ section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margi
     <p class="who">Founders, hubs, accelerator programmes</p>
     <h3>Answers on connectivity, devices, payments and power, sized for a founder's budget.</h3>
     <div class="cols">
-      <div><h4>What I bring</h4><p>Fixed-scope diagnostics, a 45-minute clinic with your own export, and hands-on 5G core training with my own lab and tooling.</p></div>
+      <div><h4>What you get</h4><p>Fixed-scope diagnostics, a 45-minute clinic with your own export, and hands-on 5G core training with my own lab and tooling.</p></div>
       <div><h4>Try first</h4><div class="chips"><a href="tools/api-health/">API Health</a><a href="tools/otp-lens/">OTP Lens</a><a href="tools/payment-decoder/">Payment Decoder</a><a href="tools/sunset-readiness/">Sunset Readiness</a><a href="tools/collection-rate/">Collection Rate</a></div></div>
       <div><h4>Proof</h4><p>14 full cases in a public casebook, 135 public answers and three public corrections.</p></div>
     </div>
@@ -886,10 +913,10 @@ section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margi
   <div class="ctas"><a class="btn amber" href="tools/#catalogue">Open the full catalogue</a><a class="btn ghost" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20Please%20send%20me%20a%203-day%20trial%20code.">Ask for a 3-day code</a></div>
   <div class="ladder prices">
     <div class="rung all" id="r-lic"><h3>All the tools</h3><p class="cost"><b>RWF 300,000 a month</b>USD 200 outside Rwanda</p><p>For your whole organisation, with unlimited runs on your own files. Cancel any month.</p><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20We%20would%20like%20the%20full%20version%20of%20the%20tools%20open%20on%20your%20site%20(RWF%20300%2C000%20a%20month).">Start on WhatsApp</a></div>
-    <div class="rung" id="r-rca"><h3>Incident root cause</h3><p class="cost"><b>RWF 1,500,000</b>USD 1,000 outside Rwanda</p><p>3 working days: the first deviation on a UTC timeline, the fix with its rollback and the checks that prove it held.</p><a class="btn ghost" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20We%20would%20like%20to%20order%3A%20Incident%20root%20cause%20%28RWF%201%2C500%2C000%29.">Order on WhatsApp</a></div>
-    <div class="rung" id="r-pilot"><h3>VoLTE and 3G switch-off pilot</h3><p class="cost"><b>RWF 2,500,000</b>USD 1,700 outside Rwanda</p><p>One cluster, 5 working days, read-only; nothing leaves the network.</p><a class="btn ghost" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20We%20would%20like%20to%20order%3A%20VoLTE%20and%203G%20switch-off%20pilot%20%28RWF%202%2C500%2C000%29.">Order on WhatsApp</a></div>
-    <div class="rung"><h3>Energy baseline and MRV</h3><p class="cost"><b>RWF 5,000,000</b>USD 3,300 outside Rwanda</p><p>Up to 50 sites, 10 working days: a measured energy and emissions baseline per site.</p><a class="btn ghost" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20We%20would%20like%20to%20order%3A%20Energy%20baseline%20and%20MRV%20%28RWF%205%2C000%2C000%29.">Order on WhatsApp</a></div>
-    <div class="rung"><h3>5G hands-on training</h3><p class="cost"><b>RWF 2,000,000</b>USD 1,300 outside Rwanda</p><p>2 days for up to 12 people, with my own lab and tooling.</p><a class="btn ghost" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20We%20would%20like%20to%20order%3A%205G%20hands-on%20training%20%28RWF%202%2C000%2C000%29.">Order on WhatsApp</a></div>
+    <div class="rung" id="r-rca"><h3>Incident root cause</h3><p class="cost"><b>RWF 1,500,000</b>USD 1,000 outside Rwanda</p><p><b>What failed first, and why.</b> 3 working days: the first deviation on a UTC timeline, the fix with its rollback and the checks that prove it held.</p><a class="btn ghost" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20We%20would%20like%20to%20order%3A%20Incident%20root%20cause%20%28RWF%201%2C500%2C000%29.">Order on WhatsApp</a></div>
+    <div class="rung" id="r-pilot"><h3>VoLTE and 3G switch-off pilot</h3><p class="cost"><b>RWF 2,500,000</b>USD 1,700 outside Rwanda</p><p><b>Who would lose calls when 3G goes.</b> One cluster, 5 working days, read-only; nothing leaves the network.</p><a class="btn ghost" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20We%20would%20like%20to%20order%3A%20VoLTE%20and%203G%20switch-off%20pilot%20%28RWF%202%2C500%2C000%29.">Order on WhatsApp</a></div>
+    <div class="rung"><h3>Energy baseline and MRV</h3><p class="cost"><b>RWF 5,000,000</b>USD 3,300 outside Rwanda</p><p><b>What each site consumes, in figures a lender can verify.</b> Up to 50 sites, 10 working days: a measured energy and emissions baseline per site.</p><a class="btn ghost" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20We%20would%20like%20to%20order%3A%20Energy%20baseline%20and%20MRV%20%28RWF%205%2C000%2C000%29.">Order on WhatsApp</a></div>
+    <div class="rung"><h3>5G hands-on training</h3><p class="cost"><b>RWF 2,000,000</b>USD 1,300 outside Rwanda</p><p><b>Your engineers at work on a 5G core.</b> 2 days for up to 12 people, with my own lab and tooling.</p><a class="btn ghost" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20We%20would%20like%20to%20order%3A%205G%20hands-on%20training%20%28RWF%202%2C000%2C000%29.">Order on WhatsApp</a></div>
   </div>
   <p class="intro">Need a tool set to your own limits, or your full records read for you? Say what you need and you get the scope and the price in writing before any work starts.</p>
 </section>
@@ -898,11 +925,12 @@ section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margi
 
 <section id="proof">
   <p class="kicker">Proof</p>
-  <h2>Production figures and public answers</h2>
+  <h2>A record you can check</h2>
+  <p class="intro">The figures come from networks I worked on. The cases are public: each one opens at its thread.</p>
   <div class="nums">
-    <div class="num"><b>99.95%</b><span>CS core network availability, sustained on a 1+1 estate</span></div>
-    <div class="num"><b>−35%</b><span>recurring P2/P3 incidents after a process redesign</span></div>
-    <div class="num"><b>665,000</b><span>Erlang of traffic on a 54-node Ericsson CS core</span></div>
+    <div class="num"><b>99.95%</b><span>availability of the CS core network, sustained on a 1+1 estate</span></div>
+    <div class="num"><b>−35%</b><span>repeat incidents (P2 and P3) after a process redesign</span></div>
+    <div class="num"><b>665,000</b><span>Erlang of voice traffic on a 54-node Ericsson CS core</span></div>
     <div class="num"><b>25,000+</b><span>words of public diagnosis: 135 answers in 56 threads</span></div>
   </div>
   <div class="cases">
@@ -922,7 +950,7 @@ section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margi
     <div>
       <p class="kicker">About</p>
       <h2>Frutos Kamanzi founded SAANO after 18+ years in Rwanda's mobile networks</h2>
-      <p class="lead">Core networks at MTN, Tigo, Airtel and Ericsson Managed Services since 2007, on Ericsson and ZTE equipment. SAANO AI Networks is registered in Kigali, and its official website is saano-io.pages.dev. It builds <b>Isaano</b>, a root-cause engine that must cite evidence for every cause, and the 235 tools on this site.</p>
+      <p class="lead">You deal with the engineer who does the work. Core networks at MTN, Tigo, Airtel and Ericsson Managed Services since 2007, on Ericsson and ZTE equipment. SAANO AI Networks is registered in Kigali, and its official website is saano-io.pages.dev. It builds <b>Isaano</b>, a root-cause engine that must cite evidence for every cause, and the 235 tools on this site.</p>
       <ul class="facts">
         <li><b>4 h → 15 min</b> diagnosis and RCA</li>
         <li><b>72,430</b> verified counters</li>
@@ -1022,6 +1050,7 @@ section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margi
 <div class="contact" id="contact">
   <div>
     <h2>Tell SAANO what is going wrong</h2>
+    <p>Two lines are enough: what stopped, and since when.</p>
     <p>WhatsApp <b>+250 788 312 423</b> · call <b>+250 731 000 163</b> · <a href="mailto:saanoainetworks@gmail.com">saanoainetworks@gmail.com</a><br>Write in English, French, Swahili or Kinyarwanda.</p>
   </div>
   <div class="ctas">
