@@ -12,6 +12,7 @@
 ## Behaviour
 
 - One main action per screen. On a tool page it is the sample first, then the visitor's own file.
+- A visitor without a file can still try: one figure to change under the sample's answer, rows to type or paste, and the box that reads one failure code (`codes.js`). None of them needs a sign-up, and none sends what was typed.
 - It must work at 360 px wide with no sideways scrolling. Wide tables scroll inside their own box.
 - Buttons are at least 44 px high, everything works from the keyboard, and state is never shown by colour alone.
 - Motion is decoration. It stops for visitors who ask for reduced motion, and the page makes sense without it.

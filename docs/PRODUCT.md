@@ -9,7 +9,7 @@ Engineers and managers at mobile operators, and people in banks, payment firms, 
 ## What a visit should give
 
 1. The answer to the question that brought them, on the page they land on.
-2. A tool that shows a full result on sample data with one press and no sign-up.
+2. A tool that opens with its result on sample data, and something to put in right there: a figure, a few rows or a failure code. No press and no sign-up needed for the first answer.
 3. A clear way to order: what it costs, how long it takes, what they get.
 
 ## What we promise

@@ -33,6 +33,7 @@ These tools have no finding on record, so run their sample in a browser: deal-si
 Serve the folder with `python3 -m http.server 8000 --directory SITE` and open each changed page in a browser, if this session has one.
 
 - At 1280 and at 390 px wide, in light (what visitors see first) and in dark.
+- Catalogue tool page: change the figure under the answer (the answer must move and say it uses your figure), then paste two rows under "No file? Paste or type rows". On `/`, the Cause Decoder and the Payment Decoder, type a failure code.
 - Tool page: run the sample, then try to break it with an empty file, a file with the wrong columns, and the sample button pressed twice. The page must say what is wrong and still work afterwards.
 - Changed text: read it once against `docs/DESIGN.md`, and search the site for the old figure or wording.
 
