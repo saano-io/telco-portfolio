@@ -19,6 +19,9 @@
 
 ## Words
 
+- The business answer comes first on every page, in words a chief executive or finance head would use; the technical detail stays, in full, below it (the owner's choice, 27 December 2026). Don't replace detail with a slogan.
+- A tool page opens with one question the tool settles (`<p class="dec">`), then what the tool does, then the sample's answer. Each question is different. A field answer carries one "If you decide" line under its short answer.
+- The front page answers five things for the person who decides (`#decide`): what they receive, when and for how much, what they risk, what happens when evidence is thin, who answers for it. A changed price or delivery time is changed there too.
 - Plain and specific. Say what it does, on what, in how long, for how much.
 - No hype, no slogans, no filler, and no claim repeated further down the page.
 - Technical terms are welcome when the reader uses them; spell out anything they may not.
