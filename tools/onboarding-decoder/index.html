@@ -785,8 +785,9 @@ var TOOL={
   real.forEach(function(m){ legs[m.d.leg]=(legs[m.d.leg]||0)+1; });
   function pl(k,one,many){ return k===1?one:many; }
   function andList(a){ return a.length<2?(a[0]||""):a.slice(0,-1).join(", ")+" and "+a[a.length-1]; }
-  var v="Of <b>"+U.fmt(real.length)+"</b> messages"+(nS?" from <b>"+U.fmt(nS)+"</b> SIM swap"+(nS===1?"":"s"):"")+", ";
+  var v="Of <b>"+U.fmt(real.length)+"</b> "+pl(real.length,"message","messages")+(nS?" from <b>"+U.fmt(nS)+"</b> SIM swap"+(nS===1?"":"s"):"")+", ";
   var parts=[]; if(n.clean) parts.push("<b>"+n.clean+"</b> onboarding "+pl(n.clean,"loop","loops")+" closed cleanly"); if(n.faults) parts.push("<b>"+n.faults+"</b> closed with faults"); if(n.stalled) parts.push("<b>"+n.stalled+"</b> stalled after detection"); if(n.nodetect) parts.push("<b>"+n.nodetect+"</b> had network actions with no detection report seen");
+  if(!parts.length&&legs.entitlement){ v="<b>"+legs.entitlement+"</b> entitlement "+pl(legs.entitlement,"answer","answers")+" read"+(entOn?": the phone may use <b>"+entOn+"</b> "+pl(entOn,"service","services"):"")+". "; parts.push("With no handset-change report in the file, the SIM swap itself cannot be judged"); }
   if(!parts.length) parts.push("none forms an onboarding loop (no handset-change report, settings push, SIM update or entitlement answer)");
   v+=parts.length>1?parts.slice(0,-1).join(", ")+" and "+parts[parts.length-1]:parts[0]; v+=". ";
   if(cnt.unsigned) v+="<b>"+cnt.unsigned+"</b> settings "+pl(cnt.unsigned,"push is","pushes are")+" unsigned (no SEC/MAC): handsets may reject "+pl(cnt.unsigned,"it","them")+" or ask the user, leaving data, MMS or VoLTE unset. ";
