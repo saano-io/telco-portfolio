@@ -50,6 +50,7 @@ Official website: https://saano-io.pages.dev/ (short form: saano-io.pages.dev). 
 - [SAANO Season 2 teaser on YouTube](https://www.youtube.com/watch?v=2EOKXFVzFeQ): the SAANO AI NETWORKS channel's network-operations drama series
 
 ## Prices
+- Next Outage Review, one network or one payment service, 5 working days, read-only: RWF 2,500,000 (USD 1,700 outside Rwanda). The weak points ranked by money at risk from the client's own records, what to change first with the rollback for each change, and the checks that show the change held. Where the records cannot show the money, the report says so.
 - Incident root cause, 3 working days: RWF 1,500,000 (USD 1,000 outside Rwanda)
 - VoLTE and 3G switch-off readiness pilot, one cluster, 5 working days: RWF 2,500,000 (USD 1,700)
 - Network energy baseline and MRV, up to 50 sites, 10 working days: RWF 5,000,000 (USD 3,300)
