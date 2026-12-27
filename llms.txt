@@ -1,6 +1,6 @@
 # SAANO AI Networks
 
-> SAANO AI Networks (SAANO AI NETWORKS LTD, Kigali, Rwanda; registered 4 November 2026) tells the people who run networks and payments what broke, why and how to fix it, in a written report with its evidence. It finds the root cause of telecom network faults end to end: device and SIM, radio, transport, core, IMS and VoLTE, signalling, interconnect and site energy. It builds Isaano, an evidence-locked root-cause engine, and 235 telecom tools, all open to run on the website: each opens on a worked example and reads the visitor's own export in the browser. Founder: Frutos Kamanzi, 18+ years in Rwanda's mobile networks (operators MTN, Tigo and Airtel; vendors mainly Ericsson and ZTE, with Nokia in managed services and adjacent Huawei exposure).
+> SAANO AI Networks (SAANO AI NETWORKS LTD, Kigali, Rwanda; registered 4 November 2026) finds the next outage first: it finds the weak points in networks and payments, ranks them by the money at risk (worked out from the client's own records), and writes down what to change before customers notice. If something still fails, it gives the root cause, the evidence, the fix and its rollback in writing, in 3 working days. It works end to end: device and SIM, radio, transport, core, IMS and VoLTE, signalling, interconnect and site energy. It builds Isaano, an evidence-locked root-cause engine, and 235 telecom tools, all open to run on the website: each opens on a worked example and reads the visitor's own export in the browser. Founder: Frutos Kamanzi, 18+ years in Rwanda's mobile networks (operators MTN, Tigo and Airtel; vendors mainly Ericsson and ZTE, with Nokia in managed services and adjacent Huawei exposure).
 
 Official website: https://saano-io.pages.dev/ (short form: saano-io.pages.dev). SAANO's other official pages are https://github.com/saano-io, https://www.linkedin.com/company/saano-ai-networks/ and https://www.youtube.com/@SAANOAINetworks. SAANO does not run a copy of its pages at any other address, so link people to saano-io.pages.dev.
 
@@ -12,8 +12,23 @@ Official website: https://saano-io.pages.dev/ (short form: saano-io.pages.dev). 
 - [Rwanda's 3G switch-off on 30 June 2027: a readiness checklist for operators and businesses](https://saano-io.pages.dev/answers/rwanda-3g-switch-off-readiness/): MINICT has set the nationwide 3G switch-off for 30 June 2027, with 2G to follow later; the government is working toward December 2028 for 2G.
 - [What evidence a telecom root cause analysis needs, and why each item matters](https://saano-io.pages.dev/answers/telecom-rca-evidence-checklist/): A root cause can only be proven from evidence that covers the incident window and a normal baseline.
 
+## Prevent a failure
+- [What could fail next?](https://saano-io.pages.dev/#prevent): twelve common weak points, each with the open tool that checks it
+- [Revenue At Risk](https://saano-io.pages.dev/tools/revenue-at-risk/): one failure stops our revenue
+- [Capacity Runway](https://saano-io.pages.dev/tools/capacity-runway/): capacity runs out before we order
+- [Backup Autonomy](https://saano-io.pages.dev/tools/backup-autonomy/): power cuts outlast our batteries
+- [Sunset Readiness](https://saano-io.pages.dev/tools/sunset-readiness/): customers lose calls when 3G ends
+- [Core Config Compare](https://saano-io.pages.dev/tools/core-config-compare/): the standby cannot carry everyone
+- [Restore Proof Board](https://saano-io.pages.dev/tools/restore-proof-board/): a backup cannot be restored
+- [Countdown Board](https://saano-io.pages.dev/tools/countdown-board/): a certificate or licence expires
+- [Change Script](https://saano-io.pages.dev/tools/change-script/): a change goes wrong and stays wrong
+- [Float Forecast](https://saano-io.pages.dev/tools/float-forecast/): agents run out of float
+- [Attack Surface Atlas](https://saano-io.pages.dev/tools/attack-surface-atlas/): a stranger reaches our systems
+- [Interconnect Shield Check](https://saano-io.pages.dev/tools/interconnect-shield-check/): a partner network sends an attack
+- [Emergency Path Readiness](https://saano-io.pages.dev/tools/emergency-path-readiness/): an emergency call does not get through
+
 ## For executives
-- [For the people who decide](https://saano-io.pages.dev/#decide): what the report holds, the time, the price and the limits
+- [For the people who decide](https://saano-io.pages.dev/#decide): what you receive, the time, the price and the limits
 - [Revenue At Risk](https://saano-io.pages.dev/tools/revenue-at-risk/): which single failure would stop revenue, and whether a second node pays for itself
 - [Capex Planner](https://saano-io.pages.dev/tools/capex-planner/): what to buy, by when, and what the budget covers first
 - [Network Scorecard](https://saano-io.pages.dev/tools/network-scorecard/): targets met or missed, by region

@@ -4,15 +4,15 @@
 <meta name="msvalidate.01" content="4688BDA8B9A409C7E361BBFE1CD6812C" />
 <meta charset="utf-8"><script>(function(r,t){try{if(localStorage.getItem("saano_theme")==="dark")t="dark"}catch(e){}r.setAttribute("data-theme",t);addEventListener("beforeprint",function(){t=r.getAttribute("data-theme");r.setAttribute("data-theme","light")});addEventListener("afterprint",function(){r.setAttribute("data-theme",t)})})(document.documentElement,"light")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SAANO AI Networks · Telecom root cause, radio to core · Frutos Kamanzi</title>
-<meta name="description" content="When a network or a payment fails, SAANO AI Networks (Kigali) puts in writing what broke, the evidence and the fix, at a fixed price. 235 telecom tools, all open to run.">
+<title>SAANO AI Networks · Telecom weak points and root cause, radio to core · Frutos Kamanzi</title>
+<meta name="description" content="Your next outage, found first. SAANO (Kigali) finds the weak points in networks and payments, ranks them by money at risk and says what to change. 235 open tools.">
 <meta name="author" content="Frutos Kamanzi">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://saano-io.pages.dev/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SAANO AI Networks">
-<meta property="og:title" content="SAANO AI Networks · Telecom root cause, radio to core · Frutos Kamanzi">
-<meta property="og:description" content="What broke, what it cost and how to stop it happening again: a written root cause from your own records, for networks and payments. 235 telecom tools, all open to run.">
+<meta property="og:title" content="SAANO AI Networks · Telecom weak points and root cause, radio to core · Frutos Kamanzi">
+<meta property="og:description" content="Your next outage, found first: the weak points in your networks and payments, ranked by the money at risk, with what to change before customers notice.">
 <meta property="og:url" content="https://saano-io.pages.dev/">
 <meta property="og:image" content="https://saano-io.pages.dev/preview-dec2026.jpg">
 <meta property="og:image:width" content="1200">
@@ -291,9 +291,10 @@ section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margi
 /* the question */
 .guide{padding-top:44px}
 .asks{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px 14px; margin-top:20px}
+.asks a{text-decoration:none} .asks small{display:block; margin-top:3px; font-weight:500; font-size:14px; color:var(--accent)}
 .asks h3{margin:0 0 8px; font-size:14px; font-weight:600; color:var(--dim)}
-.asks button{display:block; width:100%; text-align:left; margin:0 0 9px; min-height:58px; padding:12px 15px; border:1.5px solid var(--line); border-radius:13px; background:var(--panel); color:var(--ink); font:650 16px/1.25 "Archivo",system-ui,sans-serif; cursor:pointer; transition:border-color .2s,transform .2s}
-.asks button:hover{border-color:var(--accent); transform:translateX(3px)}
+.asks button,.asks a{display:block; width:100%; text-align:left; margin:0 0 9px; min-height:58px; padding:12px 15px; border:1.5px solid var(--line); border-radius:13px; background:var(--panel); color:var(--ink); font:650 16px/1.25 "Archivo",system-ui,sans-serif; cursor:pointer; transition:border-color .2s,transform .2s}
+.asks button:hover,.asks a:hover{border-color:var(--accent); transform:translateX(3px)}
 .skipline{margin:6px 0 0; font-size:15px; color:var(--dim)} .skipline button{font:inherit; background:none; border:0; padding:8px 0; color:var(--accent); text-decoration:underline; text-underline-offset:3px; cursor:pointer} .skipline a{color:var(--accent)}
 .sheet{margin-top:18px; border:1.5px solid var(--line); border-radius:20px; background:var(--panel); display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr); overflow:hidden}
 .sheet[hidden]{display:none}
@@ -320,7 +321,7 @@ section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margi
 .dock button{flex:none; width:40px; height:40px; border:0; border-radius:10px; background:transparent; color:var(--dim); font-size:20px; line-height:1; cursor:pointer}
 @media (max-width:620px){ .dock{left:10px; right:10px; bottom:max(10px,env(safe-area-inset-bottom)); max-width:none; gap:8px; padding:7px 5px 7px 12px} .dock span{flex:1; font-size:13px} }
 @media (max-width:920px){ .asks{grid-template-columns:1fr} .asks h3{margin-top:6px} .sheet{grid-template-columns:1fr} .sheet .right{border-left:0; border-top:1.5px solid var(--line)} }
-@media (max-width:699px){ .leg,.leg.up{min-height:336px; align-items:flex-start; padding-top:18px} .leg.r .leg-t{margin-left:0} .leg-t{width:auto; padding-left:10px} .leg-s{min-height:4.35em} .guide{padding-top:30px} .asks{gap:4px} .asks button{min-height:50px; padding:10px 13px; margin-bottom:7px; font-size:15.5px} .sheet>div{padding:18px 16px} }
+@media (max-width:699px){ .leg,.leg.up{min-height:336px; align-items:flex-start; padding-top:18px} .leg.r .leg-t{margin-left:0} .leg-t{width:auto; padding-left:10px} .leg-s{min-height:4.35em} .guide{padding-top:30px} .asks{gap:4px} .asks button,.asks a{min-height:50px; padding:10px 13px; margin-bottom:7px; font-size:15.5px} .sheet>div{padding:18px 16px} }
 /* each part of the page arrives its own way */
 @supports (animation-timeline:view()){ @media (prefers-reduced-motion:no-preference){
   @keyframes packet{from{transform:translateX(-46px)}to{transform:none}} @keyframes rack{from{transform:translateY(38px) scale(.965)}to{transform:none}} @keyframes beam{from{transform:rotate(-2.2deg) translateY(30px)}to{transform:none}} @keyframes tone{from{transform:scaleY(.72)}to{transform:none}} @keyframes hop{from{transform:translateY(calc(16px + var(--n,0)*9px))}to{transform:none}}
@@ -654,8 +655,8 @@ section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margi
    "@type": "WebPage",
    "@id": "https://saano-io.pages.dev/#webpage",
    "url": "https://saano-io.pages.dev/",
-   "name": "SAANO AI Networks · Telecom root cause, radio to core · Frutos Kamanzi",
-   "description": "When a network or a payment fails, SAANO AI Networks (Kigali) puts in writing what broke, the evidence and the fix, at a fixed price. 235 telecom tools, all open to run.",
+   "name": "SAANO AI Networks · Telecom weak points and root cause, radio to core · Frutos Kamanzi",
+   "description": "Your next outage, found first. SAANO (Kigali) finds the weak points in networks and payments, ranks them by money at risk and says what to change. 235 open tools.",
    "isPartOf": {
     "@id": "https://saano-io.pages.dev/#website"
    },
@@ -687,7 +688,7 @@ section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margi
 <header class="top"><div class="wrap">
   <a class="mark" href="#tour">SAANO <b>AI Networks</b></a>
   <nav class="nav" aria-label="Main">
-    <a href="#guide">Start here</a><a href="tools/#catalogue">Catalogue</a><a href="#prices">Prices</a><a href="answers/">Answers</a><a href="#saano">About</a>
+    <a href="#prevent">Start here</a><a href="tools/#catalogue">Catalogue</a><a href="#prices">Prices</a><a href="answers/">Answers</a><a href="#saano">About</a>
   </nav>
   <a class="star" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20am%20on%20the%20SAANO%20website%20and%20I%20have%20a%20question.">WhatsApp</a>
   <button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button>
@@ -695,7 +696,7 @@ section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margi
 
 <section class="tour" id="tour" aria-label="Introduction video"><div class="wrap">
   <a class="tour-v" href="/watch/" data-tour aria-label="Play the introduction video, 1 minute 35 seconds"><img src="/watch/tour-small.webp" width="432" height="540" alt="" fetchpriority="high"><b></b></a>
-  <div><strong>Watch this first, then browse with ease</strong><p>SAANO finds why a network or a service fails, and writes down the fix. This 95-second film shows you round.</p></div>
+  <div><strong>Watch this first, then browse with ease</strong><p>SAANO finds the weak points in a network or service, and the cause when one has failed. This 95-second film shows you round.</p></div>
   <div class="tour-go"><a class="btn ghost" href="/watch/" data-tour>Play the video</a></div>
   <a class="tour-c" href="tools/#catalogue"><strong>All 235 tools and their products</strong><span>Every tool is open to run. Products are concepts, not built yet.</span><b>Open the full catalogue</b></a>
 </div></section>
@@ -706,9 +707,9 @@ section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margi
 <div class="wrap">
   <div class="stage-in">
     <div class="say">
-      <h1 id="h1">Know <span class="hl">what broke</span>, what it cost and how to stop it happening again.</h1>
-      <p class="sub">SAANO finds the root cause of network and payment failures in your own records, and puts it in writing with the evidence and the fix.</p>
-      <div class="ctas"><a class="btn" href="#guide">What is going wrong?</a><a class="btn ghost" href="#decide">For executives</a></div>
+      <h1 id="h1">Your next outage, <span class="hl">found first</span>.</h1>
+      <p class="sub">SAANO finds the weak points in your networks and payments, ranks them by the money at risk, and writes down what to change before your customers notice. If something still fails, the cause, the fix and its rollback come in 3 working days.</p>
+      <div class="ctas"><a class="btn" href="#prevent">What could fail next?</a><a class="btn ghost" href="#guide">What is going wrong?</a><a class="btn ghost" href="#decide">For executives</a></div>
     </div>
     <div class="find" id="find" data-s="ok">
       <p class="state"><i></i><span id="f-state">The call is up. Pick a part to break.</span></p>
@@ -734,22 +735,33 @@ section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margi
 <section class="decide" id="decide" aria-labelledby="d-h">
   <h2 id="d-h">For the people who decide</h2>
   <dl class="five">
-    <div><dt>What you receive</dt><dd><b>One written report.</b> What failed first, the evidence, the fix with its rollback, and the checks that prove it held.</dd></div>
-    <div><dt>When, and for how much</dt><dd><b>3 working days, RWF&nbsp;1,500,000</b> for an incident (USD 1,000 outside Rwanda). Other work has <a href="#prices">its price here</a>, or gets one in writing before it starts.</dd></div>
+    <div><dt>What you receive</dt><dd><b>Your weak points, ranked by money.</b> What an hour of each failure would cost, worked out from your own records, and what to change before customers notice. After an incident: what failed first, the evidence, the fix with its rollback, and the checks that prove it held.</dd></div>
+    <div><dt>When, and for how much</dt><dd><b>A price in writing before work starts.</b> An incident report takes 3 working days and costs RWF&nbsp;1,500,000 (USD 1,000 outside Rwanda). The 3G switch-off check and other fixed prices <a href="#prices">are here</a>.</dd></div>
     <div><dt>What you risk</dt><dd><b>No change to your systems.</b> The work reads and reports; your people decide. Files opened in the tools stay in your browser.</dd></div>
-    <div><dt>If the evidence is thin</dt><dd><b>You are told so.</b> Each cause is marked proven, supported or unproven, and the report names what is missing.</dd></div>
+    <div><dt>If the evidence is thin</dt><dd><b>You are told so.</b> Each finding is marked proven, supported or unproven, and the report names what is missing.</dd></div>
     <div><dt>Who answers for it</dt><dd><b>Frutos Kamanzi, founder.</b> 18+ years in mobile networks: MTN, Tigo, Airtel, Ericsson, ZTE. <a href="#proof">Check the record</a>.</dd></div>
   </dl>
   <h3 class="seat-h">Start from your own question</h3>
   <ul class="seat">
     <li><span>Chief executive</span><p>Which single failure would stop our revenue?</p><div><a href="tools/revenue-at-risk/">Revenue At Risk</a><a href="tools/board-risk-register/">Board Risk Register</a></div></li>
     <li><span>Finance</span><p>What must we buy, by when, and what can we stop paying for?</p><div><a href="tools/capex-planner/">Capex Planner</a><a href="tools/license-value-ledger/">License Value Ledger</a></div></li>
-    <li><span>Technology and operations</span><p>Are we meeting our targets, and what did each outage cost?</p><div><a href="tools/network-scorecard/">Network Scorecard</a><a href="tools/outage-cost/">Outage Cost</a></div></li>
-    <li><span>Payments and banking</span><p>Why do payments fail, on whose side, and for how much?</p><div><a href="tools/payment-decoder/">Payment Decoder</a><a href="tools/settlement/">Settlement</a></div></li>
+    <li><span>Technology and operations</span><p>What runs out next, and what did the last outages cost?</p><div><a href="tools/capacity-runway/">Capacity Runway</a><a href="tools/outage-cost/">Outage Cost</a></div></li>
+    <li><span>Payments and banking</span><p>Where will payments stop next, and why do they fail today?</p><div><a href="tools/float-forecast/">Float Forecast</a><a href="tools/payment-decoder/">Payment Decoder</a></div></li>
     <li><span>Risk and regulation</span><p>What could an incident cost us, and do we meet our licence?</p><div><a href="tools/ciso-risk-board/">CISO Risk Board</a><a href="tools/rura-obligation-map/">RURA Obligation Map</a></div></li>
     <li><span>Engineering</span><p>I have a trace or an export open and need the cause.</p><div><a href="tools/cause-decoder/">Cause Decoder</a><a href="tools/#catalogue">All 235 tools</a></div></li>
   </ul>
   <p class="intro">Each opens with its answer on sample data, free and with no sign-up.</p>
+</section>
+
+<section class="guide prevent" id="prevent" aria-labelledby="pv-h">
+  <h2 id="pv-h">What could fail next?</h2>
+  <p class="intro">Pick the one that worries you. Its tool opens with the answer on sample data, then reads your own export.</p>
+  <div class="asks">
+    <div><h3>Networks and sites</h3><a href="tools/revenue-at-risk/">One failure stops our revenue<small>Revenue At Risk</small></a><a href="tools/capacity-runway/">Capacity runs out before we order<small>Capacity Runway</small></a><a href="tools/backup-autonomy/">Power cuts outlast our batteries<small>Backup Autonomy</small></a><a href="tools/sunset-readiness/">Customers lose calls when 3G ends<small>Sunset Readiness</small></a></div>
+    <div><h3>Standby, backup and change</h3><a href="tools/core-config-compare/">The standby cannot carry everyone<small>Core Config Compare</small></a><a href="tools/restore-proof-board/">A backup cannot be restored<small>Restore Proof Board</small></a><a href="tools/countdown-board/">A certificate or licence expires<small>Countdown Board</small></a><a href="tools/change-script/">A change goes wrong and stays wrong<small>Change Script</small></a></div>
+    <div><h3>Payments, security and safety</h3><a href="tools/float-forecast/">Agents run out of float<small>Float Forecast</small></a><a href="tools/attack-surface-atlas/">A stranger reaches our systems<small>Attack Surface Atlas</small></a><a href="tools/interconnect-shield-check/">A partner network sends an attack<small>Interconnect Shield Check</small></a><a href="tools/emergency-path-readiness/">An emergency call does not get through<small>Emergency Path Readiness</small></a></div>
+  </div>
+  <p class="skipline"><a href="https://wa.me/250788312423?text=Muraho%20Frutos.%20Please%20check%20our%20network%20for%20weak%20points.%20What%20we%20run%3A%20">Have SAANO check it for you</a>: the scope and the price come in writing before any work starts. &nbsp;·&nbsp; Something has already failed? <a href="#guide">What is going wrong?</a></p>
 </section>
 
 <section class="guide" id="guide" aria-labelledby="g-h">
@@ -791,7 +803,7 @@ section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margi
 <section id="for">
   <p class="kicker">By sector</p>
   <h2>What is at stake in your sector, and what I would do first</h2>
-  <p class="intro">In every sector the work ends the same way: the cause with its evidence, the order of the fixes and the money at stake, all from your own export.</p>
+  <p class="intro">In every sector the work ends the same way: the weak points and causes with their evidence, the order of the fixes and the money at stake, all from your own export.</p>
   <div class="tabs" role="tablist" aria-label="Audiences">
     <button role="tab" aria-selected="true" aria-controls="p-op" id="t-op">Operators</button>
     <button role="tab" aria-selected="false" aria-controls="p-ven" id="t-ven">Network vendors</button>
@@ -918,7 +930,7 @@ section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margi
     <div class="rung"><h3>Energy baseline and MRV</h3><p class="cost"><b>RWF 5,000,000</b>USD 3,300 outside Rwanda</p><p><b>What each site consumes, in figures a lender can verify.</b> Up to 50 sites, 10 working days: a measured energy and emissions baseline per site.</p><a class="btn ghost" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20We%20would%20like%20to%20order%3A%20Energy%20baseline%20and%20MRV%20%28RWF%205%2C000%2C000%29.">Order on WhatsApp</a></div>
     <div class="rung"><h3>5G hands-on training</h3><p class="cost"><b>RWF 2,000,000</b>USD 1,300 outside Rwanda</p><p><b>Your engineers at work on a 5G core.</b> 2 days for up to 12 people, with my own lab and tooling.</p><a class="btn ghost" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20We%20would%20like%20to%20order%3A%205G%20hands-on%20training%20%28RWF%202%2C000%2C000%29.">Order on WhatsApp</a></div>
   </div>
-  <p class="intro">Need a tool set to your own limits, or your full records read for you? Say what you need and you get the scope and the price in writing before any work starts.</p>
+  <p class="intro">Need your weak points checked before something fails, a tool set to your own limits, or your full records read for you? Say what you need and you get the scope and the price in writing before any work starts.</p>
 </section>
 
 <div class="leg  up" id="leg-2"><div class="leg-t"><h2 class="leg-n">Transport</h2><p class="leg-s">The voice crosses the backhaul links as RTP packets, many calls side by side.</p><button type="button">Break it here</button></div></div>
@@ -1049,8 +1061,8 @@ section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margi
 
 <div class="contact" id="contact">
   <div>
-    <h2>Tell SAANO what is going wrong</h2>
-    <p>Two lines are enough: what stopped, and since when.</p>
+    <h2>Tell SAANO what worries you, or what has failed</h2>
+    <p>Two lines are enough: what you run and what must not stop, or what stopped and since when.</p>
     <p>WhatsApp <b>+250 788 312 423</b> · call <b>+250 731 000 163</b> · <a href="mailto:saanoainetworks@gmail.com">saanoainetworks@gmail.com</a><br>Write in English, French, Swahili or Kinyarwanda.</p>
   </div>
   <div class="ctas">
