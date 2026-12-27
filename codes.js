@@ -15,6 +15,12 @@ function card(c){ var i=C87[c], q=c==="00"; return i&&{k:"pay",t:"Card or ATM "+
 function iso(c){ var i=X20[c]; return i&&{k:"pay",t:"Transfer "+c,name:i[0],area:PC[i[1]][0],look:PC[i[1]][1],src:"ISO 20022"}; }
 /* The answers for what was typed: every standard in which that number means something, unless the standard was named too. */
 function read(raw){
+  var kind="", parts=String(raw).split(/\s*(?:,|\+|&|\n|\band\b|\bthen\b)\s*/i).filter(function(x){ return /\d/.test(x); });
+  if(parts.length<2) return one(raw);
+  var all=[], seen={}; parts.slice(0,8).forEach(function(x){ var k=x.match(/SIP|Q\.?\s?850|DIAMETER|GTPV?2?|5GMM|CARD|ATM/i); if(k) kind=k[0]; else if(/^\d+$/.test(x.trim())) x=kind+" "+x; one(x).forEach(function(r){ if(!seen[r.t]){ seen[r.t]=1; all.push(r); } }); });
+  all.several=true; return all;
+}
+function one(raw){
   var s=String(raw).trim(), u=s.toUpperCase(), out=[], add=function(x){ if(x) out.push(x); }, m, only=null, pay=true;
   if(!s) return out;
   if((m=u.match(/\b([A-Z]{2}\d{2}|ACSC|ACCC|ACSP|ACTC|PDNG|RJCT|DUPL|FOCR|CUST)\b/))&&X20[m[1]]){ add(iso(m[1])); return out; }
@@ -39,7 +45,7 @@ Array.prototype.forEach.call(document.querySelectorAll("form[data-codes]"),funct
     var r=read(v); if(own){ try{ document.dispatchEvent(new CustomEvent("saano-step",{detail:"code-read"})); }catch(e){} }
     if(!r.length){ var a=el("a","Ask Frutos about it on WhatsApp"); a.href="https://wa.me/250788312423?text="+encodeURIComponent("Muraho Frutos. What does this failure code mean: "+v.slice(0,60)+"?"); a.target="_blank"; a.rel="noopener";
       var p=el("p","That code is not in these tables. "); p.appendChild(a); p.appendChild(document.createTextNode(". You send the message yourself.")); out.appendChild(p); return; }
-    if(r.length>1) out.appendChild(el("p",r.length+" standards or codes fit. Take the one your system uses.","cd-n"));
+    if(r.length>1&&!r.several) out.appendChild(el("p",r.length+" standards or codes fit. Take the one your system uses.","cd-n"));
     var ul=el("ul"); r.slice(0,8).forEach(function(x){ var li=el("li"); li.appendChild(el("b",x.t+": "+x.name)); li.appendChild(el("span",x.area+(x.look?". "+x.look+".":"."))); li.appendChild(el("small",x.src+(x.exp?". If it came in Experimental-Result, 3GPP gives it another meaning.":""))); ul.appendChild(li); }); out.appendChild(ul);
     var nets=r.some(function(x){ return x.k==="net"; }), pays=r.some(function(x){ return x.k==="pay"; }), q=el("p","","cd-m"), link=function(h,t){ var a=el("a",t); a.href=h; return a; };
     if(here==="net"||here==="pay"){ q.appendChild(document.createTextNode("One code says little by itself. ")); q.appendChild(link("#intake","Rank a whole day of them")); q.appendChild(document.createTextNode(".")); }
