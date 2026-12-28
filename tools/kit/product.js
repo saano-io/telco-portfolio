@@ -375,6 +375,8 @@ function card(slug) {
   };
   test.src = jpg;
 }
-function start() { var m = location.pathname.match(/\/tools\/([\w-]+)\//); if (m && document.getElementById("product")) card(m[1]); else page(); }
+/* One line under the product: whose name this is. */
+function owner() { var D = document, s = D.getElementById("product"), t = s && s.querySelector(".pr-top"), m = t && t.textContent.match(/Product built on (.+?)\s+Concept/), p, a; if (!m) return; p = D.createElement("p"); p.className = "pr-own"; p.style.cssText = "max-width:1080px;margin:18px auto;padding:0 18px;font-size:16px;line-height:1.5"; p.textContent = "SAANO " + m[1].replace(/^SAANO /, "") + "\u2122 is a tool name of SAANO AI NETWORKS LTD. "; a = D.createElement("a"); a.href = "/names/"; a.textContent = "Names and copyright"; a.style.cssText = "color:inherit;display:inline-block;padding:10px 0"; p.appendChild(a); s.parentNode.insertBefore(p, s.nextSibling); }
+function start() { owner(); var m = location.pathname.match(/\/tools\/([\w-]+)\//); if (m && document.getElementById("product")) card(m[1]); else page(); }
 if (typeof document !== "undefined" && document.getElementById) { if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start(); }
 })(typeof window === "undefined" ? globalThis : window);

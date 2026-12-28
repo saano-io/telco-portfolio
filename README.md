@@ -520,3 +520,7 @@ Send one trace, alarm export or KPI file to **[saanoainetworks@gmail.com](mailto
 If a tool helped you, a star on this repo helps other engineers find it.
 
 <sub>Prepared by Frutos Kamanzi - Founder SAANO AI NETWORKS · [LinkedIn](https://www.linkedin.com/in/frutos-kamanzi)</sub>
+
+## Names and copyright
+
+SAANO™, SAANO Answermast™, SAANO Stormkeel™, SAANO Airkeel™, SAANO Rightful EIR™ and Isaano™ are names of SAANO AI NETWORKS LTD, Kigali, as are the 322 tool names on the [names page](https://saano-io.pages.dev/names/). ™ marks a name in use as a brand, not a registration. © 2026 SAANO AI NETWORKS LTD and Frutos Kamanzi. All rights reserved: this repository is public to read, and no licence to copy or reuse it is given.

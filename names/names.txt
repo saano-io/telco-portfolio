@@ -1,0 +1,573 @@
+Names used by SAANO AI NETWORKS LTD, Kigali, Rwanda. List of 28 December 2026.
+
+MAIN NAMES
+SAANO
+SAANO Answermast
+SAANO Stormkeel
+SAANO Airkeel
+SAANO Rightful EIR
+Isaano
+SAANO The Handover
+
+TOOL NAMES (322)
+SAANO Cause Decoder
+SAANO Call Flow Ladder
+SAANO Core KPI Dashboard
+SAANO NF Health
+SAANO Signalling Monitor
+SAANO Roaming Check
+SAANO IMS Voice Check
+SAANO CS Route Analyser
+SAANO Subscriber Profile Audit
+SAANO Charging Check
+SAANO Signalling Security Audit
+SAANO Cloud Platform Watch
+SAANO Root Alarm Finder
+SAANO Core Config Compare
+SAANO Counter and Alarm Lookup
+SAANO MOP Builder
+SAANO RCA Pack
+SAANO Lab Rehearsal
+SAANO Daily Core Report
+SAANO Voice Doc Copilot
+SAANO Launch Gate
+SAANO Device Readiness Map
+SAANO Config Auditor
+SAANO KPI Book and Watch
+SAANO Call-Flow Tracer
+SAANO Automated RCA
+SAANO Change Guard
+SAANO Proof Lab
+SAANO Capacity and Business Case
+SAANO CDR Chain Integrity
+SAANO Partial Record Stitcher
+SAANO Tariff Clock Guard
+SAANO Quota Storm Planner
+SAANO Rating Group Triangulator
+SAANO Delivery Timer Collision
+SAANO Cause Code Translator
+SAANO SMS Firewall Gate Check
+SAANO Charging Outage Leak Meter
+SAANO Grey Route Detector
+SAANO Public Warning Readiness
+SAANO Local Language SMS Cost
+SAANO SMS USSD KPI Coverage
+SAANO Festive Peak Storm Planner
+SAANO Mobile Money PIN Path
+SAANO USSD Code Route Auditor
+SAANO USSI Sunset Readiness
+SAANO Swap Signal Finder
+SAANO Old SIM Afterlife
+SAANO Empty Field Reader
+SAANO Subscriber DB Blackout
+SAANO Barred But Working
+SAANO Paid But Still Cut
+SAANO Number Quarantine Gate
+SAANO EIR Fail Open Lab
+SAANO Device Data Trail
+SAANO Flow Map
+SAANO Home Anchor
+SAANO Churn Weather
+SAANO Bypass Web
+SAANO Leak Seismograph
+SAANO Demand Terrain
+SAANO Silent Zones
+SAANO Sunset Planner
+SAANO Visitor Arcs
+SAANO CDR Autopilot
+SAANO Default Drift Scanner
+SAANO Emergency Path Readiness
+SAANO Hardening Sprint Planner
+SAANO Interconnect Shield Check
+SAANO Manual Defect Tracker
+SAANO SCAS Readiness Matrix
+SAANO Country Compliance Pack
+SAANO Advisory Composer
+SAANO Evidence Trail Explorer
+SAANO Audit Sampling Planner
+SAANO Clause Coverage Heatmap
+SAANO Severity Calibrator
+SAANO RURA Obligation Map
+SAANO QoS KPI Definition Check
+SAANO Consumer Harm Meter
+SAANO Licensee Inspection Planner
+SAANO Next Release Errata
+SAANO Standards Drift Radar
+SAANO Evidence Locker
+SAANO Request List
+SAANO Change Matcher
+SAANO Role Miner
+SAANO Drift Radar
+SAANO KPI Reperform
+SAANO Asset Hunt
+SAANO PSAP Route Check
+SAANO Clone Catcher
+SAANO Area Experience Audit
+SAANO Attack Surface Atlas
+SAANO Crypto Quantum Clock
+SAANO Detection Coverage Navigator
+SAANO Component Exposure Ledger
+SAANO Privilege Path Mapper
+SAANO Attack Chain Breaker
+SAANO Purple Team Planner
+SAANO Detection Rule Drafter
+SAANO Containment Playbooks
+SAANO Threat Exposure Brief
+SAANO CISO Risk Board
+SAANO Vendor Security Questions
+SAANO Code Planner
+SAANO Link Budget
+SAANO Coverage Prediction
+SAANO User Coverage Map
+SAANO New Site Ranker
+SAANO Plan vs Live
+SAANO Drive Test Analyser
+SAANO EMF Compliance
+SAANO KPI Dashboard
+SAANO Throughput Doctor
+SAANO Neighbour Audit
+SAANO 5G NSA Analyser
+SAANO Interference Hunter
+SAANO Overshoot Finder
+SAANO Capacity Forecast
+SAANO Acceptance Check
+SAANO VoLTE End-to-End
+SAANO Call Failure Explorer
+SAANO Config Workbook
+SAANO Parameter Audit
+SAANO Config Compare
+SAANO Licence Check
+SAANO Change Script
+SAANO Swap Mapper
+SAANO PRB Class Split
+SAANO Slice PRB Quota Planner
+SAANO Voice PRB Guard
+SAANO UMTS Code/Power Split
+SAANO GSM Timeslot Split
+SAANO Layer Steer Planner
+SAANO Storm Root Finder
+SAANO Clearance Walker
+SAANO Threshold Ladder Audit
+SAANO Link Fault Doctor
+SAANO Escalation Pack
+SAANO Alarm Noise Profiler
+SAANO Alarm Analyser
+SAANO Node Fault Timeline
+SAANO Vendor Ticket Pack
+SAANO Daily RAN Report
+SAANO Sunset Readiness
+SAANO Site Energy Baseline
+SAANO Morning Edition
+SAANO Patrol Calendar
+SAANO Heal Monitor
+SAANO Heal Loop
+SAANO Storm Reader
+SAANO Countdown Board
+SAANO Hot Spot Lens
+SAANO What Changed
+SAANO Field Route
+SAANO Experience Pulse
+SAANO Paging Split
+SAANO Paging Policy Designer
+SAANO Marking Chain Check
+SAANO SMS Paging Path
+SAANO Paging Load Budget
+SAANO Paging Change Proof
+SAANO Shed Order Proof
+SAANO DDN Throttle Planner
+SAANO Signalling Priority Matrix
+SAANO Slice Isolation Lens
+SAANO Device Class Splitter
+SAANO Priority Admission Check
+SAANO Identity Clash
+SAANO CIC Align
+SAANO GT Route Guard
+SAANO Realm Route Guard
+SAANO Pool Shift Planner
+SAANO Rehome Batch Planner
+SAANO UPF Open Guard
+SAANO CNF Fit Check
+SAANO UAT Gate Pack
+SAANO Touch List
+SAANO CAMEL Reach Map
+SAANO SCP Outage Simulator
+SAANO CAP Dialogue Ladder
+SAANO SCP Route Guard
+SAANO VoLTE Prepaid Parity
+SAANO SMS Delivery Funnel
+SAANO USSD Session Doctor
+SAANO CRBT Path Check
+SAANO Forwarding Loop Audit
+SAANO Supp Service Parity
+SAANO Server NUMA Fit
+SAANO Flavor Pinning Check
+SAANO Cluster Health Gate
+SAANO CNF Resilience Audit
+SAANO Platform Alarm Triage
+SAANO Backup Cert Watch
+SAANO Closed Loop Audit
+SAANO RTT Health Bands
+SAANO Inference Pulse
+SAANO GPU Headroom
+SAANO Uplink Experience Guard
+SAANO Benchmark Gap Map
+SAANO Festive Peak Forecaster
+SAANO Headroom Board
+SAANO Storm Brake Audit
+SAANO Scale Out Ready
+SAANO Freeze Gate
+SAANO Midnight Watch
+SAANO Restore Proof Board
+SAANO Point Of No Return
+SAANO Failover Drill Composer
+SAANO Revenue At Risk
+SAANO License Value Ledger
+SAANO Capacity Runway
+SAANO Energy Cost Lens
+SAANO Board Risk Register
+SAANO Growth Feature Map
+SAANO Network Scorecard
+SAANO Vendor Scorecard
+SAANO Outage Cost
+SAANO Capex Planner
+SAANO Regulator QoS Pack
+SAANO Ticket and MTTR Insight
+SAANO Rollout Tracker
+SAANO CDR Value Brief
+SAANO MNP Value Brief
+SAANO PCI Clash
+SAANO USSD Text Fit
+SAANO Backoff Watch
+SAANO Callback Gap
+SAANO Codec Match
+SAANO Float Forecast
+SAANO Diameter Overload
+SAANO Free App Check
+SAANO NRF Cache Check
+SAANO eSIM Download Funnel
+SAANO Agent Float Lens
+SAANO API & App Health Lens
+SAANO ATM Uptime Lens
+SAANO Backup Autonomy Lens
+SAANO Bus On-Time & Headway Lens
+SAANO International Bypass Lens
+SAANO Channel Journey X-ray
+SAANO Claims Red-Flag Scanner
+SAANO Billing Collection Lens
+SAANO Deal Sizer
+SAANO 3G Device Census
+SAANO Fiscal Check
+SAANO Fleet Fuel Leak Finder
+SAANO Import Guard
+Isaano Cause Decoder
+SAANO Link SLA Auditor
+SAANO Motor Loss Ratio Lens
+SAANO Meter Loss Finder
+SAANO SIM Onboarding Decoder
+SAANO OTP & SMS Delivery Lens
+SAANO Portfolio at Risk Lens
+SAANO Payment Failure Decoder
+SAANO Power Reliability Index
+SAANO Data Centre PUE Lens
+SAANO PUSCH Power
+SAANO QoS Return Check
+SAANO Collections Reconciler
+SAANO Fabric
+SAANO Settlement Checker
+SAANO SIM-Box Finder
+SAANO SIM-Swap Risk Window
+SAANO Site Check
+SAANO Contact Centre Staffing Lens
+SAANO 3G Switch-off Readiness
+SAANO Turnaround & Backlog Lens
+SAANO VoNR Loss
+SAANO Water Loss Balance
+SAANO Enter Key Guard
+SAANO Restart Radius
+SAANO Overwrite Trap
+SAANO Leftover Hunter
+SAANO Return Wave
+SAANO Domino Stopper
+SAANO Retry Echo
+SAANO Last Peer Freeze
+SAANO Slow Leak Finder
+SAANO Disk Fill Clock
+SAANO Table Ceiling
+SAANO Restart Rhythm
+SAANO Split Brain Guard
+SAANO Shared Fate Finder
+SAANO Quorum Keeper
+SAANO Sleeping Standby
+SAANO Expiry Cascade
+SAANO Clock Cliff
+SAANO Timer Nest
+SAANO Flap Before Fall
+SAANO Loop Stopper
+SAANO Router Brain Guard
+SAANO Heat And Power Margin
+SAANO Bare Board Finder
+SAANO Early Sign Atlas
+SAANO Campaign Pace Keeper
+SAANO Long Message Odds
+SAANO Counter Cliff
+SAANO Right Card Right Key
+SAANO Card Wear Meter
+SAANO Polling Crowd
+SAANO Asleep At Delivery
+SAANO Silent Reach Check
+SAANO APN Rewrite Guard
+SAANO Firmware Wave Planner
+SAANO Stop Rule
+SAANO Lost Roamer Preview
+SAANO Steering Limit Guard
+SAANO QR Proof Reader
+SAANO Common Root Checker
+SAANO Profile Stock Runway
+SAANO Core Ready First
+SAANO Chip Space Fit
+SAANO Rule Clash Finder
+SAANO Ghost Profile Finder
+SAANO Delete Too Soon
+SAANO Lock And Move Guard
+SAANO Watch And Phone Pair
+SAANO No Way Back Checker
+SAANO Switch Day Planner
+
+PRODUCT CONCEPT NAMES (235)
+Tell Me Why
+Disputed Call Timeline
+Callers You Lost
+Host Health Window
+Border Referee
+Trip Tested
+Fixed For You
+Shared Dead Line Claim
+Line Statement
+Honest Grace
+Shield On Certificate
+Two-Signature Verdict
+Outage Letter for Your Clients
+One Day on the Backup
+Claim Label
+Works Notice in Your Words
+Blind Second Opinion
+Bad Day Lab
+Covenant Feed
+What Changed Since My Training?
+Hundred-Day Voice Warranty
+Will It Talk?
+Your Good Day, Sealed
+Us, Our Trade or the Network?
+Rescue Timeline
+Known and Not Yet Known
+Closed Only by Your Call
+Bring Your Failure
+On-Air Hour
+Unbroken Record Seal
+Lost Minutes, Printed
+Doubtful Minute Discount
+Finish the Payment
+Right Bucket Guarantee
+Say It Once
+Honest Delivery Slip
+Text Safety Grade
+Priced Minute Contract
+Paid Only on the Straight Road
+Warning Runners
+Our Letters Cost the Same
+Two Calculators
+Midnight Greeting Reserve
+PIN Journey Seal
+One Code, Four Seasons
+Phone Check Before Closing Day
+Swap Silence Alarm
+SIM Death Certificate
+What You Did Not Choose
+The Day Nobody Logged On
+The Line That Must Answer
+Back On Clock
+Number Farewell
+Stolen Phone Test Buy
+Clean Start Slip
+Bus Follows the Market
+Home Night Clinic
+Repair Instead of Discount
+Report the Missing Sign
+Savings Group Seismograph
+Twelve-Week Street
+Shop That Stays Lit
+Village Phone Exchange Day
+Passing-Through Fund
+Close the Day, Get the Cash
+Zero Default Seal
+Classroom Signal Repair Map
+Ten Fixes a Fortnight
+Trust-Priced Interconnect
+Wrong Page, Old Jobs
+Mock Exam With Money Back
+Still Legal?
+Plain Danger Note
+The Runner-Up Picks the Test
+Public Draw Audit
+What We Did Not Test
+Severity Jury
+Self-Report Window
+Same Ruler Index
+Refund Pot
+Quiet District
+Operators’ Errata Vote
+True Release Age
+Down at Deadline Certificate
+I Accept Your Test
+Touch Log
+Nobody Missed It
+Setting Birthday
+Recount
+Rack to School
+Tested 112 Sign
+Twin Number Alarm
+Signal-Linked Rent
+Printed Versus Real Score
+Best-Before for Locks
+Blind Spot Clause
+Fixed, Not Just Warned
+Outside Second Key
+Pay per Broken Chain
+Minutes to the Boss
+Rule Tasting
+Playbook by Star Code
+Monday Scam Weather
+Security Milestone Loan
+Answer Bond
+Cell Plot Number
+Pole Height Quote
+Signal Warranty for Homes
+Signal Timetable
+Village Queue Number
+True Bearing Seal
+New Road Signal Certificate
+Mast Neighbour Letter
+Neighbours Close the Ticket
+Tower Not Built
+Ambulance Door
+True 5G Receipt
+Clean Air Certificate
+Last House Promise
+Building Permit Signal Date
+Swap Escrow
+Fair Drop
+Firmware Canary
+Network Title Deed
+Unopened Box
+Change Cover
+Licence Lending Pool
+Undo Escrow
+Exit Quote
+Wasted Air Statement
+Cancelled Match, Connected Clinic
+Crowd Voice Pledge
+Night School 3G
+Card Machine Lane
+Elder Layer
+First Domino
+Guard First Step
+Would You Have Called?
+Which End Pays
+Asked Twice, You Earn
+Night Quiet Contract
+Town Outage Account
+History-Priced Warranty
+One-Round Support
+Network Weather on Radio
+SIM Date on the Lift Certificate
+Litres for the Clinic
+3 AM Proof
+Cheapest Day to Stop
+Heal Certificate
+Approve by Star Code
+Next Update Promise
+Auto-Order Fuse
+Signal Deposit
+Change Alibi
+One Hill, One Truck
+School Hours Lost
+On-Call Reach Score
+Blood Donor Ring
+Keep-the-Mark Pledge
+Best Road for Login Codes
+Wake-Up Label
+Bond Before the Change
+Last to Go Dark
+Late Means Free
+Relief Cash Lane
+Noisy Neighbour Refund
+Tracker Report Card
+Responder First Proof
+Merger Name Clearing
+First Call Keepsake
+Reachable Before Sold
+Tested Before You Pay
+Wake in Waves
+Moving Day Promise
+Soft Opening Night
+Fit Letter
+Nurse Signs Off
+Whole Price Tag
+No Surprise Countries
+Prepaid Blackout Cover
+Airtime Replay
+Dead Service, No Charge
+Same Call, Same Price
+Agent Knocks for You
+Finish It at the Agent
+First Message Through
+Rota Ring Test
+Nothing Lost Move
+Second-Life Server Tag
+Two Baskets Proof
+Do Not Travel Yet
+Pick a Plug
+Penalty Splitter
+Stranger Restore Day
+Machine Decision Receipt
+AI Reply-Time Address
+Silent AI Alarm
+Night Shift for Our Languages
+Sign Language Lane
+City AI Rank Coach
+Quiet Hour Sale
+Ticket Room
+Stampede Test
+Campus Holiday Cloud
+Do Not Touch Day
+Big Night Table
+Buddy Restore
+Minutes Left to Turn Back
+All Back On
+Drift Fund
+Licence Goes to the Village
+Forecast With a Penalty
+Grams per Gigabyte
+One Question for Monday
+Sleeping Feature Shop
+Fair Bonus
+Promised and Delivered
+Fibre Cut Invoice
+Buy the Upgrade Early
+Promise Board
+Stage Stopwatch
+Traffic-Proven Loan
+Data Dividend Statement
+Return Ticket Number
+Private Cell Registry
+Mother Tongue Menu
+Back Between 2 and 3
+Both Sides Know
+Clear Ear Line
+Neighbour Float
+Polite Partner Deal
+Free Means Free Badge
+Keep-Running Hours
+eSIM Rescue Desk
+
+© 2026 SAANO AI NETWORKS LTD. Author: Frutos Kamanzi.

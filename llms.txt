@@ -18,6 +18,7 @@ Official website: https://saano-io.pages.dev/ (short form: saano-io.pages.dev). 
 - [SAANO Airkeel](https://saano-io.pages.dev/airkeel/): 25 checks to make before a SIM update, a roaming list or an eSIM launch goes out, with a sample result for each; tested on samples, not yet on a live network
 - [SAANO Rightful EIR](https://saano-io.pages.dev/eir/): a working equipment identity register for 2G, 3G, 4G and 5G, with role-limited answers for buyers, banks, insurers, customs and police; tested in the lab against simulated switches, not yet connected to a real one. © 2026 SAANO AI NETWORKS LTD, all rights reserved
 - [The Handover training](https://saano-io.pages.dev/training/): 2G to 5G training told as one 24-hour shift, 72 lessons and 22 paths for engineers, boards, banks, schools and customer care; the first page can be tried on the site
+- [Names and copyright](https://saano-io.pages.dev/names/): the names SAANO AI NETWORKS LTD uses for its tools, suites and products, and what others may do with them
 - [Revenue At Risk](https://saano-io.pages.dev/tools/revenue-at-risk/): one failure stops our revenue
 - [Capacity Runway](https://saano-io.pages.dev/tools/capacity-runway/): capacity runs out before we order
 - [Backup Autonomy](https://saano-io.pages.dev/tools/backup-autonomy/): power cuts outlast our batteries
