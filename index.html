@@ -377,23 +377,25 @@ section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margi
 .tour.live .btn[hidden]{visibility:hidden} .tour.live #tour-s:not(.ghost){background:#0B75B1; border-color:#0B75B1} .tour.live .tour-x{background:#fff; border-color:#fff; color:#0A1A33} .tour.live .btn:focus-visible,.tour.live .tour-c:focus-visible{outline:3px solid #F6B93B; outline-offset:2px}
 .tour.live #tour-s{grid-area:4/1; margin-left:12px} .tour.live #tour-p{grid-area:4/2; margin-right:12px} .tour.live #tour-f{grid-area:5/1; margin-left:12px} .tour.live .tour-x{grid-area:5/2; margin-right:12px} .tour.nofull #tour-f{display:none!important} .tour.nofull.live .tour-x{grid-area:5/1/6/3; margin-left:12px}
 .tour.live .tour-v>b{display:none} .tour.live.ask .tour-v>b{display:block; width:76px; height:76px; margin:-38px 0 0 -38px} .tour.live.ask .tour-v>b::after{left:28px; top:22px; border-width:16px; border-left-width:26px; border-right:0}
-.tour-v video+img{position:absolute; inset:0} .tour-go button.btn{border:0; font-family:inherit; line-height:1.4; cursor:pointer} .tour-go .btn[hidden]{display:none}
+.tour-v picture{display:contents} .tour-v video+picture img{position:absolute; inset:0} .tour-go button.btn{border:0; font-family:inherit; line-height:1.4; cursor:pointer} .tour-go .btn[hidden]{display:none}
 .tour.live .tour-c{box-sizing:border-box; align-items:center; justify-content:center; min-height:44px; margin:8px 0 0; padding:9px 10px; border:0; border-radius:11px; background:#F6B93B; color:#0A1A33} .tour.live .tour-c b{display:inline; min-height:0; margin:0; padding:0; background:none; color:inherit; font-size:15.5px}
 @media (max-width:620px){ .film #top{scroll-margin-top:91px!important} }
 /* upright: whatever room the film leaves goes to the line, then to the catalogue */
 @media (max-aspect-ratio:3/5){ .tour.live .tour-v{width:min(100vw,calc((var(--h) - 172px)*.8))} .tour.live .wrap>div:not(.tour-v):not(.tour-go){display:block; grid-area:2/1/3/3; padding:4px 14px 0} }
 @media (max-aspect-ratio:53/100){ .tour.live .tour-v{width:min(100vw,calc((var(--h) - 226px)*.8))} .tour.live .tour-c{display:flex; grid-area:3/1/4/3; margin:4px 12px 0} }
 .film .stage>.wrap{min-height:max(600px,min(860px,calc(100svh - 54px)))!important}
-/* wide: the film at full height, its own edges carried on to the sides, the buttons low on either side */
+/* wide: the wide film from edge to edge, the buttons in one row low on the picture; where the window is much wider or less wide
+   than the film, the film's own edges are carried on into the space that is left */
 @media (min-aspect-ratio:5/4){
   .tour.live .tour-a{display:block!important; position:absolute; inset:-60px; width:calc(100% + 120px); height:calc(100% + 120px); filter:blur(34px)}
-  .tour.live .wrap{padding:0; grid-template:1fr auto auto auto 16px/minmax(0,1fr) auto minmax(0,1fr); gap:0; background:linear-gradient(to top,#081830 max(168px,calc(var(--h)*.186)),rgba(8,24,48,0) max(200px,calc(var(--h)*.186 + 32px)))}
-  .tour.live .tour-v{grid-area:1/2/6/3; width:calc(var(--h)*.8)}
-  .tour.live .btn,.tour.live .tour-c{display:flex!important; width:min(210px,calc(100% - 24px)); justify-self:center; margin:8px 0 0!important}
-  .tour.live #tour-s{grid-area:2/1} .tour.live #tour-p{grid-area:3/1} .tour.live #tour-f{grid-area:4/1}
-  .tour.live .tour-c{grid-area:3/3} .tour.live .tour-x,.tour.nofull.live .tour-x{grid-area:4/3}
-  .tour.live .wrap>div:not(.tour-v):not(.tour-go){display:block; grid-area:2/3; justify-self:center; width:min(210px,calc(100% - 24px))} .tour.live strong{font-size:16px}
+  .tour.live .wrap{display:block; padding:0}
+  .tour.live .tour-v{position:absolute; top:0; left:0; right:0; width:min(100%,calc(var(--h)*2.2)); height:100%; margin:0 auto; aspect-ratio:auto} .tour.live .tour-v img,.tour.live .tour-v video{object-position:50% 40%}
+  .tour.live .tour-go{position:absolute; left:0; right:0; bottom:0; margin:0; display:flex; flex-wrap:nowrap; align-items:center; gap:8px; padding:16px 20px}
+  .tour.live .btn,.tour.live #tour-s,.tour.live #tour-p,.tour.live #tour-f,.tour.nofull.live .tour-x{flex:none; margin:0; padding:9px 16px; white-space:nowrap} .tour.live .btn.ghost{background:rgba(8,24,48,.84)} .tour.live #tour-s{min-width:172px} .tour.live #tour-p,.tour.live #tour-f{min-width:104px} .tour.live .btn.tour-x{width:146px; margin-left:auto; border-color:#0A1A33; box-shadow:0 0 0 1.5px #fff,0 3px 12px rgba(5,13,26,.35)} .tour.live.ask .tour-v>b{top:62%}
+  .tour.live .tour-c{display:flex; position:absolute; right:174px; bottom:16px; margin:0; padding:9px 16px; white-space:nowrap}
 }
+@media (min-aspect-ratio:5/4) and (max-aspect-ratio:7/4){ .tour.live .tour-v{top:calc((var(--h) - 56.25vw)*.36); height:56.25vw} }
+@media (min-aspect-ratio:5/4) and (max-width:940px){ .tour.live .tour-c{display:none} .tour.live .tour-go{gap:6px; padding:8px max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left))} .tour.live .btn,.tour.live #tour-s,.tour.live #tour-p,.tour.live #tour-f{padding:8px 12px; font-size:14.5px} .tour.live #tour-s{min-width:150px} .tour.live #tour-p,.tour.live #tour-f{min-width:0} .tour.live .btn.tour-x{width:auto} }
 @media (min-width:921px){ .stage>.wrap{min-height:max(600px,min(860px,calc(100svh - 283px)))} }
 @media (max-width:620px){
   .tour .wrap{gap:0 14px; align-items:start} .tour-v{grid-row:1; width:116px} .tour p{font-size:14.5px; margin-top:6px} .tour-go{grid-column:1/-1} .tour-go .btn{flex:1 0 auto; justify-content:center}
@@ -754,7 +756,11 @@ section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margi
   if(!document.createElement("video").canPlayType("video/mp4")) return;
   document.getElementById("tour").className="tour live"; document.documentElement.classList.add("film"); })();
 </script><canvas class="tour-a" width="32" height="24" aria-hidden="true"></canvas><div class="wrap">
-  <a class="tour-v" href="/watch/" data-tour aria-label="Play the introduction video, 1 minute 35 seconds"><img src="/watch/tour-small.webp" srcset="/watch/tour-small.webp 432w, /watch/tour.webp 1080w" sizes="(max-width:620px) 92vw, 540px" width="432" height="540" alt="" fetchpriority="high"><b></b></a>
+  <a class="tour-v" href="/watch/" data-tour aria-label="Play the introduction video, 1 minute 35 seconds"><picture><img src="/watch/tour-small.webp" srcset="/watch/tour-small.webp 432w, /watch/tour.webp 1080w" sizes="(max-width:620px) 92vw, 540px" width="432" height="540" alt="" fetchpriority="high"></picture><b></b></a><script>
+/* a wide window gets the wide picture; put here, before it is drawn */
+function saanoWide(on){ var p=document.querySelector("#tour picture"), s=p.querySelector("source"); if(!on){ if(s) s.remove(); return; } if(s) return; s=document.createElement("source"); s.media="(min-aspect-ratio:5/4)"; s.srcset="/watch/wide-small.webp 960w, /watch/wide.webp 1920w"; s.sizes="100vw"; p.insertBefore(s,p.firstChild); }
+if(document.documentElement.classList.contains("film")) saanoWide(true);
+</script>
   <div><strong>Watch this first, then browse with ease</strong><p>SAANO finds the weak points in a network or service, and the cause when one has failed. This 95-second film shows you round.</p></div>
   <div class="tour-go"><a class="btn ghost" href="/watch/" data-tour>Play the video</a><button class="btn" type="button" id="tour-s" hidden>Turn the sound on</button><button class="btn ghost" type="button" id="tour-p" hidden>Pause</button><button class="btn ghost" type="button" id="tour-f" hidden>Full screen</button><a class="btn tour-x" href="#top">Go to the site</a></div>
   <a class="tour-c" href="tools/#catalogue"><strong>All 235 tools and their products</strong><span>Every tool is open to run. Products are concepts, not built yet.</span><b>Open the full catalogue</b></a>
@@ -1534,10 +1540,12 @@ section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margi
    silent at once and the first tap, click or key press on the page turns the sound on. The first tap or click on the film also asks for the whole screen:
    browsers give that only after a tap, and an iPhone gives it to the film alone, in its own player. "Sound off" is kept.
    The first source is cut in short pieces, because this host sends whole files only and iPhones refuse a whole MP4; the second is
-   for browsers that cannot read the first. Phones get a lighter copy. Out of sight, the film waits and loads no more. */
+   for browsers that cannot read the first. Phones get a lighter copy. A wide window gets the film made for wide screens, an upright one
+   the upright film; both run on the same clock, so when a phone is turned the other one goes on from the same moment. Only the one in
+   use is loaded. Out of sight, the film waits and loads no more. */
 (function(){
   var t=document.getElementById("tour"), links=t.querySelectorAll("[data-tour]"), S=document.getElementById("tour-s"), P=document.getElementById("tour-p"), F=document.getElementById("tour-f"), X=t.querySelector(".tour-x"),
-      pic=links[0], small=window.matchMedia&&matchMedia("(max-width:620px)").matches, KEY="saano_sound", v=null, box, mute=false, held=false, seen=true, counted=false, down=null, sound=true, side=null, paint=0;
+      pic=links[0], mq=function(q){ return window.matchMedia?matchMedia(q):{}; }, wideQ=mq("(min-aspect-ratio:5/4)"), small=mq("(max-width:620px),(max-height:480px)").matches, name="", KEY="saano_sound", v=null, box, mute=false, held=false, seen=true, counted=false, down=null, sound=true, side=null, paint=0;
   try{ sound=localStorage.getItem(KEY)!=="off"; }catch(e){}
   function keep(on){ sound=on; try{ if(on) localStorage.removeItem(KEY); else localStorage.setItem(KEY,"off"); }catch(e){} }
   function count(){ if(counted) return; counted=true; try{ document.dispatchEvent(new CustomEvent("saano-step",{detail:"tour-play"})); }catch(x){} }
@@ -1548,20 +1556,32 @@ section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margi
   /* the whole screen: this part of the page where the browser can, the film alone on an iPhone */
   function grow(){ var r=t.requestFullscreen||t.webkitRequestFullscreen, q; try{ if(r){ q=r.call(t); if(q&&q.catch) q.catch(function(){}); } else if(v.webkitEnterFullscreen) v.webkitEnterFullscreen(); }catch(e){} }
   function shrink(){ var r=document.exitFullscreen||document.webkitExitFullscreen, q; try{ if(whole()){ q=r.call(document); if(q&&q.catch) q.catch(function(){}); return q; } if(v&&v.webkitDisplayingFullscreen) v.webkitExitFullscreen(); }catch(e){} }
-  /* on a wide window the film's own left and right edges are carried on to the sides, a few small blurred pixels ten times a second */
-  function sides(x){ if(!side) side=t.querySelector(".tour-a").getContext("2d"); var w=x.videoWidth||x.naturalWidth, h=x.videoHeight||x.naturalHeight; if(!w||!side) return; try{ side.drawImage(x,0,0,w*.03,h,0,0,16,24); side.drawImage(x,w*.97,0,w*.03,h,16,0,16,24); }catch(e){} }
+  /* where a wide window is not the film's own shape, the film's edges are carried on into the rest, a few small blurred pixels ten times a second */
+  function sides(x){ var r=(box||pic).getBoundingClientRect(), T=t.getBoundingClientRect(); if(r.width>=T.width-3&&r.height>=T.height-3) return; if(!side) side=t.querySelector(".tour-a").getContext("2d"); var w=x.videoWidth||x.naturalWidth, h=x.videoHeight||x.naturalHeight; if(!w||!side) return; try{ if(r.width<T.width-3){ side.drawImage(x,0,0,w*.03,h,0,0,16,24); side.drawImage(x,w*.97,0,w*.03,h,16,0,16,24); } else { side.drawImage(x,0,0,w,h*.04,0,0,32,10); side.drawImage(x,0,h*.96,w,h*.04,0,10,32,14); } }catch(e){} }
   function painting(on){ clearInterval(paint); paint=on?setInterval(function(){ if(v&&seen&&innerWidth>=innerHeight*1.25) sides(v); },100):0; }
+  function load(){
+    var w=wideQ.matches; name=(w?"w":"u"); while(v.firstChild) v.removeChild(v.firstChild);
+    [["/watch/film/"+(w?(small?"wide-phone":"wide"):(small?"phone":"tour"))+".m3u8","application/vnd.apple.mpegurl"],["/watch/"+(w?"saano-wide-"+(small?480:900):"saano-tour-"+(small?540:720))+".mp4","video/mp4"]].forEach(function(x){ var s=document.createElement("source"); s.src=x[0]; s.type=x[1]; v.appendChild(s); });
+    v.lastChild.addEventListener("error",shut);
+  }
+  /* the phone was turned, or the window changed shape: the other film, from the same moment */
+  function turn(){
+    if(!v||v.webkitDisplayingFullscreen||(wideQ.matches?"w":"u")===name) return;
+    var at=v.currentTime, on=!held&&!v.paused&&!v.ended; load(); v.load();
+    if(at>0) v.addEventListener("loadedmetadata",function(){ v.currentTime=at; },{once:true});
+    if(on) go(); else draw();
+  }
+  if(wideQ.addEventListener) wideQ.addEventListener("change",turn);
   function open(){
     v=document.createElement("video"); box=document.createElement("div"); box.className="tour-v";
     v.playsInline=true; v.setAttribute("playsinline",""); v.preload="auto"; v.setAttribute("aria-label","Introduction video"); v.volume=.8;
-    [["/watch/film/"+(small?"phone":"tour")+".m3u8","application/vnd.apple.mpegurl"],["/watch/saano-tour-"+(small?540:720)+".mp4","video/mp4"]].forEach(function(x){ var s=document.createElement("source"); s.src=x[0]; s.type=x[1]; v.appendChild(s); });
-    v.lastChild.addEventListener("error",shut);
-    var img=pic.querySelector("img").cloneNode(); box.appendChild(v); box.appendChild(img); pic.replaceWith(box); if(io){ io.unobserve(pic); io.observe(box); }
+    load();
+    var img=pic.querySelector("picture").cloneNode(true); box.appendChild(v); box.appendChild(img); box.appendChild(document.createElement("b")); pic.replaceWith(box); if(io){ io.unobserve(pic); io.observe(box); }
     v.addEventListener("playing",function(){ img.remove(); draw(); painting(true); });
     v.addEventListener("ended",function(){ painting(false); draw(); shrink(); });
     v.addEventListener("webkitbeginfullscreen",draw);
-    v.addEventListener("webkitendfullscreen",function(){ setTimeout(function(){ if(!v) return; held=v.paused&&!v.ended; draw(); },300); });
-    if(img.complete) sides(img); else img.addEventListener("load",function(){ if(v) sides(img); });
+    v.addEventListener("webkitendfullscreen",function(){ setTimeout(function(){ if(!v) return; held=v.paused&&!v.ended; draw(); turn(); },300); });
+    var im=img.querySelector("img"); if(im.complete) sides(im); else im.addEventListener("load",function(){ if(v) sides(im); });
     /* the browser's own buttons count as the visitor's word too */
     v.addEventListener("volumechange",function(){ if(v.muted!==mute){ mute=v.muted; keep(!mute); } draw(); });
     v.addEventListener("pause",function(){ painting(false); draw(); });
@@ -1571,7 +1591,7 @@ section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margi
   /* the browser will not start it by itself (an iPhone saving its battery): the picture with Play, in the same place */
   function rest(){ held=true; hush(!sound); draw(); }
   /* the film cannot be read at all: back to the small picture and its link */
-  function shut(){ if(!v) return; var x=v; v=null; painting(false); x.pause(); box.replaceWith(pic); t.classList.remove("live","ask"); document.documentElement.classList.remove("film"); S.hidden=P.hidden=F.hidden=true; }
+  function shut(){ if(!v) return; var x=v; v=null; painting(false); x.pause(); box.replaceWith(pic); box=null; saanoWide(false); t.classList.remove("live","ask"); document.documentElement.classList.remove("film"); S.hidden=P.hidden=F.hidden=true; }
   function run(){ var p=v.play(); return p&&p.then?p:Promise.resolve(); }
   function go(){
     if(!v||held||v.ended) return;
@@ -1606,7 +1626,7 @@ section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margi
   document.addEventListener("visibilitychange",function(){ if(document.hidden) wait(); else if(seen) go(); });
   function press(e){
     if(v||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!document.createElement("video").canPlayType("video/mp4")) return;
-    e.preventDefault(); e.stopPropagation(); t.classList.add("live"); document.documentElement.classList.add("film"); held=false; open(); hush(!sound); go(); scrollTo({top:0,behavior:"instant"}); P.focus({preventScroll:true}); grow(); count();
+    e.preventDefault(); e.stopPropagation(); saanoWide(true); t.classList.add("live"); document.documentElement.classList.add("film"); held=false; open(); hush(!sound); go(); scrollTo({top:0,behavior:"instant"}); P.focus({preventScroll:true}); grow(); count();
   }
   [].forEach.call(links,function(x){ x.addEventListener("click",press); });
 })();
