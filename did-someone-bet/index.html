@@ -367,8 +367,9 @@ function own(items,quiet){
 function addText(s){ var it=C.split(s); PASTED=PASTED.concat(it); own(PASTED,true); return it.length; }
 $("start").addEventListener("click",open);
 $("add").addEventListener("click",function(){
-  function fall(){ $("box").hidden=false; $("readbox").hidden=false; $("box").focus(); status(L==="rw"?"Komeza hano, ushyiremo ubutumwa.":"Press and hold in the empty box, tap Paste, then read them."); }
-  if(navigator.clipboard&&navigator.clipboard.readText) navigator.clipboard.readText().then(function(s){ if(s&&s.trim()) addText(s); else fall(); },fall); else fall();
+  var done=false;
+  function fall(late){ if(done) return; if(late!==true) done=true; $("box").hidden=false; $("readbox").hidden=false; if(!done) return; $("box").focus(); status(L==="rw"?"Komeza hano, ushyiremo ubutumwa.":"Press and hold in the empty box, tap Paste, then read them."); }
+  if(navigator.clipboard&&navigator.clipboard.readText) { setTimeout(function(){ fall(true); },1500); /* some apps never answer: show the box without taking the focus from a Paste bubble */ navigator.clipboard.readText().then(function(s){ if(s&&s.trim()){ done=true; addText(s); } else fall(); },fall); } else fall();
 });
 $("readbox").addEventListener("click",function(){ var s=$("box").value; if(!s.trim()) return; addText(s); if(!SAMPLE) $("box").value=""; });
 $("clear").addEventListener("click",function(){ PASTED=[]; EXTRA={}; $("box").value=""; $("clear").hidden=true; $("count").textContent=""; status(""); use(C.split(C.sample()),true); });
