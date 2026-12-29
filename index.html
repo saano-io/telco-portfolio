@@ -367,7 +367,7 @@ section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margi
 }
 .tour-a,.tour-x{display:none!important}
 /* the film as the first screen: it fills the window, the header waits underneath and the page starts right below */
-.film .top{position:fixed; left:0; right:0} .film .top:focus-within{z-index:7}
+.film .top{position:fixed; left:0; right:0} .film .top:focus-within,.film.past .top{z-index:7} .film #top{scroll-margin-top:54px!important}
 .tour.live{--h:100vh; display:block; margin:0; padding:0; z-index:6; scroll-margin-top:0!important; overflow:hidden; background:#081830; color:#fff; border:0; cursor:pointer} @supports (height:1svh){ .tour.live{--h:100svh} }
 .tour.live .wrap{position:relative; box-sizing:border-box; width:100%; max-width:none; height:var(--h); padding:0 0 12px; display:grid; grid-template:auto 1fr auto auto auto/minmax(0,320px) minmax(0,320px); justify-content:center; align-items:center; gap:0 8px}
 .tour.live .tour-v{grid-area:1/1/2/3; justify-self:center; width:min(100vw,calc((var(--h) - 124px)*.8)); border-radius:0; background:none}
@@ -379,14 +379,15 @@ section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margi
 .tour.live .tour-v>b{display:none} .tour.live.ask .tour-v>b{display:block; width:76px; height:76px; margin:-38px 0 0 -38px} .tour.live.ask .tour-v>b::after{left:28px; top:22px; border-width:16px; border-left-width:26px; border-right:0}
 .tour-v video+img{position:absolute; inset:0} .tour-go button.btn{border:0; font-family:inherit; line-height:1.4; cursor:pointer} .tour-go .btn[hidden]{display:none}
 .tour.live .tour-c{box-sizing:border-box; align-items:center; justify-content:center; min-height:44px; margin:8px 0 0; padding:9px 10px; border:0; border-radius:11px; background:#F6B93B; color:#0A1A33} .tour.live .tour-c b{display:inline; min-height:0; margin:0; padding:0; background:none; color:inherit; font-size:15.5px}
+@media (max-width:620px){ .film #top{scroll-margin-top:91px!important} }
 /* upright: whatever room the film leaves goes to the line, then to the catalogue */
 @media (max-aspect-ratio:3/5){ .tour.live .tour-v{width:min(100vw,calc((var(--h) - 172px)*.8))} .tour.live .wrap>div:not(.tour-v):not(.tour-go){display:block; grid-area:2/1/3/3; padding:4px 14px 0} }
 @media (max-aspect-ratio:53/100){ .tour.live .tour-v{width:min(100vw,calc((var(--h) - 226px)*.8))} .tour.live .tour-c{display:flex; grid-area:3/1/4/3; margin:4px 12px 0} }
 .film .stage>.wrap{min-height:max(600px,min(860px,calc(100svh - 54px)))!important}
 /* wide: the film at full height, its own edges carried on to the sides, the buttons low on either side */
 @media (min-aspect-ratio:5/4){
-  .tour.live .tour-a{display:block!important; position:absolute; inset:-60px; width:calc(100% + 120px); height:calc(100% + 120px); filter:blur(22px)}
-  .tour.live .wrap{padding:0; grid-template:1fr auto auto auto 16px/minmax(0,1fr) auto minmax(0,1fr); gap:0; background:linear-gradient(to top,#081830 170px,rgba(8,24,48,0) 290px)}
+  .tour.live .tour-a{display:block!important; position:absolute; inset:-60px; width:calc(100% + 120px); height:calc(100% + 120px); filter:blur(34px)}
+  .tour.live .wrap{padding:0; grid-template:1fr auto auto auto 16px/minmax(0,1fr) auto minmax(0,1fr); gap:0; background:linear-gradient(to top,#081830 max(168px,calc(var(--h)*.186)),rgba(8,24,48,0) max(200px,calc(var(--h)*.186 + 32px)))}
   .tour.live .tour-v{grid-area:1/2/6/3; width:calc(var(--h)*.8)}
   .tour.live .btn,.tour.live .tour-c{display:flex!important; width:min(210px,calc(100% - 24px)); justify-self:center; margin:8px 0 0!important}
   .tour.live #tour-s{grid-area:2/1} .tour.live #tour-p{grid-area:3/1} .tour.live #tour-f{grid-area:4/1}
@@ -1548,7 +1549,7 @@ section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margi
   function grow(){ var r=t.requestFullscreen||t.webkitRequestFullscreen, q; try{ if(r){ q=r.call(t); if(q&&q.catch) q.catch(function(){}); } else if(v.webkitEnterFullscreen) v.webkitEnterFullscreen(); }catch(e){} }
   function shrink(){ var r=document.exitFullscreen||document.webkitExitFullscreen, q; try{ if(whole()){ q=r.call(document); if(q&&q.catch) q.catch(function(){}); return q; } if(v&&v.webkitDisplayingFullscreen) v.webkitExitFullscreen(); }catch(e){} }
   /* on a wide window the film's own left and right edges are carried on to the sides, a few small blurred pixels ten times a second */
-  function sides(x){ if(!side) side=t.querySelector(".tour-a").getContext("2d"); var w=x.videoWidth||x.naturalWidth, h=x.videoHeight||x.naturalHeight; if(!w||!side) return; try{ side.drawImage(x,0,0,w*.1,h,0,0,16,24); side.drawImage(x,w*.9,0,w*.1,h,16,0,16,24); }catch(e){} }
+  function sides(x){ if(!side) side=t.querySelector(".tour-a").getContext("2d"); var w=x.videoWidth||x.naturalWidth, h=x.videoHeight||x.naturalHeight; if(!w||!side) return; try{ side.drawImage(x,0,0,w*.03,h,0,0,16,24); side.drawImage(x,w*.97,0,w*.03,h,16,0,16,24); }catch(e){} }
   function painting(on){ clearInterval(paint); paint=on?setInterval(function(){ if(v&&seen&&innerWidth>=innerHeight*1.25) sides(v); },100):0; }
   function open(){
     v=document.createElement("video"); box=document.createElement("div"); box.className="tour-v";
@@ -1599,7 +1600,7 @@ section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margi
   ["fullscreenchange","webkitfullscreenchange"].forEach(function(n){ document.addEventListener(n,draw); });
   if(!(t.requestFullscreen||t.webkitRequestFullscreen||document.createElement("video").webkitEnterFullscreen)) t.classList.add("nofull");
   function wait(){ if(v&&!v.paused&&!full()) v.pause(); }
-  var io=window.IntersectionObserver?new IntersectionObserver(function(es){ var e=es[es.length-1]; if(!e.target.isConnected) return; seen=e.intersectionRatio>=.25;
+  var io=window.IntersectionObserver?new IntersectionObserver(function(es){ var e=es[es.length-1]; if(!e.target.isConnected) return; seen=e.intersectionRatio>=.25; document.documentElement.classList.toggle("past",!seen);
     if(!v){ if(seen&&t.classList.contains("live")){ open(); hush(!sound); go(); } } else if(seen) go(); else wait(); },{threshold:[0,.25,.5]}):null;
   if(io) io.observe(pic); else { t.classList.remove("live"); document.documentElement.classList.remove("film"); }
   document.addEventListener("visibilitychange",function(){ if(document.hidden) wait(); else if(seen) go(); });
