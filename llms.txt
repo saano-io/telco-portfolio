@@ -49,7 +49,7 @@ Official website: https://saano-io.pages.dev/ (short form: saano-io.pages.dev). 
 - [Site Energy Baseline](https://saano-io.pages.dev/tools/site-energy/): measured energy and emissions baseline per site
 
 ## Everyday questions
-Ten small pages for anyone with a phone. Each opens on a sample, then reads the visitor's own file or figures in the browser.
+Eleven small pages for anyone with a phone. Each opens on a sample, then reads the visitor's own file or figures in the browser.
 - [Who Could I Pay by Mistake?](https://saano-io.pages.dev/mistake/): contacts one wrong key apart, found in your own contacts file
 - [When Was I Unreachable?](https://saano-io.pages.dev/unreachable/): the hours a phone was off the network, read from its missed-call texts
 - [Was It Just Me?](https://saano-io.pages.dev/just-me/): whether a whole street lost power or network, or only you, from the times in a group chat
@@ -60,6 +60,7 @@ Ten small pages for anyone with a phone. Each opens on a sample, then reads the 
 - [Would an Electric Moto Keep More of My Day?](https://saano-io.pages.dev/moto/): petrol against battery changes on the days a rider really rode
 - [Could Two Clinic Trips Be One?](https://saano-io.pages.dev/clinic-trips/): family visits to the same clinic that are only days apart
 - [Was My Harvest Paid Right?](https://saano-io.pages.dev/harvest/): weighing slips checked against the payment received
+- [Did Someone Bet on My Phone?](https://saano-io.pages.dev/did-someone-bet/): payments to a betting name, and money that left with no message, found in your own MoMo messages
 
 ## Learn
 - [Introduction video, 95 seconds](https://saano-io.pages.dev/watch/): which part of a network reaches its limit next, what an hour of it would cost, and how the cause is found, shown on sample data

@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><script>(function(r,t){try{if(localStorage.getItem("saano_theme")==="dark")t="dark"}catch(e){}r.setAttribute("data-theme",t);addEventListener("beforeprint",function(){t=r.getAttribute("data-theme");r.setAttribute("data-theme","light")});addEventListener("afterprint",function(){r.setAttribute("data-theme",t)})})(document.documentElement,"light")</script>
+<meta name="darkreader-lock"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Did Someone Bet on My Phone?</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Did Someone Bet on My Phone?">
+<meta property="og:description" content="Hari uwakinnye urusimbi kuri telefoni yanjye? Read your own MoMo messages: payments to a betting name, and money that left with no message. It all stays on your phone.">
+<meta property="og:url" content="https://saano-io.pages.dev/did-someone-bet/">
+<meta property="og:image" content="https://saano-io.pages.dev/did-someone-bet/share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A wallet balance drawn on a school exercise book, with paper planes leaving it and one piece torn out">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="For any parent with a mobile money wallet: find payments to a betting name in your own messages, and places where money left but the message is gone. Read on your own phone.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://saano-io.pages.dev/did-someone-bet/">
+<meta name="theme-color" content="#DCE6F2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F49C7'/%3E%3Cpath d='M8 34 56 12 42 52 30 40z' fill='%23fff'/%3E%3Cpath d='M30 40 56 12 26 36v16z' fill='%23B9C9F5'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Andika";src:url("fonts/andika-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Andika";src:url("fonts/andika-700.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Patrick Hand";src:url("fonts/patrick-hand.woff2") format("woff2");font-weight:400;font-display:swap}
+/* One page out of a school exercise book lies on a pale desk. The wallet is drawn on it in blue pen; planes are folded out of it; a lost message is a torn piece. At night it is a blackboard. */
+:root{color-scheme:only light;
+ --desk:#DCE6F2;--sheet:#FFFFFF;--sq:#D5E2F3;--margin:#F0A3AC;--ink:#0F1F45;--dim:#46567A;--pen:#1F49C7;--red:#C4122F;--ok:#17694A;--fold:#C9D6F6;--fold2:#8FA8EC;
+ --bg:#FFFFFF;--rule:#C9D5E6;--btn:#1F49C7;--onbtn:#FFFFFF;--soft:#EEF3FA;--redsoft:#FDECEF}
+:root[data-theme="dark"]{color-scheme:dark;
+ --desk:#0B1511;--sheet:#173027;--sq:#21402F;--margin:#8C4B55;--ink:#F2F7F4;--dim:#B0C6BB;--pen:#A9C2FF;--red:#FF9AA6;--ok:#8FE3BE;--fold:#F2F7F4;--fold2:#A9BDB2;
+ --bg:#10211A;--rule:#2F4C40;--btn:#A9C2FF;--onbtn:#0B1733;--soft:#1A332A;--redsoft:#3B2228}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.5 "Andika",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+a{color:var(--pen);text-underline-offset:3px}
+p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+.in{max-width:1160px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.first{background:var(--desk)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:12px;font-size:16px}
+.bar b{font-weight:700}
+.bar div{display:flex;gap:6px;flex:none}
+.tog{background:none;border:0;min-height:44px;padding:0 8px;text-decoration:underline;text-underline-offset:4px;cursor:pointer;font-size:16px}
+h1{font-weight:700;font-size:44px;line-height:1.02;letter-spacing:-.02em;margin:10px 0 0;text-wrap:balance}
+.rw{font-size:19px;line-height:1.3;color:var(--dim);margin-top:10px}
+.lede{margin-top:12px;max-width:46ch}
+.sheet{position:relative;margin:18px -18px 0;background:var(--sheet)}
+.sheet svg{display:block;width:100%;height:auto}
+.tag{position:absolute;top:8px;right:14px;font:400 19px/1.2 "Patrick Hand",cursive;color:var(--dim);background:var(--sheet);padding:0 6px}
+.ans{font-weight:700;font-size:25px;line-height:1.22;margin-top:18px;letter-spacing:-.01em;text-wrap:pretty}
+.ans em{font-style:normal;color:var(--red)}
+.note{font-size:16px;line-height:1.45;color:var(--dim);margin-top:8px;max-width:60ch}
+.go{display:block;width:100%;min-height:58px;border:0;border-radius:10px;background:var(--btn);color:var(--onbtn);font-weight:700;font-size:20px;line-height:1.2;padding:12px 18px;cursor:pointer;text-align:center;text-decoration:none}
+.first .go{margin-top:18px}
+.priv{font-size:16px;margin:10px 0 0;padding-bottom:26px;color:var(--dim)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+section.p{padding:38px 0 0}
+h2{font-weight:700;font-size:29px;line-height:1.12;letter-spacing:-.015em;margin:0 0 10px;text-wrap:balance}
+h3{font-weight:700;font-size:21px;line-height:1.25;margin:0}
+.q{border-left:5px solid var(--red);padding:2px 0 4px 16px}
+.q .k{color:var(--dim);font-size:17px}
+.q .big{font-weight:700;font-size:24px;line-height:1.25;margin-top:4px}
+.three{display:grid;grid-template-columns:1fr;gap:10px;margin-top:16px}
+.three button{width:100%;min-width:0}
+.three button,.alt{min-height:54px;border:2px solid var(--pen);background:var(--bg);border-radius:10px;font-weight:700;font-size:19px;cursor:pointer;padding:8px 14px}
+.three button[aria-pressed="true"]{background:var(--pen);color:var(--bg)}
+.alt{font-size:18px;color:var(--pen)}
+.link{background:none;border:0;padding:0 2px;min-height:44px;color:var(--pen);text-decoration:underline;text-underline-offset:4px;cursor:pointer;font-size:17px}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.tot{font-weight:700;font-size:54px;line-height:1;letter-spacing:-.03em;color:var(--red);margin-top:4px}
+.tot small{font-size:24px;letter-spacing:0;font-weight:700}
+.facts{margin:14px 0 0;padding:0;list-style:none}
+.facts li{padding:11px 0;border-top:1px solid var(--rule)}
+.day{margin-top:18px}
+.day svg{display:block;width:100%;height:auto}
+ol.todo{counter-reset:a;list-style:none;margin:6px 0 0;padding:0}
+ol.todo li{counter-increment:a;position:relative;padding:14px 0 16px 50px;border-top:1px solid var(--rule)}
+ol.todo li::before{content:counter(a);position:absolute;left:2px;top:7px;font:400 42px/1 "Patrick Hand",cursive;color:var(--pen)}
+ol.todo p{margin-top:4px}
+.say{background:var(--soft);padding:12px 14px;margin-top:10px!important;border-radius:4px;font-size:19px}
+.call{display:inline-flex;align-items:center;min-height:54px;margin-top:10px;padding:8px 22px;border-radius:10px;background:var(--ok);color:var(--bg);font-weight:700;font-size:21px;text-decoration:none}
+.ways{display:grid;gap:26px;margin-top:16px}
+.way .n{color:var(--dim);margin:4px 0 12px;font-size:17px}
+textarea{width:100%;min-height:130px;border:2px solid var(--rule);border-radius:8px;background:var(--bg);padding:12px;font-size:16px;line-height:1.4;resize:vertical;margin-top:12px}
+label{display:block;font-weight:700;margin-top:12px}
+input[type=text]{display:block;width:100%;min-height:52px;border:2px solid var(--rule);border-radius:8px;background:var(--bg);padding:8px 12px;font-size:20px;font-variant-numeric:tabular-nums;margin-top:4px}
+.dir{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.dir button{width:100%;min-width:0;min-height:50px;border:2px solid var(--rule);border-radius:8px;background:var(--bg);font-weight:700;cursor:pointer}
+.dir button[aria-pressed="true"]{border-color:var(--pen);background:var(--pen);color:var(--bg)}
+.hand{font-weight:700;font-size:21px;line-height:1.3;margin-top:14px}
+.status{margin-top:12px;font-weight:700}
+.status.bad{color:var(--red)}
+details{border-top:1px solid var(--rule)}
+details:last-of-type{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;padding:13px 0;font-weight:700;min-height:48px}
+details>div{padding:0 0 18px}
+details p+p,details ul+p{margin-top:10px}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0;border-top:1px solid var(--rule);font-size:17px}
+.list li:first-child{border-top:0}
+.list span{min-width:0;overflow-wrap:anywhere}
+.list small{display:block;color:var(--dim);font-size:15px}
+.who{margin:12px 0 0;display:grid;gap:0}
+.who div{position:relative;padding:13px 0 13px 46px;border-top:1px solid var(--rule)}
+.who svg{position:absolute;left:2px;top:15px;width:28px;height:28px;fill:none;stroke:var(--pen);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.who b{font-size:19px;display:block}
+.org{margin-top:16px}
+.src{font-size:16px;line-height:1.5}
+.src li{margin:8px 0}
+.src ul{padding-left:20px;margin:0}
+footer{margin-top:40px;background:var(--desk);font-size:16px}
+footer .in{padding-top:20px;padding-bottom:28px}
+@media (max-width:899px){.two>div+div{margin-top:40px}}
+@media (min-width:900px){
+ h1{font-size:62px}.rw{font-size:22px}
+ .top{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:0 44px;align-items:start;padding-bottom:34px}
+ .top .a{grid-column:1;grid-row:1}.top .b{grid-column:1;grid-row:2}
+ .sheet{grid-column:2;grid-row:1/3;margin:20px 0 0}
+ .priv{padding-bottom:0}
+ .three{grid-template-columns:repeat(3,1fr);max-width:720px}
+ .two{display:grid;grid-template-columns:1fr 1fr;gap:0 64px;align-items:start}
+ .ways{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+ .who{grid-template-columns:1fr 1fr;gap:0 64px}
+ h2{font-size:36px}.tot{font-size:76px}
+ section.p{padding-top:54px}
+}
+@media (prefers-reduced-motion:no-preference){.fly{animation:fly .9s ease-out both}@keyframes fly{from{opacity:0;transform:translate(-14px,16px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<header class="first"><div class="in">
+ <div class="bar"><b>SAANO</b><div><button class="tog" id="lang" type="button">Kinyarwanda</button><button class="tog" id="theme" type="button">Dark</button></div></div>
+ <div class="top">
+  <div class="a"><h1 data-k="h1"></h1><p class="rw" id="rw" lang="rw">Hari uwakinnye urusimbi kuri telefoni yanjye?</p><p class="lede" data-k="lede"></p></div>
+  <div class="sheet"><span class="tag" id="tag"></span><div id="pic"></div></div>
+  <div class="b"><p class="ans" id="ans" aria-live="polite"></p><p class="note" data-k="cant"></p><button class="go" id="start" type="button"></button><p class="priv" data-k="priv"></p></div>
+ </div>
+</div></header>
+<main>
+ <section class="p" id="input" hidden><div class="in">
+  <h2 data-k="in_h"></h2><p class="status" id="status" role="status" aria-live="polite" hidden></p>
+  <div class="ways">
+   <div class="way"><h3 data-k="w1"></h3><p class="n" data-k="w1n"></p><button class="go" id="add" type="button" data-k="add"></button>
+    <textarea id="box" aria-label="Messages" hidden></textarea><button class="alt" id="readbox" type="button" data-k="readbox" hidden style="width:100%;margin-top:10px"></button>
+    <div class="nav"><span id="count" class="note" style="margin:0"></span><button class="link" id="clear" type="button" data-k="clear" hidden></button></div></div>
+   <div class="way"><h3 data-k="w2"></h3><p class="n" data-k="w2n"></p><button class="alt" id="file-b" type="button" data-k="file" style="width:100%"></button><input type="file" id="file" accept=".xml,text/xml,.txt,text/plain" hidden aria-hidden="true" tabindex="-1">
+    <details style="margin-top:14px"><summary data-k="w2how"></summary><div class="src"><p data-k="w2steps"></p></div></details></div>
+   <div class="way"><h3 data-k="w3"></h3><p class="n" data-k="w3n"></p>
+    <label><span data-k="h_b0"></span><input type="text" inputmode="numeric" id="h0" autocomplete="off"></label>
+    <div class="dir" role="group"><button type="button" id="dout" aria-pressed="true" data-k="out"></button><button type="button" id="din" aria-pressed="false" data-k="inn"></button></div>
+    <label><span data-k="h_amt"></span><input type="text" inputmode="numeric" id="h1a" autocomplete="off"></label>
+    <label><span data-k="h_fee"></span><input type="text" inputmode="numeric" id="h2f" autocomplete="off"></label>
+    <label><span data-k="h_b1"></span><input type="text" inputmode="numeric" id="h3b" autocomplete="off"></label>
+    <p class="hand" id="hand" aria-live="polite"></p></div>
+  </div>
+ </div></section>
+
+ <section class="p" id="ask"><div class="in"><h2 data-k="ask_h"></h2><p data-k="ask_n" style="max-width:62ch;margin-bottom:18px"></p>
+  <div id="qbox"></div></div></section>
+
+ <section class="p" id="sum"><div class="in two"><div><h2 id="sum_h"></h2><p class="tot" id="tot"></p><ul class="facts" id="facts"></ul><div class="day" id="day"></div></div>
+  <div><h2 data-k="todo_h" id="todo_h"></h2><ol class="todo" id="todo"></ol></div></div></section>
+
+ <section class="p"><div class="in">
+  <details><summary data-k="all"></summary><div><ul class="list" id="all"></ul><div class="nav"><button class="link" id="copyall" type="button" data-k="copyall"></button><button class="link" id="saveall" type="button" data-k="saveall"></button></div></div></details>
+  <details id="pay-d"><summary data-k="pay"></summary><div><p class="note" data-k="pay_n" style="margin:0 0 8px"></p><ul class="list" id="payees"></ul></div></details>
+  <details id="unread-d"><summary id="unread_h"></summary><div class="src" id="unread"></div></details>
+ </div></section>
+
+ <section class="p"><div class="in"><h2>What each one gets back</h2>
+  <div class="who">
+   <div><svg viewBox="0 0 24 24" fill="none" stroke="#1F49C7" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><b>You</b><span>Dates, hours and amounts to talk about, not a suspicion.</span></div>
+   <div><svg viewBox="0 0 24 24" fill="none" stroke="#1F49C7" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><b>The family</b><span>The leak closed at the PIN, before school fees are due.</span></div>
+   <div><svg viewBox="0 0 24 24" fill="none" stroke="#1F49C7" stroke-width="2"><path d="M2 7l1.5-4h17L22 7M4 11v10h16V11M2 7a3 3 0 0 0 5 2 3 3 0 0 0 5 0 3 3 0 0 0 5 0 3 3 0 0 0 5-2M9 21v-6h6v6"/></svg><b>A MoMo agent or small shop</b><span>One shared phone, and a way to see which payment nobody on the till made.</span></div>
+   <div><svg viewBox="0 0 24 24" fill="none" stroke="#1F49C7" stroke-width="2"><path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2l8 5H4z"/></svg><b>A bank or fintech</b><span>The same check inside its app, run on the customer's phone, with no messages collected.</span></div>
+   <div><svg viewBox="0 0 24 24" fill="none" stroke="#1F49C7" stroke-width="2"><path d="M4.9 19.1a10 10 0 0 1 0-14.2M7.8 16.2a6 6 0 0 1 0-8.4M16.2 7.8a6 6 0 0 1 0 8.4M19.1 4.9a10 10 0 0 1 0 14.2"/><circle cx="12" cy="12" r="2"/><path d="M12 14v8"/></svg><b>An operator</b><span>A "my money is missing" call that arrives with the hour and the amount already known.</span></div>
+   <div><svg viewBox="0 0 24 24" fill="none" stroke="#1F49C7" stroke-width="2"><path d="M20 13c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V5l8-3 8 3z"/><path d="M9 12l2 2 4-4"/></svg><b>A regulator or a licensed betting company</b><span>A dated list that can be matched to one account, so that an under-18 account can be closed.</span></div>
+  </div>
+  <p class="org">Want this inside your own app or menu? <a href="https://wa.me/250788312423?text=Hello%20Frutos%2C%20I%20am%20writing%20about%20the%20tool%20Did%20Someone%20Bet%20on%20My%20Phone%3F" target="_blank" rel="noopener">Write to Frutos on WhatsApp</a></p>
+ </div></section>
+
+ <section class="p"><div class="in">
+  <details><summary>How it works out the answer</summary><div class="src">
+   <p><b>Payments to betting.</b> Each message is read for amount, fee, name, time and new balance. The name is compared with words such as bet, betting and casino, and with company names used in Rwanda. A name on that list says nothing against the company: betting is legal for adults.</p>
+   <p><b>Money with no message.</b> Every new balance has to follow from the one before: old balance, minus the payment, minus the fee. When it doesn't, money moved in between and you gave no message for it. Messages from the same minute are put in the order in which their balances agree.</p>
+   <p><b>How well that holds.</b> On a public file of 1,691 MoMo messages with the names changed, 1,642 balances could be compared with the one before, and 9 did not follow. <span id="loo">Then one payment message at a time was taken out, 1,315 times. Each time the tool named the exact missing amount and the right hours.</span></p>
+   <p><b>What it can't know.</b> Who held the phone. Why a message is missing: it may have been deleted, blocked, or never delivered. Bets in cash, on another phone, on another wallet, or paid through a company with a neutral name; for those, look at "Names you may not know". If you leave messages out, the gap you see is yours.</p></div></details>
+  <details><summary>Sources</summary><div class="src"><ul>
+   <li>Age limit of 18, and 2075 as the free gambling support line: <a href="https://rdb.rw/rwanda-launches-intego-national-lottery-to-support-public-benefit-initiatives/">Rwanda Development Board</a>, October 2026. The commission that regulates gambling works under the RDB.</li>
+   <li>An e-money issuer must send the customer a notice after each transaction: <a href="https://rwandalii.org/akn/rw/act/reg/2016/8/eng@2016-12-12">National Bank of Rwanda, regulation 08/2016</a>, article 32.</li>
+   <li>A betting deposit is approved with the mobile money PIN: <a href="https://help.winner.rw/how-to-deposit/">one licensed company's deposit guide</a>.</li>
+   <li>Wallet messages can also arrive late or be blocked: <a href="https://peopledaily.digital/business/safaricom-speaks-out-after-customers-report-missing-m-pesa-transaction-alerts">People Daily on M-Pesa alerts in Kenya</a>, November 2026.</li>
+   <li>Opening the talk without blame: <a href="https://gambleaware.org/advice/for-family-and-friends/helping-a-young-person-who-gambles">GambleAware</a> and the <a href="https://www.gamblingcommission.gov.uk/public-and-players/guide/page/how-can-i-talk-to-my-child-about-gambling">Gambling Commission</a> in Great Britain.</li>
+   <li>Test messages: <a href="https://github.com/NelsonFodjo/momo-sms-rest-api">public MoMo message file</a>, 2024 to 2025.</li></ul>
+   <p>This page is made by SAANO. The bodies and companies named here are sources; none of them made or checked it.</p></div></details>
+ </div></section>
+</main>
+<footer><div class="in"><p>Made by <b>Frutos Kamanzi</b>, SAANO AI NETWORKS</p><p><a href="https://wa.me/250788312423" target="_blank" rel="noopener">WhatsApp +250 788 312 423</a> · <a href="/privacy/">Privacy</a></p></div></footer>
+<script src="core.js"></script>
+<script>
+(function(){
+"use strict";
+var C=window.CORE, $=function(i){return document.getElementById(i);}, L="en", D=null, ANS={}, CUR=0, SAMPLE=true, EXTRA={}, ITEMS=[], PASTED=[], DIR=-1, NS="http://www.w3.org/2000/svg", HF="Patrick Hand, cursive";
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function f(n){ return (Math.round(n*100)/100).toLocaleString("en-US"); }
+var T={
+en:{h1:"Did someone bet on my phone?",lede:"Every MoMo payment leaves a message with the new balance. This page reads yours and shows two things: payments to a betting name, and money that left although its message is gone.",
+ cant:"This shows what happened in the wallet. It can't show who held the phone.",start:"Check my own messages",again:"Add more messages",priv:"Your messages stay on your phone. No upload, nothing saved. It works with your internet off.",sample:"Sample",mine:"Your messages",
+ in_h:"Three ways to check. Pick the easiest.",w1:"Copy and paste",w1n:"Any phone. Open your MoMo messages, press and hold one, tap Copy. Come back and press the button. Do the same for the next one, in order, without leaving any out.",add:"Add the message I copied",readbox:"Read these messages",clear:"Start again",
+ w2:"Open an SMS backup",w2n:"Android. One file holds months of messages, so this finds the most.",file:"Choose the backup file",w2how:"How do I make the file?",
+ w2steps:"Install SMS Backup & Restore from the Play Store. Set up a backup with messages only, saved on your phone. Come back here and choose the file whose name starts with sms-. Only MoMo messages, and messages from a betting name, are used.",
+ w3:"Compare two messages by eye",w3n:"Works even for a button phone. Take two MoMo messages, one right after the other, and type what they say.",h_b0:"Older message: new balance",out:"Money went out",inn:"Money came in",h_amt:"Next message: amount",h_fee:"Next message: fee (0 if none)",h_b1:"Next message: new balance",
+ ask_h:"Was it you?",ask_n:"Go through them one by one. Another adult may have paid too, so ask at home before you decide.",me:"It was me",not:"Not me",unk:"I don't know",back:"Back",next:"Next",
+ todo_h:"What to do tonight",all:"See everything found, with dates",copyall:"Copy this list",saveall:"Save it as a file",pay:"Names you may not know",pay_n:"Some companies collect money for others, so a bet can hide behind a neutral name. If one of these is betting, say so.",isbet:"This is betting",copied:"Copied",copy:"Copy these words"},
+rw:{h1:"Hari uwakinnye urusimbi kuri telefoni yanjye?",lede:"Buri bwishyu bwa MoMo busiga ubutumwa bwerekana amafaranga asigaye. Uru rupapuro rusoma ubwawe, rukakwereka ibintu bibiri: amafaranga yagiye mu mikino y'amahirwe, n'ayavuyeho ariko ubutumwa bwayo butakiriho.",
+ cant:"Ibi bigaragaza ibyabaye kuri konti ya MoMo. Ntibigaragaza uwari ufite telefoni.",start:"Reba ubutumwa bwanjye",again:"Ongeraho ubundi butumwa",priv:"Nta kintu kiva kuri telefoni yawe, nta kibikwa. Bikora na interineti ifunze.",sample:"Urugero",mine:"Ubutumwa bwawe",
+ in_h:"Hari uburyo butatu. Hitamo ubukoroheye.",w1:"Koporora ubutumwa",w1n:"Kuri telefoni iyo ari yo yose. Fungura ubutumwa bwa MoMo, kanda igihe kirekire ku butumwa, ukande Copy. Garuka hano ukande iyi buto. Komeza ku bukurikira, ntugire ubwo usimbuka.",add:"Ongeraho ubutumwa nakoporoye",readbox:"Soma ubu butumwa",clear:"Tangira bushya",
+ w2:"Fungura kopi y'ubutumwa",w2n:"Kuri Android. Dosiye imwe iba irimo ubutumwa bw'amezi menshi.",file:"Hitamo dosiye",w2how:"Iyo dosiye nyikora nte?",
+ w2steps:"Shyira SMS Backup & Restore muri telefoni uyikuye kuri Play Store. Bika ubutumwa gusa, ububike kuri telefoni yawe. Garuka hano uhitemo dosiye itangirwa na sms-. Hakoreshwa ubutumwa bwa MoMo n'ubw'ibigo by'imikino y'amahirwe gusa.",
+ w3:"Gereranya ubutumwa bubiri",w3n:"Bikora no kuri telefoni ya buto. Fata ubutumwa bubiri bwa MoMo bukurikirana, wandike ibyo buvuga.",h_b0:"Ubutumwa bwa mbere: amafaranga asigaye",out:"Yasohotse",inn:"Yinjiye",h_amt:"Ubukurikira: umubare w'amafaranga",h_fee:"Ubukurikira: ikiguzi (0 niba ntacyo)",h_b1:"Ubukurikira: amafaranga asigaye",
+ ask_h:"Ni wowe wabikoze?",ask_n:"Bisubize kimwe kimwe. Hari ubwo undi muntu mukuru yishyuye, banza ubaze mu rugo.",me:"Ni njye",not:"Si njye",unk:"Simbizi",back:"Subira inyuma",next:"Komeza",
+ todo_h:"Icyo wakora uyu mugoroba",all:"Reba byose, n'amatariki",copyall:"Koporora uru rutonde",saveall:"Bika uru rutonde",pay:"Amazina ushobora kuba utazi",pay_n:"Hari ibigo byakira amafaranga mu izina ry'ibindi. Niba rimwe muri aya mazina ari iry'imikino y'amahirwe, ribwire uru rupapuro.",isbet:"Ni imikino y'amahirwe",copied:"Byakoporowe",copy:"Koporora aya magambo"}};
+function t(k){ return T[L][k]||T.en[k]||k; }
+var DN={en:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],rw:["Ku cyumweru","Ku wa mbere","Ku wa kabiri","Ku wa gatatu","Ku wa kane","Ku wa gatanu","Ku wa gatandatu"]}, MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function p2(n){ return (n<10?"0":"")+n; }
+function hm(x){ var d=new Date(x); return p2(d.getUTCHours())+":"+p2(d.getUTCMinutes()); }
+function dd(x,y){ var d=new Date(x); return L==="rw"?DN.rw[d.getUTCDay()]+" "+d.getUTCDate()+"/"+(d.getUTCMonth()+1)+(y?"/"+d.getUTCFullYear():""):DN.en[d.getUTCDay()]+" "+d.getUTCDate()+" "+MN[d.getUTCMonth()]+(y?" "+d.getUTCFullYear():""); }
+function sameDay(a,b){ return Math.floor(a/C.DAY)===Math.floor(b/C.DAY); }
+function pl(n,a,b){ return n===1?a:b; }
+/* sentences */
+function sAns(R){
+  var b=R.bets.length,h=R.holes.length,rw=L==="rw";
+  if(R.verdict==="empty") return rw?"Nta butumwa bwa MoMo bwasomwe.":"No MoMo message could be read yet.";
+  if(R.verdict==="none"){ if(R.q.length) return rw?"Byose ni wowe wabikoze. Nta kindi cyabonetse.":"You know all of these. Nothing else was found.";
+    if(!D.checked) return rw?"Muri ubu butumwa nta mafaranga yagiye mu mikino y'amahirwe. Ongeraho ubukurikira kugira ngo amafaranga asigaye agereranywe.":"No payment to a betting name in "+(D.n.read===1?"this message":"these "+f(D.n.read))+". Add the next message, so that the balances can be compared.";
+    return rw?"Mu butumwa "+f(D.n.read)+", nta mafaranga yagiye mu mikino y'amahirwe yabonetse, kandi nta butumwa bubura.":"In "+f(D.n.read)+" "+pl(D.n.read,"message","messages")+": no payment to a betting name, and no message missing"+(D.checked<D.n.read-3?" where it could be checked.":"."); }
+  var s=[];
+  if(b) s.push(rw?"Ubwishyu <em>"+f(b)+"</em> bwagiye mu mikino y'amahirwe: <em>"+f(R.betSum)+" Frw</em>.":"<em>"+f(b)+"</em> "+pl(b,"payment","payments")+" to a betting name: <em>"+f(R.betSum)+" Frw</em>.");
+  if(h) s.push(rw?"Andi <em>"+f(R.holeSum)+" Frw</em> yavuye kuri konti nta butumwa bubisobanura.":(b?"Another ":"")+"<em>"+f(R.holeSum)+" Frw</em> left the wallet with no message to say where.");
+  return s.join(" ");
+}
+function sQ(o){
+  if(o.type==="bet"){ var w=o.n>1&&hm(o.t)!==hm(o.end);
+    return L==="rw"?{k:dd(o.t)+", "+(w?"hagati ya "+hm(o.t)+" na "+hm(o.end):"saa "+hm(o.t)),b:f(o.amt)+" Frw kuri "+o.who+(o.n>1?" (inshuro "+o.n+")":"")}
+      :{k:dd(o.t)+(w?", between "+hm(o.t)+" and "+hm(o.end):" at "+hm(o.t)),b:f(o.amt)+" Frw to "+o.who+(o.n>1?", in "+o.n+" payments":"")}; }
+  var e=(sameDay(o.t,o.end)?"":dd(o.end)+" ")+hm(o.end);
+  return L==="rw"?{k:dd(o.t)+", hagati ya "+hm(o.t)+" na "+e,b:f(o.amt)+" Frw yavuyeho, nta butumwa buhari"}:{k:dd(o.t)+", between "+hm(o.t)+" and "+e,b:f(o.amt)+" Frw left, and there is no message for it"};
+}
+function sTalk(R){
+  var o=R.open.filter(function(x){return x.type==="bet";})[0]||R.open[0]; if(!o) return "";
+  if(o.type==="bet") return L==="rw"?"Nabonye "+f(o.items[0].amt)+" Frw yagiye kuri "+o.who+" "+dd(o.t).toLowerCase()+" saa "+hm(o.t)+". Hari icyo ubiziho?":"I saw "+f(o.items[0].amt)+" Frw go to "+o.who+" on "+dd(o.t)+" at "+hm(o.t)+". Do you know anything about it?";
+  return L==="rw"?"Nabonye "+f(o.amt)+" Frw yavuye kuri telefoni yanjye "+dd(o.t).toLowerCase()+" nyuma ya "+hm(o.t)+". Hari icyo ubiziho?":"I saw "+f(o.amt)+" Frw leave my phone on "+dd(o.t)+" after "+hm(o.t)+". Do you know anything about it?";
+}
+function s$(n,a,x){ return "<"+n+" "+Object.keys(a).map(function(k){return k+'="'+a[k]+'"';}).join(" ")+(x==null?"/>":">"+x+"</"+n+">"); }
+function plane(x,y,s,c1,c2,edge){ function P(a){ return a.map(function(p){return (x+p[0]*s).toFixed(1)+","+(y+p[1]*s).toFixed(1);}).join(" "); }
+  return s$("polygon",{points:P([[-20,3],[22,-14],[3,14]]),fill:c1,stroke:edge,"stroke-width":1.6,"stroke-linejoin":"round"})+s$("polygon",{points:P([[-7,6.500],[22,-14],[-6,17]]),fill:c2,stroke:edge,"stroke-width":1.6,"stroke-linejoin":"round"}); }
+/* the picture: the balance as a pen line on squared paper */
+function draw(){
+  var R=C.result(D,ANS), W=Math.max(320,Math.min(760,$("pic").clientWidth||+document.documentElement.getAttribute("data-w")||390)), wide=W>560, H=wide?560:392;
+  var css=getComputedStyle(document.documentElement), v=function(n){ return (css.getPropertyValue("--"+n)||"").trim()||"#000"; };
+  var ls=D.lists[0]?D.lists[0].list.filter(function(x){return x.bal!=null;}):[], o="", i, x, sq=wide?24:18, qs=C.questions(D);
+  if(ls.length>64){ var c0=ls.length-24, q0=qs[CUR]; if(q0){ var f0=q0.items[0], fi=ls.indexOf(f0.next||f0); if(fi>=0) c0=fi; else ls=(D.lists.filter(function(z){return z.list.indexOf(f0.next||f0)>=0;})[0]||D.lists[0]).list.filter(function(z){return z.bal!=null;}), c0=ls.indexOf(f0.next||f0); } var s0=Math.max(0,Math.min(ls.length-40,c0-20)); ls=ls.slice(s0,s0+40); }
+  o+=s$("rect",{x:0,y:0,width:W,height:H,fill:v("sheet")});
+  var g=""; for(i=sq;i<W;i+=sq) g+="M"+i+" 0V"+H; for(i=sq;i<H;i+=sq) g+="M0 "+i+"H"+W; o+=s$("path",{d:g,stroke:v("sq"),"stroke-width":1,fill:"none"});
+  var ml=wide?66:46; o+=s$("path",{d:"M"+ml+" 0V"+H,stroke:v("margin"),"stroke-width":2,fill:"none"});
+  if(!ls.length){ $("pic").innerHTML=s$("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":"Empty page"},o); return; }
+  var holes=D.holes.filter(function(h){return h.type==="hole"&&!h.small&&ls.indexOf(h.next)>=0;}), hm2={}; holes.forEach(function(h){ hm2[ls.indexOf(h.next)]=h; });
+  var gapN=holes.length&&ls.length<200?Math.max(2.6,Math.min(ls.length*.09,(wide?44:30)/((W-ml-20)/ls.length))):0, pos=[], u=0;
+  for(i=0;i<ls.length;i++){ if(hm2[i]&&gapN) u+=gapN; pos.push(u); u++; }
+  var x0=ml+(wide?14:8), x1=W-(wide?26:14), sx=(x1-x0)/Math.max(1,u), top=wide?104:84, bot=H-(wide?64:52), mx=0;
+  ls.forEach(function(q){ mx=Math.max(mx,q.bal); }); mx=mx||1;
+  var X=function(k){return x0+pos[k]*sx;}, Y=function(b){return bot-(bot-top)*b/mx;};
+  /* scale */
+  var st=Math.pow(10,Math.floor(Math.log(mx)/Math.LN10)); if(mx/st<2) st/=2; if(mx/st>5) st*=2;
+  for(i=0;i<=mx;i+=st) o+=s$("text",{x:ml-7,y:(Y(i)+5).toFixed(1),"text-anchor":"end","font-family":HF,"font-size":wide?19:16,fill:v("dim")},i>=1000?(i/1000)+"k":i);
+  /* days */
+  function torn(z){ return Object.keys(hm2).some(function(k){ k=+k; return gapN&&z+(wide?46:38)>X(k-1)+sx*.75-6&&z<X(k)+4; }); }
+  var last=-99, ld=null; for(i=0;i<ls.length;i++){ var dy=Math.floor(ls[i].t/C.DAY); if(dy!==ld){ ld=dy; var xx=X(i); if(xx-last>(wide?62:50)&&xx<W-34&&!torn(xx)){ var dt=new Date(ls[i].t); o+=s$("text",{x:xx.toFixed(1),y:H-(wide?26:20),"font-family":HF,"font-size":wide?19:16,fill:v("dim")},dt.getUTCDate()+" "+(L==="rw"?"/ "+(dt.getUTCMonth()+1):MN[dt.getUTCMonth()])); last=xx; } } }
+  /* the pen line, broken at each torn piece */
+  var d="M"+X(0).toFixed(1)+" "+Y(ls[0].bal).toFixed(1), tears="", over="", lab=[];
+  for(i=1;i<ls.length;i++){ x=X(i).toFixed(1);
+    if(hm2[i]&&gapN){ var a=X(i-1)+sx*.75, b=X(i)-sx*.1, h=hm2[i], yA=Y(ls[i-1].bal), yB=Y(h.b0-h.amt);
+      d+="H"+a.toFixed(1); 
+      var jag="M"+a.toFixed(1)+" 0", n=wide?26:20, k; for(k=1;k<=n;k++) jag+="L"+(a+((k*7)%5-2)*1.5).toFixed(1)+" "+(H*k/n).toFixed(1); for(k=n;k>=0;k--) jag+="L"+(b+((k*11)%5-2)*1.5).toFixed(1)+" "+(H*k/n).toFixed(1);
+      tears+=s$("path",{d:jag+"Z",fill:v("desk")}); over+=s$("path",{d:"M"+a.toFixed(1)+" "+yA.toFixed(1)+"L"+b.toFixed(1)+" "+yB.toFixed(1),stroke:v("red"),"stroke-width":3,"stroke-dasharray":"3 6","stroke-linecap":"round",fill:"none"});
+      lab.push({x:(a+b)/2,h:h}); d+="M"+b.toFixed(1)+" "+yB.toFixed(1)+"H"+x+"V"+Y(ls[i].bal).toFixed(1);
+    } else d+="H"+x+"V"+Y(ls[i].bal).toFixed(1); }
+  d+="H"+(x1).toFixed(1);
+  o+=s$("path",{d:d,stroke:v("pen"),"stroke-width":wide?3.4:2.8,fill:"none","stroke-linejoin":"round","stroke-linecap":"round"});
+  o+=tears+over;
+  /* planes */
+  var many=D.bets.filter(function(z){return ls.indexOf(z)>=0;}).length>14, busy=[];
+  qs.forEach(function(q){ if(q.type!=="bet") return; var mine=ANS[q.id]==="me", ix=q.items.map(function(y){return ls.indexOf(y);}).filter(function(z){return z>=0;}); if(!ix.length) return;
+    var lx=null, ly=1e9; ix.forEach(function(k,j){ var bx=X(k), by=Y(ls[k].bal+ls[k].amt), z=wide?1.15:.82, up=(wide?74:58)+(j%3)*(wide?30:23), px=Math.min(W-26,bx+(wide?24:15)+j*(wide?9:5)), py=Math.max(wide?74:64,by-up);
+      if(many) { o+=s$("circle",{cx:bx.toFixed(1),cy:by.toFixed(1),r:3.4,fill:mine?v("dim"):v("red")}); return; }
+      o+="<g class=\"fly\">"+s$("path",{d:"M"+bx.toFixed(1)+" "+by.toFixed(1)+"Q"+(bx+2).toFixed(1)+" "+(py+18).toFixed(1)+" "+(px-14*z).toFixed(1)+" "+(py+5).toFixed(1),stroke:mine?v("dim"):v("red"),"stroke-width":1.8,"stroke-dasharray":"2 5","stroke-linecap":"round",fill:"none"})+plane(px,py,z,mine?v("sheet"):v("fold"),mine?v("sq"):v("fold2"),mine?v("dim"):v("pen"))+"</g>";
+      if(py<ly){ ly=py; lx=px; } });
+    if(!many&&lx!=null){ var tx=Math.max(ml+22,Math.min(W-28,lx)), ty=ly-(wide?24:17), hop=0; while(hop++<16&&busy.some(function(z){return Math.abs(z[0]-tx)<(wide?74:56)&&Math.abs(z[1]-ty)<(wide?32:25);})) ty-=wide?8:6; ty=Math.max(wide?26:21,ty); busy.push([tx,ty]); o+=s$("text",{x:tx.toFixed(1),y:ty.toFixed(1),"text-anchor":"middle","font-family":HF,"font-size":wide?27:21,fill:mine?v("dim"):v("red")},(mine?"":"−")+f(q.amt));
+      if(q.id===qs[CUR].id&&!many) o+=s$("ellipse",{cx:tx.toFixed(1),cy:(ty-6).toFixed(1),rx:wide?38:29,ry:wide?17:14,fill:"none",stroke:v("red"),"stroke-width":2,transform:"rotate(-6 "+tx.toFixed(1)+" "+(ty-6).toFixed(1)+")"}); } });
+  /* torn pieces named */
+  lab.sort(function(a,b){return b.h.amt-a.h.amt;}).slice(0,wide?4:2).forEach(function(l){ var tx=Math.max(ml+44,Math.min(W-46,l.x)), ty=wide?52:44; o+=s$("rect",{x:(tx-(wide?48:37)).toFixed(1),y:(ty-(wide?25:20)).toFixed(1),width:wide?96:74,height:wide?34:27,fill:v("sheet"),stroke:v("red"),"stroke-width":1.6,"stroke-dasharray":"3 4",transform:"rotate(-3 "+tx.toFixed(1)+" "+ty.toFixed(1)+")"})+s$("text",{x:tx.toFixed(1),y:ty.toFixed(1),"text-anchor":"middle","font-family":HF,"font-size":wide?27:21,fill:v("red")},"−"+f(l.h.amt)+" ?"); });
+  $("pic").innerHTML='<svg xmlns="'+NS+'" viewBox="0 0 '+W+" "+H+'" role="img" aria-label="'+esc($("ans").textContent)+'">'+o+"</svg>";
+}
+function clock(h){
+  var W=560,H=92,o="",i,m=Math.max.apply(null,h.h.concat([1])),w=(W-4)/24;
+  var c=getComputedStyle(document.documentElement),v=function(n){return (c.getPropertyValue("--"+n)||"").trim()||"#000";};
+  if(h.clear){ var a=h.from<h.to?[[h.from,h.to]]:[[h.from,24],[0,h.to]]; a.forEach(function(q){ o+=s$("rect",{x:2+q[0]*w,y:0,width:(q[1]-q[0])*w,height:66,fill:v("redsoft")}); }); }
+  o+=s$("path",{d:"M2 66H"+(W-2),stroke:v("ink"),"stroke-width":2});
+  for(i=0;i<24;i++){ if(h.h[i]) o+=s$("rect",{x:(4+i*w).toFixed(1),y:(66-54*h.h[i]/m).toFixed(1),width:(w-4).toFixed(1),height:(54*h.h[i]/m).toFixed(1),fill:v("red")}); if(i%6===0||i===23&&0) o+=s$("text",{x:(2+i*w).toFixed(1),y:86,"font-size":17,"font-family":"Andika, sans-serif",fill:v("dim")},p2(i)+":00"); }
+  return s$("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":"Betting payments by hour of the day"},o);
+}
+function render(){
+  document.documentElement.lang=L;
+  [].forEach.call(document.querySelectorAll("[data-k]"),function(e){ e.textContent=t(e.getAttribute("data-k")); });
+  $("rw").hidden=L==="rw"; $("lang").textContent=L==="rw"?"English":"Kinyarwanda"; $("lang").setAttribute("lang",L==="rw"?"en":"rw");
+  $("start").textContent=SAMPLE?t("start"):t("again"); $("tag").textContent=SAMPLE?t("sample"):t("mine");
+  var R=C.result(D,ANS), rw=L==="rw", q=R.q, i;
+  $("ans").innerHTML=(SAMPLE?(rw?"Mu rugero: ":"In the sample: "):"")+sAns(R);
+  CUR=Math.max(0,Math.min(CUR,q.length-1));
+  $("ask").hidden=!q.length;
+  if(q.length){ var o=q[CUR], z=sQ(o), hint=o.type==="hole"?(rw?"Reba muri telefoni niba hari ubutumwa hagati y'ayo masaha. Niba ntabwo, bwarasibwe cyangwa ntibwageze.":"Look in the phone for a message between those times. If there is none, it was deleted or it never arrived."):(o.kind==="lottery"?(rw?"Tombora na yo ni iy'abafite imyaka 18 cyangwa irenga.":"A lottery is for adults of 18 and over too."):"");
+    $("qbox").innerHTML='<div class="q"><p class="k">'+(CUR+1)+" / "+q.length+". "+esc(z.k)+'</p><p class="big">'+esc(z.b)+"</p>"+(hint?'<p class="note">'+hint+"</p>":"")+'</div><div class="three">'+["me","not","unk"].map(function(k){return '<button type="button" data-a="'+k+'" aria-pressed="'+(ANS[o.id]===k)+'">'+t(k)+"</button>";}).join("")+'</div><div class="nav"><button class="link" type="button" id="qb"'+(CUR?"":" hidden")+">"+t("back")+'</button><span></span><button class="link" type="button" id="qn"'+(CUR<q.length-1?"":" hidden")+">"+t("next")+"</button></div>"; }
+  /* total */
+  var some=R.open.length>0; $("sum").hidden=!q.length;
+  $("sum_h").textContent=some?(R.left?(rw?"Amafaranga ugomba kumenya aho yagiye":"Money still to explain"):(rw?"Amafaranga utazi aho yagiye":"Money you can't explain")):(rw?"Byose birasobanutse":"Everything is explained");
+  $("tot").innerHTML=f(R.total)+" <small>Frw</small>";
+  var F=[];
+  if(R.run) F.push(rw?"Inshuro "+R.run.n+" mu minota "+R.run.min+", "+dd(R.run.t).toLowerCase()+": "+f(R.run.amt)+" Frw. Gukina wikurikiranya kenshi ni ukugerageza kugaruza ayo watsinzwe.":R.run.n+" payments within "+R.run.min+" minutes on "+dd(R.run.t)+": "+f(R.run.amt)+" Frw. Paying again so soon can be an attempt to win back a loss.");
+  if(R.hours.clear) F.push(rw?R.hours.n+" muri "+R.hours.of+" zabaye hagati ya "+p2(R.hours.from)+":00 na "+p2(R.hours.to)+":00. Muri ayo masaha, gumana telefoni yawe.":R.hours.n+" of "+R.hours.of+" betting payments fell between "+p2(R.hours.from)+":00 and "+p2(R.hours.to)+":00. Those are the hours to keep the phone with you.");
+  if(R.winSum&&some) F.push(rw?f(R.winSum)+" Frw yavuye mu mikino y'amahirwe agaruka kuri iyi MoMo.":f(R.winSum)+" Frw also came back from a betting name, so a betting account pays out to this wallet.");
+  if(D.signs.length) F.push(rw?"Ubutumwa "+D.signs.length+" burimo kode bwavuye ku kigo cy'imikino y'amahirwe, ubuheruka "+dd(D.signs[D.signs.length-1].t,1).toLowerCase()+".":D.signs.length+" "+pl(D.signs.length,"message","messages")+" with a sign-in code came from a betting name, the last on "+dd(D.signs[D.signs.length-1].t,1)+". Advertising messages are not counted, because anyone can get those.");
+  $("facts").innerHTML=F.map(function(s){return "<li>"+esc(s)+"</li>";}).join("");
+  $("day").innerHTML=R.bets.length>=3?clock(R.hours):"";
+  /* tonight */
+  var talk=sTalk(R), li=[];
+  if(some){
+    li.push(rw?"<h3>Banza ubaze abandi bantu bakuru</h3><p>Hari ubwo undi ukoresha iyi telefoni ari we wishyuye.</p>":"<h3>Ask the other adults first</h3><p>Someone else who uses this phone may have paid.</p>");
+    li.push(rw?"<h3>Hindura umubare w'ibanga wa MoMo</h3><p>Kwishyura bisaba uwo mubare, bityo uwishyuye ashobora kuba awuzi. Kuri MTN, kanda *182# urebe muri My Account.</p>":"<h3>Change the MoMo PIN</h3><p>A deposit is approved with the PIN, so whoever paid may know it. On MTN, dial *182# and look under My Account.</p>");
+    li.push((rw?"<h3>Vuga ibyo wabonye, ntushinje</h3><p>Hitamo umwanya utuje, hanyuma wumve. Ushobora gutangira uti:</p>":"<h3>Say what you saw, without blame</h3><p>Pick a calm moment, then listen. You could start with:</p>")+'<p class="say" id="say">'+esc(talk)+'</p><button class="link" type="button" id="copysay">'+t("copy")+"</button>");
+    li.push((rw?"<h3>Hamagara 2075, ni ubuntu</h3><p>Ni umurongo w'ubujyanama ku mikino y'amahirwe. Wafasha n'umuntu mukuru.</p>":"<h3>Call 2075, it's free</h3><p>The support line for gambling in Rwanda. It is there for adults too.</p>")+'<a class="call" href="tel:2075">'+(rw?"Hamagara 2075":"Call 2075")+"</a>");
+    if(R.bets.length) li.push(rw?"<h3>Saba ikigo gufunga konti</h3><p>Ohereza urutonde ruri hepfo ku kigo cy'imikino, usabe ko konti iri kuri nimero yawe ifungwa. Gukina byemerewe abafite imyaka 18 cyangwa irenga.</p>":"<h3>Ask the betting company to close the account</h3><p>Send it the dated list below and ask for any account on your number to be closed. Gambling is only for people of 18 and over.</p>");
+  } else li.push(rw?"<h3>Rinda umubare w'ibanga wawe</h3><p>Ntugire undi uwubwira, kandi ufunge telefoni. Ukeneye ubujyanama, hamagara 2075 ku buntu.</p>":"<h3>Keep the PIN to yourself</h3><p>Lock the phone when you put it down. For advice about gambling, 2075 is free, for adults too.</p>");
+  $("todo").innerHTML=li.map(function(s){return "<li>"+s+"</li>";}).join("");
+  $("all").innerHTML=R.q.map(function(o){ var z=sQ(o); return "<li><span>"+esc(z.b)+"<small>"+esc(z.k)+"</small></span><small>"+(ANS[o.id]?t(ANS[o.id]):"")+"</small></li>"; }).join("")||"<li>"+(rw?"Ntacyo":"Nothing")+"</li>";
+  $("pay-d").hidden=!D.payees.length;
+  $("payees").innerHTML=D.payees.slice(0,30).map(function(p){ return "<li><span>"+esc(p.who)+"<small>"+f(p.n)+" "+(rw?"":pl(p.n,"payment","payments"))+", "+f(p.sum)+" Frw</small></span><button class=\"link\" type=\"button\" data-p=\""+esc(p.who.toUpperCase())+'">'+t("isbet")+"</button></li>"; }).join("");
+  var un=D.n.unread+D.n.nodate; $("unread-d").hidden=SAMPLE||!un; $("unread_h").textContent=rw?"Ubutumwa "+un+" butasomwe":un+" "+pl(un,"message","messages")+" about money could not be read"; $("unread").innerHTML="<p>"+(rw?"Busome wowe ubwawe. Butangira gutya:":"Look at them yourself. They start like this:")+"</p><ul>"+D.examples.map(function(e){return "<li>"+esc(e)+"</li>";}).join("")+"</ul>";
+  hand(); draw();
+}
+function hand(){
+  var v=["h0","h1a","h2f","h3b"].map(function(i){ var s=$(i).value.trim(); return s===""?NaN:C.num(s.replace(/[^\d.,]/g,"")); }), r=C.byHand(v[0],DIR,v[1],isNaN(v[2])?0:v[2],v[3]), rw=L==="rw";
+  $("hand").innerHTML=!r?"":Math.abs(r.gap)<=1?(rw?"Birahura. Nta butumwa bubura hagati yabwo.":"They agree. No message is missing between them."):r.gap>0?(rw?"<span style=\"color:var(--red)\">"+f(r.gap)+" Frw yavuyeho hagati</span>, nta butumwa bubivuga.":"<span style=\"color:var(--red)\">"+f(r.gap)+" Frw left in between</span>, and neither message mentions it."):(rw?f(-r.gap)+" Frw yinjiye hagati, nta butumwa bubivuga.":f(-r.gap)+" Frw came in between, and neither message mentions it.");
+}
+function status(s,bad){ $("status").hidden=!s; $("status").textContent=s||""; $("status").className="status"+(bad?" bad":""); }
+function use(items,sample){ ITEMS=items; SAMPLE=!!sample; ANS={}; CUR=0; D=C.read(items,EXTRA); render(); }
+function open(){ $("input").hidden=false; $("input").scrollIntoView&&$("input").scrollIntoView({block:"start"}); $("start").setAttribute("aria-expanded","true"); }
+function own(items,quiet){
+  if(!items.length) return status(L==="rw"?"Nta butumwa bwabonetse. Koporora ubutumwa bwa MoMo bwose, uhereye ku ntangiriro.":"No message found in that. Copy a whole MoMo message, from its first word.",true);
+  var d=C.read(items,EXTRA);
+  if(!d.n.read) return status(L==="rw"?"Nta butumwa bwa MoMo bwo mu Rwanda bwabonetsemo.":"There is no MoMo or Airtel Money message from Rwanda that this page can read in there. "+(d.n.unread?"It saw "+d.n.unread+" about money in a form it doesn't know yet.":"Check that you copied the message with the amount and the balance."),true);
+  use(items,false); status((L==="rw"?"Hasomwe ubutumwa "+f(d.n.read)+".":f(d.n.read)+" "+pl(d.n.read,"message","messages")+" read.")+(d.n.read<2?(L==="rw"?" Ongeraho ubukurikira.":" Add the one that came next."):""));
+  $("count").textContent=PASTED.length?f(d.n.read):""; $("clear").hidden=false;
+  if(!quiet) document.querySelector(".sheet").scrollIntoView&&document.querySelector(".sheet").scrollIntoView({block:"start"});
+}
+function addText(s){ var it=C.split(s); PASTED=PASTED.concat(it); own(PASTED,true); return it.length; }
+$("start").addEventListener("click",open);
+$("add").addEventListener("click",function(){
+  function fall(){ $("box").hidden=false; $("readbox").hidden=false; $("box").focus(); status(L==="rw"?"Komeza hano, ushyiremo ubutumwa.":"Press and hold in the empty box, tap Paste, then read them."); }
+  if(navigator.clipboard&&navigator.clipboard.readText) navigator.clipboard.readText().then(function(s){ if(s&&s.trim()) addText(s); else fall(); },fall); else fall();
+});
+$("readbox").addEventListener("click",function(){ var s=$("box").value; if(!s.trim()) return; addText(s); if(!SAMPLE) $("box").value=""; });
+$("clear").addEventListener("click",function(){ PASTED=[]; EXTRA={}; $("box").value=""; $("clear").hidden=true; $("count").textContent=""; status(""); use(C.split(C.sample()),true); });
+$("file-b").addEventListener("click",function(){ $("file").click(); });
+$("file").addEventListener("change",function(){ var fl=this.files[0]; this.value=""; if(fl) readFile(fl); });
+function readFile(fl){
+  var CH=4194304,pos=0,dec=new TextDecoder("utf-8"),xr=C.xmlReader(),isX=null,plain="";
+  status(L==="rw"?"Birasomwa":"Reading the file"); if(!fl.size) return own([]);
+  (function go(){ var r=new FileReader(); r.onload=function(){ var end=pos+CH>=fl.size, s=dec.decode(new Uint8Array(r.result),{stream:!end}); pos+=CH; if(isX===null) isX=/<sms(es)?\b|<\?xml/.test(s.slice(0,4000)); if(isX) xr.push(s); else if(plain.length<2e7) plain+=s;
+      if(end){ PASTED=[]; var e=isX?xr.end().items:C.split(plain); own(e); } else { status((L==="rw"?"Birasomwa: ":"Reading the file: ")+Math.round(100*pos/fl.size)+"%"); setTimeout(go,0); } };
+    r.onerror=function(){ status(L==="rw"?"Iyo dosiye ntiyafunguwe.":"That file could not be opened. Choose it again from your phone's own storage.",true); }; r.readAsArrayBuffer(fl.slice(pos,pos+CH)); })();
+}
+$("qbox").addEventListener("click",function(e){ var b=e.target.closest("button"); if(!b) return; var q=C.questions(D), focus=null;
+  if(b.id==="qb") CUR--; else if(b.id==="qn") CUR++; else { ANS[q[CUR].id]=b.getAttribute("data-a"); focus=b.getAttribute("data-a"); if(CUR<q.length-1) CUR++; }
+  render(); var k=focus?$("qbox").querySelector('[data-a="'+focus+'"]'):$(b.id); if(k&&!k.hidden) k.focus({preventScroll:true}); });
+$("payees").addEventListener("click",function(e){ var b=e.target.closest("button[data-p]"); if(!b) return; EXTRA[b.getAttribute("data-p")]=1; ANS={}; CUR=0; D=C.read(ITEMS,EXTRA); render(); });
+["h0","h1a","h2f","h3b"].forEach(function(i){ $(i).addEventListener("input",hand); });
+$("dout").addEventListener("click",function(){ DIR=-1; dirs(); }); $("din").addEventListener("click",function(){ DIR=1; dirs(); });
+function dirs(){ $("dout").setAttribute("aria-pressed",DIR<0); $("din").setAttribute("aria-pressed",DIR>0); hand(); }
+function copy(s,b){ var was=b.textContent; function ok(){ b.textContent=t("copied"); setTimeout(function(){ b.textContent=was; },1800); }
+  function old(){ var a=document.createElement("textarea"); a.value=s; document.body.appendChild(a); a.select(); try{ document.execCommand("copy"); ok(); }catch(e){} a.remove(); }
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(s).then(ok,old); else old(); }
+function listText(){ var R=C.result(D,ANS); return (SAMPLE?t("sample")+". ":"")+t("h1")+"\n\n"+R.open.map(function(o){ var z=sQ(o); return z.k+" "+new Date(o.t).getUTCFullYear()+": "+z.b; }).join("\n")+"\n\n"+(L==="rw"?"Yose hamwe: ":"Total: ")+f(R.total)+" Frw\n"+t("cant")+"\n"; }
+$("todo").addEventListener("click",function(e){ if(e.target.id==="copysay") copy($("say").textContent,e.target); });
+$("copyall").addEventListener("click",function(){ copy(listText(),this); });
+async function save(blob,name){try{if(window.claude&&claude.use){const d=await claude.use("downloads");if(d){await d.save({filename:name,data:blob});return}}}catch(e){}const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+$("saveall").addEventListener("click",function(){ save(new Blob([listText()],{type:"text/plain;charset=utf-8"}),"did-someone-bet.txt"); });
+$("lang").addEventListener("click",function(){ L=L==="rw"?"en":"rw"; render(); });
+function th(){ var d=document.documentElement.getAttribute("data-theme")==="dark"; $("theme").textContent=d?"Light":"Dark"; }
+$("theme").addEventListener("click",function(){ var r=document.documentElement,d=r.getAttribute("data-theme")==="dark"?"light":"dark"; r.setAttribute("data-theme",d); try{ localStorage.setItem("saano_theme",d); }catch(e){} th(); render(); });
+var rt; addEventListener("resize",function(){ clearTimeout(rt); rt=setTimeout(draw,120); });
+th(); use(C.split(C.sample()),true);
+window.PAGE={file:readFile,add:addText,open:open};
+})();
+</script>
+<script src="/visits.js" defer></script>
+</body>
+</html>
