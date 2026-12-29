@@ -1,0 +1,3 @@
+<!doctype html><meta charset=utf-8><title>FS</title><div id=d style="background:#eee;padding:20px"><button id=a>element</button> <button id=b>video</button><video id=v src="/watch/saano-tour-540.mp4" width=100 muted></video></div><pre id=o></pre><script>
+const L=x=>o.textContent+=x+"\n";L("enabled "+document.fullscreenEnabled+" fn "+typeof d.requestFullscreen);document.addEventListener("fullscreenchange",()=>L("change "+!!document.fullscreenElement));document.addEventListener("fullscreenerror",()=>L("error event"));
+a.onclick=()=>{L("active "+navigator.userActivation.isActive);d.requestFullscreen().then(()=>L("ok"),e=>L(e.name+" "+e.message))};b.onclick=()=>v.requestFullscreen().then(()=>L("ok"),e=>L(e.name+" "+e.message))</script>

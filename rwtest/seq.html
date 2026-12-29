@@ -1,0 +1,35 @@
+<!doctype html><meta charset=utf-8><title>Sequence</title><style>body{margin:8px;font:12px monospace}iframe{border:0;position:fixed;right:0;top:40px}pre{white-space:pre-wrap;width:900px}</style>
+<button id=go>start</button><pre id=o></pre><script>
+const W=ms=>new Promise(r=>setTimeout(r,ms)),L=(a,b)=>{o.textContent+=a+': '+b+'\n'};let f,steps;
+const D=()=>f.contentDocument,V=()=>D().querySelector('#tour video'),S=()=>D().getElementById('tour-s'),P=()=>D().getElementById('tour-p');
+const st=()=>{const v=V(),t=D().getElementById('tour');return t.className+(v?` | ${v.muted?'SILENT':'SOUND'} ${v.ended?'ended':v.paused?'paused':'playing'} t=${v.currentTime.toFixed(1)}  [${S().textContent}] [${P().textContent}]`:' | no video, play button '+(getComputed(D().querySelector('.tour-go [data-tour]'))))+' y='+Math.round(f.contentWindow.scrollY)+' presses='+steps+' kept='+localStorage.getItem('saano_sound')};
+const getComputed=e=>f.contentWindow.getComputedStyle(e).display!=='none'?'shown':'hidden';
+async function open(opt={}){ if(f)f.remove(); f=document.createElement('iframe');f.width=opt.w||405;f.height=opt.h||664;f.referrerPolicy=opt.inside?'same-origin':'no-referrer';f.src='/'+(opt.hash||'');steps=0;let done=false;
+  if(opt.play){const w0=()=>{if(done)return;try{const w=f.contentWindow;if(w&&w.location.href!=='about:blank'&&!w.__p){w.__p=1;if(opt.phone){delete w.Element.prototype.requestFullscreen;delete w.Element.prototype.webkitRequestFullscreen;const H=w.HTMLVideoElement.prototype;H.webkitEnterFullscreen=function(){this.webkitDisplayingFullscreen=true;this.dispatchEvent(new w.Event('webkitbeginfullscreen'))};H.webkitExitFullscreen=function(){this.webkitDisplayingFullscreen=false;this.dispatchEvent(new w.Event('webkitendfullscreen'))}}const real=w.HTMLMediaElement.prototype.play;w.HTMLMediaElement.prototype.play=function(){return opt.play(this)?real.call(this):Promise.reject(new w.DOMException('x','NotAllowedError'))}}}catch(e){}setTimeout(w0,0)};document.body.append(f);w0()}else document.body.append(f);
+  await new Promise(r=>f.onload=r);done=true;D().addEventListener('saano-step',e=>{if(e.detail==='tour-play')steps++});await W(1800)}
+const touch=(dx)=>{const e=D().querySelector('.tour p'),w=f.contentWindow,mk=x=>new w.Touch({identifier:1,target:e,clientX:50+x,clientY:300});e.dispatchEvent(new w.TouchEvent('touchstart',{touches:[mk(0)],changedTouches:[mk(0)],bubbles:true}));e.dispatchEvent(new w.TouchEvent('touchend',{touches:[],changedTouches:[mk(dx)],bubbles:true}))};
+const key=k=>D().body.dispatchEvent(new (f.contentWindow.KeyboardEvent)('keydown',{key:k,bubbles:true}));
+go.onclick=async()=>{ try{ go.remove();localStorage.removeItem('saano_sound');
+ await open();L('1 opens, browser allows sound',st());
+ S().click();await W(400);L('2 sound off pressed',st());D().querySelector('.tour p').click();key('a');await W(400);L('  then tap and key elsewhere',st());
+ await open();L('3 next visit',st());S().click();await W(700);L('4 sound on pressed',st());
+ f.contentWindow.scrollTo(0,2500);await W(700);L('5 scrolled away',st());f.contentWindow.scrollTo(0,0);await W(700);L('  back',st());
+ P().click();await W(400);L('6 pause',st());f.contentWindow.scrollTo(0,2500);await W(500);f.contentWindow.scrollTo(0,0);await W(500);D().querySelector('.tour p').click();await W(400);L('  away, back, tap',st());P().click();await W(500);L('  play',st());
+ V().currentTime=94.6;await W(2000);L('7 at the end',st());f.contentWindow.scrollTo(0,2500);await W(400);f.contentWindow.scrollTo(0,0);await W(500);L('  away and back',st());P().click();await W(800);L('  play again',st());
+ V().click();await W(400);L('  tap on the film',st()+' playing on');V().muted=true;await W(400);L("  browser's own mute",st());localStorage.removeItem('saano_sound');
+ await open({inside:1});L('8 from inside the site',st());D().querySelector('.tour-go [data-tour]').click();await W(1200);L('  Play pressed',st());
+ await open({play:()=>false});L('9 device refuses all',st());P().click();await W(800);L('  pressed, still refused',st());let g=false;await open({play:()=>g});L('9b low power',st());g=true;V().click();await W(700);L('  film tapped',st());
+ let ok=false;await open({play:v=>v.muted||ok});L('10 sound refused',st());key('Tab');touch(40);await W(400);L('  Tab, and a swipe',st());ok=true;touch(2);await W(700);L('  a tap (finger)',st());
+ ok=false;await open({play:v=>v.muted||ok});ok=true;V().currentTime=20;await W(400);key(' ');await W(500);L('11 key press after 20 s',st());
+ ok=false;await open({play:v=>v.muted||ok});touch(1);await W(500);L('12 tap the browser does not accept',st());
+ await open({hash:'#prices'});L('13 link to prices',st());f.contentWindow.scrollTo(0,0);await W(1500);L('  scrolled up',st());
+ await open({w:360,h:560});L('14 small phone',st()+' film '+V().getBoundingClientRect().width+'x'+V().getBoundingClientRect().height+' bottom of buttons '+S().getBoundingClientRect().bottom+' src '+V().currentSrc.split('/').pop());
+ await open({w:760,h:900});L('15 tablet',st()+' film '+V().getBoundingClientRect().width+' src '+V().currentSrc.split('/').pop());
+ 
+ const film=()=>V().click(), lab=()=>' ['+D().getElementById('tour-f').textContent+'] past='+D().documentElement.classList.contains('past');
+ await open({w:1000,h:640});{const w=f.contentWindow,d=D(),T=d.getElementById('tour');let fs=null,n=0;Object.defineProperty(d,'fullscreenElement',{get:()=>fs,configurable:true});T.requestFullscreen=()=>{n++;fs=T;d.dispatchEvent(new w.Event('fullscreenchange'));return Promise.resolve()};d.exitFullscreen=()=>{fs=null;d.dispatchEvent(new w.Event('fullscreenchange'));return Promise.resolve()};
+ film();await W(400);L('16 tap on the film, full screen allowed',st()+lab()+' asked='+n);film();await W(300);L('  tap again',st()+lab());film();await W(300);L('  tap again',st()+lab());D().querySelector('.tour-x').click();await W(1500);L('  Go to the site',st()+lab()+' h1 top='+Math.round(D().getElementById('h1').getBoundingClientRect().top)+' header='+Math.round(D().querySelector('.top').getBoundingClientRect().height));
+ f.contentWindow.scrollTo(0,0);await W(900);film();await W(300);V().currentTime=94.8;await W(1800);L('  the end',st()+lab())}
+ await open({play:v=>1,phone:1});{const w=f.contentWindow;let on=0;const d=D(),v=V();L('17 iPhone: button there',D().getElementById('tour').className+lab()+' '+getComputed(d.getElementById('tour-f')));film();await W(300);L('  film tapped',st()+' native='+v.webkitDisplayingFullscreen);v.pause();v.webkitExitFullscreen();await W(600);L('  Done pressed',st());d.querySelector('.tour-x').click();await W(1500);L('  Go to the site',st()+lab()+' h1 top='+Math.round(d.getElementById('h1').getBoundingClientRect().top)+' header='+Math.round(d.querySelector('.top').getBoundingClientRect().height))}
+ localStorage.removeItem('saano_sound');f.remove();L('ALL','DONE') }catch(e){L('ERR',e.stack)} }
+</script>
