@@ -367,7 +367,7 @@ section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margi
 }
 .tour.on .wrap{justify-content:center; grid-template:auto auto minmax(0,1fr)/auto minmax(0,400px)} .tour.on .tour-v{grid-row:1/4} .tour.on .tour-c{grid-column:2; grid-row:3; align-self:start; margin-top:20px}
 .tour.on .tour-v{width:min(540px,calc((100svh - 100px)*.8))} .tour.on .tour-v video{object-fit:contain} .tour.live [data-tour].btn,.tour.live .tour-v b{display:none}
-.tour-v video+img{position:absolute; inset:0} .tour-go .btn[hidden]{display:none} .tour.live .tour-go .btn{min-width:172px; justify-content:center} .tour.live .tour-go .btn+.btn+.btn{min-width:104px}
+.tour-v video+img{position:absolute; inset:0} .tour-go button.btn{border:0; font-family:inherit; line-height:1.4; cursor:pointer} .tour-go button.ghost{border:1.5px solid var(--line)} .tour-go .btn[hidden]{display:none} .tour.live .tour-go .btn{min-width:172px; justify-content:center} .tour.live .tour-go .btn+.btn+.btn{min-width:104px}
 @media (min-width:921px){ .stage>.wrap{min-height:max(600px,min(860px,calc(100svh - 283px)))} }
 @media (max-width:620px){
   .tour .wrap{gap:0 14px; align-items:start} .tour-v{grid-row:1; width:116px} .tour p{font-size:14.5px; margin-top:6px} .tour-go{grid-column:1/-1} .tour-go .btn{flex:1 0 auto; justify-content:center}
