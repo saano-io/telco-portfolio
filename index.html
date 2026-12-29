@@ -368,10 +368,10 @@ section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margi
 .tour-a,.tour-x{display:none!important}
 /* the film as the first screen: it fills the window, the header waits underneath and the page starts right below */
 .film .top{position:fixed; left:0; right:0} .film .top:focus-within{z-index:7}
-.tour.live{--h:100vh; z-index:6; scroll-margin-top:0!important; overflow:hidden; background:#081830; color:#fff; border:0; cursor:pointer} @supports (height:1svh){ .tour.live{--h:100svh} }
+.tour.live{--h:100vh; display:block; margin:0; padding:0; z-index:6; scroll-margin-top:0!important; overflow:hidden; background:#081830; color:#fff; border:0; cursor:pointer} @supports (height:1svh){ .tour.live{--h:100svh} }
 .tour.live .wrap{position:relative; box-sizing:border-box; width:100%; max-width:none; height:var(--h); padding:0 0 12px; display:grid; grid-template:auto 1fr auto auto auto/minmax(0,320px) minmax(0,320px); justify-content:center; align-items:center; gap:0 8px}
 .tour.live .tour-v{grid-area:1/1/2/3; justify-self:center; width:min(100vw,calc((var(--h) - 124px)*.8)); border-radius:0; background:none}
-.tour.live .wrap>div:not(.tour-v):not(.tour-go){display:none} .tour.live strong{color:#fff; font-size:17px; line-height:1.15; text-align:center} .tour.live p,.tour.live [data-tour].btn,.tour.live .tour-c strong,.tour.live .tour-c span{display:none}
+.tour.live .wrap>div:not(.tour-v):not(.tour-go){display:none} .tour.live strong{color:#fff; font-size:17px; line-height:1.15; text-align:center} .tour.live [data-tour].btn{display:none!important} .tour.live p,.tour.live .tour-c strong,.tour.live .tour-c span{display:none}
 .tour.live .tour-go{display:contents} .tour.live .tour-c{display:none}
 .tour.live .btn{display:flex!important; box-sizing:border-box; justify-content:center; min-width:0; min-height:44px; margin:8px 0 0; padding:9px 10px; font-size:15.5px; line-height:1.25; font-family:inherit; cursor:pointer; border:1.5px solid rgba(255,255,255,.45); background:rgba(8,24,48,.72); color:#fff}
 .tour.live .btn[hidden]{visibility:hidden} .tour.live #tour-s:not(.ghost){background:#0B75B1; border-color:#0B75B1} .tour.live .tour-x{background:#fff; border-color:#fff; color:#0A1A33} .tour.live .btn:focus-visible,.tour.live .tour-c:focus-visible{outline:3px solid #F6B93B; outline-offset:2px}
