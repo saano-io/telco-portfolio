@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><script>(function(r,t){try{if(localStorage.getItem("saano_theme")==="dark")t="dark"}catch(e){}r.setAttribute("data-theme",t);addEventListener("beforeprint",function(){t=r.getAttribute("data-theme");r.setAttribute("data-theme","light")});addEventListener("afterprint",function(){r.setAttribute("data-theme",t)})})(document.documentElement,"light")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Who Could I Pay by Mistake?</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Who Could I Pay by Mistake?">
+<meta property="og:description" content="Ni nde nakwishyura nibeshye? Find the numbers in your own contacts that sit one slip of the thumb apart. Your contacts stay on your phone.">
+<meta property="og:url" content="https://saano-io.pages.dev/mistake/">
+<meta property="og:image" content="https://saano-io.pages.dev/mistake/share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A large phone keypad with keys 3 and 6 lit: one slip sends the money to someone else">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Open your contacts file and see which saved numbers are one slip of the thumb apart, and which names are easy to tap for each other. Read on your own phone.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://saano-io.pages.dev/mistake/">
+<meta name="theme-color" content="#00474F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2300474F'/%3E%3Crect x='17' y='6' width='30' height='24' rx='7' fill='%23BDF5E1'/%3E%3Crect x='17' y='34' width='30' height='24' rx='7' fill='%23E11D6B'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Rubik";src:url("fonts/rubik.woff2") format("woff2");font-weight:300 900;font-display:swap}
+/* The page is a phone keypad: one dark teal first band holds it, everything after is plain white with ruled lines. */
+:root{color-scheme:only light;
+ --band:#00474F;--band2:#00373E;--onband:#FFFFFF;--soft:#BFE3E0;--key:#FFFFFF;--keyedge:#9CC4C3;--keyink:#003238;--keysub:#3E6A6E;
+ --mint:#BDF5E1;--mintink:#00343A;--pink:#E11D6B;--onpink:#FFFFFF;--pinktext:#C8135B;
+ --bg:#FFFFFF;--ink:#06262A;--dim:#44626A;--rule:#CFE0E0;--field:#F1F8F7;--btn:#00474F;--onbtn:#FFFFFF;--focus:#E11D6B}
+:root[data-theme="dark"]{color-scheme:dark;
+ --band:#04191C;--band2:#021012;--onband:#F2FFFC;--soft:#A5CFCB;--key:#12363B;--keyedge:#07272B;--keyink:#F2FFFC;--keysub:#9CC7C3;
+ --mint:#BDF5E1;--mintink:#00343A;--pink:#E11D6B;--onpink:#FFFFFF;--pinktext:#FF86B3;
+ --bg:#071F23;--ink:#EAF7F5;--dim:#A3C2C2;--rule:#1F444A;--field:#0D2E33;--btn:#BDF5E1;--onbtn:#00343A;--focus:#FF86B3}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Rubik",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.5;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-appearance:none;appearance:none}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.i{width:24px;height:24px;flex:none}
+.in{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* first band */
+.band{background:var(--band);color:var(--onband);overflow:hidden;padding-top:env(safe-area-inset-top,0px)}
+.top{display:flex;justify-content:space-between;align-items:center;min-height:56px;font-size:15px}
+.top a{text-decoration:none;font-weight:700;letter-spacing:.04em;padding:10px 0}
+.theme{background:none;border:0;color:var(--onband);display:flex;align-items:center;gap:8px;min-height:44px;padding:0 4px}
+.theme .i{width:20px;height:20px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding-bottom:28px}
+h1{font-weight:800;font-size:clamp(34px,9.6vw,60px);line-height:1;letter-spacing:-.025em;margin:2px 0 0}
+.rw{margin:8px 0 0;font-size:clamp(18px,5vw,23px);font-weight:500;color:var(--mint)}
+.lede{margin:8px 0 0;color:var(--soft);max-width:46ch}
+.padbox{position:relative}
+.pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.key{position:relative;height:78px;border:0;border-bottom:6px solid var(--keyedge);border-radius:18px;background:var(--key);color:var(--keyink);padding:0;display:block;text-align:center}
+.key b{display:block;font-weight:700;font-size:38px;line-height:1;padding-top:11px}
+.key small{display:block;font-size:12px;font-weight:500;letter-spacing:.14em;color:var(--keysub);line-height:1.2;padding-top:3px}
+.key:active{border-bottom-width:2px}
+.key.meant{background:var(--mint);color:var(--mintink);border-bottom-color:#5FC9A8;box-shadow:0 0 0 5px rgba(189,245,225,.3)}
+.key.slip{background:var(--pink);color:var(--onpink);border-bottom-color:#94083F;box-shadow:0 0 0 5px rgba(225,29,107,.4)}
+.key.meant small,.key.slip small{color:inherit;letter-spacing:0;font-size:13.5px}
+.key .i{width:32px;height:32px;margin-top:18px}
+.thumb{position:absolute;pointer-events:none;width:46%;margin-left:-6.5%;margin-top:-6.5%}
+.thumb svg{display:block;width:100%;height:auto;overflow:visible}
+.book{background:var(--key);color:var(--keyink);border-radius:22px;border-bottom:6px solid var(--keyedge);min-height:342px;padding:14px 0;overflow:hidden}
+.book .q{margin:0 16px 8px;padding:9px 14px;border-radius:12px;background:var(--field);color:var(--dim);font-size:15px}
+.book .r{display:flex;align-items:center;gap:14px;min-height:55px;padding:6px 16px;font-size:18px;font-weight:500}
+.book .r span{flex:none;width:36px;height:36px;border-radius:50%;background:var(--field);color:var(--dim);text-align:center;line-height:36px;font-size:15px;font-weight:600}
+.book .r em{font-style:normal;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.book .r small{flex:none;font-size:13.5px;font-weight:600}
+.book .meant{background:var(--mint);color:var(--mintink)} .book .slip{background:var(--pink);color:var(--onpink)}
+.book .meant span,.book .slip span{background:rgba(255,255,255,.85);color:#003238}
+.book .w{display:none}
+.right{min-width:0}
+.tabs{display:flex;gap:4px;border-bottom:2px solid rgba(189,245,225,.35);margin-bottom:14px}
+.tabs button{background:none;border:0;border-bottom:4px solid transparent;margin-bottom:-2px;color:var(--soft);font-weight:600;font-size:16px;padding:10px 10px 8px;min-height:46px}
+.tabs button[aria-selected="true"]{color:var(--onband);border-bottom-color:var(--mint)}
+.kick{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:0;font-size:15px;color:var(--soft)}
+.flag{background:var(--mint);color:var(--mintink);font-weight:700;font-size:13.5px;border-radius:6px;padding:3px 9px}
+.say{font-weight:600;font-size:clamp(23px,6.2vw,33px);line-height:1.18;letter-spacing:-.012em;margin:8px 0 14px;overflow-wrap:anywhere}
+.lines{background:var(--mint);color:var(--mintink);border-radius:18px;padding:14px 16px 16px}
+.who{display:flex;justify-content:space-between;gap:10px;margin:0;font-weight:600;font-size:17px}
+.who span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.who small{flex:none;font-size:14px;font-weight:500}
+.num{display:flex;font-weight:500;font-size:clamp(27px,8.2vw,42px);line-height:1.2;margin:0 0 10px;font-variant-numeric:tabular-nums}
+.num i{font-style:normal;display:block;width:.68em;text-align:center}
+.num i.g{margin-left:.3em}
+.num i.x{border-radius:8px;box-shadow:0 0 0 3px var(--mintink);font-weight:700;width:.8em;margin-left:.08em;margin-right:.08em}
+.num i.x.g{margin-left:.36em}
+.num i.x.bad{background:var(--pink);color:#fff;box-shadow:0 0 0 3px var(--pink)}
+.num:last-child{margin-bottom:0}
+.num .lead{width:auto;padding-right:.2em;font-size:.6em;align-self:center}
+.why{margin:12px 0 0;color:var(--soft)}
+.nav{display:flex;align-items:center;gap:12px;margin-top:14px}
+.nav button{width:52px;height:52px;border-radius:50%;border:2px solid var(--mint);background:none;color:var(--mint);display:flex;align-items:center;justify-content:center;padding:0}
+.nav p{margin:0;font-size:16px;font-variant-numeric:tabular-nums}
+.nav b{font-weight:700}
+.dial{width:100%;border:0;border-radius:18px;background:var(--mint);color:var(--mintink);font-size:clamp(28px,8vw,40px);font-weight:600;padding:12px 16px;min-height:68px;font-variant-numeric:tabular-nums}
+.dial::placeholder{color:#3C6E6B;opacity:1}
+.verdict{margin:14px 0 0;min-height:132px}
+.verdict p{margin:0 0 8px}
+.verdict .big{font-weight:600;font-size:clamp(23px,6.2vw,33px);line-height:1.18;overflow-wrap:anywhere}
+.quiet{background:none;border:0;text-decoration:underline;text-underline-offset:4px;padding:10px 0;min-height:44px;color:var(--mint);font-weight:500}
+
+/* body */
+main section{padding:44px 0;border-top:1px solid var(--rule)}
+main section:first-child{border-top:0}
+h2{font-weight:700;font-size:clamp(27px,7vw,38px);line-height:1.1;letter-spacing:-.02em;margin:0 0 10px}
+h3{font-size:18px;font-weight:700;margin:0 0 6px}
+.sub{color:var(--dim);margin:0 0 18px;max-width:62ch}
+.go{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:68px;border:0;border-radius:18px;background:var(--btn);color:var(--onbtn);font-weight:700;font-size:20px;padding:12px 18px;border-bottom:6px solid var(--pink)}
+.own{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+.own p{margin:12px 0 0}
+.safe{font-weight:600}
+label{font-weight:600;display:block}
+select,textarea,.word{width:100%;border:2px solid var(--rule);border-radius:12px;background:var(--field);padding:11px 12px;min-height:48px;font-size:16px}
+textarea{min-height:128px;resize:vertical;display:block}
+.stack{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.stack+.stack{margin-top:16px}
+.btn{border:2px solid var(--btn);background:none;color:var(--ink);border-radius:12px;font-weight:600;min-height:48px;padding:8px 18px;display:inline-flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap}
+:root[data-theme="dark"] .btn{border-color:var(--mint)}
+.btn .i{width:20px;height:20px}
+details{border-top:1px solid var(--rule);padding:4px 0}
+details:last-of-type{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px}
+details ol,details ul{margin:0 0 14px;padding-left:22px;color:var(--dim)}
+details li{margin:4px 0}
+.status{margin:16px 0 0;font-weight:600}
+.status.err{color:var(--pinktext)}
+.bar{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.sw{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500}
+.sw input{width:24px;height:24px;accent-color:var(--pink);margin:0}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:4px 12px;padding:14px 0;border-top:1px solid var(--rule);align-items:center}
+.rows .k{grid-row:span 2;width:44px;height:44px;border-radius:11px;background:var(--field);border-bottom:4px solid var(--rule);font-weight:700;font-size:16px;text-align:center;line-height:40px}
+.rows .p{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+.rows .p div{display:flex;justify-content:space-between;gap:10px;font-weight:600}
+.rows .p span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rows .p i{font-style:normal;font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rows .p i u{text-decoration:none;font-weight:700;background:var(--pink);color:#fff;border-radius:4px;padding:0 3px}
+.rows .t{color:var(--dim);font-size:15px;margin:0}
+.names{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:8px}
+.twin{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;border-left:6px solid var(--mint);padding-left:14px}
+:root[data-theme="light"] .twin{border-left-color:#6FD3B4}
+.twin output{font-weight:600;font-size:18px;overflow-wrap:anywhere}
+.each{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.each li{display:grid;grid-template-columns:60px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--rule)}
+.each .cap{width:60px;height:56px;border-radius:14px;background:var(--band);border-bottom:5px solid var(--band2);color:#BDF5E1;display:flex;align-items:center;justify-content:center;align-self:start}
+:root[data-theme="dark"] .each .cap{background:var(--key)}
+.each p{margin:0;color:var(--dim)}
+.each b{display:block;color:var(--ink);font-size:18px}
+.org{margin:22px 0 0;font-weight:500}
+.org a{font-weight:700;display:inline-block;padding:6px 0}
+.how{display:grid;grid-template-columns:minmax(0,1fr);gap:26px}
+.how p{margin:0 0 10px;color:var(--dim)} .how p b{color:var(--ink)}
+.how a{overflow-wrap:anywhere}
+footer{border-top:1px solid var(--rule);padding:26px 0 calc(34px + env(safe-area-inset-bottom,0px));color:var(--dim);font-size:15.5px}
+footer p{margin:0 0 4px} footer b{color:var(--ink)} footer a{display:inline-block;padding:8px 0}
+@media (min-width:900px){
+ .stage{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:0 64px;padding-bottom:52px;padding-top:8px}
+ .padbox{grid-column:1;grid-row:1 / span 2}
+ .head{grid-column:2;grid-row:1} .right{grid-column:2;grid-row:2;padding-top:26px}
+ .pad{gap:16px}
+ .key{height:166px;border-radius:28px;border-bottom-width:9px}
+ .key b{font-size:78px;padding-top:28px} .key small{font-size:16px;padding-top:6px} .key.meant small,.key.slip small{font-size:18px} .key .i{width:54px;height:54px;margin-top:50px}
+ .book{min-height:712px;padding:26px 0;border-radius:30px} .book .q{margin:0 28px 18px;font-size:18px;padding:14px 18px} .book .r{min-height:84px;padding:10px 28px;font-size:25px;gap:20px} .book .w{display:flex} .book .r span{width:52px;height:52px;line-height:52px;font-size:20px} .book .r small{font-size:16px}
+ .own,.how{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px}
+ main section{padding:64px 0}
+ .rows li{grid-template-columns:52px minmax(0,1.25fr) minmax(0,1fr);gap:4px 26px} .rows .k{grid-row:auto}
+ .names{grid-template-columns:repeat(3,minmax(0,1fr));gap:34px}
+ .each{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 64px}
+}
+@media (prefers-reduced-motion:no-preference){.key{transition:background .18s,box-shadow .18s}.thumb{transition:left .35s,top .35s}}
+</style>
+</head>
+<body>
+<header class="band"><div class="in">
+ <div class="top"><a href="https://saano-io.pages.dev/">SAANO</a><button class="theme" id="theme" type="button"></button></div>
+ <div class="stage">
+  <div class="head">
+   <h1>Who Could I Pay by Mistake?</h1>
+   <p class="rw" lang="rw">Ni nde nakwishyura nibeshye?</p>
+   <p class="lede">It reads your contacts and finds the numbers one slip of the thumb apart, and the names easy to tap for each other.</p>
+  </div>
+  <div class="padbox" id="padbox"></div>
+  <div class="right">
+   <div class="tabs" role="tablist" aria-label="What to look at">
+    <button type="button" role="tab" id="t-pairs" aria-controls="v-pairs" aria-selected="true">Pairs to watch</button>
+    <button type="button" role="tab" id="t-live" aria-controls="v-live" aria-selected="false" tabindex="-1">Check a number</button>
+   </div>
+   <div id="v-pairs" role="tabpanel" aria-labelledby="t-pairs">
+    <p class="kick"><span class="flag" data-sample>Sample</span><span id="count"></span></p>
+    <div id="pair" aria-live="polite"></div>
+    <div class="nav" id="nav"><button type="button" id="prev" aria-label="Pair before"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" id="next" aria-label="Next pair"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button><p id="where"></p></div>
+   </div>
+   <div id="v-live" role="tabpanel" aria-labelledby="t-live" hidden>
+    <label for="dial" style="margin-bottom:8px">The number you are about to pay</label>
+    <input class="dial" id="dial" type="tel" inputmode="tel" autocomplete="off" placeholder="07..">
+    <div class="verdict" id="verdict" role="status" aria-live="polite"></div>
+    <p class="kick"><span class="flag" data-sample>Sample</span><span id="against"></span></p>
+   </div>
+  </div>
+ </div>
+</div></header>
+
+<main>
+<section><div class="in">
+ <h2>Now with your own contacts</h2>
+ <p class="sub">Open the contacts file your phone can save, or type a few names and numbers.</p>
+ <div class="own">
+  <div>
+   <button class="go" id="b-file" type="button"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg>Open my contacts file</button>
+   <input type="file" id="file" accept=".vcf,.vcard,.csv,.txt,text/vcard,text/x-vcard,text/csv,text/plain" hidden>
+   <p class="safe">No upload, nothing saved. It works with your internet off.</p>
+   <p class="status" id="status" role="status" aria-live="polite" hidden></p>
+   <div style="margin-top:20px">
+   <details><summary>Where do I find that file on Android?</summary><ol><li>Open Google's Contacts app.</li><li>Tap Fix &amp; manage at the bottom, then Export to file.</li><li>Choose the account, then Export to .VCF file.</li><li>Come back here and open it.</li></ol></details>
+   <details><summary>And on an iPhone?</summary><ol><li>Open Contacts and tap Lists, top left.</li><li>Press and hold All Contacts, then tap Export.</li><li>Tap Done, then Save to Files.</li><li>Come back here and open it.</li></ol></details>
+   </div>
+  </div>
+  <div>
+   <div class="stack"><label for="country">Numbers without a country code are from</label><select id="country"></select></div>
+   <div class="stack"><label for="paste">Or type them, one person on a line</label><textarea id="paste" placeholder="Aline 0780 000 111&#10;Eric 0780 000 121" spellcheck="false" autocapitalize="off"></textarea>
+   <button class="btn" id="b-read" type="button">Find my pairs</button></div>
+  </div>
+ </div>
+</div></section>
+
+<section id="all"><div class="in">
+ <h2 id="all-h">Read the name twice</h2>
+ <p class="sub" id="all-s"></p>
+ <div class="bar"><label class="sw"><input type="checkbox" id="hide"> Hide the numbers, keep the digits that matter</label><button class="btn" id="b-copy" type="button"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy this list</span></button></div>
+ <ul class="rows" id="rows"></ul>
+ <button class="btn" id="more" type="button" hidden style="margin-top:16px"></button>
+ <div id="twins"></div>
+ <div id="left" style="margin-top:28px"></div>
+</div></section>
+
+<section><div class="in">
+ <h2>What each one gets back</h2>
+ <ul class="each">
+  <li><span class="cap"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><p><b>You</b>A short list of the people whose name you read twice before the PIN.</p></li>
+  <li><span class="cap"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5"/><path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244"/><path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05"/></svg></span><p><b>A small shop paying suppliers</b>A check of the number before money leaves, when two suppliers look alike in the phone book.</p></li>
+  <li><span class="cap"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg></span><p><b>A mobile money agent</b>Fewer customers at the counter asking for a payment to be turned back.</p></li>
+  <li><span class="cap"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 18v-7"/><path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/></svg></span><p><b>A bank or fintech</b>A warning to show before the PIN: "this number is one digit from someone you pay often". Fewer reversal requests to handle.</p></li>
+  <li><span class="cap"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.9 16.1C1 12.2 1 5.8 4.9 1.9"/><path d="M7.8 4.7a6.14 6.14 0 0 0-.8 7.5"/><circle cx="12" cy="9" r="2"/><path d="M16.2 4.8c2 2 2.26 5.11.8 7.47"/><path d="M19.1 1.9a9.96 9.96 0 0 1 0 14.1"/><path d="M9.5 18h5"/><path d="m8 22 4-11 4 11"/></svg></span><p><b>An operator</b>Fewer calls about money sent to the wrong number, stopped where they start: at the keypad.</p></li>
+  <li><span class="cap"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="m19 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"/><path d="m5 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M7 21h10"/></svg></span><p><b>A regulator</b>A cause of lost money that can be measured and prevented, not only complaints counted afterwards.</p></li>
+ </ul>
+ <p class="org">Want this inside your own app or menu? <a href="https://wa.me/250788312423?text=Hello%20Frutos%2C%20I%20am%20writing%20about%20the%20tool%20Who%20Could%20I%20Pay%20by%20Mistake%3F" target="_blank" rel="noopener">Write to Frutos on WhatsApp</a></p>
+</div></section>
+
+<section><div class="in">
+ <h2>How it works out the answer</h2>
+ <div class="how">
+  <div>
+   <h3>The steps</h3>
+   <p><b>One form for every number.</b> 0780 003 412, 250780003412 and +250 780-003-412 become the same number. Short codes are left aside.</p>
+   <p><b>Every possible slip is tried.</b> For each saved number it changes one digit at a time, then swaps two digits that stand side by side, and looks whether the result is someone else you saved.</p>
+   <p><b>Likely slips come up top.</b> Keys that share a side (3 and 6, 0 and 8) come before keys that don't, then swapped digits. That order is a rule of thumb, not a measured chance.</p>
+   <p><b>Names.</b> Two names are paired when they are the same, the same words in another order, one letter apart, or told apart only by an initial.</p>
+   <p><b>One person, two numbers.</b> "Grace MTN" and "Grace Airtel" are taken as one person and listed apart, so that you can see what was left out.</p>
+   <h3 style="margin-top:22px">What it can't tell</h3>
+   <p>It only knows the numbers in your file. A slip can also land on a stranger. The name your wallet shows before the PIN is the last check, so read it.</p>
+  </div>
+  <div>
+   <h3>Where the facts come from</h3>
+   <p>In interviews with 30 business owners, managers and staff in Rwanda, about 70% said they had made a payment mistake (wrong person or wrong amount). 95% of those mistakes went to the wrong person. The sample is small. The same paper describes how the payer sees the account holder's full name after entering a number, and can still cancel. <a href="https://www.usenix.org/system/files/usenixsecurity26-adewusi.pdf" target="_blank" rel="noopener">Adewusi and others, USENIX Security, August 2026</a></p>
+   <p>In Kenya, 80% of the payment service users in a survey of 1,000 had at some time sent money to a wrong number, and 68% of them could not get it back. The survey does not stand for the whole country. <a href="https://poverty-action.org/sites/default/files/2025-11/Kenya-2025-Financial-Consumer-Protection-Survey-FCPS-Updated.pdf" target="_blank" rel="noopener">Innovations for Poverty Action, 2025</a></p>
+   <p>In a count of 12,112 errors in written codes, 79% were one wrong digit and 10% were two neighbours swapped. Those were codes copied by hand, not typed on a phone. <a href="https://en.wikipedia.org/wiki/Verhoeff_algorithm" target="_blank" rel="noopener">Verhoeff, 1969, as given on Wikipedia</a></p>
+   <p>Saving your contacts as a file: <a href="https://support.google.com/contacts/answer/7199294?hl=en&amp;co=GENIE.Platform%3DAndroid" target="_blank" rel="noopener">Google's help page</a> and <a href="https://macreports.com/how-to-export-your-entire-iphone-contacts-list/" target="_blank" rel="noopener">Macreports for iPhone, 2023</a>. Menus can differ on your phone.</p>
+  </div>
+ </div>
+</div></section>
+</main>
+<footer><div class="in"><p>Made by <b>Frutos Kamanzi</b>, SAANO AI NETWORKS</p><p><a href="https://wa.me/250788312423" target="_blank" rel="noopener">WhatsApp +250 788 312 423</a> · <a href="/privacy/">Privacy</a></p></div></footer>
+
+<script src="core.js"></script>
+<script>
+(function(){
+"use strict";
+var C=window.CORE,$=function(i){return document.getElementById(i)},SUN='<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>',MOON='<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>',DEL='<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5a2 2 0 0 0-1.344.519l-6.328 5.74a1 1 0 0 0 0 1.481l6.328 5.741A2 2 0 0 0 10 19h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z"/><path d="m12 9 6 6"/><path d="m18 9-6 6"/></svg>';
+var LET={2:"ABC",3:"DEF",4:"GHI",5:"JKL",6:"MNO",7:"PQRS",8:"TUV",9:"WXYZ"},ORDER=["1","2","3","4","5","6","7","8","9","+","0","del"];
+var S={book:null,R:null,i:0,mode:"pairs",sample:true,shown:40,words:{}};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function many(n,a,b){return n.toLocaleString("en-US")+" "+(n===1?a:b)}
+
+/* theme */
+function paintTheme(){var d=document.documentElement.getAttribute("data-theme")==="dark";$("theme").innerHTML=(d?SUN:MOON)+(d?"Light":"Dark");$("theme").setAttribute("aria-label",d?"Use the light look":"Use the dark look")}
+$("theme").addEventListener("click",function(){var r=document.documentElement,t=r.getAttribute("data-theme")==="dark"?"light":"dark";r.setAttribute("data-theme",t);try{localStorage.setItem("saano_theme",t)}catch(e){}paintTheme()});
+
+/* the thumb: tip at the point it presses, body leaving to the lower right */
+var THUMB='<svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="fade" x1="0" y1="0" x2="1" y2="0"><stop offset=".6" stop-color="#7B4A2F"/><stop offset="1" stop-color="#7B4A2F" stop-opacity="0"/></linearGradient></defs><g transform="translate(28 28) rotate(64)"><rect x="-26" y="-27" width="184" height="54" rx="27" fill="url(#fade)"/><rect x="-19" y="-19" width="46" height="38" rx="18" fill="#E8B796"/><path d="M-12 -9c-4 5 -4 13 0 18" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/><path d="M58 -14c4 9 4 19 0 28M70 -12c3 8 3 16 0 24" fill="none" stroke="#5E3520" stroke-width="3" stroke-linecap="round"/></g></svg>';
+function center(d){var a=ORDER.indexOf(String(d));return [(a%3+.5)/3*100,(Math.floor(a/3)+.5)/4*100]}
+function keypad(m){ /* m: {meant,slip,tagM,tagS,thumb} */
+  m=m||{};
+  var h=ORDER.map(function(k){
+    var c=k===m.meant?" meant":k===m.slip?" slip":"",sub=k===m.meant?m.tagM:k===m.slip?m.tagS:LET[k]||"&nbsp;";
+    if(k==="del")return '<button type="button" class="key" data-k="del" aria-label="Delete a digit">'+DEL+'</button>';
+    return '<button type="button" class="key'+c+'" data-k="'+k+'" aria-label="'+(k==="+"?"plus":k)+(c?", "+sub:"")+'"><b>'+k+'</b><small>'+sub+'</small></button>'}).join("");
+  var t=""; if(m.thumb){var a=center(m.meant),b=center(m.slip),n=C.beside(m.meant,m.slip),v=a[0]===b[0],x=n?(a[0]+b[0])/2+(v?9:0):b[0]+9,y=n?(a[1]+b[1])/2+(v?0:7):b[1]+6;t='<div class="thumb" style="left:'+x.toFixed(1)+'%;top:'+y.toFixed(1)+'%">'+THUMB+'</div>'}
+  $("padbox").innerHTML='<div class="pad" role="group" aria-label="Keypad">'+h+'</div>'+t;
+}
+function phonebook(p){
+  var P=S.book.people.slice().sort(function(a,b){return a.name.localeCompare(b.name)||a.id-b.id}),i=P.indexOf(p.a),j=P.indexOf(p.b),rows,q="Contacts";
+  if(j<i){var t=i;i=j;j=t}
+  if(j-i===1){var from=Math.max(0,Math.min(i-1,P.length-7));rows=P.slice(from,from+7)}
+  else{rows=[p.a,p.b];q="Search: "+(C.nameKey(p.a.name).split(" ")[0]||"")}
+  $("padbox").innerHTML='<div class="book" role="group" aria-label="The two names as a contact list shows them"><div class="q">'+esc(q)+'</div>'+rows.map(function(x,n){var c=x===p.a?" meant":x===p.b?" slip":"";return '<div class="r'+c+(n>4&&!c?" w":"")+'"><span>'+esc((Array.from(x.name)[0]||"").toUpperCase())+'</span><em>'+esc(x.name)+'</em>'+(c?'<small>'+(x===p.a?"you mean":"easy to tap")+'</small>':"")+'</div>'}).join("")+'</div>';
+}
+function digits(n,at,bad){
+  var L=C.local(n,S.book.iso),hide=$("hide").checked,ends=[],s=0; L.groups.forEach(function(g){ends.push(s);s+=g});
+  var full=C.pretty(n,S.book.iso);
+  return '<p class="num" aria-label="'+esc(hide?"number hidden":full)+'">'+(L.lead?'<i class="lead">'+L.lead+'</i>':"")+L.s.split("").map(function(c,i){var x=at.indexOf(i-L.pos)>-1;return '<i class="'+(i&&ends.indexOf(i)>-1?"g ":"")+(x?"x ":"")+(x&&bad?"bad":"")+'">'+(hide&&!x&&at.length?"•":hide&&!at.length&&i<L.s.length-3?"•":c)+'</i>'}).join("")+'</p>';
+}
+function showPair(){
+  var R=S.R,p=R.pairs[S.i]; $("nav").hidden=R.pairs.length<2;
+  if(!p){$("pair").innerHTML='<p class="say">No pairs found. None of these numbers is one slip from another, and no two names look alike.</p><p class="why">The name on your wallet\'s screen is still the last check before the PIN.</p>';if(S.mode==="pairs")keypad();return}
+  $("pair").innerHTML='<p class="say">'+esc(C.say(p))+'</p><div class="lines"><p class="who"><span>'+esc(p.a.name)+'</span><small>'+(p.kind==="name"?"":"you mean")+'</small></p>'+digits(p.na,p.at,false)+'<p class="who"><span>'+esc(p.b.name)+'</span><small>'+(p.kind==="name"?"":"gets the money")+'</small></p>'+digits(p.nb,p.at,true)+'</div><p class="why">'+esc(C.because(p))+(p.alike&&p.kind!=="name"?" Their names look alike too.":"")+(p.also?" One of these numbers is saved under more than one name.":"")+'</p>';
+  $("where").innerHTML='<b>'+(S.i+1)+' of '+R.pairs.length.toLocaleString("en-US")+'</b>';
+  if(S.mode!=="pairs")return;
+  if(p.kind==="name")phonebook(p);
+  else if(p.kind==="swap")keypad({meant:p.da[0],slip:p.db[0],tagM:"comes next",tagS:"pressed early"});
+  else keypad({meant:p.da,slip:p.db,tagM:"you mean",tagS:"you press",thumb:1});
+}
+function showAll(){
+  var R=S.R,iso=S.book.iso,hide=$("hide").checked,all=R.pairs.length;
+  $("all-s").textContent=(S.sample?"In the sample: ":"")+(all?many(all,"pair","pairs")+" to watch, the likeliest slips on top.":"No pairs to list.");
+  $("b-copy").hidden=!all;
+  function nb(n,at){var L=C.local(n,iso),t=C.pretty(n,iso,hide?(at.length?at:C.tail(n)):null); if(!at.length)return esc(t);
+    var k=-1,o="",lead=L.lead?L.lead.length:0,j=0; for(var i=0;i<t.length;i++){if(i<lead||t[i]===" "){o+=esc(t[i]);continue}var on=at.indexOf(j-L.pos)>-1;o+=on?"<u>"+t[i]+"</u>":t[i];j++}return o.replace(/<\/u><u>/g,"")}
+  $("rows").innerHTML=R.pairs.slice(0,S.shown).map(function(p){
+    return '<li><span class="k" aria-hidden="true">'+(p.kind==="name"?"Aa":p.kind==="swap"?p.da:p.da+" "+p.db)+'</span><div class="p"><div><span>'+esc(p.a.name)+'</span><i>'+nb(p.na,p.at)+'</i></div><div><span>'+esc(p.b.name)+'</span><i>'+nb(p.nb,p.at)+'</i></div></div><p class="t">'+esc({near:"Neighbouring keys "+p.da+" and "+p.db,digit:p.da+" or "+p.db+", one wrong digit",swap:"Two digits swapped",name:{same:"The same name, two numbers",order:"Same words, other order",initial:"Told apart by an initial",letter:"One letter apart"}[p.why]}[p.kind])+'</p></li>'}).join("");
+  $("more").hidden=all<=S.shown; $("more").textContent="Show "+Math.min(200,all-S.shown)+" more";
+  /* names that need a label */
+  var N=R.pairs.filter(function(p){return p.kind==="name"}).slice(0,12),pre=S.sample?["","","school"]:[];
+  $("twins").innerHTML=N.length?'<h3 style="margin-top:36px;font-size:22px">Give look-alike names a label</h3><p class="sub">Add a place or a role, then change the name in your phone.</p><div class="names">'+N.map(function(p,i){var w=S.words[i]!=null?S.words[i]:pre[i]||"";return '<div class="twin"><label for="w'+i+'">'+esc(p.b.name)+'</label><input class="word" id="w'+i+'" data-i="'+i+'" maxlength="30" autocomplete="off" placeholder="garage, church, Huye" value="'+esc(w)+'"><output id="o'+i+'" for="w'+i+'">'+esc(C.label(p.b.name,w))+'</output></div>'}).join("")+'</div>':"";
+  S.names=N;
+  var h="",c=S.book.count;
+  if(R.left.length)h+='<details><summary>Left out: '+many(R.left.length,"pair","pairs")+' that '+(R.left.length===1?"looks":"look")+' like one person with two numbers</summary><ul>'+R.left.slice(0,50).map(function(x){return '<li>'+esc(x.a.name)+(x.a.id!==x.b.id?' and '+esc(x.b.name):"")+'</li>'}).join("")+'</ul></details>';
+  if(S.book.unread.length)h+='<details><summary>Not read: '+many(c.bad,"line","lines")+'</summary><ul>'+S.book.unread.map(function(u){return '<li>'+esc(u.name)+(u.raw?", "+esc(u.raw):"")+": "+esc(u.why)+'</li>'}).join("")+(c.bad>S.book.unread.length?'<li>and '+(c.bad-S.book.unread.length)+' more</li>':"")+'</ul></details>';
+  $("left").innerHTML=h;
+}
+function liveView(){
+  var v=$("dial").value,r=C.check(v,S.book),iso=S.book.iso,o="",m=null;
+  function nm(a){return esc(a.slice(0,2).join(" or "))}
+  function dot(x){return /\.$/.test(x)?x:x+"."}
+  function slipTo(s){return "you typed "+s.typed+", the saved number has "+s.saved}
+  if(r.state==="empty")o='<p class="big">Type it here, or press the keys.</p>';
+  else if(r.state==="service")o='<p class="big">That is a menu code, not a phone number.</p>';
+  else if(r.state==="exact"){o='<p class="big">This is '+dot(nm(r.names))+'</p>'+r.slips.slice(0,3).map(function(s){return '<p>'+nm(s.names)+' is one slip away, with '+s.saved+' where you typed '+s.typed+'. Read the name before the PIN.</p>'}).join("");m=r.slips[0]}
+  else if(r.state==="slip"){var s=r.slips[0];m=s;o='<p class="big">Not in your contacts. One slip away: '+dot(nm(s.names))+' '+slipTo(s).replace(/^y/,"Y")+'.</p>'+r.slips.slice(1,4).map(function(s){return '<p>Also one slip from '+nm(s.names)+' ('+slipTo(s)+').</p>'}).join("")}
+  else if(r.state==="unknown")o='<p class="big">Not in your contacts, and not one slip from anyone you saved.</p><p>Read the name your wallet shows before the PIN.</p>';
+  else if(r.state==="short"){o='<p class="big">'+many(r.toGo,"digit","digits")+' to go.</p>'+(r.fits.length?'<p>So far it fits '+esc(r.fits.slice(0,3).join(", ")+(r.fits.length>3?" and "+many(r.fits.length-3,"other","others"):"")).replace(/([^.])$/,"$1.")+'</p>':r.near.length?'<p>Or a digit is missing: '+nm(r.near[0].names)+' has one more '+r.near[0].digit+'.</p>':'<p>It fits nobody you saved so far.</p>')}
+  else o='<p class="big">'+many(r.over,"digit","digits")+' too many.</p>'+(r.near.length?'<p>Without one '+r.near[0].digit+' it is '+dot(nm(r.near[0].names))+'</p>':"");
+  $("verdict").innerHTML=o;
+  $("against").textContent=(S.sample?"Checked against the sample's ":"Checked against your ")+many(S.book.people.length,"contact","contacts");
+  if(S.mode==="live"){var f=document.activeElement&&document.activeElement.getAttribute&&document.activeElement.getAttribute("data-k");
+    keypad(m?{meant:m.saved[0],slip:m.typed[0],tagM:"saved",tagS:"typed"}:null); if(f){var b=document.querySelector('.key[data-k="'+f+'"]');if(b)b.focus()}}
+}
+function mode(m){
+  S.mode=m; ["pairs","live"].forEach(function(k){$("t-"+k).setAttribute("aria-selected",k===m);$("t-"+k).tabIndex=k===m?0:-1;$("v-"+k).hidden=k!==m});
+  if(m==="live")liveView();else showPair();
+}
+function load(text,iso,sample){
+  var b=C.read(text,iso); if(!b.people.length)return b;
+  S.book=b;S.R=C.find(b);S.i=0;S.sample=!!sample;S.shown=40;S.words={};
+  [].forEach.call(document.querySelectorAll("[data-sample]"),function(e){e.hidden=!sample});
+  $("count").textContent=many(S.R.pairs.length,"pair","pairs")+" to watch in "+many(b.people.length,"contact","contacts");
+  showPair();showAll();liveView(); return b;
+}
+function status(t,err){$("status").textContent=t;$("status").hidden=!t;$("status").className="status"+(err?" err":"")}
+function own(text){
+  status("Reading your contacts…");
+  setTimeout(function(){
+    var b; try{b=load(text,$("country").value,false)}catch(e){status("This file could not be read. Save your contacts again as .vcf and try once more, or type a few names below.",true);return}
+    var c=b.count;
+    if(!b.people.length){status(c.contacts?"No full phone number was found in it. Check the country, or type names and numbers, one person on a line.":"No contacts were found in it. It should be the .vcf file your contacts app saves.",true);return}
+    var x=[];if(c.noNumber)x.push(many(c.noNumber,"contact has","contacts have")+" no number");if(c.service)x.push(many(c.service,"short code","short codes")+" left aside");if(c.bad)x.push(many(c.bad,"line","lines")+" not read, listed below");
+    status("Read "+many(b.people.length,"contact","contacts")+" with "+many(b.nums.size,"number","numbers")+"."+(x.length?" "+x.join(", ")+".":""));
+    $("dial").value="";S.mode="pairs";mode("pairs");
+    var calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;window.scrollTo({top:0,behavior:calm?"auto":"smooth"});
+  },30);
+}
+/* events */
+$("country").innerHTML=Object.keys(C.COUNTRIES).map(function(k){return '<option value="'+k+'">'+esc(C.COUNTRIES[k][0])+' (+'+C.COUNTRIES[k][1]+')</option>'}).join("");
+$("prev").addEventListener("click",function(){var n=S.R.pairs.length;S.i=(S.i+n-1)%n;showPair()});
+$("next").addEventListener("click",function(){S.i=(S.i+1)%S.R.pairs.length;showPair()});
+["pairs","live"].forEach(function(k){$("t-"+k).addEventListener("click",function(){mode(k)});$("t-"+k).addEventListener("keydown",function(e){if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var o=k==="pairs"?"live":"pairs";mode(o);$("t-"+o).focus()}})});
+$("padbox").addEventListener("click",function(e){var b=e.target.closest(".key");if(!b)return;var k=b.getAttribute("data-k"),d=$("dial"),fresh=S.mode==="pairs"; if(fresh){d.value="";mode("live")}
+  d.value=k==="del"?d.value.replace(/\s*.$/,""):k==="+"?(d.value?d.value:"+"):d.value+k; liveView(); if(fresh){var n=document.querySelector('.key[data-k="'+k+'"]');if(n)n.focus()}});
+$("dial").addEventListener("input",liveView);
+$("hide").addEventListener("change",function(){showAll();showPair()});
+$("more").addEventListener("click",function(){S.shown+=200;showAll()});
+$("twins").addEventListener("input",function(e){var i=e.target.getAttribute("data-i");if(i==null)return;S.words[i]=e.target.value;$("o"+i).textContent=C.label(S.names[i].b.name,e.target.value)});
+$("b-copy").addEventListener("click",function(){
+  var t=C.list(S.R,S.book.iso,$("hide").checked),l=$("b-copy").querySelector("span"),done=function(){l.textContent="Copied";setTimeout(function(){l.textContent="Copy this list"},2000)};
+  function hand(){var a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.top="0";document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}a.remove();if(ok)done();else l.textContent="Select the list and copy it"}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,hand);else hand()});
+$("b-file").addEventListener("click",function(){$("file").click()});
+$("file").addEventListener("change",function(){var f=this.files&&this.files[0];if(!f)return;var me=this;
+  if(f.size>8e7){status("This file is over 80 MB, too large for a contacts file. Save it again without photos.",true);return}
+  status("Reading your contacts…");var r=new FileReader();r.onload=function(){own(C.bytesToText(r.result))};r.onerror=function(){status("The file could not be opened. Try saving it again.",true)};r.readAsArrayBuffer(f);try{me.value=""}catch(e){}});
+$("b-read").addEventListener("click",function(){var t=$("paste").value;if(!t.trim()){status("Type at least two people, with a name and a number on each line.",true);$("paste").focus();return}own(t)});
+paintTheme();$("dial").value="0780 003 712";load(C.sample(),"RW",true);
+})();
+</script>
+<script src="/visits.js" defer></script>
+</body>
+</html>

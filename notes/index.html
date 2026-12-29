@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><script>(function(r,t){try{if(localStorage.getItem("saano_theme")==="dark")t="dark"}catch(e){}r.setAttribute("data-theme",t);addEventListener("beforeprint",function(){t=r.getAttribute("data-theme");r.setAttribute("data-theme","light")});addEventListener("afterprint",function(){r.setAttribute("data-theme",t)})})(document.documentElement,"light")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How Much Is That in Notes?</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="How Much Is That in Notes?">
+<meta property="og:description" content="Ayo ni inoti zingahe? Lay out the notes you mean to pay, and see whether the phone says the same. The amounts stay on your phone.">
+<meta property="og:url" content="https://saano-io.pages.dev/notes/">
+<meta property="og:image" content="https://saano-io.pages.dev/notes/share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Five notes on one side of a market table, thirty-five on the other: 17,500 against 175,000">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Turn an amount into notes and coins, and compare what you mean to pay with what the phone shows. One zero too many becomes a pile you can see.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://saano-io.pages.dev/notes/">
+<meta name="theme-color" content="#0F5C3F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F5C3F'/%3E%3Crect x='9' y='14' width='42' height='22' rx='4' fill='%23B9A0E0' transform='rotate(-7 30 25)'/%3E%3Crect x='13' y='30' width='42' height='22' rx='4' fill='%23F2542D' transform='rotate(5 34 41)'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Zilla Slab";src:url("fonts/zilla-slab-600.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Zilla Slab";src:url("fonts/zilla-slab-700.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Work Sans";src:url("fonts/work-sans.woff2") format("woff2");font-weight:100 900;font-display:swap}
+/* A market table seen from above. The baize runs edge to edge, a chalk line splits it, the tray of notes sits at its near edge. */
+:root{color-scheme:only light;
+ --baize:#0F5C3F;--baize2:#0B4831;--chalk:#FFFFFF;--chalk2:#CBE6D8;--tray:#E9F3EC;--trayink:#0B2E20;--trayline:#A9CDB8;
+ --hot:#F2542D;--hotink:#1C0903;--bg:#FFFFFF;--ink:#0B2E20;--dim:#44614F;--rule:#C9DDD0;--field:#FFFFFF;--focus:#F2542D;--hottext:#B5330F}
+:root[data-theme="dark"]{color-scheme:dark;
+ --baize:#0A3827;--baize2:#06261A;--chalk:#F1FBF5;--chalk2:#A8CDB9;--tray:#12291F;--trayink:#E6F4EB;--trayline:#2F5A45;
+ --hot:#F2542D;--hotink:#1C0903;--bg:#0A1A13;--ink:#E6F4EB;--dim:#A2BFAF;--rule:#234236;--field:#0A1F16;--focus:#FF9B7D;--hottext:#FF9B7D}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.5;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-appearance:none;appearance:none}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.i{width:24px;height:24px;flex:none}
+.in{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3,.amt,.answer,.go{font-family:"Zilla Slab",Georgia,serif}
+
+.table{background:var(--baize);color:var(--chalk);padding-top:env(safe-area-inset-top,0px);position:relative;z-index:1;overflow-x:clip}
+.top{display:flex;justify-content:space-between;align-items:center;min-height:54px;font-size:15px}
+.top a{text-decoration:none;font-weight:700;letter-spacing:.05em;padding:10px 0}
+.theme{background:none;border:0;color:var(--chalk);display:flex;align-items:center;gap:8px;min-height:44px;padding:0 4px}
+.theme .i{width:20px;height:20px}
+.head{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding-bottom:16px}
+h1{font-weight:700;font-size:clamp(36px,10.4vw,68px);line-height:.95;letter-spacing:-.022em;margin:0}
+.rw{margin:6px 0 0;font-family:"Zilla Slab",Georgia,serif;font-weight:600;font-size:clamp(20px,5.4vw,27px);color:var(--chalk2)}
+.lede{margin:6px 0 0;color:var(--chalk2);max-width:44ch}
+.answer{margin:0;font-weight:600;font-size:clamp(23px,6.3vw,36px);line-height:1.18;letter-spacing:-.01em}
+.answer mark{background:var(--hot);color:var(--hotink);font-weight:700;padding:1px 9px 3px;border-radius:5px}
+.answer.same mark{background:#FFFFFF;color:#0B4831}
+.sub{margin:8px 0 0;color:var(--chalk2)}
+.flag{display:inline-block;border:2px dashed var(--chalk2);border-radius:5px;font-weight:600;font-size:14.5px;line-height:1.2;padding:4px 9px;margin:0 0 8px}
+.halves{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);position:relative;border-top:2px solid rgba(255,255,255,.28)}
+.half{min-width:0;padding:10px 0 0}
+.half+.half{border-left:3px dashed rgba(255,255,255,.55);padding-left:10px}
+.half:first-child{padding-right:10px}
+.half h2{font-family:"Work Sans",system-ui,sans-serif;font-size:15.5px;font-weight:600;letter-spacing:0;margin:0;line-height:1.25;color:var(--chalk)}
+.amt{margin:0;font-weight:700;font-size:clamp(31px,9.4vw,62px);line-height:1.12;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
+.amt.l{font-size:clamp(22px,6.4vw,50px)} .amt.xl{font-size:clamp(16px,4.6vw,38px)}
+.amt u{text-decoration:none;background:var(--hot);color:var(--hotink);border-radius:5px;padding:0 3px;margin:0 1px}
+.cnt{margin:0 0 8px;font-size:15.5px;color:var(--chalk2);min-height:24px}
+.lay{display:block;width:100%;height:auto;overflow:visible}
+.lay.w{display:none}
+.lay{-webkit-user-select:none;user-select:none}
+.lay .n{cursor:pointer}
+.lay .n:focus-visible{outline:none}
+.lay .n:focus-visible .e{stroke:#FFFFFF;stroke-width:6}
+
+.tray{background:var(--tray);color:var(--trayink);border-top:8px solid var(--baize2);padding:20px 0 34px}
+.counter{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+.counter>*{min-width:0}
+.go{width:100%;min-height:62px;border:0;border-radius:10px;background:var(--hot);color:var(--hotink);font-weight:700;font-size:23px;padding:10px 18px}
+.tip{margin:12px 0 10px;font-weight:600}
+.notes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.notes.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.coins{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.piece{background:none;border:0;padding:0;position:relative;display:block;border-radius:8px;min-height:44px}
+.piece svg{display:block;width:100%;height:auto;overflow:visible}
+.coins .piece{width:52px;height:52px}
+.piece i{position:absolute;right:-4px;bottom:-8px;min-width:26px;height:26px;border-radius:13px;background:var(--hot);color:var(--hotink);font-style:normal;font-weight:700;font-size:15px;line-height:26px;text-align:center;padding:0 6px}
+.line{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{border:2px solid var(--trayink);background:none;border-radius:10px;font-weight:600;min-height:48px;padding:8px 16px;display:inline-flex;align-items:center;justify-content:center;gap:9px;white-space:nowrap}
+.btn .i{width:20px;height:20px}
+label{font-weight:600;display:block;margin:0 0 7px}
+textarea,select{width:100%;font-size:17px;border:2px solid var(--trayline);border-radius:10px;background:var(--field);padding:11px 13px;min-height:50px}
+.bubble textarea{border-radius:18px 18px 18px 4px;border-color:var(--trayink);min-height:92px;resize:vertical;display:block;font-size:18px}
+.msg{margin:9px 0 0;min-height:26px}
+.msg.warn{color:var(--hottext);font-weight:600}
+.which{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.which .btn[aria-pressed="true"]{background:var(--trayink);color:var(--tray)}
+.cur{margin-top:16px;max-width:340px}
+.safe{margin:18px 0 0;font-weight:600}
+
+main section{padding:46px 0}
+main section+section{border-top:1px solid var(--rule)}
+main h2{font-weight:700;font-size:clamp(30px,8vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px}
+.dim{color:var(--dim);margin:0 0 18px;max-width:62ch}
+.led{width:100%;border-collapse:collapse;font-variant-numeric:lining-nums tabular-nums}
+.led th{font-weight:600;font-size:15.5px;text-align:right;padding:8px 0;color:var(--dim)}
+.led th:first-child{text-align:left}
+.led td{border-top:1px solid var(--rule);padding:10px 0;text-align:right;font-family:"Zilla Slab",Georgia,serif;font-weight:600;font-size:23px;line-height:1.15}
+.led td:first-child{text-align:left;width:112px}
+.led td svg{display:block;width:92px;height:auto}
+.led td.c svg{width:46px}
+.led td small{display:block;font-family:"Work Sans",system-ui,sans-serif;font-weight:400;font-size:14.5px;color:var(--dim)}
+.led tr.d td:last-child{color:var(--hottext)}
+.led tfoot td{border-top:3px solid var(--ink);font-size:25px;font-weight:700}
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:30px}
+.who{margin:18px 0 0;padding:0;list-style:none}
+.who li{position:relative;padding:18px 0 18px 54px;border-top:1px solid var(--rule)}
+.who li:last-child{border-bottom:1px solid var(--rule)}
+.who .i{width:34px;height:34px;color:var(--hottext);position:absolute;left:0;top:18px}
+.who b{display:block;font-family:"Zilla Slab",Georgia,serif;font-size:24px;line-height:1.15;font-weight:700}
+.who p{margin:3px 0 0;color:var(--dim)}
+.org{margin:24px 0 0;font-weight:500}
+.org a{font-weight:700;display:inline-block;padding:6px 0}
+h3{font-size:23px;font-weight:700;margin:0 0 6px;line-height:1.2}
+.how p{margin:0 0 12px;color:var(--dim)} .how p b{color:var(--ink)}
+.how h3+p{margin-top:0} .how div>h3:not(:first-child){margin-top:24px}
+.how a{overflow-wrap:anywhere}
+footer{border-top:1px solid var(--rule);padding:26px 0 calc(34px + env(safe-area-inset-bottom,0px));color:var(--dim);font-size:15.5px}
+footer p{margin:0 0 4px} footer b{color:var(--ink)} footer a{display:inline-block;padding:8px 0}
+@media (min-width:900px){
+ .head{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:56px;padding:6px 0 26px;align-items:end}
+ .lay.w{display:block}.lay.p{display:none}
+ .half{padding:14px 0 0}.half:first-child{padding-right:24px}.half+.half{padding-left:24px}
+ .half h2{font-size:18px}.cnt{font-size:17px}
+ .tray{padding:28px 0 48px;border-top-width:12px}
+ .counter{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 51px}
+ .bubble{padding-top:14px}.notes{gap:14px}.coins .piece{width:64px;height:64px}.coins{gap:12px;margin-top:16px}
+ .two{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:72px}
+ .how{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ main section{padding:66px 0}
+ .led td{font-size:29px}.led tfoot td{font-size:32px}.led td:first-child{width:180px}.led td svg{width:120px}.led td.c svg{width:54px}
+ .who li{padding:21px 0 21px 440px;min-height:72px}.who .i{top:19px}.who b{position:absolute;left:58px;top:21px;width:370px}.who p{margin:0;font-size:18px}
+}
+@media (prefers-reduced-motion:no-preference){.fall{animation:fall .28s ease-out}@keyframes fall{from{opacity:0;transform:translateY(-26px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<header>
+<div class="table"><div class="in">
+ <div class="top"><a href="https://saano-io.pages.dev/">SAANO</a><button class="theme" id="theme" type="button"></button></div>
+ <div class="head">
+  <div><h1>How Much Is That in Notes?</h1><p class="rw" lang="rw">Ayo ni inoti zingahe?</p>
+  <p class="lede">Lay out what you mean to pay. See whether the phone says the same.</p></div>
+  <div><span class="flag" id="flag">Sample</span><p class="answer" id="answer" role="status" aria-live="polite"></p><p class="sub" id="sub"></p></div>
+ </div>
+ <div class="halves">
+  <div class="half" role="group" aria-labelledby="hl"><h2 id="hl">What I mean</h2><p class="amt" id="amtL"></p><p class="cnt" id="cntL"></p><div id="layL"></div></div>
+  <div class="half" role="group" aria-labelledby="hr"><h2 id="hr">What the phone says</h2><p class="amt" id="amtR"></p><p class="cnt" id="cntR"></p><div id="layR"></div></div>
+ </div>
+</div></div>
+<div class="tray"><div class="in counter">
+ <div>
+  <button class="go" id="own" type="button">Clear the table, lay out mine</button>
+  <p class="tip" id="tip">Tap a note to lay it down. Tap it on the table to take it back.</p>
+  <div class="notes" id="notes"></div><div class="coins" id="coins"></div>
+  <div class="line"><button class="btn" id="undo" type="button"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11"/></svg>Take back the last</button><button class="btn" id="again" type="button">Start again</button><button class="btn" id="fewest" type="button">Use fewer notes</button></div>
+ </div>
+ <div class="bubble">
+  <label for="phone">Type or paste what the phone says</label>
+  <textarea id="phone" autocomplete="off" spellcheck="false" placeholder="17500, or the whole message"></textarea>
+  <p class="msg" id="msg" role="status" aria-live="polite"></p>
+  <div class="which" id="which" role="group" aria-label="Which one is the amount?"></div>
+  <div class="cur"><label for="cur">Money</label><select id="cur"></select></div>
+  <p class="safe">No upload, nothing saved. It works with your internet off.</p>
+ </div>
+</div></div>
+</header>
+<main>
+<section><div class="in two">
+ <div><h2>Note by note</h2><p class="dim" id="ledS"></p><button class="btn" id="copy" type="button"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span>Copy the result</span></button></div>
+ <table class="led"><thead><tr><th scope="col">Note or coin</th><th scope="col">I mean</th><th scope="col">Phone says</th></tr></thead><tbody id="led"></tbody><tfoot id="ledF"></tfoot></table>
+</div></section>
+<section><div class="in">
+ <h2>What each one gets back</h2>
+ <ul class="who">
+  <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><b>You, in a hurry</b><p>An amount you can check by looking at it, before the PIN and not after.</p></li>
+  <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5"/><path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244"/><path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05"/></svg><b>A small shop</b><p>Type the price or the change, and the customer sees it as notes on your screen.</p></li>
+  <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17"/><path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 16 6 6"/><circle cx="16" cy="9" r="2.9"/><circle cx="6" cy="5" r="3"/></svg><b>A mobile money agent</b><p>The same picture on both sides of the counter while the cash is counted.</p></li>
+  <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 18v-7"/><path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 22h18"/><path d="M6 18v-7"/></svg><b>A bank or fintech</b><p>An "is this what you mean?" picture before the PIN, where an extra zero shows as a pile.</p></li>
+  <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.9 16.1C1 12.2 1 5.8 4.9 1.9"/><path d="M7.8 4.7a6.14 6.14 0 0 0-.8 7.5"/><circle cx="12" cy="9" r="2"/><path d="M16.2 4.8c2 2 2.26 5.11.8 7.47"/><path d="M19.1 1.9a9.96 9.96 0 0 1 0 14.1"/><path d="M9.5 18h5"/><path d="m8 22 4-11 4 11"/></svg><b>An operator</b><p>Fewer wrong amounts to reverse, and fewer calls about them.</p></li>
+  <li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="m19 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"/><path d="m5 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M7 21h10"/></svg><b>A regulator, or a teacher</b><p>Teaching material that uses money people already know how to count.</p></li>
+ </ul>
+ <p class="org">Want this inside your own app or menu? <a href="https://wa.me/250788312423?text=Hello%20Frutos%2C%20I%20am%20writing%20about%20the%20tool%20How%20Much%20Is%20That%20in%20Notes%3F" target="_blank" rel="noopener">Write to Frutos on WhatsApp</a></p>
+</div></section>
+<section><div class="in">
+ <h2>How it works out the answer</h2>
+ <div class="two how">
+  <div>
+   <h3>The steps</h3>
+   <p><b>Your side</b> is the sum of the notes and coins you laid down.</p>
+   <p><b>The phone's side</b> is the money amount in what you typed or pasted. Fees, balances, dates and phone numbers are set aside. When two amounts are left, it asks you which one.</p>
+   <p><b>The pile</b> uses the fewest notes and coins that make the amount: the largest that fits, then the next. From 100 notes of a kind it draws bundles.</p>
+   <p><b>The answer</b> looks for one kind of slip at a time: zeros added or lost, two neighbouring digits swapped, one digit changed, one digit too many or missing. Otherwise it gives the difference.</p>
+   <h3>What it can't tell</h3>
+   <p>It shows how much, not who gets it. It can't tell a real note from a false one. The notes here are drawings with flat colours, not copies. For Rwanda the main colours follow the real ones. 5,000 and 2,000 are lilac and violet, close to each other, so look at the size, the number and the shape. For the other countries the colours are ours.</p>
+  </div>
+  <div>
+   <h3>Where the facts come from</h3>
+   <p>A merchant in Rwanda told researchers: "Sometimes when paying 1,000 RWF, you may fear that you'll type it wrong and send 10,000 or even 100,000." <a href="https://www.usenix.org/system/files/usenixsecurity26-adewusi.pdf" target="_blank" rel="noopener">Adewusi and others, USENIX Security, August 2026</a></p>
+   <p>In Côte d'Ivoire and Myanmar, over a quarter of the adults asked picked a written number ten times too large or too small for the amount they heard. Showing amounts as cash comes from this line of research by Brett Hudson Matthews and My Oral Village, and from others he cites. <a href="https://digitalfrontiersinstitute.org/wp-content/uploads/2019/10/Hidden-Constraints-on-Digital-Financial-Inclusion_Preprint.pdf" target="_blank" rel="noopener">Matthews, Development in Practice, 2019</a>, <a href="https://myoralvillage.org/publication/oral-financial-numeracy-in-tanzania-an-exploratory-study/" target="_blank" rel="noopener">My Oral Village on counting cash in Tanzania</a></p>
+   <p><b>Notes valid in Rwanda:</b> 500 and 1,000 issued 1 February 2019; 2,000 and 5,000 issued 1 December 2014 or 28 June 2024. Older ones can be exchanged only at the National Bank of Rwanda, until 1 March 2027. <a href="https://www.newtimes.co.rw/article/40158/news/economy/central-bank-extends-deadline-for-exchanging-old-banknotes/amp" target="_blank" rel="noopener">The New Times, 2026</a></p>
+   <p>Notes and coins elsewhere: <a href="https://en.wikipedia.org/wiki/Kenyan_shilling" target="_blank" rel="noopener">Kenya</a>, <a href="https://en.wikipedia.org/wiki/UGX" target="_blank" rel="noopener">Uganda</a>, <a href="https://en.wikipedia.org/wiki/Tanzanian_shilling" target="_blank" rel="noopener">Tanzania</a> (Wikipedia, December 2026). Where a value exists as a note and a coin, the note is drawn.</p>
+  </div>
+ </div>
+</div></section>
+</main>
+<footer><div class="in"><p>Made by <b>Frutos Kamanzi</b>, SAANO AI NETWORKS</p><p><a href="https://wa.me/250788312423" target="_blank" rel="noopener">WhatsApp +250 788 312 423</a> · <a href="/privacy/">Privacy</a></p></div></footer>
+
+<script src="core.js"></script>
+<script>
+(function(){
+"use strict";
+var C=window.CORE,$=function(i){return document.getElementById(i)},SUN='<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>',MOON='<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>';
+var S={cur:"RWF",laid:[],text:"",pick:null,sample:true,drop:false};
+/* flat colours and one plain shape for each note, largest first */
+var LOOK={
+ RWF:{5000:["#BDA4E6","#2A1552",0],2000:["#6C3FA8","#FFFFFF",1],1000:["#2B67B1","#FFFFFF",2],500:["#8C5530","#FFFFFF",3]},
+ KES:{1000:["#7A4B2A","#FFFFFF",0],500:["#C9D94F","#24300A",1],200:["#2B67B1","#FFFFFF",2],100:["#7B4FB0","#FFFFFF",3],50:["#C4567A","#FFFFFF",4]},
+ UGX:{50000:["#F0C24B","#3A2700",0],20000:["#B0406B","#FFFFFF",1],10000:["#7B4FB0","#FFFFFF",2],5000:["#7FD0B0","#06301F",3],2000:["#2B67B1","#FFFFFF",4],1000:["#8C5530","#FFFFFF",5]},
+ TZS:{10000:["#B0406B","#FFFFFF",0],5000:["#7B4FB0","#FFFFFF",1],2000:["#E0953A","#331C00",2],1000:["#2B67B1","#FFFFFF",3],500:["#7FD0B0","#06301F",4]}};
+var SHAPE=['<circle r="15"/><circle r="6" fill-opacity=".45"/>','<path d="M0 -16L17 14H-17z"/>','<path d="M0 -18C8 -6 14 0 14 6a14 12 0 0 1-28 0C-14 0 -8 -6 0 -18z"/>','<rect x="-13" y="-13" width="26" height="26" rx="3"/>','<path d="M0 -18L16 0L0 18L-16 0z"/>','<path d="M-16 -14H16V-4H-16zM-16 4H16V14H-16z"/>'];
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function rank(v){return C.CUR[S.cur].notes.indexOf(v)}
+function noteW(v){return 150-6*rank(v)}
+/* one drawing, centred on 0,0 */
+function piece(v,extra){
+  var t=C.fmt(v);
+  if(!C.isNote(v,S.cur)){var i=C.CUR[S.cur].coins.indexOf(v),r=33-2.2*i,sil=i<3;
+    return '<circle cx="0" cy="4" r="'+r+'" fill="#062A1B" fill-opacity=".35"/><circle class="e" r="'+r+'" fill="'+(sil?"#D9E0E1":"#DDA94E")+'" stroke="'+(sil?"#8D9A9C":"#8C6420")+'" stroke-width="3"/><text y="9" text-anchor="middle" font-size="'+(t.length>2?24:27)+'" font-weight="700" font-family="Zilla Slab" fill="#1B2321">'+t+'</text>'}
+  var w=noteW(v),h=w*.5,L=LOOK[S.cur][v],q=w/150,big=(t.length>5?32:t.length>4?37:40)*q;
+  return '<rect x="'+(-w/2)+'" y="'+(-h/2+4)+'" width="'+w+'" height="'+h+'" rx="6" fill="#062A1B" fill-opacity=".35"/><rect class="e" x="'+(-w/2)+'" y="'+(-h/2)+'" width="'+w+'" height="'+h+'" rx="6" fill="'+L[0]+'" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="1.5"/><text x="'+(-w/2+11)+'" y="'+(-h/2+37*q).toFixed(1)+'" font-size="'+big.toFixed(1)+'" font-weight="700" font-family="Zilla Slab" fill="'+L[1]+'">'+t+'</text><text x="'+(-w/2+12)+'" y="'+(h/2-9)+'" font-size="15" font-weight="500" font-family="Work Sans" fill="'+L[1]+'">drawing</text><g transform="translate('+(w/2-21)+' '+(h/2-20)+') scale('+(.82*q*q).toFixed(2)+')" fill="'+L[1]+'">'+SHAPE[L[2]]+'</g>'+(extra||"");
+}
+function bundle(v){
+  var w=noteW(v),h=w*.5,L=LOOK[S.cur][v],o='<rect x="'+(-w/2)+'" y="'+(-h/2+20)+'" width="'+w+'" height="'+h+'" rx="6" fill="#062A1B" fill-opacity=".4"/>';
+  for(var k=4;k>0;k--)o+='<rect x="'+(-w/2)+'" y="'+(-h/2+k*4)+'" width="'+w+'" height="'+h+'" rx="6" fill="'+L[0]+'" stroke="#FFFFFF" stroke-width="1.5"/>';
+  return o+piece(v)+'<rect x="'+(w/2-52)+'" y="'+(-h/2)+'" width="44" height="'+(h+16)+'" fill="#FFFFFF"/><text x="'+(w/2-30)+'" y="8" text-anchor="middle" font-size="23" font-weight="700" font-family="Work Sans" fill="#0B2E20">100</text>';
+}
+/* where the pieces lie: a tidy lay-out while they fit, a heap when they don't */
+function lay(items,W,H,live){
+  var n=items.length,nw=150,nh=76,o="",i,x,y,a,k=1,cols,notes=items.filter(function(p){return p.note}).length,coins=n-notes;
+  function rnd(k){var s=Math.sin((k+1)*127.1)*43758.5453;return s-Math.floor(s)}
+  var rows,ccols,crow,tidy=false,ni=0,ci=0,F=[1.75,1.5,1.25,1];
+  for(i=0;i<F.length&&!tidy;i++){k=F[i];nw=150*k;nh=76*k;cols=Math.floor((W+6)/(nw+6));if(!cols)continue;rows=Math.ceil(notes/cols);ccols=Math.floor(W/(70*k));crow=Math.ceil(coins/ccols);tidy=rows*(nh+9)+crow*70*k<=H}
+  for(i=0;i<n;i++){var p=items[i];
+    if(tidy){if(p.note){x=(ni%cols+.5)*(nw+6);y=nh/2+4+Math.floor(ni/cols)*(nh+9);a=(rnd(i+3)-.5)*7;ni++}else{x=(35+(ci%ccols)*70)*k;y=rows*(nh+9)+(38+Math.floor(ci/ccols)*70)*k;a=(rnd(i)-.5)*16;ci++}}
+    else{var u=(i*.61803+.2)%1;x=nw/2-6+u*(W-nw+12);y=nh/2+6+(H-nh*.72)*(n>1?i/(n-1):0)+(rnd(i)-.5)*22;a=(rnd(i+9)-.5)*30}
+    var name=p.bundle?"100 notes of "+C.fmt(p.v):C.fmt(p.v)+(p.note?" note":" coin"),g='<g transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') rotate('+a.toFixed(1)+')'+(k>1?" scale("+k+")":"")+'">'+(p.bundle?bundle(p.v):piece(p.v))+'</g>';
+    o+=live?'<g class="n'+(S.drop&&i===n-1?" fall":"")+'" role="button" tabindex="0" data-i="'+p.i+'" aria-label="Take back '+name+'">'+g+'</g>':g}
+  return o;
+}
+var CAP=120;
+function heap(pieces){var o=[],more=0;pieces.forEach(function(p){var b=p.note?C.bundles(p.n):{full:0,loose:Math.min(p.n,99)};for(var i=0;i<b.full&&o.length<CAP;i++)o.push({v:p.v,note:p.note,bundle:true});more+=b.full-Math.min(b.full,i);for(i=0;i<b.loose&&o.length<CAP+99;i++)o.push({v:p.v,note:p.note})});return {items:o,more:more}}
+function draw(id,items,live){
+  $(id).innerHTML=["p","w"].map(function(k){var W=k==="p"?300:590,H=k==="p"?470:400,m=k==="w";
+    return '<svg class="lay '+k+'" viewBox="0 0 '+W+' '+H+'"'+(live?' role="group" aria-label="Notes on my side"':' role="img" aria-label="'+esc(items.length+" pieces drawn")+'"')+'>'+lay(items,W,H,live)+'</svg>'}).join("");
+}
+function amount(el,n,at){
+  var s=n?C.fmt(n):"0",d=-1,o=""; for(var i=0;i<s.length;i++){if(/\d/.test(s[i]))d++;o+=/\d/.test(s[i])&&at.indexOf(d)>-1?"<u>"+s[i]+"</u>":s[i]}
+  el.innerHTML=o.replace(/<\/u><u>/g,"").replace(/<\/u>,<u>/g,","); el.className="amt"+(s.length>13?" xl":s.length>9?" l":"");
+}
+function cnt(m,laid){
+  var big=m.pieces.filter(function(p){return p.note&&p.n>=100}).reduce(function(s,p){return s+C.bundles(p.n).full},0);
+  return C.pieces(m)+(big?", in "+C.fmt(big)+(big===1?" bundle":" bundles"):"");
+}
+function paint(){
+  var R=S.R=C.read(S.text,S.cur),b=R.state==="ok"?R.n:R.state==="ask"&&S.pick!=null&&R.pick[S.pick]?R.pick[S.pick].n:0,a=C.total(S.laid),r=S.r=C.compare(a,b),t=C.say(r,S.cur);
+  $("answer").innerHTML=esc(t.main)+(t.point?" <mark>"+esc(t.point)+"</mark>":""); $("answer").className="answer"+(/^(more|less|swap|digit|extra|missing|other)$/.test(r.kind)?"":" same"); $("sub").textContent=t.sub||(r.kind==="empty"?"Use the tray below.":"");
+  $("flag").hidden=!S.sample;
+  var at=r.at||[]; amount($("amtL"),a,r.onMeant||r.kind==="swap"||r.kind==="digit"?at:[]); amount($("amtR"),b,r.onMeant?[]:at);
+  var g=C.group(S.laid,S.cur),mL={pieces:g,notes:0,coins:0}; g.forEach(function(p){if(p.note)mL.notes+=p.n;else mL.coins+=p.n});
+  var mR=C.make(b,S.cur),h=heap(mR.pieces);
+  $("cntL").textContent=S.laid.length?cnt(mL):"Nothing laid down yet"; $("cntR").textContent=b?cnt(mR)+(h.more?" ("+C.fmt(CAP)+" drawn)":""):"Nothing typed yet";
+  draw("layL",S.laid.slice(0,400).map(function(v,i){return {v:v,note:C.isNote(v,S.cur),i:i}}),true); draw("layR",h.items,false); S.drop=false;
+  /* tray */
+  var N=C.CUR[S.cur],m={};g.forEach(function(p){m[p.v]=p.n});
+  function btn(v){var note=C.isNote(v,S.cur),w=note?noteW(rank0()):72,hh=note?w*.5:72; return '<button type="button" class="piece" data-v="'+v+'" aria-label="Lay down '+C.fmt(v)+(m[v]?", "+m[v]+" on the table":"")+'"><svg viewBox="'+(-w/2)+' '+(-hh/2)+' '+w+' '+(hh+4)+'" aria-hidden="true">'+piece(v)+'</svg>'+(m[v]?'<i aria-hidden="true">'+m[v]+'</i>':"")+'</button>'}
+  function rank0(){return N.notes[0]}
+  var f=document.activeElement&&document.activeElement.getAttribute&&document.activeElement.getAttribute("data-v");
+  $("notes").className="notes"+(N.notes.length>4?" n3":""); $("notes").innerHTML=N.notes.map(btn).join(""); $("coins").innerHTML=N.coins.map(btn).join("");
+  if(f){var e=document.querySelector('.piece[data-v="'+f+'"]');if(e)e.focus()}
+  $("own").hidden=!S.sample;$("again").hidden=S.sample||!(S.laid.length||S.text); $("undo").disabled=!S.laid.length;
+  var few=C.make(a,S.cur); $("fewest").hidden=!(S.laid.length>few.notes+few.coins);
+  /* what was read from the phone text */
+  var msg="",warn=false,CN=C.CUR[S.cur].name;
+  if(R.state==="ask"){msg="There is more than one amount here. Which one are you paying?";warn=S.pick==null}
+  else if(R.state==="none"){msg="No amount found in this text. Type only the number, like 17500.";warn=true}
+  else if(R.state==="big"){msg="That number is too long to be an amount. Check it on the phone.";warn=true}
+  else if(R.state==="ok"){msg="Read as "+C.fmt(R.n)+" "+S.cur+"."; if(R.kind==="fee"||R.kind==="balance"){msg="The only amount here is the "+R.kind+": "+C.fmt(R.n)+".";warn=true} if(R.odd){msg+=" The commas or spaces are in unusual places, so check it.";warn=true}}
+  if(R.other){msg+=" The text says "+R.other.toUpperCase()+", but the table is set to "+S.cur+".";warn=true}
+  if(b&&mR.left)msg+=" "+C.fmt(mR.left)+" can't be made with "+CN+" notes and coins.";
+  $("msg").textContent=msg;$("msg").className="msg"+(warn?" warn":"");
+  $("which").innerHTML=R.state==="ask"?R.pick.slice(0,8).map(function(p,i){return '<button type="button" class="btn" data-p="'+i+'" aria-pressed="'+(S.pick===i)+'">'+C.fmt(p.n)+'</button>'}).join(""):"";
+  /* the ledger */
+  var rows=C.all(S.cur).filter(function(v){return m[v]||mR.pieces.some(function(p){return p.v===v})}),nr={};mR.pieces.forEach(function(p){nr[p.v]=p.n});
+  $("ledS").textContent=(S.sample?"In the sample: ":"")+(rows.length?"How each side is made up. The phone's side uses the fewest pieces.":"Lay something down, or type an amount, and it is counted here.");
+  if(S.sample)$("ledS").textContent="In the sample: "+C.pieces(mL)+" on one side, "+C.pieces(mR)+" on the other. The phone's side uses the fewest pieces.";
+  $("led").innerHTML=rows.map(function(v){var x=m[v]||0,y=nr[v]||0,note=C.isNote(v,S.cur),w=note?noteW(v):70,hh=note?w*.5:70;
+    return '<tr class="'+(x!==y&&a&&b?"d":"")+'"><td class="'+(note?"":"c")+'"><svg viewBox="'+(-w/2-1)+' '+(-hh/2-1)+' '+(w+2)+' '+(hh+6)+'" role="img" aria-label="'+C.fmt(v)+'">'+piece(v)+'</svg></td><td>'+(x?C.fmt(x)+" x<small>"+C.fmt(x*v)+"</small>":"0")+'</td><td>'+(y?C.fmt(y)+" x<small>"+C.fmt(y*v)+"</small>":"0")+'</td></tr>'}).join("");
+  $("ledF").innerHTML=rows.length?'<tr><td>Total</td><td>'+C.fmt(a)+'</td><td>'+C.fmt(b)+'</td></tr>':"";
+  $("copy").hidden=!(a&&b);
+}
+function wipe(){S.sample=false;S.laid=[];S.text="";S.pick=null;$("phone").value="";$("tip").textContent="Tap a note to lay it down. Tap it on the table to take it back."}
+function put(v){if(S.sample)wipe();if(S.laid.length>=400){$("tip").textContent="The table is full at 400 pieces. Use larger notes.";return}S.laid.push(v);S.drop=true;paint()}
+function paintTheme(){var d=document.documentElement.getAttribute("data-theme")==="dark";$("theme").innerHTML=(d?SUN:MOON)+(d?"Light":"Dark");$("theme").setAttribute("aria-label",d?"Use the light look":"Use the dark look")}
+$("theme").addEventListener("click",function(){var r=document.documentElement,t=r.getAttribute("data-theme")==="dark"?"light":"dark";r.setAttribute("data-theme",t);try{localStorage.setItem("saano_theme",t)}catch(e){}paintTheme()});
+$("cur").innerHTML=Object.keys(C.CUR).map(function(k){return '<option value="'+k+'">'+esc(C.CUR[k].place+", "+C.CUR[k].name+" ("+k+")")+'</option>'}).join("");
+["notes","coins"].forEach(function(id){$(id).addEventListener("click",function(e){var b=e.target.closest(".piece");if(b)put(+b.getAttribute("data-v"))})});
+function take(e){var g=e.target.closest(".n");if(!g)return;var i=+g.getAttribute("data-i");S.sample=S.sample&&false;S.laid.splice(i,1);paint();return true}
+$("layL").addEventListener("click",take);
+$("layL").addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&take(e)){e.preventDefault();var n=[].filter.call(document.querySelectorAll("#layL .n"),function(x){return !x.getClientRects||x.getClientRects().length})[0]||$("undo");n.focus()}});
+$("undo").addEventListener("click",function(){S.sample=false;S.laid.pop();paint()});
+$("fewest").addEventListener("click",function(){var l=[];C.make(C.total(S.laid),S.cur).pieces.forEach(function(p){for(var i=0;i<p.n;i++)l.push(p.v)});S.laid=l;S.sample=false;paint()});
+$("own").addEventListener("click",function(){wipe();paint();var b=document.querySelector(".piece");if(b)b.focus()});
+$("again").addEventListener("click",function(){wipe();paint();var b=document.querySelector(".piece");if(b)b.focus()});
+$("phone").addEventListener("input",function(){if(S.sample){S.sample=false;S.laid=[]}S.text=this.value.slice(0,5000);S.pick=null;paint()});
+$("which").addEventListener("click",function(e){var b=e.target.closest("[data-p]");if(b){S.pick=+b.getAttribute("data-p");paint()}});
+$("cur").addEventListener("change",function(){var t=S.sample?"":S.text;S.cur=this.value;S.sample=false;S.laid=[];S.pick=null;S.text=t;$("phone").value=t;paint()});
+$("copy").addEventListener("click",function(){
+  var a=S.r.a,b=S.r.b,w=C.say(S.r,S.cur),t=[w.main,w.point,w.sub].filter(Boolean).join(" ")+"\nI mean: "+C.fmt(a)+" "+S.cur+" = "+C.inWords({pieces:C.group(S.laid,S.cur)})+"\nThe phone: "+C.fmt(b)+" "+S.cur+" = "+C.inWords(C.make(b,S.cur)),l=$("copy").querySelector("span");
+  function done(){l.textContent="Copied";setTimeout(function(){l.textContent="Copy the result"},2000)}
+  function hand(){var x=document.createElement("textarea");x.value=t;x.style.position="fixed";x.style.top="0";document.body.appendChild(x);x.select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}x.remove();if(ok)done();else l.textContent="Copying is blocked here"}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,hand);else hand()});
+paintTheme();S.laid=C.sample.laid.slice();S.text=C.sample.phone;$("phone").value=S.text;paint();
+})();
+</script>
+<script src="/visits.js" defer></script>
+</body>
+</html>

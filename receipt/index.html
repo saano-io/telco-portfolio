@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><script>(function(r,t){try{if(localStorage.getItem("saano_theme")==="dark")t="dark"}catch(e){}r.setAttribute("data-theme",t);addEventListener("beforeprint",function(){t=r.getAttribute("data-theme");r.setAttribute("data-theme","light")});addEventListener("afterprint",function(){r.setAttribute("data-theme",t)})})(document.documentElement,"light")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Will This Receipt Last?</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Will This Receipt Last?">
+<meta property="og:description" content="Iyi nyemezabuguzi izamara igihe kingana iki? See how dark a shop receipt still is, and how pale it may be by the date you must keep it until.">
+<meta property="og:url" content="https://saano-io.pages.dev/receipt/">
+<meta property="og:image" content="https://saano-io.pages.dev/receipt/share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A shop receipt whose print gets paler year by year, with a red stamp: keep until 2036">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Photograph a shop receipt, measure how dark the print still is, and see if it can still be read on the last day you must keep it. Save a clean copy.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://saano-io.pages.dev/receipt/">
+<meta name="theme-color" content="#C8C6D7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23C8C6D7'/%3E%3Cpath d='M16 6h32v50l-5-5-6 6-5-6-6 6-5-6-5 5z' fill='%23fff'/%3E%3Cpath d='M22 18h20' stroke='%2317151F' stroke-width='5'/%3E%3Cpath d='M22 29h20' stroke='%238E8B99' stroke-width='5'/%3E%3Cpath d='M22 40h20' stroke='%23D9D7E0' stroke-width='5'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Plex Mono";src:url("fonts/ibm-plex-mono-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url("fonts/ibm-plex-mono-600.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Plex Sans";src:url("fonts/ibm-plex-sans-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Plex Sans";src:url("fonts/ibm-plex-sans-600.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Plex Sans";src:url("fonts/ibm-plex-sans-700.woff2") format("woff2");font-weight:700;font-display:swap}
+/* A desk and one very tall receipt. The receipt is the timeline: each year is printed as pale as the forecast says. Controls lie beside it on the desk. */
+:root{color-scheme:only light;--desk:#C8C6D7;--edge:#A9A6BE;--paper:#FFFFFF;--ink:#17151F;--pdim:#55515F;--on:#17151F;--ondim:#45414F;--red:#C81E35;--onred:#A3122A;--field:#E7E5EF;--rule:#8D89A3;--shade:#B3B0C6;--btn:#17151F;--btnink:#FFFFFF}
+:root[data-theme="dark"]{color-scheme:dark;--desk:#1E1C2B;--edge:#3A3750;--paper:#ECEAF2;--ink:#17151F;--pdim:#4B4756;--on:#F1EFF8;--ondim:#BDB9CF;--red:#C81E35;--onred:#FF8E9C;--field:#2F2C42;--rule:#5B5775;--shade:#14121E;--btn:#F1EFF8;--btnink:#17151F}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--desk);color:var(--on);font-family:"Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+a{color:inherit;text-underline-offset:3px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.in{max-width:1160px;margin:0 auto;padding:0 14px}
+.mono{font-family:"Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+/* the roll */
+.roll{background:var(--paper);color:var(--ink);font-family:"Plex Mono",ui-monospace,Menlo,Consolas,monospace;padding:18px 20px 26px;position:relative;box-shadow:0 0 0 1px var(--edge),0 10px 30px var(--shade)}
+.head{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:16px}
+.theme{background:none;border:2px solid var(--ink);min-height:44px;padding:0 16px;font-size:15px;font-weight:600;border-radius:4px}
+h1{font-weight:600;font-size:clamp(38px,11.4vw,58px);line-height:1.02;letter-spacing:-.045em;margin:18px 0 0}
+.rw{font-weight:600;font-size:18px;line-height:1.35;margin:14px 0 0;color:var(--red)}
+.lede{font-family:"Plex Sans",system-ui,sans-serif;font-size:17.5px;margin:12px 0 0}
+.dash{border:0;border-top:3px dashed var(--ink);margin:20px 0 16px;height:0}
+.stampline{display:inline-block;border:3px solid var(--red);color:var(--red);font-weight:600;font-size:16px;padding:1px 10px;border-radius:4px;transform:rotate(-2deg)}
+.verdict{font-weight:600;font-size:clamp(29px,8.4vw,42px);line-height:1.08;letter-spacing:-.035em;margin:12px 0 0}
+.why{font-family:"Plex Sans",system-ui,sans-serif;font-size:18px;margin:10px 0 0}
+.why b{font-weight:700}
+.go{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:62px;border:0;border-radius:6px;background:var(--red);color:#FFFFFF;font-family:"Plex Sans",system-ui,sans-serif;font-size:20px;font-weight:700;margin:20px 0 0;padding:8px 16px}
+.go svg{flex:none}
+.quiet{font-family:"Plex Sans",system-ui,sans-serif;font-size:15.5px;color:var(--pdim);margin:10px 0 0}
+.stat{font-family:"Plex Sans",system-ui,sans-serif;font-weight:600;margin:14px 0 0;padding:10px 14px;border-left:6px solid var(--red);background:#F3E9EC;color:#17151F}
+.years{list-style:none;margin:0;padding:0}
+.yr{padding:9px 0 8px}
+.yr .t{display:flex;justify-content:space-between;gap:12px;font-size:17px;font-weight:600}
+.yr .t span:last-child{white-space:nowrap}
+.yr canvas,.yr img{display:block;width:100%;height:auto;margin:3px 0 0}
+.yr .none{height:30px}
+.yr.q{display:flex;justify-content:space-between;font-size:17px;color:var(--pdim);border-bottom:1.5px dotted var(--rule);padding:6px 0}
+.cross{color:var(--red);font-weight:600;font-size:17px;line-height:1.35;border-top:3px solid var(--red);border-bottom:3px solid var(--red);padding:8px 0;margin:8px 0}
+.perf{border:0;border-top:5px dotted var(--red);margin:22px -20px 0;height:0}
+.keep{display:block;width:max-content;max-width:100%;margin:22px auto 6px;border:5px solid var(--red);color:var(--red);font-weight:600;font-size:clamp(22px,6.4vw,30px);line-height:1.15;text-align:center;padding:10px 18px;border-radius:8px;transform:rotate(-4deg)}
+.fine{font-family:"Plex Sans",system-ui,sans-serif;font-size:15.5px;color:var(--pdim);margin:14px 0 0}
+.cut{display:block;width:100%;height:14px}
+.cut path{fill:var(--paper)}
+/* the desk */
+h2{font-weight:700;font-size:clamp(25px,6.6vw,34px);line-height:1.12;letter-spacing:-.015em;margin:0}
+.side section{margin:40px 0 0}
+.sub{color:var(--ondim);margin:8px 0 0}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:16px 0 0;align-items:start}
+.ph h3{font-size:18px;font-weight:700;margin:0}
+.shot{position:relative;margin:8px 0 0;background:var(--field);min-height:120px;overflow:hidden;touch-action:pan-y}
+.shot img{display:block;width:100%;height:auto}
+.box{position:absolute;border:4px solid #E2293F;outline:2px solid #FFFFFF;outline-offset:-6px;cursor:move;touch-action:none;background:transparent;padding:0}
+.box i{position:absolute;right:-6px;bottom:-6px;width:34px;height:34px;background:#E2293F;border:3px solid #FFFFFF;cursor:nwse-resize;touch-action:none}
+.empty{display:flex;align-items:center;justify-content:center;min-height:200px;text-align:center;padding:14px;color:var(--ondim)}
+.read{font-family:"Plex Mono",ui-monospace,monospace;font-weight:600;font-size:clamp(22px,6.2vw,30px);letter-spacing:-.03em;margin:8px 0 0;line-height:1.2}
+.warn{color:var(--onred);font-weight:600;font-size:15.5px;margin:6px 0 0;line-height:1.4}
+label{display:block;font-weight:600;margin:10px 0 0;font-size:16px}
+input[type=date],input[type=text]{width:100%;min-height:50px;border:0;border-bottom:3px solid var(--on);background:var(--field);border-radius:4px 4px 0 0;padding:8px 10px;font-size:17px;font-weight:600;margin:4px 0 0}
+.btn{display:block;width:100%;min-height:52px;border:0;border-radius:6px;background:var(--btn);color:var(--btnink);font-weight:700;font-size:17px;padding:8px 14px;margin:12px 0 0;line-height:1.25}
+.btn.alt{background:none;color:var(--on);border:2px solid var(--on)}
+.facts{list-style:none;margin:18px 0 0;padding:0}
+.facts li{display:flex;justify-content:space-between;gap:16px;border-top:2px dashed var(--rule);padding:10px 0;font-size:17px}
+.facts span{white-space:nowrap}
+.facts li:last-child{border-bottom:2px dashed var(--rule)}
+.facts b{font-family:"Plex Mono",ui-monospace,monospace;font-weight:600;text-align:right}
+.cl{margin:16px 0 0;background:#FFFFFF;max-height:460px;overflow:hidden}
+.cl img{display:block;width:100%;height:auto}
+.copy{font-family:"Plex Mono",ui-monospace,monospace;font-size:16px;line-height:1.5;margin:16px 0 0;padding:0 0 0 16px;border-left:6px solid var(--red);overflow-wrap:anywhere}
+.low{padding:64px 0 0}
+.who{list-style:none;margin:20px 0 0;padding:0}
+.who li{display:grid;grid-template-columns:38px minmax(0,1fr);gap:0 14px;align-items:start;border-top:2px dashed var(--rule);padding:15px 0}
+.who h3{font-family:"Plex Mono",ui-monospace,monospace;font-size:18px;font-weight:600;margin:0}
+.who p{margin:3px 0 0;color:var(--ondim)}
+.org{font-weight:600;font-size:18px;margin:12px 0 0}
+details{border-top:2px dashed var(--rule)} details:last-of-type{border-bottom:2px dashed var(--rule)}
+summary{cursor:pointer;font-weight:700;font-size:19px;padding:14px 0;min-height:44px}
+details p,details li{max-width:46em;color:var(--ondim)} details p{margin:0 0 14px} details ul{margin:0 0 16px;padding-left:22px;display:grid;gap:8px}
+details a{overflow-wrap:anywhere}
+footer{margin:48px 0 0;padding:20px 0 calc(28px + env(safe-area-inset-bottom,0px));font-size:16px;color:var(--ondim);border-top:2px dashed var(--rule)}
+footer b{color:var(--on)} footer a{display:inline-block;padding:6px 0}
+.stroke{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.k-on{stroke:var(--onred)} .k-w{stroke:#FFFFFF}
+@media (min-width:920px){
+ .in{padding:0 28px}
+ .g{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:0 72px;align-items:start}
+ .roll{padding:26px 40px 34px} .perf{margin:26px -40px 0}
+ .side section:first-child{margin-top:56px} .side section{margin-top:52px}
+ .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 24px}
+ .who{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 64px}
+ .cw{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:0 28px;align-items:start}
+ .low{padding:92px 0 0}
+}
+@media (prefers-reduced-motion:no-preference){.roll{animation:feed .9s cubic-bezier(.2,.8,.3,1) both}@keyframes feed{from{transform:translateY(-120px)}to{transform:none}}}
+</style>
+</head>
+<body>
+<main>
+<div class="in g">
+ <div>
+ <article class="roll">
+  <div class="head"><span>SAANO</span><button class="theme" id="theme" type="button">Dark</button></div>
+  <h1>Will This Receipt Last?</h1>
+  <p class="rw">Iyi nyemezabuguzi izamara igihe kingana iki?</p>
+  <p class="lede">Photograph a shop receipt. See how dark the print still is, and how pale it may be by the date you must keep it until.</p>
+  <hr class="dash">
+  <span class="stampline" id="flag">Sample</span>
+  <p class="verdict" id="verdict">Reading the photos</p>
+  <p class="why" id="why"></p>
+  <button class="go" id="b-now" type="button"><svg class="stroke k-w" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" /><circle cx="12" cy="13" r="3" /></svg> Photograph my receipt</button>
+  <input type="file" id="f-now" accept="image/*" hidden><input type="file" id="f-old" accept="image/*" hidden>
+  <p class="stat" id="stat" role="status" aria-live="polite" hidden></p>
+  <p class="quiet">No upload, nothing saved. It works with your internet off.</p>
+  <hr class="dash">
+  <ol class="years" id="years"></ol>
+  <hr class="perf">
+  <strong class="keep" id="keep"></strong>
+  <p class="fine" id="fine"></p>
+ </article>
+ <svg class="cut" viewBox="0 0 400 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H400L390 13L380 0L370 13L360 0L350 13L340 0L330 13L320 0L310 13L300 0L290 13L280 0L270 13L260 0L250 13L240 0L230 13L220 0L210 13L200 0L190 13L180 0L170 13L160 0L150 13L140 0L130 13L120 0L110 13L100 0L90 13L80 0L70 13L60 0L50 13L40 0L30 13L20 0L10 13L0 0Z"/></svg>
+ </div>
+ <div class="side">
+  <section><h2>The two photos</h2>
+   <p class="sub">The red box is what gets measured. Drag it, or its corner, so that it holds only paper and print.</p>
+   <div class="pair">
+    <div class="ph" id="p-old"></div>
+    <div class="ph" id="p-now"></div>
+   </div>
+   <ul class="facts" id="facts"></ul>
+  </section>
+  <section><h2>How long must it be kept?</h2>
+   <div class="two"><div><label for="ty">Tax year of the receipt</label><input type="text" inputmode="numeric" id="ty"></div><div><label for="ny">Years to keep it</label><input type="text" inputmode="numeric" id="ny"></div></div>
+   <p class="warn" id="ybad" role="alert" hidden></p>
+   <p class="sub">Rwanda asks for 10 years, counted from 1 January after the tax year. For another country, or for a warranty, type your own number.</p>
+  </section>
+  <section><h2>A copy that can't fade</h2>
+   <div class="cw"><div class="cl" id="cl"></div><div>
+   <p class="sub">Shadows gone, paper white, print black. It is made on your device, and your own photo stays as it was.</p>
+   <button class="btn" type="button" id="b-save">Save the clean copy</button><p class="sub mono" id="fname" style="font-size:15px;overflow-wrap:anywhere"></p></div></div>
+  </section>
+  <section><h2>Take the answer with you</h2>
+   <p class="copy" id="copy"></p>
+   <div class="two"><button class="btn alt" type="button" id="b-copy">Copy this</button><button class="btn alt" type="button" id="b-ics">Add a reminder</button></div>
+   <p class="sub" id="icsnote"></p>
+  </section>
+ </div>
+</div>
+
+<section class="low"><div class="in">
+ <h2>What each one gets back</h2>
+ <ul class="who">
+  <li><svg class="stroke k-on" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg><div><h3>You</h3><p>A receipt that still proves the date and price when you need a refund, a repair under warranty, or your money back from work.</p></div></li>
+  <li><svg class="stroke k-on" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5" /><path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244" /><path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05" /></svg><div><h3>Small shop</h3><p>A tax file that can still be read in its last year, not a box of blank paper.</p></div></li>
+  <li><svg class="stroke k-on" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2" /><line x1="8" x2="16" y1="6" y2="6" /><line x1="16" x2="16" y1="14" y2="18" /><path d="M16 10h.01" /><path d="M12 10h.01" /><path d="M8 10h.01" /><path d="M12 14h.01" /><path d="M8 14h.01" /><path d="M12 18h.01" /><path d="M8 18h.01" /></svg><div><h3>Accountant or cooperative</h3><p>A quick way to sort the pile: copy the pale ones today, the dark ones later.</p></div></li>
+  <li><svg class="stroke k-on" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 18v-7" /><path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z" /><path d="M14 18v-7" /><path d="M18 18v-7" /><path d="M3 22h18" /><path d="M6 18v-7" /></svg><div><h3>Bank or insurer</h3><p>Claims with proof that can be read, so fewer are sent back for a better picture.</p></div></li>
+  <li><svg class="stroke k-on" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /><rect width="20" height="14" x="2" y="6" rx="2" /></svg><div><h3>Employer</h3><p>Expense claims where the amount and the date can be checked at the end of the year.</p></div></li>
+  <li><svg class="stroke k-on" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18" /><path d="m19 8 3 8a5 5 0 0 1-6 0zV7" /><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" /><path d="m5 8 3 8a5 5 0 0 1-6 0zV7" /><path d="M7 21h10" /></svg><div><h3>Tax authority or auditor</h3><p>Fewer blank rolls among the documents that must be kept.</p></div></li>
+ </ul>
+ <p class="org">Want this inside your own app or menu? <a href="https://wa.me/250788312423?text=Hello%20Frutos%2C%20I%20would%20like%20%22Will%20This%20Receipt%20Last%3F%22%20inside%20our%20own%20app%20or%20menu." target="_blank" rel="noopener">Write on WhatsApp</a></p>
+</div></section>
+
+<section class="low"><div class="in">
+ <h2 style="margin-bottom:16px">How it works out the answer</h2>
+ <details open><summary>The measurement</summary>
+  <p>Inside the red box, every point is compared with the blank paper around it, in real light and not in screen values, so a shadow over half the receipt matters little. The darkest inner part of the print gives the ink. The result is a contrast such as 7.2 to 1, with the paper taken as white.</p>
+  <p>With two photos, the contrast is taken to fall by the same share every month. Each reading may be 10% off, and that gives the range of months. If the change is smaller than that, the page says "no measurable fading".</p>
+ </details>
+ <details><summary>What it can't tell</summary>
+  <ul>
+   <li>No published fading curve was found, so two photos give a rough estimate and nothing more. Heat, sunlight, oil and plastic sleeves may change the speed.</li>
+   <li>Phone cameras raise and lower contrast by themselves. Use the same phone, the same place and the same light for both photos, without flash.</li>
+   <li>A soft or distant photo reads paler than the paper really is. The page warns you when it sees that.</li>
+   <li>3 to 1 is a guide taken from screens. Your eyes, or an inspector's, may need more.</li>
+   <li>Whatever the forecast says, photograph the receipt now. Ask your accountant whether a picture is enough, or if the paper must stay too.</li>
+  </ul>
+ </details>
+ <details><summary>Where the figures come from</summary>
+  <ul>
+   <li>Books and documents are kept 10 years from 1 January following the fiscal year they relate to: <a href="https://www.rra.gov.rw/fileadmin/user_upload/RRA_Taxation_Procedures_2023.pdf" target="_blank" rel="noopener">Rwanda Revenue Authority, taxation procedures 2023</a>.</li>
+   <li>Thermal copies "begin darkening and fading within five years of creation even under appropriate storage conditions": <a href="https://psap.library.illinois.edu/advanced-help/paper-unbound-officecopy-thermal" target="_blank" rel="noopener">University of Illinois Library</a>.</li>
+   <li>3 to 1 is the lowest contrast that ISO 9241-3 gives for normal eyesight, as quoted in <a href="https://w3.org/WAI/WCAG21/Understanding/contrast-minimum.html" target="_blank" rel="noopener">WCAG, Understanding contrast</a>. It is a screen standard, used here as a rough guide.</li>
+   <li>The sample shop, its receipt and both photos are drawn. The fading between them was chosen for the drawing and says nothing about real paper.</li>
+  </ul>
+ </details>
+</div></section>
+</main>
+<footer><div class="in">Made by <b>Frutos Kamanzi</b>, SAANO AI NETWORKS<br><a href="https://wa.me/250788312423" target="_blank" rel="noopener">WhatsApp +250 788 312 423</a> &nbsp; <a href="/privacy/">Privacy</a></div></footer>
+
+<script src="core.js"></script>
+<script src="sample.js"></script>
+<script>
+(function(){
+"use strict";
+var C=window.CORE,M=window.SAMPLE,$=function(i){return document.getElementById(i)},R=document.documentElement;
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return "&#"+c.charCodeAt(0)+";"})}
+var S={sample:true,now:null,old:null,tax:M.taxYear,years:M.years,clean:null,strip:null,blob:null},LIM=2200,urls=[],turn=0;
+function today(){var d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5}
+function main(){return S.now||S.old}
+function reading(p){return p&&p.m&&p.m.ok&&p.day!=null?{c:p.m.c,day:p.day}:null}
+var BAD={small:"The box is too small to measure. Make it larger.",dark:"The photo is too dark. Take it again near a window.",bright:"The paper is burnt out to pure white, so the print can't be compared. Take it again without flash.",none:"No print found in the box. Move it over the text, or it may already have faded away.",crowded:"There is more dark than paper in the box. Make it hold only the receipt."};
+
+/* ---- pictures: canvas only here ---- */
+function loadImg(src){return new Promise(function(ok,no){var i=new Image();i.onload=function(){i.naturalWidth?ok(i):no(new Error("empty"))};i.onerror=function(){no(new Error("open"))};i.src=src})}
+function pixels(img){var w=img.naturalWidth,h=img.naturalHeight,k=Math.min(1,LIM/Math.max(w,h)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(w*k));c.height=Math.max(1,Math.round(h*k));var x=c.getContext("2d",{willReadFrequently:true});x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.imageSmoothingEnabled=true;x.imageSmoothingQuality="high";x.drawImage(img,0,0,c.width,c.height);var d=x.getImageData(0,0,c.width,c.height).data,o={px:d,w:c.width,h:c.height};c.width=c.height=1;return o}
+async function photo(src,day){var img=await loadImg(src),p=pixels(img);p.src=src;p.day=day;p.box=C.findPaper(p.px,p.w,p.h);p.m=C.measure(p.px,p.w,p.h,p.box);return p}
+function put(d,w,h){var c=document.createElement("canvas");c.width=w;c.height=h;var x=c.getContext("2d"),i=x.createImageData(w,h);i.data.set(d);x.putImageData(i,0,0);return c}
+function bytesOf(f){return new Promise(function(ok,no){var r=new FileReader();r.onload=function(){ok(new Uint8Array(r.result))};r.onerror=function(){no(new Error("read"))};r.readAsArrayBuffer(f)})}
+/* the clean copy, and the band of it with the most print: that band is printed again for every year */
+function make(){
+  var p=main(),me=++turn;S.clean=S.strip=S.blob=null;if(!p||!p.m.ok){$("cl").innerHTML="";return}
+  var k=C.clean(p.px,p.w,p.h,p.box,p.m.ink),w=k.w,h=k.h,H=Math.max(8,Math.min(h,Math.round(w*.128))),row=new Float64Array(h+1),x,y;S.clean=k;
+  for(y=0;y<h;y++){var s=0;for(x=Math.round(w*.05);x<w*.95;x++)s+=255-k.px[(y*w+x)*4];row[y+1]=row[y]+s}
+  /* one whole line of print: the block of rows with the most ink, with half of the gap on either side */
+  var top=0,seg=[],on=-1;for(y=0;y<h;y++)top=Math.max(top,row[y+1]-row[y]);
+  for(y=0;y<=h;y++){var full=y<h&&row[y+1]-row[y]>top*.05;if(full&&on<0)on=y;if(!full&&on>=0){if(seg.length&&on-seg[seg.length-1][1]<Math.max(3,w*.006))seg[seg.length-1][1]=y;else seg.push([on,y]);on=-1}}
+  var best=-1,j=-1;seg.forEach(function(g,i){var v=row[g[1]]-row[g[0]],l=w,r=0;for(y=g[0];y<g[1];y+=2)for(x=0;x<w;x+=3)if(k.px[(y*w+x)*4]<110){if(x<l)l=x;if(x>r)r=x}v*=Math.max(.05,(r-l)/w);if(v>best&&g[1]-g[0]>w*.02&&g[1]-g[0]<w*.2){best=v;j=i}});
+  var at=0;if(j<0)at=Math.max(0,Math.round((h-H)/2));else{var g0=seg[j][0],g1=seg[j][1],pad=Math.round(w*.022);at=Math.max(j?Math.round((seg[j-1][1]+g0)/2):0,g0-pad);H=Math.max(4,Math.min(j<seg.length-1?Math.round((g1+seg[j+1][0])/2):h,g1+pad)-at)}
+  var W=Math.min(640,w),f=w/W,HH=Math.max(1,Math.floor(H/f)),t=new Uint8ClampedArray(W*HH);for(y=0;y<HH;y++)for(x=0;x<W;x++){var g=0,n=0;for(var b=Math.floor(y*f);b<Math.max(Math.floor(y*f)+1,(y+1)*f)&&b+at<h;b++)for(var e=Math.floor(x*f);e<Math.max(Math.floor(x*f)+1,(x+1)*f)&&e<w;e++){g+=k.px[((b+at)*w+e)*4];n++}t[y*W+x]=n?g/n:255}
+  S.strip={a:t,w:W,h:HH};
+  var cv=put(k.px,w,h);cv.toBlob(function(bl){if(me!==turn||!bl)return;S.blob=bl;var u=URL.createObjectURL(bl);urls.push(u);$("cl").innerHTML='<img alt="The clean copy of the receipt" src="'+esc(u)+'">'},"image/jpeg",.88);
+}
+function printed(c){
+  var hex=getComputedStyle(R).getPropertyValue("--paper").trim(),pr=/^#([0-9a-f]{6})$/i.test(hex)?[1,3,5].map(function(i){return parseInt(hex.substr(i,2),16)}):[255,255,255],L=pr.map(function(v){v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)}),g=C.grey(c,.2126*L[0]+.7152*L[1]+.0722*L[2]);
+  var s=S.strip,d=new Uint8ClampedArray(s.w*s.h*4);for(var i=0;i<s.a.length;i++){var v=Math.max(0,Math.min(1,(s.a[i]-18)/237));for(var k=0;k<3;k++)d[i*4+k]=Math.round(g+(pr[k]-g)*v);d[i*4+3]=255}
+  return put(d,s.w,s.h);
+}
+
+/* ---- the answer ---- */
+function result(){var b=reading(S.now),a=reading(S.old),k=C.keepUntil(S.tax,S.years);if(!b&&a&&!S.now)return {b:a,a:null,keep:k,r:{v:'half',f:null}};return b?{b:b,a:a,keep:k,r:C.verdict(b,a,k)}:null}
+function next(b){return C.addMonths(S.sample?b.day:Math.max(b.day,today()),6)}
+function words(x){
+  var f=x.r.f,c=C.c1(x.b.c)+" to 1",k=C.long(x.keep),rng=f&&f.ok&&!f.none?(f.late===Infinity||f.late-x.b.day>36500?"from "+C.month(f.early)+" on":C.month(f.early)===C.month(f.late)?"in "+C.month(f.early):"between "+C.month(f.early)+" and "+C.month(f.late)):"",p=S.sample?"In the sample, the":"The",b=function(s){return "<b>"+s+"</b>"};
+  var again="Photograph it again on "+b(C.long(next(x.b)))+", in the same place and light.",keep=" The receipt must be kept until "+b(k)+".";
+  return {fades:["Not long enough.",p+" print may be too pale to read "+b(rng)+"."+keep+" Save the clean copy now."],
+   may:["It may not last.",p+" print may fall too low to read "+b(rng)+"."+keep+" Save the clean copy now."],
+   lasts:["It may well last.",p+" print may fall too low to read "+b(rng)+", after the date it must be kept until, "+b(k)+". This is a rough estimate, so save the clean copy all the same."],
+   none:["No measurable fading.",p+" change between the two photos is smaller than the 10% that a reading can be off."+keep+" Save the clean copy all the same."],
+   darker:["The newer photo reads darker.","Print doesn't get its ink back, so the light or the camera was different. Take today's photo again in the same place as the older one."+keep],
+   close:["Too soon to tell.","The two photos are "+(f?f.days:0)+" days apart, and at least "+C.GAP+" are needed to see fading. Today the print reads "+b(c)+"."+keep],
+   order:["Check the two dates.","The older photo must have an earlier date than today's photo. Today the print reads "+b(c)+"."],
+   already:["Pale already.",p+" print reads "+b(c)+", under the 3 to 1 used here as the limit."+keep+" Save the clean copy today."],
+   past:["Past its date.",p+" "+S.years+" years ended on "+b(k)+". The print read "+b(c)+" on "+C.long(x.b.day)+"."],
+   one:[x.b.c>=7?"Dark today.":"Readable today.",p+" print reads "+b(c)+" against the paper. One photo can't show the speed of fading. "+again+keep],
+   half:["Now add today's photo.","On "+C.long(x.b.day)+" the print read "+b(c)+". Photograph the receipt as it is now to see what has changed."+keep]}[x.r.v];
+}
+function plain(x){
+  var f=x.r.f,s="Receipt check, "+C.long(x.b.day)+": the print reads "+C.c1(x.b.c)+" to 1"+(x.a?", and read "+C.c1(x.a.c)+" to 1 on "+C.long(x.a.day):"")+". ";
+  if(f&&f.ok&&!f.none&&!f.already)s+="At this rate it may fall under 3 to 1 "+(f.late===Infinity?"from "+C.month(f.early)+" on":"between "+C.month(f.early)+" and "+C.month(f.late))+". ";
+  else if(f&&f.ok&&f.none)s+="No measurable fading between the two photos. ";
+  return (S.sample?"Sample. ":"")+s+"Keep until "+C.long(x.keep)+". Rough estimate from "+(x.a?"two photos.":"one photo.");
+}
+function show(){
+  var x=result(),p=main();$("flag").hidden=!S.sample;card("old");card("now");
+  $("keep").innerHTML="KEEP UNTIL<br>"+C.long(C.keepUntil(S.tax,S.years)).toUpperCase();
+  if(!x){
+    $("verdict").textContent=p?"Can't read this photo yet.":"Reading the photos";$("why").textContent=p&&p.m.why?BAD[p.m.why]:p&&p.day==null?"Type the date of the photo.":"";$("years").innerHTML="";$("facts").innerHTML="";$("fine").textContent="";$("copy").textContent="";$("b-save").disabled=$("b-copy").disabled=$("b-ics").disabled=true;$("icsnote").textContent="";$("fname").textContent="";return}
+  var w=words(x),f=x.r.f,ok=f&&f.ok&&!f.none;$("b-save").disabled=$("b-copy").disabled=$("b-ics").disabled=false;
+  $("verdict").textContent=w[0];$("why").innerHTML=w[1];$("copy").textContent=plain(x);
+  /* the roll: one line per year, printed as pale as the forecast */
+  var ol=$("years");ol.innerHTML="";
+  var add=function(l,c,note){var li=document.createElement("li");li.className="yr";li.innerHTML='<div class="t"><span>'+esc(l)+"</span><span>"+esc(note||C.c1(c)+" to 1")+"</span></div>";if(S.strip){if(c>1.02){var cv=printed(c);cv.setAttribute("role","img");cv.setAttribute("aria-label","A line of this receipt at "+C.c1(c)+" to 1");li.appendChild(cv)}else li.insertAdjacentHTML("beforeend",'<div class="none"></div>')}ol.appendChild(li)};
+  if(x.a&&x.a.day<x.b.day)add(C.long(x.a.day),x.a.c);
+  add(C.long(x.b.day),x.b.c);
+  var y0=C.year(x.b.day)+1,y1=S.tax+1+S.years,step=Math.max(1,Math.ceil((y1-y0+1)/16)),done=!ok||f.already;
+  if(y1>=y0){
+    if(ok)for(var y=y0;y<=y1;y=y<y1&&y+step>y1?y1:y+step){var d=C.keepUntil(y-1,0);if(!done&&f.mid<=d){cross(ol,f);done=true}var c=C.at(x.b,f,d);add("1 Jan "+y,c,c<=1.02?"almost blank":"");if(y===y1)break}
+    else ol.insertAdjacentHTML("beforeend",'<li class="yr q"><span>1 Jan '+y0+(y1>y0?" to "+y1:"")+"</span><span>"+(x.r.v==="none"?"no change seen":"not known yet")+"</span></li>");
+    if(!done&&ok&&f.mid<x.keep)cross(ol,f);
+  }
+  $("fine").textContent=ok?"Each line is printed as pale as the middle of the forecast. The real print can be darker or paler.":x.r.v==="one"?"Add an older photo of the same receipt and this roll fills in, year by year.":"";
+  var fa=[[x.r.v==="half"?"Older print":"Today's print",C.c1(x.b.c)+" to 1"]];if(x.a)fa.unshift(["Older print",C.c1(x.a.c)+" to 1"]);
+  if(ok){fa.push(["Months between",f.months.toFixed(0)]);fa.push(["Lost each month","about "+(f.loss*100).toFixed(1)+"%"]);if(!f.already)fa.push(["Under 3 to 1",f.late===Infinity?C.month(f.early)+" or later":C.month(f.early)+" to "+C.month(f.late)])}
+  fa.push(["Kept until",C.long(x.keep)]);$("facts").innerHTML=fa.map(function(q){return "<li><span>"+q[0]+"</span><b>"+esc(q[1])+"</b></li>"}).join("");
+  $("fname").textContent=name();$("icsnote").textContent="The reminder is a calendar file for "+C.long(next(x.b))+": photograph the receipt again, same place, same light.";
+}
+function cross(ol,f){ol.insertAdjacentHTML("beforeend",'<li class="cross">Under 3 to 1 from about '+esc(C.month(f.mid))+"</li>")}
+function name(){var p=main();return (S.sample?"sample_":"")+"receipt_"+(p&&p.day!=null?C.iso(p.day):"no-date")+"_clean.jpg"}
+
+/* ---- one photo with its box ---- */
+function card(w){
+  var p=S[w],el=$("p-"+w),t=w==="now"?"Today":"Earlier",h="<h3>"+t+"</h3>";
+  if(p){var b=p.box;h+='<div class="shot"><img alt="'+(w==="now"?"Today\'s photo of the receipt":"The older photo of the receipt")+'" src="'+esc(p.src)+'"><div class="box" tabindex="0" role="group" aria-label="Measured area. Arrow keys move it, Shift and arrow keys change its size." style="left:'+b.x*100+"%;top:"+b.y*100+"%;width:"+b.w*100+"%;height:"+b.h*100+'%"><i></i></div></div><p class="read">'+(p.m.ok?C.c1(p.m.c)+" to 1":"no reading")+"</p>"+(p.m.ok?p.m.soft?'<p class="warn">This photo is soft, so the real print is darker than this. Go closer, hold still, and take it again.</p>':"":'<p class="warn">'+BAD[p.m.why]+"</p>")}
+  else h+='<div class="shot empty">'+(w==="old"?"Have a photo of this receipt from months ago? Add it here.":"Photograph the receipt as it is now.")+"</div>";
+  h+=(p?'<label for="d-'+w+'">Date of the photo</label><input type="date" id="d-'+w+'" value="'+(p.day!=null?C.iso(p.day):"")+'">'+(p.day==null?'<p class="warn">The file holds no date. Type it here.</p>':""):"")+'<button class="btn alt" type="button" id="c-'+w+'">'+(w==="now"?"Choose today's photo":"Choose the older photo")+"</button>";
+  el.innerHTML=h;$("c-"+w).addEventListener("click",function(){$("f-"+w).click()});
+  if(!p)return;
+  $("d-"+w).addEventListener("change",function(){p.day=C.day(this.value);show()});
+  var bx=el.querySelector(".box"),sh=el.querySelector(".shot"),st=null,tm=0;
+  var set=function(n){n.w=Math.max(.05,Math.min(1,n.w));n.h=Math.max(.05,Math.min(1,n.h));n.x=Math.max(0,Math.min(1-n.w,n.x));n.y=Math.max(0,Math.min(1-n.h,n.y));p.box=n;bx.style.left=n.x*100+"%";bx.style.top=n.y*100+"%";bx.style.width=n.w*100+"%";bx.style.height=n.h*100+"%"};
+  var end=function(focus){p.m=C.measure(p.px,p.w,p.h,p.box);if(p===main())make();show();if(focus)$("p-"+w).querySelector(".box").focus()};
+  bx.addEventListener("pointerdown",function(e){var r=sh.getBoundingClientRect();st={x:e.clientX,y:e.clientY,W:r.width,H:r.height,b:Object.assign({},p.box),size:e.target.tagName==="I"};try{bx.setPointerCapture(e.pointerId)}catch(q){}e.preventDefault()});
+  bx.addEventListener("pointermove",function(e){if(!st)return;var dx=(e.clientX-st.x)/st.W,dy=(e.clientY-st.y)/st.H,b=st.b;set(st.size?{x:b.x,y:b.y,w:Math.min(1-b.x,b.w+dx),h:Math.min(1-b.y,b.h+dy)}:{x:b.x+dx,y:b.y+dy,w:b.w,h:b.h})});
+  ["pointerup","pointercancel"].forEach(function(n){bx.addEventListener(n,function(){if(st){st=null;end()}})});
+  bx.addEventListener("keydown",function(e){var d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!d)return;e.preventDefault();var b=p.box,s=.01;set(e.shiftKey?{x:b.x,y:b.y,w:b.w+d[0]*s,h:b.h+d[1]*s}:{x:b.x+d[0]*s,y:b.y+d[1]*s,w:b.w,h:b.h});clearTimeout(tm);tm=setTimeout(function(){end(true)},350)});
+}
+function tell(t){$("stat").hidden=!t;$("stat").textContent=t||""}
+async function open(f,w){
+  if(!f.size){tell("That file is empty. Choose another one.");return}
+  tell("Reading "+f.name);var d=null;
+  try{d=C.taken(await bytesOf(f.slice(0,1000000)))}catch(e){tell("This file can't be read. If it is still in the cloud, download it to the phone, then choose it again.");return}
+  var u=URL.createObjectURL(f),p;
+  try{p=await photo(u,d==null&&w==="now"?today():d)}catch(e){URL.revokeObjectURL(u);tell("This browser can't open that picture. If it is a HEIC photo from an iPhone, take a screenshot of it and choose that. Otherwise photograph the receipt again.");return}
+  if(S.sample){S.sample=false;S.now=S.old=null;var n=S.tax;S.tax=C.year(p.day==null?today():p.day);$("ty").value=S.tax}
+  S[w]=p;tell(w==="old"&&!S.now?"The older photo is in. Now choose today's photo.":p.day==null?"The older photo holds no date. Type it under the photo.":"");make();show();
+}
+function yearsIn(){
+  var a=$("ty").value.trim(),b=$("ny").value.trim(),y=today(),e="";
+  if(!/^\d{4}$/.test(a)||+a<1990||+a>C.year(y)+1)e="Type the tax year with four digits, like "+(C.year(y)-1)+".";else S.tax=+a;
+  if(!/^\d{1,2}$/.test(b)||+b<1||+b>50)e+=(e?" ":"")+"Type the years to keep it as a whole number from 1 to 50.";else S.years=+b;
+  $("ybad").hidden=!e;$("ybad").textContent=e;show();
+}
+["ty","ny"].forEach(function(i){$(i).addEventListener("change",yearsIn);$(i).addEventListener("input",function(){if($(i).value.trim().length>=(i==="ty"?4:1))yearsIn()})});
+$("b-now").addEventListener("click",function(){$("f-now").click()});
+[["f-now","now"],["f-old","old"]].forEach(function(q){$(q[0]).addEventListener("change",function(){var f=this.files&&this.files[0];if(f)open(f,q[1])})});
+async function save(blob,name){try{if(window.claude&&claude.use){const d=await claude.use("downloads");if(d){await d.save({filename:name,data:blob});return}}}catch(e){}const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+$("b-save").addEventListener("click",function(){if(S.blob)save(S.blob,name())});
+$("b-ics").addEventListener("click",function(){var x=result();if(!x)return;var n=next(x.b);save(new Blob([C.ics({day:n,title:"Photograph the receipt again",text:"Same phone, same place, same light. On "+C.long(x.b.day)+" the print read "+C.c1(x.b.c)+" to 1. Keep the receipt until "+C.long(x.keep)+". Then open https://saano-io.pages.dev/receipt/ with both photos."})],{type:"text/calendar"}),"receipt_reminder_"+C.iso(n)+".ics")});
+$("b-copy").addEventListener("click",function(){var b=this,t=$("copy"),done=function(x){b.textContent=x;setTimeout(function(){b.textContent="Copy this"},1800)},sel=function(){var r=document.createRange();r.selectNodeContents(t);var s=getSelection();s.removeAllRanges();s.addRange(r);done("Selected, now copy it")};try{navigator.clipboard.writeText(t.textContent).then(function(){done("Copied")},sel)}catch(e){sel()}});
+function lab(){$("theme").textContent=R.getAttribute("data-theme")==="dark"?"Light":"Dark"}
+$("theme").addEventListener("click",function(){var d=R.getAttribute("data-theme")==="dark"?"light":"dark";R.setAttribute("data-theme",d);try{localStorage.setItem("saano_theme",d)}catch(e){}lab();show()});
+$("ty").value=S.tax;$("ny").value=S.years;lab();$("keep").innerHTML="KEEP UNTIL<br>"+C.long(C.keepUntil(S.tax,S.years)).toUpperCase();
+(async function(){
+  var day=function(u){var s=atob(u.split(",")[1].slice(0,2000)),b=new Uint8Array(s.length);for(var i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return C.taken(b)};
+  try{var a=await photo(M.older,day(M.older)),b=await photo(M.today,day(M.today));if(!S.sample||S.now)return;S.old=a;S.now=b;make();show()}catch(e){if(S.sample)$("verdict").textContent="Choose a photo of your receipt to begin."}
+})();
+window.PAGE={state:S,open:open,result:result};
+})();
+</script>
+<script src="/visits.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><script>(function(r,t){try{if(localStorage.getItem("saano_theme")==="dark")t="dark"}catch(e){}r.setAttribute("data-theme",t);addEventListener("beforeprint",function(){t=r.getAttribute("data-theme");r.setAttribute("data-theme","light")});addEventListener("afterprint",function(){r.setAttribute("data-theme",t)})})(document.documentElement,"light")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Will Grandfather Hear It Ring?</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Will Grandfather Hear It Ring?">
+<meta property="og:description" content="Sogokuru azumva isonera? Test a ringtone against distance, a closed door and age, and save one that carries further.">
+<meta property="og:url" content="https://saano-io.pages.dev/ring/">
+<meta property="og:image" content="https://saano-io.pages.dev/ring/share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Will Grandfather Hear It Ring? A house plan with sound rings from a phone to a chair">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Test your ringtones against distance, a closed door and the listener's age. See how many metres each one carries and save a new one that carries further. Works offline.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://saano-io.pages.dev/ring/">
+<meta name="theme-color" content="#1246A0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%231246A0'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M26 18a20 20 0 0 1 0 28M37 11a31 31 0 0 1 0 42'/%3E%3C/g%3E%3Ccircle cx='15' cy='32' r='6' fill='%23C6FF4D'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Barlow";src:url("fonts/barlow-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Barlow";src:url("fonts/barlow-500.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Barlow";src:url("fonts/barlow-600.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Barlow";src:url("fonts/barlow-700.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url("fonts/barlow-condensed-600.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url("fonts/barlow-condensed-700.woff2") format("woff2");font-weight:700;font-display:swap}
+/* Layout: an architect's blueprint. The first band is the drawing itself: a house plan, sound rings, tapes along its bottom edge. The body is the sheet's back. */
+:root{color-scheme:only light;--blue:#1246A0;--blue2:#0E3A88;--grid:#2459B4;--pale:#C9DBFA;--lime:#C6FF4D;--salmon:#FFB0A4;--bg:#F2F6FD;--ink:#0C1D3D;--dim:#465672;--rule:#B9C8E2;--link:#1246A0;--good:#3E6B00;--goodbar:#4F8700;--bad:#B3341F;--badbar:#E0725F;--fill:#DFE9F9}
+:root[data-theme="dark"]{color-scheme:dark;--blue:#0C2C66;--blue2:#092350;--grid:#1C4283;--pale:#BCD0F3;--bg:#0B1322;--ink:#EAF1FF;--dim:#A6B6D3;--rule:#2B3C5E;--link:#9CC0FF;--good:#C6FF4D;--goodbar:#A9DD3A;--bad:#FF9A8B;--badbar:#FF9A8B;--fill:#16233C}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+a{color:var(--link)}
+p{margin:0}
+.w{max-width:1200px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+h1,h2,h3,.big{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;letter-spacing:-.005em;line-height:1;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,5vw,46px)}
+button,input,select{font:inherit}
+.b{appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:10px 18px;border:2px solid var(--link);background:transparent;color:var(--link);font-weight:600;font-size:16px;line-height:1.2;border-radius:4px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.b.fill{background:var(--link);color:var(--bg)}
+.b:focus-visible,a:focus-visible,summary:focus-visible,.seg input:focus-visible+span,.tape:focus-within,.play:focus-visible{outline:3px solid #FF8A3C;outline-offset:2px}
+/* the sheet */
+.sheet{background-color:var(--blue);color:#fff;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;padding:max(14px,env(safe-area-inset-top,0px)) 0 34px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;font-weight:600;color:var(--pale)}
+.top b{color:#fff;letter-spacing:.02em}
+.th{appearance:none;-webkit-appearance:none;border:1.5px solid var(--pale);color:#fff;background:var(--blue);min-height:44px;padding:0 14px;border-radius:4px;font-weight:600;font-size:15px;cursor:pointer}
+.th:focus-visible,.sheet .b:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.head{display:grid;gap:18px;margin-top:10px}
+h1{font-size:clamp(54px,15.5vw,104px);line-height:.88}
+.rw{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;font-size:clamp(23px,6vw,30px);color:var(--lime);margin-top:10px;line-height:1.1}
+.lede{color:#fff;margin-top:10px;max-width:44ch;font-size:18px}
+.ans{border-left:5px solid var(--lime);padding:2px 0 2px 14px;margin-top:20px;background:var(--blue)}
+.ans.no{border-color:var(--salmon)}
+.ans .tag{display:inline-block;background:#fff;color:#0E3A88;font-weight:700;font-size:14px;padding:2px 9px;margin-bottom:8px}
+.ans .big{font-size:clamp(28px,7.6vw,38px);line-height:1.05}
+.ans .sm{color:#fff;margin:0 0 6px;font-size:17px;font-weight:500}
+.plan{margin:0;min-width:0}
+.plan svg{display:block;width:100%;height:auto;overflow:visible}
+.plan .wide{display:none}
+.plan text{font-family:"Barlow",Arial,sans-serif}
+.plan .cn{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700}
+.chair{cursor:grab;touch-action:none}
+.tapes{display:grid;gap:10px;margin:18px 0 0;padding:0;list-style:none}
+.tape{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;border:2px solid var(--pale);background:var(--blue2);padding:9px 12px 9px 9px;min-width:0}
+.tape.on{border-color:#fff;border-width:3px;padding:8px 11px 8px 8px}
+.tape .pick{appearance:none;-webkit-appearance:none;background:none;border:0;color:#fff;text-align:left;padding:0;cursor:pointer;min-height:46px;min-width:0;display:block;width:100%;outline:none}
+.tape .n{display:block;font-weight:600;font-size:17px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tape .s{display:block;font-size:14.5px;color:var(--pale);line-height:1.3}
+.tape .m{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;font-size:30px;line-height:1;text-align:right;color:var(--salmon);white-space:nowrap}
+.tape .m small{display:block;font-family:"Barlow",sans-serif;font-weight:600;font-size:13px;margin-top:2px}
+.tape.ok .m{color:var(--lime)}
+.play{appearance:none;-webkit-appearance:none;width:48px;height:48px;border-radius:50%;border:2px solid #fff;background:var(--blue);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.play[aria-pressed="true"]{background:var(--lime);color:#0C1D3D;border-color:var(--lime)}
+.own{margin-top:16px;display:grid;gap:12px}.in{display:grid;gap:10px}
+.sheet .b{border-color:#fff;color:#fff;background:var(--blue)}
+.sheet .b.fill{background:var(--lime);border-color:var(--lime);color:#0C1D3D;font-size:18px;min-height:56px}
+.own p{color:var(--pale);font-size:15.5px}
+.msg{font-weight:600;color:#fff!important;border:2px solid var(--salmon);padding:10px 12px;background:var(--blue)}
+.ctl{display:grid;gap:18px;margin-top:22px;border-top:2px solid var(--pale);padding-top:18px}
+.ctl fieldset{border:0;margin:0;padding:0;min-width:0}
+.ctl legend,.ctl label.l{font-weight:600;padding:0;display:flex;justify-content:space-between;width:100%;gap:10px;margin-bottom:7px}
+.ctl label.l b{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:24px;line-height:1}
+.seg{display:flex}
+.seg label{flex:1;position:relative;min-width:0}
+.seg input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg span{display:grid;place-items:center;min-height:46px;border:2px solid var(--pale);margin-left:-2px;padding:4px 6px;font-weight:600;font-size:15.5px;text-align:center;line-height:1.1;background:var(--blue)}
+.seg label:first-child span{margin-left:0}
+.seg input:checked+span{background:#fff;color:#0E3A88;border-color:#fff}
+.seg input:focus-visible+span{outline-color:var(--lime)}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:#C6FF4D;cursor:pointer;display:block}
+/* back of the sheet */
+main section{padding:44px 0 0}
+.two{display:grid;gap:24px}
+.sub{color:var(--dim);max-width:62ch;margin-top:10px}
+.roll{background:var(--blue);padding:12px;margin-top:4px}
+.roll svg{display:block;width:100%;height:auto}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.seg.lt span{border-color:var(--link);background:transparent}
+.seg.lt input:checked+span{background:var(--link);border-color:var(--link);color:var(--bg)}
+.sel{min-height:46px;font-size:16px;border:2px solid var(--link);background:var(--bg);color:var(--ink);border-radius:4px;padding:0 10px;font-weight:600;max-width:100%}
+.stairs svg{display:block;width:100%;height:auto;margin-top:16px}
+.stairs .wide{display:none}
+.stairs text{font-family:"Barlow",Arial,sans-serif}
+.help{margin:18px 0 0;padding:0;list-style:none;border-top:2px solid var(--ink)}
+.help li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--rule)}
+.help b.v{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:28px;line-height:1;text-align:right}
+.back{display:grid;margin-top:20px;border-top:2px solid var(--ink)}
+.back div{padding:16px 0 16px 44px;border-bottom:1px solid var(--rule);position:relative}
+.back .i{width:28px;height:28px;color:var(--link);position:absolute;left:0;top:16px}
+.back h3{margin-bottom:4px}
+.back h3{font-size:25px}
+.back p{color:var(--dim)}
+.org{margin-top:22px;font-weight:600}
+.how{display:grid;gap:26px;margin-top:18px}
+.how h3{font-size:25px;margin-bottom:8px}
+.how li{margin:0 0 9px}
+.how ul,.how ol{margin:0;padding-left:20px;color:var(--dim)}
+.how li b{color:var(--ink)}
+footer{border-top:2px solid var(--ink);margin-top:48px;padding:20px 0 calc(30px + env(safe-area-inset-bottom,0px));color:var(--dim);font-size:15.5px}
+footer b{color:var(--ink)}
+.toast{font-weight:600;color:var(--good);min-height:24px;margin-top:8px}
+@media (prefers-reduced-motion:no-preference){.wv{animation:wv 2.4s linear infinite}@keyframes wv{0%{opacity:.25}35%{opacity:1}100%{opacity:.25}}}
+@media (min-width:620px){.tapes{grid-template-columns:repeat(2,minmax(0,1fr))}.ctl{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}.back{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:36px}}
+@media (min-width:960px){
+ .w{padding:0 32px}
+ .head{grid-template-columns:372px minmax(0,1fr);gap:34px;align-items:start}
+ h1{font-size:84px}
+ .plan .wide,.stairs .wide{display:block}.plan .tall,.stairs .tall{display:none}
+ .tapes{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .in{display:flex;align-items:center;gap:18px}
+ .ctl{grid-template-columns:1.25fr 1fr 1fr;row-gap:20px}
+ .two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+ main section{padding-top:64px}
+ .back{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .how{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+}
+</style>
+</head>
+<body>
+<header class="sheet"><div class="w">
+ <div class="top"><b>SAANO</b><button class="th" id="theme" type="button">Dark</button></div>
+ <div class="head">
+  <div>
+   <h1>Will Grandfather hear it ring?</h1>
+   <p class="rw" lang="rw">Sogokuru azumva isonera?</p>
+   <p class="lede">See how many metres a ringtone carries to an older ear, through a closed door, and save one that carries further.</p>
+   <div class="ans" id="ans" aria-live="polite"><span class="tag" id="tag">Sample</span><p class="sm" id="sm"></p><p class="big" id="big"></p></div>
+  </div>
+  <figure class="plan" id="plan"><svg class="wide" id="pw" viewBox="0 0 800 660" role="img"></svg><svg class="tall" id="pt" viewBox="0 0 358 520" role="img"></svg></figure>
+ </div>
+ <ul class="tapes" id="tapes"></ul>
+ <div class="own"><div class="in">
+  <button class="b fill" id="open" type="button"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12" /><path d="m17 8-5-5-5 5" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /></svg>Test my own ringtones</button>
+  <button class="b" id="back" type="button" hidden>Back to the sample</button>
+  <input type="file" id="file" accept="audio/*,.mp3,.m4a,.m4r,.wav,.ogg,.aac,.flac" multiple hidden>
+  <p>MP3, M4A, WAV or OGG, up to 6 at once. No file? Let the phone ring, record it with another phone, and use the recording. No upload, nothing saved. It works with your internet off.</p>
+  </div>
+  <p class="msg" id="msg" role="status" hidden></p>
+ </div>
+ <form class="ctl" id="ctl" aria-label="The listener and the house">
+  <fieldset><legend>Who is listening</legend><div class="seg"><label><input type="radio" name="sex" value="m" checked><span>Grandfather</span></label><label><input type="radio" name="sex" value="f"><span>Grandmother</span></label><label><input type="radio" name="sex" value="both"><span>Either</span></label></div></fieldset>
+  <div><label class="l" for="age"><span>Age</span><b id="age-v"></b></label><input type="range" id="age" min="18" max="80" step="1" value="72"></div>
+  <div><label class="l" for="dist"><span>From the phone to the chair</span><b id="dist-v"></b></label><input type="range" id="dist" min="1" max="18" step="0.5" value="12"></div>
+  <fieldset><legend>Noise around the listener</legend><div class="seg"><label><input type="radio" name="room" value="quiet" checked><span>Quiet</span></label><label><input type="radio" name="room" value="radio"><span>Radio on low</span></label><label><input type="radio" name="room" value="talk"><span>People talking</span></label></div></fieldset>
+  <fieldset><legend>Bedroom door</legend><div class="seg"><label><input type="radio" name="door" value="1" checked><span>Closed</span></label><label><input type="radio" name="door" value="0"><span>Open</span></label></div></fieldset>
+  <div><label class="l" for="ring"><span>Loudness of the phone at 1 m</span><b id="ring-v"></b></label><input type="range" id="ring" min="62" max="83" step="1" value="75"></div>
+ </form>
+</div></header>
+
+<main class="w">
+ <section class="two" aria-labelledby="h-new">
+  <div><h2 id="h-new">A ringtone made for this room</h2>
+   <p class="sub" id="new-t"></p>
+   <div class="row"><button class="b fill" id="save" type="button"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /></svg>Save the ringtone</button><button class="b" id="copy" type="button"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg>Copy the advice</button></div>
+   <p class="toast" id="toast" role="status"></p>
+   <p class="sub">On Android, add the saved file in Settings, under Sound, Ringtone. An iPhone takes ringtones through GarageBand. Then ring it once from the next room: that test beats any sum.</p>
+  </div>
+  <div><fieldset style="border:0;margin:0 0 12px;padding:0"><legend style="padding:0;font-weight:600;margin-bottom:7px">Rhythm</legend><div class="seg lt" id="tunes"></div></fieldset>
+   <div class="roll" id="roll"></div></div>
+ </section>
+ <section aria-labelledby="h-st" class="stairs">
+  <h2 id="h-st">What reaches the chair</h2>
+  <p class="sub">Every ringtone is a mix of low and high notes. Each step is one group of notes. A bar that climbs past its line is noticed; one that stays under it is lost on the way.</p>
+  <p style="margin-top:14px"><label for="which" style="font-weight:600;margin-right:8px">Ringtone</label><select class="sel" id="which"></select></p>
+  <svg class="wide" id="sw" viewBox="0 0 1136 380" role="img"></svg><svg class="tall" id="st" viewBox="0 0 358 330" role="img"></svg>
+  <p id="lost" style="font-weight:600;margin-top:12px"></p>
+ </section>
+ <section class="two" aria-labelledby="h-help">
+  <div><h2 id="h-help">What helps most here</h2><p class="sub" id="help-t"></p></div>
+  <ul class="help" id="help"></ul>
+ </section>
+ <section aria-labelledby="h-back">
+  <h2 id="h-back">What each one gets back</h2>
+  <div class="back">
+   <div><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg><h3>The family</h3><p>Fewer calls that ring out, and a reason to move the phone or leave the door open.</p></div>
+   <div><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5" /><path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244" /><path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05" /></svg><h3>A shop or workshop</h3><p>Orders by phone that are answered from the back room, because the tone suits the noise there.</p></div>
+   <div><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 18v-7" /><path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z" /><path d="M14 18v-7" /><path d="M18 18v-7" /><path d="M3 22h18" /><path d="M6 18v-7" /></svg><h3>A bank or fintech</h3><p>Call-backs and security calls that older customers pick up the first time, so fewer repeat calls to pay for.</p></div>
+   <div><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.9 16.1C1 12.2 1 5.8 4.9 1.9" /><path d="M7.8 4.7a6.14 6.14 0 0 0-.8 7.5" /><circle cx="12" cy="9" r="2" /><path d="M16.2 4.8c2 2 2.26 5.11.8 7.47" /><path d="M19.1 1.9a9.96 9.96 0 0 1 0 14.1" /><path d="M9.5 18h5" /><path d="m8 22 4-11 4 11" /></svg><h3>A mobile operator</h3><p>A call that rings out earns nothing. This is a free ringtone to offer older customers at the shop counter.</p></div>
+   <div><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2" ry="2" /><path d="M12 18h.01" /></svg><h3>A phone maker or seller</h3><p>One default tone per phone chosen by how far it carries, shown to the buyer in metres.</p></div>
+   <div><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /><path d="m9 15 2 2 4-4" /></svg><h3>Health and social services</h3><p>Reminder calls for a visit or a payment that are noticed at home the first time.</p></div>
+  </div>
+  <p class="org">Want this inside your own app or menu? <a href="https://wa.me/250788312423?text=Hello%20Frutos%2C%20I%20would%20like%20%22Will%20Grandfather%20Hear%20It%20Ring%22%20inside%20our%20app%20or%20menu." target="_blank" rel="noopener">Write to Frutos on WhatsApp</a></p>
+ </section>
+ <section aria-labelledby="h-how">
+  <h2 id="h-how">How it works out the answer</h2>
+  <div class="how">
+   <div><h3>The sum</h3><ol>
+    <li>It finds the loudest second of the ringtone and splits it into 19 groups of notes, from 125 to 8,000 Hz.</li>
+    <li>Its loudest moment is set to the loudness you chose at 1 m, the same for every ringtone.</li>
+    <li>Sound falls by 6 dB each time the distance doubles. A closed hollow door, 3 m from the phone, takes 14 to 23 dB more, depending on the note.</li>
+    <li>Each group is compared with the quietest sound the middle person of that age hears, added to the noise in the room.</li>
+    <li>It counts as noticed when one group is at least 13 dB above that. This is the margin that ISO 7731 asks of a warning sound.</li>
+    <li>For the new ringtone it tries 26 notes with two mixes of overtones and keeps two that carry furthest.</li></ol></div>
+   <div><h3>What it can't tell</h3><ul>
+    <li>It is an estimate, not a hearing test. It uses the middle person of that age without ear disease; many hear more, many hear less. If someone often misses calls or speech, a health worker can check.</li>
+    <li>Above 2,000 Hz the age table is for information only past 70.</li>
+    <li>Small phone speakers are weak in low notes, so a low tone may carry less than shown.</li>
+    <li>Walls, curtains, echoes and wind are left out; only the one door is counted. So it stops counting at 30 m.</li>
+    <li>The three noise levels are typical values: quiet 30 dB, radio on low 55 dB, talking 60 dB, all with the mix of notes of a human voice.</li></ul></div>
+   <div><h3>Sources</h3><ul>
+    <li><a href="https://cdn.standards.iteh.ai/samples/42916/a2207a1a6c474475a6db216c9a44983c/ISO-7029-2017.pdf">ISO 7029:2017</a>, hearing by age and sex</li>
+    <li><a href="https://cdn.standards.iteh.ai/samples/38976/a4433cb387fd4dcfa10bedde21963364/ISO-389-7-2005.pdf">ISO 389-7:2005</a>, quietest sound heard</li>
+    <li><a href="https://cdn.standards.iteh.ai/samples/33590/23420e332c4c49c781f090ab4d915518/ISO-7731-2003.pdf">ISO 7731:2003</a>, 13 dB margin</li>
+    <li><a href="https://nvlpubs.nist.gov/nistpubs/Legacy/MONO/nbsmonograph77.pdf">NBS Monograph 77, 1964</a>, hollow door, panel 633</li>
+    <li><a href="https://www.gsmarena.com/nokia_515-review-1014p6.php">GSMArena, 2013</a>, nine phones ringing at 61.6 to 82.7 dB</li>
+    <li><a href="https://scispace.com/pdf/an-international-comparison-of-long-term-average-speech-7iuxaxjju6.pdf">Byrne and others, 1994</a>, the notes in speech</li>
+    <li><a href="https://www.msdmanuals.com/professional/multimedia/table/sound-levels">MSD Manual</a> (30 and 60 dB) and <a href="https://www.seattle.gov/documents/departments/sdci/codes/noiselevels.pdf">City of Seattle</a> (55 dB), room noise</li>
+    <li><a href="https://www.sfu.ca/sonic-studio-webdav/cmns/Handbook5/handbook/Inverse-Square_Law.html">Simon Fraser University</a>, 6 dB per doubling</li>
+    <li><a href="https://www.etsi.org/deliver/etsi_etr/300_399/334/01_60/etr_334e01p.pdf">ETSI ETR 334</a>, "Frequency components below 1 000 Hz will help people hear it more easily"</li></ul></div>
+  </div>
+ </section>
+ <footer>Made by <b>Frutos Kamanzi</b>, SAANO AI NETWORKS · <a href="https://wa.me/250788312423" target="_blank" rel="noopener">WhatsApp +250 788 312 423</a> · <a href="/privacy/">Privacy</a></footer>
+</main>
+<script src="core.js"></script>
+<script>
+(function(){
+"use strict";
+var C=window.CORE,$=function(i){return document.getElementById(i)},esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return "&#"+c.charCodeAt(0)+";"})};
+var ICON={play:'<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></svg>',stop:'<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" /></svg>',door:'<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 21H2" /><path d="M10 3H7a2 2 0 0 0-2 2v16" /><path d="M14 12h.01" /><path d="M19 21V5a2 2 0 0 0-1.675-1.974l-6.163-1.013A1 1 0 0 0 10 3v18a1 1 0 0 0 1.124.992z" /><path d="M22 21h-3" /></svg>',ringer:'<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /><path d="M16 9a5 5 0 0 1 0 6" /><path d="M19.364 18.364a9 9 0 0 0 0-12.728" /></svg>',room:'<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.702a.7.7 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.7.7 0 0 0 11 19.298z" /><path d="m16.5 14.5 5-5" /><path d="m16.5 9.5 5 5" /></svg>'};
+var V=function(n){return getComputedStyle(document.documentElement).getPropertyValue("--"+n).trim()||"#888"};
+var L=[],sample=true,sel=null,tune="two",cache={},made=null,last=null,ctx=null,src=null,playing=null;
+function opts(){ var f=$("ctl"),r=function(n){return f.querySelector('input[name="'+n+'"]:checked').value}; return {age:+$("age").value,sex:r("sex"),dist:+$("dist").value,closed:r("door")==="1",room:r("room"),ringer:+$("ring").value} }
+function useSample(){ L=C.samples().map(function(s){ var a=C.analyse(s.x,s.sr); return {id:s.key,name:s.name,x:s.x,sr:s.sr,bands:a.bands} }); sample=true; sel="made" }
+function getMade(o){ var k=tune+"|"+C.two(o).map(function(q){return q.m+"."+q.k}).join(); if(!cache[k]){ var q=C.make(o,tune),a=C.analyse(q.x,q.sr); cache[k]={id:"made",name:"New ringtone",made:true,x:q.x,sr:q.sr,bands:a.bands,notes:q.notes,steps:q.steps} } made=cache[k]; return made }
+function join(a){ return a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1] }
+function who(o){ return o.age<50?"the listener":o.sex==="m"?"Grandfather":o.sex==="f"?"Grandmother":"the listener" }
+function num(d){ return (d%1?d.toFixed(1):d)+" m" }
+
+/* ---- the plan, drawn along the line from phone to chair; the tall one turns the house by 90 degrees ---- */
+function plan(R,o,tall){
+ var W=tall?358:800,H=tall?520:660,sc=tall?25:40.5,a0=tall?36:50,cm=tall?179:298,s="",P=function(a,c){return tall?[c,a]:[a,c]},f1=function(n){return Math.round(n*10)/10},
+  line=function(a,b,c,d,st,w,x){var p=P(a,b),q=P(c,d);return '<path d="M'+f1(p[0])+" "+f1(p[1])+"L"+f1(q[0])+" "+f1(q[1])+'" stroke="'+(st||"#fff")+'" stroke-width="'+(w||3)+'" fill="none" '+(x||"")+"/>"},
+  tx=function(x,y,t,z,col,an,cls,wt){return '<text x="'+f1(x)+'" y="'+f1(y)+'" font-size="'+z+'" fill="'+(col||"#fff")+'" text-anchor="'+(an||"start")+'" font-weight="'+(wt||600)+'"'+(cls?' class="'+cls+'"':"")+">"+t+"</text>"},
+  A=function(m){return a0+m*sc},c0=tall?14:22,c1=tall?344:572,ax0=tall?6:10,end=A(18.35),wall=A(C.WALL),liv=A(9.5),ver=A(12.9),dw=tall?26:34;
+ var id=tall?"t":"w",me=R.filter(function(r){return r.id===sel})[0]||R[0];
+ var q0=P(ax0,c0),q1=P(end,c1);
+ s+='<defs><clipPath id="cl'+id+'"><rect x="'+q0[0]+'" y="'+q0[1]+'" width="'+(q1[0]-q0[0])+'" height="'+(q1[1]-q0[1])+'"/></clipPath></defs>';
+ /* sound */
+ s+='<g clip-path="url(#cl'+id+')">'; var p0=P(a0,cm),n=Math.floor(me.j.reach+1e-9),good=me.j.heard,colr=good?"#C6FF4D":"#FFB0A4";
+ if(me.j.reach<30)s+='<circle cx="'+p0[0]+'" cy="'+p0[1]+'" r="'+f1(me.j.reach*sc)+'" fill="'+colr+'" fill-opacity=".09"/>';
+ for(var i=1;i<=Math.min(n,26);i++){ var past=o.closed&&i>C.WALL; s+='<circle class="wv" style="animation-delay:'+(i*.14).toFixed(2)+'s" cx="'+p0[0]+'" cy="'+p0[1]+'" r="'+f1(i*sc)+'" fill="none" stroke="'+colr+'" stroke-width="'+(past?2:4)+'" stroke-opacity="'+(past?.62:.95)+'"/>' }
+ s+="</g>";
+ /* rooms */
+ s+=line(ax0,c0,liv,c0,0,6)+line(ax0,c1,liv,c1,0,6)+line(ax0,c0,ax0,c1,0,6)+line(wall,c0,wall,cm-dw,0,6)+line(wall,cm+dw,wall,c1,0,6)+line(liv,c0,liv,cm-(tall?66:80),0,6)+line(liv,cm+(tall?66:80),liv,c1,0,6);
+ s+=line(liv,c0,ver,c0,"#fff",2,'stroke-dasharray="7 6"')+line(liv,c1,ver,c1,"#fff",2,'stroke-dasharray="7 6"')+line(ver,c0,ver,c1,"#fff",2,'stroke-dasharray="7 6"');
+ var d0=P(wall,cm-dw),d1=P(wall,cm+dw);
+ if(o.closed)s+=line(wall,cm-dw,wall,cm+dw,"#fff",11,'stroke-linecap="butt"')+line(wall,cm-dw+3,wall,cm+dw-3,"#1246A0",5,'stroke-linecap="butt"');
+ else { var dd=P(wall+dw*1.9,cm-dw); s+=line(wall,cm-dw,wall+dw*1.9,cm-dw,"#fff",7)+'<path d="M'+dd+(tall?" A"+dw*1.9+" "+dw*1.9+" 0 0 0 ":" A"+dw*1.9+" "+dw*1.9+" 0 0 1 ")+d1+'" stroke="#fff" stroke-width="1.5" stroke-dasharray="5 5" fill="none"/>' }
+ /* names of rooms */
+ var z=tall?13.5:15,rl=function(a,t,c){var p=P(a,c); return tall?tx(c0+10,a,t,z,"#C9DBFA"):tx(a,c,t,z,"#C9DBFA")};
+ if(tall)s+=rl(ax0+20,"Bedroom")+rl(wall+22,"Living room")+rl(liv+22,"Veranda")+rl(ver+24,"Yard"); else s+=rl(ax0+12,"Bedroom",c0+24)+rl(wall+12,"Living room",c0+24)+rl(liv+12,"Veranda",c0+24)+rl(ver+12,"Yard",c0+24);
+ var dt=P(wall,cm+dw); s+=tall?tx(c1-10,wall+19,o.closed?"Door closed":"Door open",z,"#C9DBFA","end"):tx(wall+12,cm+dw+22,o.closed?"Door closed":"Door open",z,"#C9DBFA");
+ /* trees in the yard */
+ [[17.1,tall?60:108,19],[17.5,tall?96:176,13]].forEach(function(t){ if(!tall||t[0]>16){var p=P(A(t[0]),t[1]);s+='<g stroke="#C9DBFA" stroke-width="2" fill="none"><circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+t[2]+'"/><circle cx="'+p[0]+'" cy="'+p[1]+'" r="3"/></g>'} });
+ /* where each ringtone stops */
+ var slots=tall?[[c0+58],[c0+58],[c0+58]]:null,lab=[]; R.forEach(function(r,i){ var rr=Math.min(r.j.reach,18.2),isme=r===me,ok=r.j.heard,col=ok?"#C6FF4D":"#FFB0A4",rad=rr*sc,over=r.j.reach>18.2;
+  if(!over){ s+='<g clip-path="url(#cl'+id+')"><circle cx="'+p0[0]+'" cy="'+p0[1]+'" r="'+f1(rad)+'" fill="none" stroke="'+col+'" stroke-width="'+(isme?6:3)+'"'+(isme?"":' stroke-dasharray="3 8" stroke-linecap="round"')+"/></g>" }
+  lab.push({r:r,rad:rad,col:col,me:isme,over:over,n:i+1}) });
+ lab.sort(function(a,b){return a.rad-b.rad}); lab.forEach(function(l,k){ var c=tall?c1-24-(k%2)*30:c1-26-(k%4)*36,dc=c-cm,a=a0+Math.sqrt(Math.max(0,l.rad*l.rad-dc*dc)); if(l.over)a=end-16; if(l.rad<Math.abs(dc)*1.15){var g=(38-k*(l.rad<90?38:24))*Math.PI/180;c=cm+Math.sin(g)*l.rad;a=a0+Math.cos(g)*l.rad} var p=P(a,c); s+='<circle cx="'+f1(p[0])+'" cy="'+f1(p[1])+'" r="13" fill="'+l.col+'"/>'+tx(p[0],p[1]+5.5,l.n,16,"#0C1D3D","middle","",700) });
+ /* distance line */
+ var dy=tall?c0+10:c1+38,e=A(o.dist);
+ if(tall){ s+=line(a0,cm-70,e,cm-70,"#fff",1.8)+line(a0,cm-77,a0,cm-63,"#fff",2.5)+line(e,cm-77,e,cm-63,"#fff",2.5); var my=(a0+e)/2; if(o.dist>=3)s+='<rect x="'+(cm-104)+'" y="'+f1(my-16)+'" width="68" height="32" fill="'+V("blue")+'"/>'+tx(cm-70,my+9,num(o.dist),26,"#fff","middle","cn"); }
+ else { s+=line(a0,dy,e,dy,"#fff",1.8)+line(a0,dy-9,a0,dy+9,"#fff",2.5)+line(e,dy-9,e,dy+9,"#fff",2.5); for(i=1;i<o.dist;i++)s+=line(A(i),dy-4,A(i),dy+4,"#fff",1.3); var mx=(a0+e)/2; s+=o.dist>=3?'<rect x="'+f1(mx-42)+'" y="'+(dy-17)+'" width="84" height="34" fill="'+V("blue")+'"/>'+tx(mx,dy+11,num(o.dist),32,"#fff","middle","cn"):tx(e+14,dy+11,num(o.dist),32,"#fff","start","cn") }
+ /* phone and chair */
+ var p=p0,k=tall?.8:1; s+='<g transform="translate('+p[0]+" "+p[1]+") scale("+k+')"><rect x="-15" y="-27" width="30" height="54" rx="6" fill="#fff"/><rect x="-10.500" y="-20" width="21" height="36" fill="#1246A0"/><path d="M-4 -8a10 10 0 0 1 8 0M-6.500 0a14 14 0 0 1 13 0" stroke="#C6FF4D" stroke-width="2.500" fill="none"/><circle cy="21" r="2.200" fill="#1246A0"/></g>';
+ var h=P(e,cm),hc=made.j&&R.some(function(r){return r.j.heard}); var turn=tall?"rotate(90)":"";
+ s+='<g class="chair" data-chair="1" transform="translate('+f1(h[0])+" "+f1(h[1])+") scale("+(tall?.86:1.12)+") "+turn+'"><circle r="38" fill="#fff" fill-opacity="0"/><g stroke="#0C1D3D" stroke-width="2.500"><rect x="-18" y="-26" width="42" height="52" rx="9" fill="'+(hc?"#C6FF4D":"#FFB0A4")+'"/><rect x="-22" y="-30" width="40" height="12" rx="6" fill="#fff"/><rect x="-22" y="18" width="40" height="12" rx="6" fill="#fff"/><rect x="14" y="-26" width="12" height="52" rx="6" fill="#fff"/></g><circle r="10.500" cx="0" fill="#0C1D3D"/><path d="M-14 -7a5 5 0 0 1 4 3M-14 7a5 5 0 0 0 4 -3" stroke="#0C1D3D" stroke-width="2.500" fill="none"/></g>';
+ if(!tall)s+='<g transform="translate(610 598)">'+tx(170,14,"Drag the chair",15,"#C9DBFA","end")+"</g>";
+ var el=$(tall?"pt":"pw"); el.innerHTML=s; el.setAttribute("aria-label","House plan. The chair is "+num(o.dist)+" from the phone, bedroom door "+(o.closed?"closed":"open")+". "+R.map(function(r){return r.name+" carries "+C.metres(r.j.reach)}).join(", ")+".");
+}
+
+/* ---- what reaches the chair ---- */
+function stairs(r,o,tall){ var N=19,W=tall?358:1136,H=tall?330:380,x0=tall?4:8,bw=(W-2*x0)/N,base=H-(tall?52:46),top=tall?40:44,rows=r.j.rows,mx=Math.max(60,Math.max.apply(0,rows.map(function(q){return Math.max(q.arrive,q.need)}))+4),mn=-5,Y=function(v){return base-(Math.max(mn,Math.min(mx,v))-mn)/(mx-mn)*(base-top)},s="";
+ rows.forEach(function(q,i){ var x=x0+i*bw,g=tall?1.5:5,y=Y(q.arrive),ny=Y(q.need); s+='<rect x="'+(x+g).toFixed(1)+'" y="'+top+'" width="'+(bw-2*g).toFixed(1)+'" height="'+(base-top)+'" fill="'+V("fill")+'"/>';
+  if(q.arrive>mn)s+='<rect x="'+(x+g).toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+(bw-2*g).toFixed(1)+'" height="'+(base-y).toFixed(1)+'" fill="'+V(q.ok?"goodbar":"badbar")+'"/>';
+  s+='<rect x="'+(x+g-1).toFixed(1)+'" y="'+(ny-2).toFixed(1)+'" width="'+(bw-2*g+2).toFixed(1)+'" height="4" fill="'+V("ink")+'"/>';
+  if(q.ok)s+='<path d="M'+(x+bw/2-(tall?5:8)).toFixed(1)+" "+(y-(tall?11:14)).toFixed(1)+"l"+(tall?"4 4 7 -8":"6 6 11 -12")+'" stroke="'+V("good")+'" stroke-width="'+(tall?2.6:3.4)+'" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' });
+ var z=tall?13:15,lb=function(i,t,a){ s+='<text x="'+(x0+(i+(a==="start"?0:a==="end"?1:.5))*bw).toFixed(1)+'" y="'+(base+(tall?19:22))+'" font-size="'+z+'" fill="'+V("dim")+'" font-weight="600" text-anchor="'+(a||"middle")+'">'+t+"</text>" };
+ if(tall){lb(0,"125 Hz","start");lb(6,"500");lb(9.05,"1,000");lb(12.4,"2,000");lb(18,"8,000","end")}else rows.forEach(function(q,i){lb(i,i?C.NOM[i].toLocaleString("en-US"):"125 Hz")});
+ s+='<text x="'+x0+'" y="'+(H-6)+'" font-size="'+(z+1)+'" fill="'+V("ink")+'" font-weight="700">Low notes</text><text x="'+(W-x0)+'" y="'+(H-6)+'" font-size="'+(z+1)+'" fill="'+V("ink")+'" font-weight="700" text-anchor="end">High notes</text>';
+ s+='<g transform="translate('+x0+' 14)"><rect y="-10" width="18" height="12" fill="'+V("goodbar")+'"/><text x="24" font-size="'+z+'" fill="'+V("ink")+'" font-weight="600">noticed</text><rect x="92" y="-10" width="18" height="12" fill="'+V("badbar")+'"/><text x="116" font-size="'+z+'" fill="'+V("ink")+'" font-weight="600">lost</text><rect x="160" y="-6" width="18" height="4" fill="'+V("ink")+'"/><text x="184" font-size="'+z+'" fill="'+V("ink")+'" font-weight="600">needed to be noticed</text></g>';
+ var e=$(tall?"st":"sw"); e.innerHTML=s; e.setAttribute("aria-label",r.name+": "+rows.map(function(q){return C.NOM[rows.indexOf(q)]+" Hz arrives at "+Math.round(q.arrive)+" dB and needs "+Math.round(q.need)}).join("; ")) }
+
+function range(a){ if(!a.length)return ""; return a.length===1?"around "+a[0].toLocaleString("en-US")+" Hz":"from "+a[0].toLocaleString("en-US")+" to "+a[a.length-1].toLocaleString("en-US")+" Hz" }
+function roll(m){ var W=520,H=150,X=function(t){return 10+t/6*(W-20)},s='<svg viewBox="0 0 '+W+" "+H+'" role="img" aria-label="The new ringtone: '+esc(m.steps.length+" notes in 6 seconds, "+m.notes[0].f+" and "+m.notes[1].f+" Hz")+'">'; for(var i=0;i<=6;i++)s+='<path d="M'+X(i)+' 12V118" stroke="#C9DBFA" stroke-opacity=".45" stroke-width="1"/><text x="'+X(i)+'" y="140" font-size="15" fill="#C9DBFA" text-anchor="'+(i===0?"start":i===6?"end":"middle")+'">'+i+(i===6?" s":"")+"</text>"; m.steps.forEach(function(q){ s+='<rect x="'+X(q[0]).toFixed(1)+'" y="'+(q[2]?22:72)+'" width="'+(X(q[1])-X(0)).toFixed(1)+'" height="30" rx="3" fill="'+(q[2]?"#C6FF4D":"#fff")+'"/>' }); return s+"</svg>" }
+
+function paint(){
+ var o=opts(); getMade(o); var R=L.concat([made]); R.forEach(function(r){r.j=C.judge(r.bands,o)}); last={o:o,R:R}; if(!R.some(function(r){return r.id===sel}))sel="made"; var me=R.filter(function(r){return r.id===sel})[0];
+ $("age-v").textContent=o.age; $("dist-v").textContent=num(o.dist); $("ring-v").textContent=o.ringer+" dB"; $("ring").setAttribute("aria-valuetext",o.ringer+" decibels"); $("dist").setAttribute("aria-valuetext",num(o.dist));
+ var yes=L.filter(function(r){return r.j.heard}),no=L.filter(function(r){return !r.j.heard}),top=L.slice().sort(function(a,b){return b.j.reach-a.j.reach})[0],nm=function(a){return join(a.map(function(r){return r.name}))},w=made.j.heard,mr=C.metres(made.j.reach),beats=made.j.reach>top.j.reach+.25&&top.j.reach<C.TOP,one=L.length===1,t,u,ch=C.changes(made.bands,o).filter(function(c){return c.gain>=1}),cw={door:"Open the door",ringer:"Turn the ringer up to 83 dB",room:"Make the room quiet"};
+ var where=num(o.dist)+(o.dist>C.WALL?o.closed?" away, behind a closed door":" away, through the open door":" away, in the same room");
+ if(!yes.length){ t=one?top.name+" would go unnoticed there.":"None of the "+L.length+" ringtones would be noticed there."; t+=w?" The new one would: it carries "+mr+".":" The new one wouldn't either."; }
+ else if(!no.length){ t=(one?top.name+" would be noticed there.":"All "+L.length+" would be noticed there, and "+top.name+" carries furthest."); t+=beats?" The new one goes further still: "+mr+".":" It already carries as far as the new one." }
+ else { t=nm(yes)+" would be noticed there. "+nm(no)+" wouldn't."; t+=beats&&w?" The new one carries "+mr+".":"" }
+ u=who(o).replace(/^t/,"T")+", "+o.age+", sits "+where+"."; if(!yes.length&&!w)t+=ch.length?" "+cw[ch[0].k]+" and the new one carries "+C.metres(ch[0].reach)+".":" Bring the phone closer.";
+ $("big").textContent=t; $("sm").textContent=u; $("ans").className="ans"+(w||yes.length?"":" no"); $("tag").hidden=!sample;
+ $("tapes").innerHTML=R.map(function(r,i){ var ok=r.j.heard; return '<li class="tape'+(ok?" ok":"")+(r.id===sel?" on":"")+'"><button class="play" type="button" data-play="'+i+'" aria-pressed="'+(playing===r.id)+'" aria-label="'+(playing===r.id?"Stop ":"Play ")+esc(r.name)+'">'+(playing===r.id?ICON.stop:ICON.play)+'</button><button class="pick" type="button" data-pick="'+i+'" aria-pressed="'+(r.id===sel)+'"><span class="n">'+(i+1)+". "+esc(r.name)+'</span><span class="s">'+(r.id===sel?"shown on the plan":"show on the plan")+'</span></button><span class="m">'+C.metres(r.j.reach,1).replace("<","&lt;")+"<small>"+(ok?"noticed":r.j.stopsAtDoor?"stops at the door":"not noticed")+"</small></span></li>" }).join("");
+ plan(R,o,false); plan(R,o,true);
+ var W=$("which"); W.innerHTML=R.map(function(r,i){return '<option value="'+i+'"'+(r.id===sel?" selected":"")+">"+(i+1)+". "+esc(r.name)+"</option>"}).join(""); stairs(me,o,false); stairs(me,o,true);
+ var pt=C.parts(me.j); $("lost").textContent=me.j.heard?"Noticed "+range(pt.kept)+"."+(pt.lost.length?" The rest is lost on the way: "+pt.lost.length+" of its "+pt.all.length+" groups of notes.":""):(pt.all.length===1?"The one group of notes in this ringtone, "+range(pt.all)+", arrives":"All "+pt.all.length+" groups of notes in this ringtone, "+range(pt.all)+", arrive")+" too faint to be noticed.";
+ var gain=made.j.reach-top.j.reach; $("new-t").textContent="Two notes, "+made.notes[0].name+" ("+made.notes[0].f.toLocaleString("en-US")+" Hz) and "+made.notes[1].name+" ("+made.notes[1].f.toLocaleString("en-US")+" Hz), chosen because their group of notes carries best for this listener, door and noise. By the same sum it carries "+mr+(beats?", against "+C.metres(top.j.reach)+" for "+top.name+".":". "+top.name+" does about as well here, so you can keep it.");
+ $("roll").innerHTML=roll(made);
+ $("help-t").textContent="Each change is tried alone, with the "+(me.made?"new ringtone":"ringtone "+me.name)+". Now it carries "+C.metres(me.j.reach)+"."; var hc=C.changes(me.bands,o),cl={door:"Open the bedroom door",ringer:"Turn the ringer up, to 83 dB at 1 m",room:"A quiet room instead of "+(o.room==="radio"?"the radio":"people talking")};
+ $("help").innerHTML=hc.length?hc.map(function(c){return "<li>"+ICON[c.k]+"<span>"+cl[c.k]+'</span><b class="v">'+C.metres(c.reach,1)+"</b></li>"}).join(""):"<li>"+ICON.door+"<span>The door is open, the room is quiet and the ringer is at its loudest. Only a shorter distance helps now.</span><b></b></li>";
+}
+var due=0; function soon(){ if(due)return; due=requestAnimationFrame(function(){due=0;paint()}) }
+
+/* ---- sound in, sound out ---- */
+function audio(){ if(!ctx){ var A=window.AudioContext||window.webkitAudioContext; if(!A)return null; ctx=new A() } if(ctx.state==="suspended")ctx.resume(); return ctx }
+function stop(){ if(src){ src.onended=null; try{src.stop()}catch(e){} src=null } playing=null }
+function play(r){ var was=playing===r.id; stop(); if(!was){ var c=audio(); if(!c){say("This browser can't play sound from a page.");return} var b=c.createBuffer(1,r.x.length,r.sr); b.getChannelData(0).set(r.x); src=c.createBufferSource(); src.buffer=b; src.connect(c.destination); src.onended=function(){stop();paint()}; src.start(); playing=r.id } paint() }
+function say(t){ $("msg").hidden=!t; $("msg").textContent=t||"" }
+function decode(buf){ var w=C.readWav(buf); if(w)return Promise.resolve(w); var c=audio(); if(!c)return Promise.reject(); return new Promise(function(ok,no){ var p=c.decodeAudioData(buf,ok,no); if(p&&p.then)p.then(ok,no) }).then(function(a){ var n=a.length,x=new Float32Array(n),k=a.numberOfChannels,e=0,i; for(var h=0;h<k;h++){ var d=a.getChannelData(h); for(i=0;i<n;i++)x[i]+=d[i]/k } for(i=0;i<n;i+=7)e=Math.max(e,Math.abs(x[i])); if(e<1e-4)x=new Float32Array(a.getChannelData(0)); return {x:x,sr:a.sampleRate} }) }
+function files(fs){ fs=[].slice.call(fs); if(!fs.length)return; var more=fs.length>6?fs.length-6:0,N=[],bad=[]; stop(); say("Reading "+(fs.length===1?"the file":Math.min(6,fs.length)+" files")+"..."); $("msg").hidden=false;
+ fs.slice(0,6).reduce(function(p,f,i){ return p.then(function(){ if(f.size>40e6){bad.push(f.name+" is over 40 MB: use the ringtone itself, not a long recording.");return} return f.arrayBuffer?f.arrayBuffer():new Promise(function(ok,no){var r=new FileReader();r.onload=function(){ok(r.result)};r.onerror=no;r.readAsArrayBuffer(f)}) }).then(function(b){ if(!b)return; return decode(b).then(function(w){ var a=C.analyse(w.x,w.sr); if(a.error)bad.push(f.name+" has no sound in it."); else N.push({id:"own"+i,name:f.name.replace(/\.[^.]{1,5}$/,"").slice(0,40)||"Ringtone "+(i+1),x:w.x,sr:w.sr,bands:a.bands}) }) }).catch(function(){ bad.push(f.name+" couldn't be opened as sound here. Try an MP3, M4A or WAV file.") }) },Promise.resolve()).then(function(){
+  if(more)bad.push("Only the first 6 files were read; "+more+" left out."); if(N.length){ L=N; sample=false; sel=N.slice().sort(function(a,b){return C.judge(b.bands,opts()).reach-C.judge(a.bands,opts()).reach})[0].id; $("back").hidden=false } else bad.push(sample?"The sample is still shown.":"Your earlier ringtones are still shown."); say(bad.join(" ")); $("file").value=""; paint() }) }
+async function save(blob,name){try{if(window.claude&&claude.use){const d=await claude.use("downloads");if(d){await d.save({filename:name,data:blob});return}}}catch(e){}const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+function copy(t){ var done=function(){$("toast").textContent="Copied."}; function old(){ var a=document.createElement("textarea"); a.value=t; a.style.cssText="width:100%;min-height:110px;font-size:16px"; $("toast").textContent="Select the text and copy it:"; $("toast").appendChild(a); a.select(); try{ if(document.execCommand("copy"))done() }catch(e){} } if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,old); else old() }
+
+$("open").addEventListener("click",function(){$("file").click()}); $("file").addEventListener("change",function(){files(this.files)});
+$("back").addEventListener("click",function(){stop();useSample();say("");this.hidden=true;paint()});
+$("ctl").addEventListener("input",soon); $("ctl").addEventListener("submit",function(e){e.preventDefault()});
+$("tapes").addEventListener("click",function(e){ var b=e.target.closest("button"); if(!b)return; var k=b.hasAttribute("data-play")?"data-play":"data-pick",i=b.getAttribute(k),r=last.R[+i]; sel=r.id; if(k==="data-play")play(r); else paint(); var n=$("tapes").querySelector("["+k+'="'+i+'"]'); if(n)n.focus({preventScroll:true}) });
+$("which").addEventListener("change",function(){sel=last.R[+this.value].id;paint()});
+$("tunes").innerHTML=C.TUNES.map(function(t,i){return '<label><input type="radio" name="tune" value="'+t.key+'"'+(i?"":" checked")+"><span>"+t.name+"</span></label>"}).join("");
+$("tunes").addEventListener("change",function(e){tune=e.target.value;if(playing==="made")stop();sel="made";paint()});
+$("save").addEventListener("click",function(){ save(new Blob([C.wav(made.x,made.sr)],{type:"audio/wav"}),"ringtone-that-carries.wav"); $("toast").textContent="Saved as ringtone-that-carries.wav, 6 seconds." });
+$("copy").addEventListener("click",function(){ var o=last.o,c=C.changes(made.bands,o).filter(function(x){return x.gain>=1})[0]; copy("Ringtone for "+who(o)+", "+o.age+": two notes, "+made.notes[0].f+" and "+made.notes[1].f+" Hz. Estimated to be noticed up to "+C.metres(made.j.reach)+" away"+(o.closed?" with the door closed":"")+(c?". "+{door:"With the door open",ringer:"With the ringer at 83 dB",room:"In a quiet room"}[c.k]+": "+C.metres(c.reach):"")+". https://saano-io.pages.dev/ring/") });
+/* drag the chair */
+["pw","pt"].forEach(function(id){ var el=$(id),tall=id==="pt",on=false; function mv(e){ var b=el.getBoundingClientRect(),v=tall?(e.clientY-b.top)/b.height*520:(e.clientX-b.left)/b.width*800,d=(v-(tall?36:50))/(tall?25:40.5); $("dist").value=Math.max(1,Math.min(18,Math.round(d*2)/2)); soon() }
+ el.addEventListener("pointerdown",function(e){ if(!e.target.closest("[data-chair]"))return; on=true; try{el.setPointerCapture(e.pointerId)}catch(x){} e.preventDefault() }); el.addEventListener("pointermove",function(e){if(on)mv(e)}); ["pointerup","pointercancel"].forEach(function(t){el.addEventListener(t,function(){on=false})}) });
+/* theme */
+function th(){ $("theme").textContent=document.documentElement.getAttribute("data-theme")==="dark"?"Light":"Dark" } $("theme").addEventListener("click",function(){ var t=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark"; document.documentElement.setAttribute("data-theme",t); try{localStorage.setItem("saano_theme",t)}catch(e){} th(); paint() }); th();
+useSample(); paint();
+})();
+</script>
+<script src="/visits.js" defer></script>
+</body>
+</html>

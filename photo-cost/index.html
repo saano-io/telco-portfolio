@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><script>(function(r,t){try{if(localStorage.getItem("saano_theme")==="dark")t="dark"}catch(e){}r.setAttribute("data-theme",t);addEventListener("beforeprint",function(){t=r.getAttribute("data-theme");r.setAttribute("data-theme","light")});addEventListener("afterprint",function(){r.setAttribute("data-theme",t)})})(document.documentElement,"light")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What Did My Photo Cost the Group?</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="What Did My Photo Cost the Group?">
+<meta property="og:description" content="Ifoto yanjye yatwaye itsinda angahe? See what a photo costs everyone who opens it, and make a lighter copy on your own phone.">
+<meta property="og:url" content="https://saano-io.pages.dev/photo-cost/">
+<meta property="og:image" content="https://saano-io.pages.dev/photo-cost/share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A poster in the middle of a circle of people, with a price tag of what it cost them to open">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Pick a photo or video, say how many people receive it, and see what it costs them in mobile data. Then make a lighter copy on your own phone.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://saano-io.pages.dev/photo-cost/">
+<meta name="theme-color" content="#0B7A43">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%230B7A43'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%23fff'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%232447F9'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Outfit";src:url("fonts/outfit.woff2") format("woff2");font-weight:100 900;font-display:swap}
+/* One green band with the circle of people; everything else is plain white with rules, no boxes. Blue is money paid, lemon is the price tag. */
+:root{color-scheme:only light;--bg:#FFFFFF;--ink:#0D1B14;--dim:#4A5A51;--rule:#D3DDD7;--soft:#EEF4F0;--band:#0B7A43;--bandink:#FFFFFF;--bandsoft:#D9F0E3;--deep:#075C31;--tag:#F4E04D;--tagink:#14140A;--pay:#2447F9;--payink:#FFFFFF;--head:#FFFFFF;--warn:#A33A00}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#07140D;--ink:#EAF4EE;--dim:#A6BBB0;--rule:#254033;--soft:#0F241A;--band:#0A3A22;--bandink:#F2FAF5;--bandsoft:#BFE0CD;--deep:#062617;--tag:#F4E04D;--tagink:#14140A;--pay:#7F95FF;--payink:#07140D;--head:#F2FAF5;--warn:#FFB07A}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Outfit",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+a{color:inherit;text-underline-offset:3px}
+.in{max-width:1160px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left,0px))}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--pay);outline-offset:3px}
+.hero :focus-visible{outline-color:var(--tag)}
+/* band */
+.hero{background:var(--band);color:var(--bandink);padding:18px 0 30px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:600}
+.theme{background:none;border:1.5px solid var(--bandsoft);color:var(--bandink);border-radius:999px;min-height:44px;padding:0 18px;font-size:15px;font-weight:600}
+h1{font-weight:800;font-size:clamp(40px,11.6vw,82px);line-height:.98;letter-spacing:-.025em;margin:20px 0 0}
+.rw{font-weight:600;font-size:clamp(19px,5vw,25px);line-height:1.25;margin:14px 0 0;color:var(--tag)}
+.lede{margin:12px 0 0;font-size:18px;max-width:36em;color:var(--bandink)}
+.pic{margin:6px -8px 0;position:relative}
+.pic svg{display:block;width:100%;height:auto;overflow:visible}
+.pc{position:relative}
+.flag{position:absolute;left:0;top:0;z-index:1;display:inline-block;background:var(--deep);color:var(--bandink);font-weight:700;font-size:15px;border-radius:999px;padding:4px 14px}
+.seg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--deep);border-radius:16px;padding:5px;gap:5px;margin:4px 0 0}
+.seg button{border:0;background:none;color:var(--bandink);min-height:56px;border-radius:12px;font-weight:600;line-height:1.2;padding:6px 8px}
+.seg button b{display:block;font-size:20px}
+.seg button[aria-pressed="true"]{background:var(--head);color:#0D1B14}
+.seg button:disabled{opacity:.6;cursor:default}
+.key{display:grid;gap:4px;margin:14px 0 0;padding:0;list-style:none;font-size:16px}
+.key li{white-space:nowrap;display:flex;align-items:center;gap:10px}
+.key svg{flex:none}
+.say{font-size:clamp(21px,5.6vw,27px);line-height:1.28;font-weight:600;margin:20px 0 0}
+.say b{font-weight:800;color:var(--tag)}
+.go{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:62px;border:0;border-radius:16px;background:var(--tag);color:var(--tagink);font-size:20px;font-weight:700;margin:22px 0 0;padding:8px 20px}
+.go svg{flex:none}
+.quiet{font-size:15.5px;margin:12px 0 0;color:var(--bandsoft)}
+.stat{margin:14px 0 0;font-weight:600;padding:10px 14px;border-left:5px solid var(--tag);background:var(--deep)}
+/* white part */
+section.w{padding:44px 0 0}
+h2{font-weight:800;font-size:clamp(29px,7.6vw,44px);line-height:1.06;letter-spacing:-.02em;margin:0}
+h3{font-weight:700;font-size:20px;margin:0}
+.mt{margin-top:44px}
+.sub{color:var(--dim);margin:10px 0 0;max-width:40em}
+.ways{margin:20px 0 0;padding:0;border:0;min-width:0}
+.way{display:block;position:relative;border-top:1.5px solid var(--rule);padding:14px 0 16px 42px;cursor:pointer}
+.way:last-of-type{border-bottom:1.5px solid var(--rule)}
+.way input{position:absolute;left:0;top:17px;width:26px;height:26px;margin:0;accent-color:var(--pay)}
+.way .a{display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:19px;line-height:1.3}
+.way .a span:last-child{white-space:nowrap}
+.way .b{display:flex;justify-content:space-between;gap:12px;color:var(--dim);font-size:16px}
+.way .b span:last-child{white-space:nowrap}
+.way .bar{display:block;height:12px;background:var(--soft);margin:9px 0 0;border-radius:6px}
+.way .bar i{display:block;height:12px;border-radius:6px;background:var(--pay);min-width:3px}
+.way.off{cursor:default}
+.form{display:grid;gap:16px;margin:20px 0 0}
+.f label,.f .l{display:block;font-weight:600}
+.f input,.f select{width:100%;min-height:50px;border:0;border-bottom:3px solid var(--ink);background:var(--soft);border-radius:8px 8px 0 0;padding:8px 12px;font-size:19px;font-weight:600}
+.f .two{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:8px}
+.f small,.hint{display:block;color:var(--dim);font-size:15px;margin-top:5px;line-height:1.4}
+.bad{color:var(--warn);font-weight:600;margin:0}
+table{width:100%;border-collapse:collapse;margin:22px 0 0;font-size:17px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:9px 0 9px 10px;border-bottom:1.5px solid var(--rule);font-weight:500}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+thead th{font-size:15px;color:var(--dim);font-weight:600;vertical-align:bottom;line-height:1.25}
+tfoot td{font-weight:800;font-size:20px;border-bottom:0}
+/* compare */
+.cmp{position:relative;margin:20px auto 0;overflow:hidden;background:var(--soft);border-radius:4px}
+.cmp .box{position:relative;overflow:hidden;width:100%}
+.cmp img{position:absolute;display:block;max-width:none}
+.cmp .aft{position:absolute;top:0;bottom:0;right:0;overflow:hidden}
+.cmp .aft .inner{position:absolute;top:0;bottom:0;right:0}
+.cmp .bar2{position:absolute;top:0;bottom:0;width:4px;margin-left:-2px;background:#FFFFFF}
+.cmp .knob{position:absolute;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:#FFFFFF;border:5px solid #2447F9;display:grid;place-items:center}
+.cmp input{position:absolute;left:0;top:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.cmp input:focus-visible + .knob{outline:4px solid var(--tag)}
+.lab{position:absolute;bottom:0;background:#0D1B14;color:#FFFFFF;font-weight:700;font-size:16px;padding:6px 12px;pointer-events:none}
+.zoom{display:flex;gap:8px;margin:12px 0 0}
+.pill{border:2px solid var(--ink);background:none;border-radius:999px;min-height:44px;padding:4px 18px;font-weight:600;font-size:16px}
+.pill[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.slide{margin:20px 0 0}
+.slide .a{display:flex;justify-content:space-between;gap:10px;font-weight:600}
+.slide input{width:100%;height:44px;margin:0;accent-color:var(--pay)}
+.big{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:baseline;margin:18px 0 0}
+.big b{white-space:nowrap;font-size:clamp(34px,9vw,52px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.big span{color:var(--dim);font-size:18px}
+.do{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+.btn{border:0;background:var(--pay);color:var(--payink);border-radius:14px;min-height:54px;padding:8px 22px;font-weight:700;font-size:18px;flex:1 1 200px}
+.btn.alt{background:none;color:var(--ink);border:2px solid var(--ink)}
+.copy{border-left:5px solid var(--tag);padding:4px 0 4px 16px;margin:18px 0 0;font-size:18px;overflow-wrap:anywhere}
+.place{display:flex;gap:12px;align-items:flex-start;margin:18px 0 0;font-weight:500}
+.place svg{flex:none;margin-top:2px}
+/* who gains */
+.who{list-style:none;margin:22px 0 0;padding:0}
+.who li{align-items:start;display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 14px;border-top:1.5px solid var(--rule);padding:16px 0}
+.who svg{margin-top:2px}
+.who p{margin:3px 0 0;color:var(--dim)}
+.org{margin:10px 0 0;font-weight:600;font-size:18px}
+details{border-top:1.5px solid var(--rule)}
+details:last-of-type{border-bottom:1.5px solid var(--rule)}
+summary{cursor:pointer;font-weight:700;font-size:19px;padding:15px 0;min-height:44px}
+details p,details li{color:var(--dim);max-width:46em}
+details p{margin:0 0 14px} details ul,details ol{margin:0 0 16px;padding-left:22px;display:grid;gap:8px}
+details a{overflow-wrap:anywhere}
+footer{margin:44px 0 0;padding:22px 0 calc(28px + env(safe-area-inset-bottom,0px));font-size:16px;color:var(--dim);border-top:1.5px solid var(--rule)}
+footer b{color:var(--ink)} footer a{display:inline-block;padding:6px 0}
+.stroke{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sk-pay{stroke:var(--pay)} .sk-tag{stroke:var(--tagink)}
+.h{fill:var(--head)} .m{fill:#2447F9} .hs{fill:none;stroke:var(--head)}
+.tg{fill:var(--tag)} .tt{fill:var(--tagink);font-weight:800;text-anchor:middle} .ts{fill:var(--tagink);font-weight:600;text-anchor:middle} .st{fill:none;stroke:var(--tag);stroke-width:3} .hole{fill:var(--band)}
+.nofoto{fill:var(--deep)} .nf{fill:none;stroke:var(--bandink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rip{fill:none;stroke:var(--bandink);stroke-width:3;opacity:0}
+@media (min-width:900px){
+ .hero{padding:26px 0 52px}
+ .hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,600px);gap:0 56px;align-items:start}
+ .tx1{grid-column:1;grid-row:1} .pc{grid-column:2;grid-row:1 / span 2} .tx2{grid-column:1;grid-row:2}
+ h1{font-size:72px;margin-top:34px} .pic{margin:0} .key{display:flex;flex-wrap:wrap;gap:4px 28px}
+ section.w{padding:76px 0 0} .mt{margin-top:0}
+ .two-col{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:0 80px;align-items:start}
+ .form{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 20px} .f.full{grid-column:1 / span 2}
+ .who{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 80px}
+ .mk{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:0 64px;align-items:start}
+ .go{width:auto;padding:8px 32px}
+}
+@media (prefers-reduced-motion:no-preference){
+ .m{animation:pay .45s both cubic-bezier(.2,1.5,.5,1);transform-box:fill-box;transform-origin:center}
+ .rip{animation:rip 1.5s both ease-out}
+ .tagg{animation:sway 1.6s both ease-out;transform-origin:80px 66px}
+ .way .bar i{transition:width .5s ease}
+ @keyframes pay{from{transform:scale(0)}to{transform:scale(1)}}
+ @keyframes rip{0%{transform:scale(.55);opacity:.9}100%{transform:scale(1);opacity:0}}
+ @keyframes sway{0%{transform:rotate(-14deg)}30%{transform:rotate(9deg)}60%{transform:rotate(-5deg)}100%{transform:rotate(0)}}
+}
+</style>
+</head>
+<body>
+<header class="hero"><div class="in">
+ <div class="top"><span>SAANO</span><button class="theme" id="theme" type="button">Dark</button></div>
+ <div class="hg">
+  <div class="tx1">
+   <h1>What Did My Photo Cost the Group?</h1>
+   <p class="rw">Ifoto yanjye yatwaye itsinda angahe?</p>
+   <p class="lede">Pick a photo or video and see what everyone who receives it pays in mobile data. Then make a lighter copy.</p>
+  </div>
+  <div class="pc">
+   <span class="flag" id="flagp">Sample</span>
+   <div class="pic" id="pic"></div>
+   <div class="seg" role="group" aria-label="Which file the group receives">
+    <button type="button" id="v-sent" aria-pressed="true"></button>
+    <button type="button" id="v-light" aria-pressed="false"></button>
+   </div>
+   <ul class="key" id="key"></ul>
+  </div>
+  <div class="tx2">
+      <p class="say" id="say"></p>
+   <button class="go" id="b-file" type="button"><svg class="stroke sk-tag" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h6" /><path d="M19 2v6" /><path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5" /><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /><circle cx="9" cy="9" r="2" /></svg> Choose my photo or video</button>
+   <input type="file" id="file" accept="image/*,video/*,.heic,.heif,.pdf" hidden>
+   <p class="stat" id="stat" role="status" aria-live="polite" hidden></p>
+   <p class="quiet">No upload, nothing saved. It works with your internet off.</p>
+  </div>
+ </div>
+</div></header>
+
+<main>
+<section class="w"><div class="in two-col">
+ <div>
+  <h2>How was it sent?</h2>
+  <p class="sub" id="fileline"></p>
+  <fieldset class="ways" id="ways" aria-label="How it was sent"></fieldset>
+  <p class="hint" id="wayhint"></p>
+  <table id="tab"></table>
+  <p class="hint" id="more"></p>
+  <div class="do"><button class="btn alt" type="button" id="b-cost" style="flex:0 1 auto">Copy the cost</button></div>
+ </div>
+ <div>
+  <h2 id="gh" class="mt">Who opens it?</h2>
+  <div class="form">
+   <div class="f"><label for="people">People who receive it</label><input id="people" type="text" inputmode="numeric" autocomplete="off"><small>The group, without you.</small></div>
+   <div class="f"><label for="nob">Of them, without a bundle</label><input id="nob" type="text" inputmode="numeric" autocomplete="off"><small>A guess is fine.</small></div>
+   <div class="f full"><label for="pn-s">Price of a MB without a bundle</label><div class="two"><select id="pn-s"></select><input id="pn" type="text" inputmode="decimal" autocomplete="off" aria-label="Price of a MB without a bundle, number"></div></div>
+   <div class="f full"><label for="pb-s">Price of a MB inside a bundle</label><div class="two"><select id="pb-s"></select><input id="pb" type="text" inputmode="decimal" autocomplete="off" aria-label="Price of a MB inside a bundle, number"></div></div>
+   <div class="f full"><label for="cur">Money</label><input id="cur" type="text" maxlength="8" autocomplete="off"><small>Outside Rwanda, type your own prices and currency.</small></div>
+   <p class="bad f full" id="bad" role="alert" hidden></p>
+  </div>
+ </div>
+</div></section>
+
+<section class="w" id="lighter"><div class="in">
+ <h2>Make it lighter</h2>
+ <p class="sub" id="lsub">Slide the line across the picture. Left is the original, right is the lighter copy.</p>
+ <div class="mk" id="mk">
+  <div>
+   <div class="cmp" id="cmp"></div>
+   <div class="zoom" id="zoom" role="group" aria-label="View"><button class="pill" type="button" id="z-all" aria-pressed="true">Whole picture</button><button class="pill" type="button" id="z-in" aria-pressed="false">Close up</button></div>
+   <p class="hint" id="cmpnote"></p>
+  </div>
+  <div>
+   <div class="slide"><div class="a"><label for="long">Longest side</label><span id="long-t"></span></div><input type="range" id="long" min="0" max="7" step="1"></div>
+   <div class="slide"><div class="a"><label for="q">Picture quality</label><span id="q-t"></span></div><input type="range" id="q" min="40" max="90" step="10"></div>
+   <div class="big"><b id="lsize"></b><span id="lwas"></span></div>
+   <div class="big"><b id="lkeep"></b><span id="lkeep2"></span></div>
+   <p class="place" id="place" hidden></p>
+   <p class="copy" id="copy"></p>
+   <div class="do"><button class="btn" type="button" id="b-save">Save the lighter copy</button><button class="btn alt" type="button" id="b-copy">Copy this line</button></div>
+   <p class="hint" id="lhint"></p>
+  </div>
+ </div>
+</div></section>
+
+<section class="w"><div class="in">
+ <h2>What each one gets back</h2>
+ <ul class="who">
+  <li><svg class="stroke sk-pay" width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg><div><h3>You</h3><p>The price before you press send, and a copy that doesn't hold the place where you took it.</p></div></li>
+  <li><svg class="stroke sk-pay" width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><path d="M16 3.128a4 4 0 0 1 0 7.744" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><circle cx="9" cy="7" r="4" /></svg><div><h3>Family, church or school group</h3><p>Posters and notices that a member on the last MB of a bundle can still open.</p></div></li>
+  <li><svg class="stroke sk-pay" width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5" /><path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244" /><path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05" /></svg><div><h3>Small shop</h3><p>Offers that cost a customer without a bundle <span id="w1"></span> to open. In the sample, it was <span id="w2"></span>.</p></div></li>
+  <li><svg class="stroke sk-pay" width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 18v-7" /><path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z" /><path d="M14 18v-7" /><path d="M18 18v-7" /><path d="M3 22h18" /><path d="M6 18v-7" /></svg><div><h3>Bank or fintech</h3><p>A check on every picture or statement sent by chat: what will the customer pay to read it?</p></div></li>
+  <li><svg class="stroke sk-pay" width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.9 16.1C1 12.2 1 5.8 4.9 1.9" /><path d="M7.8 4.7a6.14 6.14 0 0 0-.8 7.5" /><circle cx="12" cy="9" r="2" /><path d="M16.2 4.8c2 2 2.26 5.11.8 7.47" /><path d="M19.1 1.9a9.96 9.96 0 0 1 0 14.1" /><path d="M9.5 18h5" /><path d="m8 22 4-11 4 11" /></svg><div><h3>Operator</h3><p>The same message with less traffic at the busy hour. In the sample, <span id="w3"></span> for one group instead of <span id="w4"></span>.</p></div></li>
+  <li><svg class="stroke sk-pay" width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" /><path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14" /><path d="M8 6v8" /></svg><div><h3>Public body or NGO</h3><p>A notice that costs the person who receives it close to nothing, with the figure to show for it.</p></div></li>
+ </ul>
+ <p class="org">Want this inside your own app or menu? <a href="https://wa.me/250788312423?text=Hello%20Frutos%2C%20I%20would%20like%20%22What%20Did%20My%20Photo%20Cost%20the%20Group%3F%22%20inside%20our%20own%20app%20or%20menu." target="_blank" rel="noopener">Write on WhatsApp</a></p>
+</div></section>
+
+<section class="w"><div class="in">
+ <h2 style="margin-bottom:18px">How it works out the answer</h2>
+ <details open><summary>The sum</summary>
+  <p>Size of the file in MB, times the price of a MB, times the people who receive it. People without a bundle and people inside one are counted apart. 1 MB is 1,000,000 bytes.</p>
+  <p>"As a photo" and "in HD" are estimates. The page makes your picture smaller here on your device, the way the app would, and weighs the result: at most 1600 pixels on the longest side for a photo, 5120 for HD. The JPEG quality of 75 and 85 is my assumption, because the apps don't publish theirs. "As a document" is the exact size of your file.</p>
+ </details>
+ <details><summary>What it can't tell</summary>
+  <ul>
+   <li>People on Wi-Fi pay nothing. People who turned off automatic download pay only if they tap the picture.</li>
+   <li>Real bundles differ. The bundle price here is a national average, so type your own if you know it.</li>
+   <li>Videos are counted at full size. The app may shrink a video before it sends it, and this page can't imitate that.</li>
+   <li>If you send the lighter copy as a photo, the app may shrink it once more. As a document it keeps the size shown.</li>
+   <li>The place is looked for in the EXIF part of JPEG photos only.</li>
+  </ul>
+ </details>
+ <details><summary>Where the figures come from</summary>
+  <ul>
+   <li>Prices in Rwanda: 10 Frw per MB on MTN and 5 on Airtel without a bundle; on average 0.9967 on MTN and 0.2310 on Airtel inside one. RURA, <a href="https://www.rura.rw/fileadmin/user_upload/RURA/Documents/Sectors/ICT/Statistics/Quarterly_publication/ICT_Sector_Statistics_Report_as_of_the_Second_Quarter_of_the_year_2026.pdf" target="_blank" rel="noopener">ICT statistics, second quarter of 2026</a>, section 4.3 and Table 35.</li>
+   <li>Across Africa, 2 GB of mobile data cost a median 4.2% of income per person in 2024, the highest of any region. <a href="https://www.itu.int/dms_pub/itu-d/md/22/wtdc25/inf/D22-WTDC25-INF-0002!!PDF-E.pdf" target="_blank" rel="noopener">ITU</a>.</li>
+   <li>Standard or HD photos, and documents up to 2 GB: <a href="https://whatsapp.com/faq/en/android/23112542" target="_blank" rel="noopener">WhatsApp help</a>. About 1600 by 1200 pixels for a standard photo and at most 5120 for HD: <a href="https://www.idownloadblog.com/2023/12/04/whatsapp-iphone-share-photo-video-full-resolution-tutorial/" target="_blank" rel="noopener">measured by iDownloadBlog</a>, December 2023.</li>
+   <li>The sample poster is drawn, and its place is invented. Its sizes were weighed on the full 4032 by 3024 original. This page carries a small copy, so that opening it stays under 0.5 MB.</li>
+  </ul>
+ </details>
+</div></section>
+</main>
+<footer><div class="in">Made by <b>Frutos Kamanzi</b>, SAANO AI NETWORKS<br><a href="https://wa.me/250788312423" target="_blank" rel="noopener">WhatsApp +250 788 312 423</a> &nbsp; <a href="/privacy/">Privacy</a></div></footer>
+
+<script src="core.js"></script>
+<script src="sample.js"></script>
+<script>
+(function(){
+"use strict";
+var C=window.CORE,M=window.SAMPLE,$=function(i){return document.getElementById(i)},R=document.documentElement;
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return "&#"+c.charCodeAt(0)+";"})}
+var LONG=M.long,WN={photo:["As a photo","the app shrinks it to about 1600 pixels"],hd:["As an HD photo","shrunk to at most 5120 pixels"],file:["As a document","the full file travels"]};
+var G={people:M.people,noBundle:M.noBundle,priceNo:10,priceBundle:.9967,cur:"Frw"};
+var S=sample(),view="sent",zoom=false,line=50,job=0,urls=[];
+function sample(){return {sample:true,name:M.name,bytes:M.bytes,w:M.w,h:M.h,kind:"jpeg",sizes:{photo:M.asPhoto,hd:M.asHd},way:"file",gps:M.gps,li:3,q:70,light:M.sizes[1280][3],lightUrl:null,pic:M.light,before:M.close,can:true}}
+function ans(){return C.answer({bytes:S.bytes,sizes:S.sizes,way:S.way,light:S.can?S.light:0,people:G.people,noBundle:G.noBundle,priceNo:G.priceNo,priceBundle:G.priceBundle})}
+function m(x){return esc(C.money(x)+" "+G.cur)}
+
+/* ---- the circle ---- */
+function draw(){
+  var a=ans(),lit=view==="light"&&a.light,c=lit?a.light:a.sent,big=Math.max(a.sent.eachNo,a.sent.eachBundle,1e-9),k=C.circle(G.people,G.noBundle),f=C.frame(S.w||4,S.h||3),h=[];
+  var lab=(lit?"The lighter copy":"This file")+" costs "+C.group(G.people)+" people "+C.money(c.total)+" "+G.cur+" in mobile data";
+  h.push('<svg viewBox="-300 -300 600 600" role="img" aria-label="'+esc(lab)+'">');
+  h.push('<circle class="rip" r="290"/><circle class="rip" r="290" style="animation-delay:.25s"/>');
+  k.dots.forEach(function(d){
+    var e=d.no?c.eachNo:c.eachBundle,r=Math.max(1.6,d.r*Math.sqrt(Math.min(1,e/big))*.93),dl=(.1+d.ring*.18+(d.a+1.6)/6.3*.5).toFixed(2);
+    h.push('<circle class="h" cx="'+d.x.toFixed(1)+'" cy="'+d.y.toFixed(1)+'" r="'+d.r.toFixed(1)+'"/>');
+    if(e>0)h.push('<circle class="m" style="animation-delay:'+dl+'s" cx="'+d.x.toFixed(1)+'" cy="'+d.y.toFixed(1)+'" r="'+r.toFixed(1)+'"/>');
+  });
+  var x=f.x.toFixed(1),y=f.y.toFixed(1),w=f.w.toFixed(1),q=f.h.toFixed(1);
+  if(S.pic)h.push('<rect class="h" x="'+(f.x-5).toFixed(1)+'" y="'+(f.y-5).toFixed(1)+'" width="'+(f.w+10).toFixed(1)+'" height="'+(f.h+10).toFixed(1)+'"/><image x="'+x+'" y="'+y+'" width="'+w+'" height="'+q+'" preserveAspectRatio="xMidYMid slice" href="'+esc(S.pic)+'"/>');
+  else h.push('<rect class="nofoto" x="'+x+'" y="'+y+'" width="'+w+'" height="'+q+'" rx="10"/><g transform="translate(-48,'+(f.y+f.h/2-48).toFixed(1)+') scale(4)">'+(S.kind==="video"?'<path class="nf" d="M8 5v14l11-7z"/>':'<path class="nf" d="M6 2h8l5 5v15H6z M14 2v6h5"/>')+'</g>');
+  var t=C.money(c.total)+" "+G.cur,fs=Math.min(50,330/Math.max(6,t.length)*1.02),tw=Math.max(150,Math.min(250,t.length*fs*.56+46));
+  h.push('<g class="tagg"><path class="st" d="M'+(f.x+f.w-14).toFixed(1)+' 62 Q '+(tw/2+16).toFixed(1)+' 74 '+(tw/2-18).toFixed(1)+' 92"/><g transform="translate(0,-17) rotate(-3 0 128)"><path class="tg" d="M'+(-tw/2).toFixed(1)+' 88 H'+(tw/2-22).toFixed(1)+' L'+(tw/2+4).toFixed(1)+' 108 V152 L'+(tw/2-22).toFixed(1)+' 172 H'+(-tw/2).toFixed(1)+' Z"/><circle class="hole" cx="'+(tw/2-14).toFixed(1)+'" cy="108" r="6"/><text class="tt" x="-8" y="134" font-size="'+fs.toFixed(1)+'">'+esc(t)+'</text><text class="ts" x="-8" y="160" font-size="20">for '+C.group(G.people)+(G.people===1?" person":" people")+'</text></g></g></svg>');
+  $("pic").innerHTML=h.join("");
+  var ic=function(e){var r=Math.max(1.4,11*Math.sqrt(Math.min(1,e/big))*.93);return '<svg width="26" height="26" viewBox="-13 -13 26 26" aria-hidden="true"><circle class="h" r="12"/><circle class="m" r="'+r.toFixed(1)+'"/></svg>'};
+  $("key").innerHTML=(c.noBundle?"<li>"+ic(c.eachNo)+"<span>No bundle: "+m(c.eachNo)+" each</span></li>":"")+(c.inBundle?"<li>"+ic(c.eachBundle)+"<span>In a bundle: "+m(c.eachBundle)+" each</span></li>":"")+(k.per>1?"<li><span>Each circle stands for up to "+k.per+" people.</span></li>":"");
+  $("v-sent").innerHTML="As sent <b>"+(a.estimate?"about ":"")+esc(C.size(a.sentBytes))+"</b>";$("v-light").innerHTML="Lighter copy <b>"+(a.light?esc(C.size(S.light)):S.busy?"working on it":"not for this file")+"</b>";
+  $("v-light").disabled=!a.light;$("v-sent").setAttribute("aria-pressed",String(!lit));$("v-light").setAttribute("aria-pressed",String(!!lit));
+  var how={photo:"sent as a photo",hd:"sent as an HD photo",file:"sent as a document"}[S.way];if(S.kind==="video")how="sent at full size";
+  var it=S.kind==="video"?"video":S.sample?"poster":S.pic?"photo":"file";
+  $("say").innerHTML=(S.sample?"In the sample, this ":"Your ")+(a.estimate?"photo, "+how+" at about <b>"+esc(C.size(a.sentBytes))+"</b>,":"<b>"+esc(C.size(a.sentBytes))+"</b> "+it+", "+how+",")+" costs the group <b>"+m(a.sent.total)+"</b>."+(a.light?a.smaller?" The "+esc(C.size(S.light))+" copy costs <b>"+m(a.light.total)+"</b>.":" It is already light. Nothing to gain from a copy at these settings.":"");
+}
+/* ---- ways, table, group ---- */
+function ways(){
+  var ks=S.sizes?["photo","hd","file"]:["file"],c={},top=0,h="";
+  ks.forEach(function(k){var b=k==="file"?S.bytes:S.sizes[k];if(b>0){b=Math.min(b,S.bytes);c[k]=C.cost({bytes:b,people:G.people,noBundle:G.noBundle,priceNo:G.priceNo,priceBundle:G.priceBundle});c[k].b=b;top=Math.max(top,c[k].total)}});
+  ks.forEach(function(k){var t=WN[k],v=c[k];if(k==="file"&&S.kind==="video")t=["As a video or document","counted at full size"];
+    h+='<label class="way'+(v?"":" off")+'"><input type="radio" name="way" value="'+k+'"'+(S.way===k?" checked":"")+(v?"":" disabled")+'><span class="a"><span>'+t[0]+'</span><span>'+(v?m(v.total):"&hellip;")+'</span></span><span class="b"><span>'+t[1]+'</span><span>'+(v?(k==="file"?"":"about ")+esc(C.size(v.b)):"weighing")+'</span></span><span class="bar"><i style="width:'+(v&&top?Math.max(.5,v.total/top*100).toFixed(1):0)+'%"></i></span></label>'});
+  $("ways").innerHTML=h;
+  $("wayhint").textContent=S.kind==="video"?"The app may shrink a video before it sends it, so the real cost can be lower.":S.sizes?"Photo and HD sizes are estimates, worked out on this device.":"";
+  $("fileline").textContent=(S.sample?"Sample: ":"")+S.name+", "+C.size(S.bytes)+(S.w?", "+S.w+" by "+S.h+" pixels":"")+".";
+}
+function table(){
+  var a=ans(),l=a.light,row=function(n,p,x,y){return "<tr><td>"+n+"</td><td>"+C.group(p)+"</td><td>"+C.money(x)+"</td>"+(l?"<td>"+C.money(y)+"</td>":"")+"</tr>"};
+  $("tab").innerHTML="<thead><tr><th>"+esc(G.cur)+"</th><th>People</th><th>As sent</th>"+(l?"<th>Lighter copy</th>":"")+"</tr></thead><tbody>"+row("No bundle",a.sent.noBundle,a.sent.totalNo,l&&l.totalNo)+row("In a bundle",a.sent.inBundle,a.sent.totalBundle,l&&l.totalBundle)+"</tbody><tfoot>"+row("Together",a.sent.people,a.sent.total,l&&l.total)+"</tfoot>";
+  $("more").textContent="One like this every day for 30 days: "+C.money(a.sent.total*30)+" "+G.cur+(l&&a.smaller?" as sent, "+C.money(l.total*30)+" "+G.cur+" with the lighter copy":"")+". Sending it once costs you "+C.money(a.sent.eachNo)+" "+G.cur+" without a bundle.";
+}
+/* ---- before and after ---- */
+function compare(){
+  var ok=S.can,reg=S.sample?M.region:zoom?{x:.36,y:.36,w:.28,h:.28}:{x:0,y:0,w:1,h:1};$("mk").hidden=!ok;
+  $("zoom").hidden=!!S.sample;$("z-all").setAttribute("aria-pressed",String(!zoom));$("z-in").setAttribute("aria-pressed",String(zoom));
+  if(!ok)return;
+  var ar=(S.w*reg.w)/(S.h*reg.h),at=function(r){return "width:"+100/r.w+"%;height:"+100/r.h+"%;left:"+-r.x/r.w*100+"%;top:"+-r.y/r.h*100+"%"},full={x:0,y:0,w:1,h:1};
+  var bs=S.sample?at(full):at(reg),au=S.lightUrl||S.pic,as=S.sample&&S.lightUrl?at(full):at(reg);
+  $("cmp").style.maxWidth=Math.round(Math.min(760,620*ar))+"px";
+  $("cmp").innerHTML='<div class="box" style="padding-top:'+(100/ar).toFixed(3)+'%"><img alt="The original" src="'+esc(S.before)+'" style="'+bs+'"><div class="aft" id="aft"><div class="inner" id="inner"><img alt="The lighter copy" src="'+esc(au)+'" style="'+as+'"></div></div><span class="lab" style="left:0">'+esc(C.size(S.bytes))+'</span><span class="lab" style="right:0">'+esc(C.size(S.light))+'</span><div class="bar2" id="bar2"></div><input type="range" id="cut" min="2" max="98" value="'+line+'" aria-label="Move the line between the original and the lighter copy"><div class="knob" id="knob" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="#2447F9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>';
+  $("knob").style.pointerEvents="none";cut();$("cut").addEventListener("input",function(){line=+this.value;cut()});
+  $("cmpnote").textContent=S.sample?"Close up of the sample poster, about a quarter of its width.":zoom?"Close up of the middle.":"";
+}
+function cut(){$("aft").style.left=line+"%";$("inner").style.width=100/(1-line/100)+"%";$("bar2").style.left=$("knob").style.left=line+"%"}
+var PIN='<svg class="stroke sk-pay" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></svg>';
+function lighter(){
+  $("lsub").textContent=S.can?"Slide the line across the picture. Left is the original, right is the lighter copy.":S.busy?"Opening your picture.":S.why||"";
+  $("long").value=S.li;$("q").value=S.q;
+  if(!S.can)return;
+  var a=ans(),d=C.fit(S.w,S.h,LONG[S.li]);
+  $("long-t").textContent=d.w+" by "+d.h+" pixels";$("q-t").textContent=S.q+" of 100";
+  $("lsize").textContent=C.size(S.light);$("lwas").textContent="instead of "+C.size(a.sentBytes);
+  $("lkeep").textContent=C.money(a.keeps)+" "+G.cur;$("lkeep2").textContent=a.smaller?"stays with the group each time":"to gain. Your photo is already this light; send it as it is";
+  $("place").hidden=!S.gps;
+  if(S.gps)$("place").innerHTML=PIN+"<span>The original holds the place where it was taken ("+Math.abs(S.gps.lat).toFixed(2)+(S.gps.lat<0?" S, ":" N, ")+Math.abs(S.gps.lon).toFixed(2)+(S.gps.lon<0?" W":" E")+"). The lighter copy doesn't.</span>";
+  var tx=a.smaller?C.line({light:S.light,sent:a.sentBytes,people:G.people,lightCost:a.light.total,sentCost:a.sent.total,cur:G.cur}):C.costLine({sent:a.sentBytes,people:G.people,sentCost:a.sent.total,cur:G.cur});
+  $("copy").textContent=tx;$("b-save").hidden=!!S.sample;
+  $("lhint").textContent=S.sample?"Choose your own photo to save a copy of it.":"Send the copy as a document to keep this size."+(S.kind==="gif"?" A lighter copy of a GIF no longer moves.":"");
+}
+function audience(){var o={people:50,noBundle:20,priceNo:10,priceBundle:.9967},a=C.cost(Object.assign({bytes:M.bytes},o)),b=C.cost(Object.assign({bytes:M.sizes[1280][3]},o));
+  $("w1").textContent=C.money(b.eachNo)+" Frw";$("w2").textContent=C.money(a.eachNo)+" Frw for the full file";$("w3").textContent=C.size(b.mbAll*C.MB);$("w4").textContent=C.size(a.mbAll*C.MB)}
+function all(){$("flagp").hidden=!S.sample;draw();ways();table();compare();lighter()}
+
+/* ---- pictures: canvas only here ---- */
+function blobOf(cv,q){return new Promise(function(ok,no){try{cv.toBlob(function(b){b&&b.size>0&&b.type==="image/jpeg"?ok(b):no(new Error("no copy"))},"image/jpeg",q)}catch(e){no(e)}})}
+function encode(img,w,h,long,q){
+  var d=C.fit(w,h,long),cap=16e6,sc=1;if(d.w*d.h>cap){sc=Math.sqrt(cap/(d.w*d.h));d={w:Math.round(d.w*sc),h:Math.round(d.h*sc)}}
+  var cv=document.createElement("canvas");cv.width=d.w;cv.height=d.h;var x=cv.getContext("2d");if(!x)return Promise.reject(new Error("no canvas"));
+  x.fillStyle="#fff";x.fillRect(0,0,d.w,d.h);x.imageSmoothingEnabled=true;x.imageSmoothingQuality="high";x.drawImage(img,0,0,d.w,d.h);
+  return blobOf(cv,q).then(function(b){cv.width=cv.height=1;return {blob:b,bytes:Math.round(b.size/(sc*sc))}});
+}
+function load(src){return new Promise(function(ok,no){var i=new Image();i.onload=function(){i.naturalWidth?ok(i):no(new Error("empty"))};i.onerror=function(){no(new Error("cannot open"))};i.src=src})}
+function keep(b){var u=URL.createObjectURL(b);urls.push(u);return u}
+var wait=0;
+function relight(){
+  var me=++job;clearTimeout(wait);
+  if(S.sample){S.light=M.sizes[LONG[S.li]][(S.q-40)/10];all();
+    wait=setTimeout(function(){load(M.close).then(function(i){return encode(i,i.naturalWidth,i.naturalHeight,Math.round(i.naturalWidth*Math.min(1,LONG[S.li]/M.w)),S.q/100)}).then(function(r){if(me!==job||!S.sample)return;if(S.lightUrl)URL.revokeObjectURL(S.lightUrl);S.lightUrl=keep(r.blob);compare()}).catch(function(){})},80);return}
+  lighter();
+  wait=setTimeout(function(){encode(S.img,S.w,S.h,LONG[S.li],S.q/100).then(function(r){if(me!==job)return;var old=S.lightUrl;S.light=r.bytes;S.blob=r.blob;S.lightUrl=keep(r.blob);S.pic=S.lightUrl;all();if(old)setTimeout(function(){URL.revokeObjectURL(old)},500)}).catch(function(){tell("This phone couldn't make that copy. Try a smaller longest side.")})},140);
+}
+function tell(t){$("stat").hidden=!t;$("stat").textContent=t||""}
+function bytesOf(f){return new Promise(function(ok,no){var r=new FileReader();r.onload=function(){ok(new Uint8Array(r.result))};r.onerror=function(){no(new Error("read"))};r.readAsArrayBuffer(f)})}
+async function open(f){
+  var me=++job;clearTimeout(wait);
+  if(!f.size){tell("That file is empty. Choose another one.");return}
+  tell("Reading "+f.name);var head;
+  try{head=await bytesOf(f.slice(0,1500000))}catch(e){tell("This file can't be read. If it is still in the cloud, download it to the phone, then choose it again.");return}
+  if(me!==job)return;
+  urls.forEach(function(u){URL.revokeObjectURL(u)});urls=[];
+  var k=C.kind(head,f.name),ex=C.exif(head),pic=k!=="video"&&k!=="pdf"&&(k!=="other"||/^image\//.test(f.type)||/\.(jpe?g|png|webp|gif|bmp|avif|tiff?|jfif)$/i.test(f.name));
+  S={sample:false,name:f.name||"file",bytes:f.size,kind:k,gps:ex.gps,w:0,h:0,sizes:null,way:"file",li:3,q:70,light:0,can:false,pic:null,busy:pic};view="sent";zoom=false;line=50;
+  if(!pic){S.why=k==="video"?"A video can be priced here, not made lighter. To send less, trim it in your phone's gallery, or send one picture from it.":"This kind of file can be priced here, not made lighter.";tell("");all();return}
+  all();
+  try{
+    var u=keep(f),img=await load(u);if(me!==job)return;
+    S.img=img;S.w=img.naturalWidth;S.h=img.naturalHeight;S.before=u;
+    var r=await encode(img,S.w,S.h,LONG[S.li],S.q/100);if(me!==job)return;
+    var chk=C.exif(await bytesOf(r.blob));if(chk.gps)throw new Error("place kept");
+    S.light=r.bytes;S.blob=r.blob;S.lightUrl=S.pic=keep(r.blob);S.can=true;S.busy=false;S.sizes={photo:0,hd:0};
+    var p=await encode(img,S.w,S.h,C.WAYS.photo.long,C.WAYS.photo.q);if(me!==job)return;S.sizes.photo=p.bytes;S.way="photo";tell("");all();
+    await new Promise(function(z){setTimeout(z,60)});var hd=await encode(img,S.w,S.h,C.WAYS.hd.long,C.WAYS.hd.q);if(me!==job&&S.img!==img)return;S.sizes.hd=hd.bytes;all();
+  }catch(e){if(me!==job)return;
+    if(S.can){tell("");if(S.sizes&&!S.sizes.photo)S.sizes=null;else if(S.sizes)S.sizes.hd=0;all();return}
+    S.busy=false;S.sizes=null;S.way="file";S.why=k==="heic"?"This browser can't open HEIC, the format many iPhones use. The cost of the full file is right. For a lighter copy, take a screenshot of the photo and choose that.":"This browser can't open the picture, so there is no lighter copy. The cost of the full file is right. If the picture looks broken in your gallery too, choose another one.";
+    tell(k==="heic"?"Cost only: this browser can't open HEIC pictures.":"Cost only: this browser can't open that picture.");all()}
+}
+/* ---- controls ---- */
+function fill(){
+  [["pn-s",C.PRICES.none],["pb-s",C.PRICES.bundle]].forEach(function(p){$(p[0]).innerHTML=p[1].map(function(o){return '<option value="'+o.v+'">'+o.label+"</option>"}).join("")+'<option value="own">My own price</option>'});
+  $("people").value=G.people;$("nob").value=G.noBundle;$("pn").value=G.priceNo;$("pb").value=G.priceBundle;$("cur").value=G.cur;
+}
+function group(){
+  var e=[],p=C.num($("people").value,true),n=C.num($("nob").value,true),a=C.num($("pn").value),b=C.num($("pb").value);
+  if(p==null||p<1||p!==Math.floor(p)||p>1e6)e.push("Type how many people receive it as a whole number, 1 or more.");else G.people=p;
+  if(n==null||n!==Math.floor(n))e.push("Type how many have no bundle, 0 if none.");else if(n>G.people){e.push("More people without a bundle than people in the group. Counted as "+C.group(G.people)+".");G.noBundle=G.people}else G.noBundle=n;
+  if(G.noBundle>G.people)G.noBundle=G.people;
+  if(a==null)e.push("Type the price of a MB as a number, like 10.");else G.priceNo=a;
+  if(b==null)e.push("Type the bundle price of a MB as a number, like 0.9967.");else G.priceBundle=b;
+  G.cur=$("cur").value.trim()||"Frw";
+  [["pn-s",G.priceNo],["pb-s",G.priceBundle]].forEach(function(x){var s=$(x[0]),v=String(x[1]);if(s.value!==v)s.value=[].some.call(s.options,function(o){return o.value===v})?v:"own"});
+  $("bad").hidden=!e.length;$("bad").textContent=e.join(" ");draw();ways();table();lighter();
+}
+["people","nob","pn","pb","cur"].forEach(function(i){$(i).addEventListener("input",group)});
+[["pn-s","pn"],["pb-s","pb"]].forEach(function(p){$(p[0]).addEventListener("change",function(){if(this.value==="own"){$(p[1]).focus();$(p[1]).select()}else{$(p[1]).value=this.value;group()}})});
+$("ways").addEventListener("change",function(e){S.way=e.target.value;view="sent";draw();table();lighter()});
+$("v-sent").addEventListener("click",function(){view="sent";draw()});$("v-light").addEventListener("click",function(){view="light";draw()});
+$("long").addEventListener("input",function(){S.li=+this.value;relight()});$("q").addEventListener("input",function(){S.q=+this.value;relight()});
+$("z-all").addEventListener("click",function(){zoom=false;compare()});$("z-in").addEventListener("click",function(){zoom=true;compare()});
+$("b-file").addEventListener("click",function(){$("file").click()});
+$("file").addEventListener("change",function(){var f=this.files&&this.files[0];if(f)open(f)});
+async function save(blob,name){try{if(window.claude&&claude.use){const d=await claude.use("downloads");if(d){await d.save({filename:name,data:blob});return}}}catch(e){}const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+$("b-save").addEventListener("click",function(){if(S.blob)save(S.blob,S.name.replace(/\.[^.]*$/,"")+"_light.jpg")});
+function copy(b,t,el){var was=b.textContent,done=function(x){b.textContent=x;setTimeout(function(){b.textContent=was},1800)},sel=function(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);done("Selected, now copy it")};
+  try{navigator.clipboard.writeText(t).then(function(){done("Copied")},sel)}catch(e){sel()}}
+$("b-copy").addEventListener("click",function(){copy(this,$("copy").textContent,$("copy"))});
+$("b-cost").addEventListener("click",function(){var a=ans();copy(this,C.costLine({sent:a.sentBytes,people:G.people,sentCost:a.sent.total,cur:G.cur}),$("tab"))});
+function lab(){$("theme").textContent=R.getAttribute("data-theme")==="dark"?"Light":"Dark"}
+$("theme").addEventListener("click",function(){var d=R.getAttribute("data-theme")==="dark"?"light":"dark";R.setAttribute("data-theme",d);try{localStorage.setItem("saano_theme",d)}catch(e){}lab()});
+fill();lab();audience();all();relight();
+window.PAGE={state:function(){return S},group:G,open:open};
+})();
+</script>
+<script src="/visits.js" defer></script>
+</body>
+</html>

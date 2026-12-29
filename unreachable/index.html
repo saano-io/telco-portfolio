@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><script>(function(r,t){try{if(localStorage.getItem("saano_theme")==="dark")t="dark"}catch(e){}r.setAttribute("data-theme",t);addEventListener("beforeprint",function(){t=r.getAttribute("data-theme");r.setAttribute("data-theme","light")});addEventListener("afterprint",function(){r.setAttribute("data-theme",t)})})(document.documentElement,"light")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>When Was I Unreachable?</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="When Was I Unreachable?">
+<meta property="og:description" content="Ni ryari ntabonekaga? Your missed-call alerts show the hours your phone was off the network, and the best hour to call you.">
+<meta property="og:url" content="https://saano-io.pages.dev/unreachable/">
+<meta property="og:image" content="https://saano-io.pages.dev/unreachable/share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="When Was I Unreachable? A 24-hour dial with dark gaps where the phone was off the network">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Read your own missed-call alerts and see which hours your phone was off the network, how many calls found it dark, and the best hour to call you. Your texts stay on your device.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://saano-io.pages.dev/unreachable/">
+<meta name="theme-color" content="#17123F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%2317123F'/%3E%3Cpath d='M20 14A22 22 0 1 0 44 14' fill='none' stroke='%2358E1FF' stroke-width='8' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='12' r='4' fill='%23C9A6FF'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Sora"; src:url("fonts/sora.woff2") format("woff2"); font-weight:100 800; font-display:swap}
+/* Night band on top with one 24-hour dial, one ring a day. Below it: the same days unrolled, then the visitor's own messages. */
+:root{color-scheme:only light;
+  --night:#17123F; --night2:#241C5C; --moon:#F4F1FF; --haze:#B9B0E6; --lit:#58E1FF; --star:#C9A6FF;
+  --bg:#F6F4FF; --ink:#17123F; --dim:#544C80; --line:#D5CEF0; --well:#FFFFFF; --deep:#6B3FC9; --act:#17123F; --act-ink:#FFFFFF; --warn:#9A2C4B}
+:root[data-theme="dark"]{color-scheme:dark;
+  --bg:#0D0A26; --ink:#F4F1FF; --dim:#B3AAE0; --line:#352C70; --well:#17123F; --deep:#C9A6FF; --act:#58E1FF; --act-ink:#0D0A26; --warn:#FF9DB6}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg); color:var(--ink); font-family:"Sora",system-ui,-apple-system,"Segoe UI",sans-serif; font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased; -webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+a{color:inherit; text-underline-offset:3px}
+h1,h2,h3,p{margin:0}
+button,input,textarea,select{font:inherit; font-size:16px}
+:focus-visible{outline:3px solid var(--deep); outline-offset:3px; border-radius:6px}
+.night :focus-visible{outline-color:var(--moon)}
+.in{max-width:1200px; margin:0 auto; padding-left:max(18px, env(safe-area-inset-left, 0px)); padding-right:max(18px, env(safe-area-inset-right, 0px))}
+.btn{appearance:none; -webkit-appearance:none; display:inline-block; min-height:48px; padding:12px 22px; border-radius:24px; border:2px solid var(--act); background:var(--act); color:var(--act-ink); font-weight:600; font-size:15.5px; line-height:1.35; cursor:pointer; text-align:center; text-decoration:none}
+.btn.line{background:transparent; color:var(--ink)}
+.night .btn{border-color:var(--lit); background:var(--lit); color:#17123F}
+.night .btn.line{background:transparent; color:var(--moon); border-color:#6B60B8}
+.link{appearance:none; -webkit-appearance:none; background:none; border:0; padding:10px 0; min-height:44px; color:inherit; font-weight:600; font-size:15px; text-decoration:underline; text-underline-offset:4px; cursor:pointer; text-align:left}
+
+/* the night band */
+.night{background:var(--night); color:var(--moon)}
+.bar{display:flex; justify-content:space-between; align-items:center; padding-top:max(12px, env(safe-area-inset-top, 0px)); font-size:14px; font-weight:600; letter-spacing:.02em; color:var(--haze)}
+.bar button{appearance:none; -webkit-appearance:none; background:none; border:0; color:var(--moon); font-weight:600; font-size:14px; min-height:44px; padding:8px 4px; cursor:pointer}
+.sky{display:grid; grid-template-columns:minmax(0,1fr); gap:10px 48px; padding-bottom:26px}
+h1{font-weight:700; font-size:clamp(33px,9.4vw,58px); line-height:1.04; letter-spacing:-.035em}
+.rw{color:var(--star); font-weight:600; font-size:clamp(17px,4.6vw,21px); margin-top:8px}
+.lede{color:var(--haze); margin-top:10px; font-size:15.5px; max-width:44ch}
+.dial{margin:0 -6px}
+.dial svg{display:block; width:100%; height:auto}
+.tag{display:inline-block; font-size:13.5px; font-weight:700; color:#17123F; background:var(--star); border-radius:14px; padding:4px 12px; margin-bottom:12px}
+.tag.mine{background:var(--lit)}
+.say{font-weight:600; font-size:clamp(24px,6.5vw,33px); line-height:1.24; letter-spacing:-.02em}
+.say b{font-weight:700; color:var(--lit)}
+.sub{margin-top:14px; color:var(--haze); font-size:16px}
+.sub b{color:var(--moon); font-weight:600}
+.go{display:flex; flex-wrap:wrap; gap:12px; margin-top:22px}
+.near{margin-top:14px; font-weight:600; font-size:15.5px} .near.bad{color:#FFB3C6}
+.safe{margin-top:14px; font-size:14.5px; color:var(--haze)}
+
+/* the days unrolled */
+.strip{background:var(--night); color:var(--moon); border-top:1px solid #33297A; padding:22px 0 30px}
+.striphead{display:flex; flex-wrap:wrap; gap:6px 20px; align-items:center; justify-content:space-between}
+.striphead h2{font-size:20px; font-weight:600; letter-spacing:-.01em}
+.span{display:flex; gap:4px; flex-wrap:wrap}
+.span button{appearance:none; -webkit-appearance:none; background:none; border:0; border-bottom:3px solid transparent; color:var(--haze); min-height:44px; padding:8px 10px; font-weight:600; font-size:14.5px; cursor:pointer}
+.span button[aria-pressed="true"]{color:var(--moon); border-bottom-color:var(--lit)}
+.days svg{display:block; width:100%; height:auto; margin-top:8px}
+.day{cursor:pointer}
+.tune{display:grid; grid-template-columns:48px minmax(0,1fr) 48px; gap:12px; align-items:center; margin-top:14px}
+.tune button{appearance:none; -webkit-appearance:none; width:48px; height:48px; border-radius:24px; border:2px solid #6B60B8; background:none; padding:0; cursor:pointer}
+.tune svg{display:block; margin:10px auto; width:24px; height:24px}
+.tune p{text-align:center; font-size:15.5px; min-height:48px; display:grid; align-content:center}
+.legend{display:flex; flex-wrap:wrap; justify-content:center; gap:4px 22px; margin-top:8px; font-size:14px; color:var(--haze)}
+.legend span{display:inline-block}
+.legend i{display:inline-block; width:26px; height:7px; border-radius:4px; background:var(--lit); margin-right:8px; vertical-align:middle}
+.legend i.off{background:#1E1853; border:1px solid #5A4FA8}
+.legend i.bs{background:var(--moon); height:4px}
+.legend i.st{width:9px; height:9px; border-radius:0; background:var(--star); transform:rotate(45deg); margin:0 13px 0 6px}
+
+section.b{padding:52px 0 0}
+h2{font-weight:700; font-size:clamp(25px,6vw,36px); line-height:1.15; letter-spacing:-.025em}
+h3{font-weight:600; font-size:18px; line-height:1.3}
+.p{color:var(--dim); margin-top:8px; max-width:64ch}
+.three{display:grid; grid-template-columns:minmax(0,1fr); gap:34px; margin-top:26px}
+.three>div{border-top:3px solid var(--ink); padding-top:16px; min-width:0}
+textarea,input[type=text],input[type=date],input[type=time]{width:100%; border:2px solid var(--line); border-radius:12px; background:var(--well); color:var(--ink); padding:12px; min-height:48px}
+textarea{min-height:148px; resize:vertical; display:block; margin-top:12px}
+label{display:block; font-size:14.5px; font-weight:600; margin-top:12px}
+label input{margin-top:5px; font-weight:400}
+.pair{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 12px}
+.act{margin-top:16px}
+.steps{margin:12px 0 0; padding-left:20px; color:var(--dim); font-size:15px}
+.steps li{margin-bottom:6px}
+.hand-list{list-style:none; margin:12px 0 0; padding:0; font-size:15px}
+.hand-list li{display:flex; justify-content:space-between; gap:10px; align-items:center; border-bottom:1px solid var(--line)}
+.status{margin-top:24px; font-weight:600; font-size:17px; max-width:70ch}
+.status.bad{color:var(--warn)}
+.tz select{margin-left:8px; min-height:44px; border:2px solid var(--line); border-radius:12px; background:var(--well); color:var(--ink); padding:6px 10px}
+.read{margin-top:18px; color:var(--dim); font-size:15px; max-width:76ch}
+.read li{margin-bottom:6px}
+.read ul{margin:8px 0 0; padding-left:18px}
+.unread q{color:var(--ink); overflow-wrap:anywhere}
+summary{cursor:pointer; font-weight:600; min-height:44px; padding:10px 0}
+
+.two{display:grid; grid-template-columns:minmax(0,1fr); gap:44px 56px; margin-top:24px}
+table{width:100%; border-collapse:collapse; font-size:15px; font-variant-numeric:tabular-nums}
+th{font-size:13.5px; font-weight:600; color:var(--dim); text-align:left; padding:0 8px 8px 0; border-bottom:2px solid var(--ink)}
+td{padding:10px 8px 10px 0; border-bottom:1px solid var(--line); vertical-align:top}
+td:last-child,th:last-child{text-align:right; padding-right:0; white-space:nowrap}
+td b{font-weight:600}
+.dots{letter-spacing:2px; color:var(--deep)}
+.out{margin-top:14px; border-left:4px solid var(--deep); padding:4px 0 4px 16px; white-space:pre-line; font-size:16px; overflow-wrap:anywhere}
+.row{display:flex; flex-wrap:wrap; gap:12px; margin-top:16px}
+
+.who{list-style:none; margin:26px 0 0; padding:0; display:grid; grid-template-columns:minmax(0,1fr); gap:0 48px}
+.who li{display:grid; grid-template-columns:44px minmax(0,1fr); gap:16px; padding:18px 0; border-top:1px solid var(--line)}
+.who svg{width:34px; height:34px; stroke:var(--deep); margin-top:2px}
+.who p{color:var(--dim); font-size:15.5px; margin-top:2px}
+.inside{margin-top:24px; font-weight:600}
+.how{max-width:none}
+.how p,.how li{color:var(--dim); font-size:15.5px}
+.how li{margin-bottom:9px}
+.how b{color:var(--ink); font-weight:600}
+.how ul,.how ol{padding-left:20px; margin:12px 0 0}
+footer{margin-top:60px; border-top:1px solid var(--line); padding:22px 0 calc(34px + env(safe-area-inset-bottom, 0px)); font-size:14.5px; color:var(--dim)}
+footer b{color:var(--ink)}
+footer a{display:inline-block; padding:10px 0}
+@media (min-width:700px){ .who{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (min-width:980px){
+  .sky{grid-template-columns:minmax(0,1.72fr) minmax(0,1fr); grid-template-rows:auto 1fr; padding-bottom:34px}
+  .dial{grid-column:1; grid-row:1 / span 2; margin:-30px 0 0 -14px}
+  .head{grid-column:2; grid-row:1; padding-top:26px} .answer{grid-column:2; grid-row:2; padding-top:26px}
+  h1{font-size:46px} .say{font-size:29px}
+  .three{grid-template-columns:repeat(3,minmax(0,1fr)); gap:44px}
+  .two{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .who{grid-template-columns:repeat(3,minmax(0,1fr))}
+  section.b{padding-top:72px}
+}
+@media (prefers-reduced-motion: no-preference){
+  .hand{transform-box:view-box; transform-origin:380px 380px; animation:sweep 48s linear infinite}
+  @keyframes sweep{to{transform:rotate(360deg)}}
+  .new{animation:tw .9s ease-out both} @keyframes tw{from{opacity:0}}
+}
+</style>
+</head>
+<body>
+<div class="night">
+ <div class="in">
+  <div class="bar"><span>SAANO</span><button id="theme" type="button">Dark</button></div>
+  <main class="sky">
+   <header class="head">
+    <h1>When Was I Unreachable?</h1>
+    <p class="rw" lang="rw">Ni ryari ntabonekaga?</p>
+    <p class="lede">Your network texts you the calls you missed while your phone was off or out of coverage. This page turns those texts into the hours nobody could reach you.</p>
+   </header>
+   <div class="dial"><div id="dial"></div>
+   <p class="legend"><span><i></i>No gap seen</span><span><i class="off"></i>Off the network</span><span><i class="st"></i>Someone called</span><span><i class="bs"></i>Best time to call</span></p></div>
+   <div class="answer">
+    <span class="tag" id="tag">Sample</span>
+    <p class="say" id="say" aria-live="polite"></p>
+    <p class="sub" id="sub"></p>
+    <div class="go"><button class="btn" id="b-file" type="button">Open my SMS backup</button><a class="btn line" href="#mine">Paste or type instead</a></div>
+    <input type="file" id="file" accept=".xml,.txt,text/xml,text/plain" hidden>
+    <p class="near" id="near" hidden></p>
+    <p class="safe">No upload, nothing saved. It works with your internet off.</p>
+   </div>
+  </main>
+ </div>
+</div>
+<div class="strip"><div class="in">
+ <div class="striphead"><h2 id="striph"></h2><div class="span" id="span" role="group" aria-label="How far back"></div></div>
+ <div class="days" id="days"></div>
+ <div class="tune"><button type="button" id="prev" aria-label="Day before"><svg viewBox="0 0 24 24" fill="none" stroke="#F4F1FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><p id="one" aria-live="polite"></p><button type="button" id="next" aria-label="Day after"><svg viewBox="0 0 24 24" fill="none" stroke="#F4F1FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button></div>
+</div></div>
+
+<div class="in">
+ <section class="b" id="mine">
+  <h2>Read your own alerts</h2>
+  <p class="p">They come from your operator and look like this: "You have 1 missed call from +250... AT 2026-12-08 19:22". Use one way or mix them.</p>
+  <div class="three">
+   <div>
+    <h3>From an Android backup</h3>
+    <p class="p">The most exact way. The file holds the minute each alert arrived, which is the minute your phone came back.</p>
+    <ol class="steps"><li>Install the free app SMS Backup &amp; Restore.</li><li>Back up Messages only, and save it on your phone.</li><li>Open the file whose name starts with "sms-" here.</li></ol>
+    <button class="btn act" id="b-file2" type="button">Open the file</button>
+   </div>
+   <div>
+    <h3>Paste the alerts</h3>
+    <p class="p">Any phone. It gives the minutes people called, but not when you came back.</p>
+    <textarea id="paste" aria-label="Missed-call alerts, one after another" placeholder="You have 1 missed call from ..."></textarea>
+    <button class="btn act" id="b-read" type="button">Read these alerts</button>
+   </div>
+   <div>
+    <h3>Type a call yourself</h3>
+    <p class="p">For an alert this page can't read, or a call someone told you about.</p>
+    <label>Day they called<input type="date" id="h-date"></label>
+    <div class="pair"><label>Time they called<input type="time" id="h-at"></label><label>Back on, if known<input type="time" id="h-back"></label></div>
+    <button class="btn act" id="b-add" type="button">Add this call</button>
+    <ul class="hand-list" id="h-list"></ul>
+   </div>
+  </div>
+  <p class="status" id="status" role="status" aria-live="polite" hidden></p>
+  <div class="read" id="read"></div>
+  <button class="link" id="b-clear" type="button" hidden>Clear everything and show the sample</button>
+ </section>
+
+ <section class="b">
+  <h2>Gap by gap</h2>
+  <div class="two">
+   <div><h3 id="st-h">Longest stretches off the network</h3><div id="stretches" style="margin-top:14px"></div></div>
+   <div><h3>Who tried, without their numbers</h3><div id="callers" style="margin-top:14px"></div></div>
+  </div>
+ </section>
+
+ <section class="b">
+  <h2>Two texts to send</h2>
+  <div class="two">
+   <div>
+    <h3>To family, clients or your employer</h3>
+    <p class="out" id="family"></p>
+    <p class="p" id="fam-note"></p>
+    <div class="row"><button class="btn" id="c-family" type="button">Copy this text</button></div>
+   </div>
+   <div>
+    <h3>To your operator, as evidence of a gap</h3>
+    <label style="margin-top:14px">Where the phone was<input type="text" id="place" maxlength="80" placeholder="Village, street or landmark" autocomplete="off"></label>
+    <p class="out" id="operator"></p>
+    <div class="row"><button class="btn" id="c-op" type="button">Copy this text</button><button class="btn line" id="b-csv" type="button">Save the list (CSV)</button></div>
+    <p class="p">The list has times and counts. It has no names and no phone numbers.</p>
+   </div>
+  </div>
+ </section>
+
+ <section class="b">
+  <h2>What each one gets back</h2>
+  <ul class="who">
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="#7A4FD6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><div><h3>You</h3><p>The hours that lose your calls, and one line that tells people when to try.</p></div></li>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="#7A4FD6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5"/><path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244"/><path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05"/></svg><div><h3>A small business</h3><p>How many customers rang while you were off air, and who to call back.</p></div></li>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="#7A4FD6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg><div><h3>A mobile money agent or field worker</h3><p>Proof that the line was down, with start and end times, when a customer says you didn't answer.</p></div></li>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="#7A4FD6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12h.01" /><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" /><path d="M22 13a18.15 18.15 0 0 1-20 0" /><rect width="20" height="14" x="2" y="6" rx="2" /></svg><div><h3>An employer or a clinic</h3><p>The hour that finds staff or patients on the network, so fewer calls are made twice.</p></div></li>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="#7A4FD6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 16.1C1 12.2 1 5.8 4.9 1.9"/><path d="M7.8 4.7a6.14 6.14 0 0 0-.8 7.5"/><circle cx="12" cy="9" r="2"/><path d="M16.2 4.8c2 2 2.26 5.11.8 7.47"/><path d="M19.1 1.9a9.96 9.96 0 0 1 0 14.1"/><path d="M9.5 18h5"/><path d="m8 22 4-11 4 11"/></svg><div><h3>An operator</h3><p>A complaint that arrives with a place, dates and hours, ready to compare with the site's own records.</p></div></li>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="#7A4FD6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="m19 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"/><path d="m5 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M7 21h10"/></svg><div><h3>A regulator</h3><p>How often a subscriber could be reached, hour by hour, which a coverage map doesn't show.</p></div></li>
+  </ul>
+  <p class="inside">Want this inside your own app or menu? <a href="https://wa.me/250788312423?text=Hello%20Frutos%2C%20I%20would%20like%20%22When%20Was%20I%20Unreachable%3F%22%20inside%20our%20own%20app%20or%20menu." target="_blank" rel="noopener">Write to us on WhatsApp</a></p>
+ </section>
+
+ <section class="b how">
+  <h2>How it works out the answer</h2>
+  <div class="two" style="margin-top:8px">
+   <div>
+    <ol>
+     <li><b>Find the alerts.</b> A message counts when it speaks of a missed call and gives a time. English and French wordings are read. Notes that someone is "now reachable" are left out.</li>
+     <li><b>Two times make a gap.</b> The alert says when the person called. The backup says when the alert arrived, which is when the phone came back. The phone was off the network from one to the other.</li>
+     <li><b>Join what overlaps.</b> Three alerts for one evening make one stretch, counted once.</li>
+     <li><b>Look for a habit.</b> Each day is cut into half hours. The hours that repeat are the busiest half hour and its neighbours with at least half as many days, on three days or more.</li>
+     <li><b>Pick the best time to call.</b> It is the longest run of half hours between 07:00 and 21:00 with the fewest gaps. A gap on one day in ten is let through, so that one flat battery doesn't rule out a whole day.</li>
+    </ol>
+   </div>
+   <div>
+    <ul>
+     <li><b>It is a minimum.</b> If nobody called during a gap, no alert exists and the gap can't be seen.</li>
+     <li><b>Off or out of coverage?</b> An alert can't tell a flat battery from a missing signal. Hours that repeat at one place point to coverage; you know the rest.</li>
+     <li><b>Busy lines.</b> Some networks also send alerts when you were on another call. An alert that arrives within 2 minutes of the call is counted as a call, not as a gap. A return after more than 7 days is treated as unknown.</li>
+     <li><b>Rwanda.</b> We found no published wording for alerts on Rwandan networks. If yours isn't read, the page shows it to you, and you can type the call by hand.</li>
+     <li><b>Clock.</b> Arrival times are shown in this device's time zone.</li>
+    </ul>
+    <h3 style="margin-top:22px">Sources, opened 29 December 2026</h3>
+    <ul>
+     <li><a href="https://www.mtn.ng/missed-call-alert/" target="_blank" rel="noopener">MTN Nigeria</a>: the alert is sent the moment the phone reconnects.</li>
+     <li>Alert wordings: <a href="https://www.nairaland.com/3189685/mtn-missed-call-alert-service" target="_blank" rel="noopener">Nigeria, a user's post of June 2016</a>, <a href="https://sites.google.com/view/isonwfhghana/table-of-content/the-mtn-missed-call-notification-service" target="_blank" rel="noopener">Ghana, a help page</a>, <a href="https://one.nz/faq/txt-alerts-about-a-missed-call" target="_blank" rel="noopener">One NZ, New Zealand</a>.</li>
+    </ul>
+   </div>
+  </div>
+ </section>
+ <footer>Made by <b>Frutos Kamanzi</b>, SAANO AI NETWORKS<br><a href="https://wa.me/250788312423" target="_blank" rel="noopener">WhatsApp +250 788 312 423</a> · <a href="/privacy/">Privacy</a></footer>
+</div>
+
+<script src="core.js"></script>
+<script>
+(function(){
+"use strict";
+var C=window.CORE, $=function(i){return document.getElementById(i)}, SMP=null, S={raw:[],hand:[],rep:null,order:null,shift:0,days:21,sel:null,r:null,set:null,sample:true};
+function E(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]}); }
+function n(x){ return Number(x).toLocaleString("en-US"); }
+function pl(k,w,ws){ return n(k)+" "+(k===1?w:(ws||w+"s")); }
+function hrs(sec){ var h=Math.floor(sec/3600); return h>=2? n(h)+" hours" : C.dur(sec).replace(" h"," h"); }
+function polar(r,sec){ var a=sec/86400*2*Math.PI-Math.PI/2; return [(380+r*Math.cos(a)).toFixed(1),(380+r*Math.sin(a)).toFixed(1)]; }
+function arc(r,a,b){ if(b-a>=86399) return "M"+polar(r,0)+"A"+r+" "+r+" 0 1 1 "+polar(r,43200)+"A"+r+" "+r+" 0 1 1 "+polar(r,0); return "M"+polar(r,a)+"A"+r+" "+r+" 0 "+(b-a>43200?1:0)+" 1 "+polar(r,b); }
+function star(x,y,s){ x=+x;y=+y; var k=s*.3; return "M"+x.toFixed(1)+" "+(y-s).toFixed(1)+"L"+(x+k).toFixed(1)+" "+(y-k).toFixed(1)+"L"+(x+s).toFixed(1)+" "+y.toFixed(1)+"L"+(x+k).toFixed(1)+" "+(y+k).toFixed(1)+"L"+x.toFixed(1)+" "+(y+s).toFixed(1)+"L"+(x-k).toFixed(1)+" "+(y+k).toFixed(1)+"L"+(x-s).toFixed(1)+" "+y.toFixed(1)+"L"+(x-k).toFixed(1)+" "+(y-k).toFixed(1)+"Z"; }
+/* a call whose return time is unknown still proves the minute it was made: it gets a 16-minute nick */
+function dark(d){ return d.off.concat(d.calls.filter(function(c){return !c.known&&!c.quick}).map(function(c){ return [Math.max(0,c.s-480),Math.min(86400,c.s+480)]; })); }
+function litParts(off){ var o=off.slice().sort(function(a,b){return a[0]-b[0]}),p=0,L=[]; o.forEach(function(x){ if(x[0]>p) L.push([p,x[0]]); p=Math.max(p,x[1]); }); if(p<86400) L.push([p,86400]); return L; }
+
+function drawDial(r){
+  var D=r.days.slice(-91), m=D.length, R0=290, R1=122, pitch=Math.min(44,(R0-R1)/Math.max(1,m)), w=Math.max(1.1,Math.min(20,pitch*.62)), h="", stars="", sel=S.sel===null?null:S.sel-(r.days.length-m), wide=innerWidth>=700, FL='font-family="Sora" fill="#B9B0E6" font-weight="600" text-anchor="middle" font-size="'+(wide?19:28)+'"', F2='font-family="Sora" fill="#B9B0E6" font-weight="500" text-anchor="middle" font-size="'+(wide?19:25)+'"';
+  h+='<circle cx="380" cy="380" r="370" fill="#1C1650"/><circle cx="380" cy="380" r="312" fill="#130E36"/>';
+  for(var t=0;t<24;t++){ var a=polar(312,t*3600),b=polar(t%3?320:327,t*3600); h+='<path d="M'+a+'L'+b+'" stroke="#8C81CC" stroke-width="'+(t%3?1.5:3)+'"/>'; }
+  for(t=0;t<24;t+=3){ var q=polar(346,t*3600); h+='<text '+FL+' x="'+q[0]+'" y="'+(+q[1]+(wide?7:10))+'">'+(t<10?"0":"")+t+'</text>'; }
+  D.forEach(function(d,i){ var rad=+(R0-(m-1-i)*pitch).toFixed(2), on=sel===null||sel===i, op=sel===null? (.5+.5*(i+1)/m).toFixed(2) : on?1:.22;
+    h+='<circle fill="none" stroke="#1E1853" cx="380" cy="380" r="'+rad+'" stroke-width="'+w.toFixed(2)+'"/>';
+    h+='<path fill="none" stroke="#58E1FF" d="'+litParts(dark(d)).map(function(p){return arc(rad,p[0],p[1])}).join("")+'" stroke-width="'+(sel===i?w+2:w).toFixed(2)+'" opacity="'+op+'"/>';
+    d.calls.forEach(function(c){ var p=polar(rad,c.s); stars+='<path d="'+star(p[0],p[1],Math.max(5,Math.min(11,pitch*1.05))*(sel===i?1.35:1))+'" fill="#C9A6FF" opacity="'+(on?1:.2)+'"/>'; }); });
+  /* the hours that repeat, and the best hours, as arcs outside the rings */
+  var B=r.best; h+='<path d="'+arc(303,B.from*1800,B.to*1800)+'" fill="none" stroke="#F4F1FF" stroke-width="4" stroke-linecap="round"/>';
+  if(r.repeat&&!r.repeat.all){ var f=r.repeat.from*1800,e=r.repeat.to*1800, x1=polar(303,f),x2=polar(303,e),k1=polar(112,f),k2=polar(112,e);
+    h+='<path d="M'+x1+'A303 303 0 '+(e-f>43200?1:0)+' 1 '+x2+'L'+k2+'A112 112 0 '+(e-f>43200?1:0)+' 0 '+k1+'Z" fill="#C9A6FF" fill-opacity=".10" stroke="#C9A6FF" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/><path d="'+arc(303,f,e)+'" fill="none" stroke="#C9A6FF" stroke-width="9" stroke-linecap="round"/>'; }
+  h+=stars+'<line class="hand" stroke="#F4F1FF" stroke-width="2.5" opacity=".6" x1="380" y1="262" x2="380" y2="84"/><circle cx="380" cy="380" r="106" fill="#17123F" stroke="#3A3085" stroke-width="2"/>';
+  var one=S.sel===null?null:r.days[S.sel], big,sm1,sm2, cs=one?one.calls.reduce(function(a,c){return a+c.count},0):0;
+  if(one){ big=one.sec? (one.sec>=3600? Math.floor(one.sec/3600)+" h":Math.round(one.sec/60)+" min") : n(cs); sm1=C.dayName(one.day); sm2=one.sec?"off the network":cs===1?"call missed":"calls missed"; }
+  else if(r.stretches.length){ big=n(Math.floor(r.total/3600))+" h"; sm1="at least"; sm2="unreachable"; } else { big=n(r.tries); sm1="at least"; sm2=r.tries===1?"call missed":"calls missed"; }
+  h+='<text '+F2+' x="380" y="336">'+E(sm1)+'</text><text font-family="Sora" fill="#F4F1FF" font-weight="700" text-anchor="middle" letter-spacing="-2" x="380" y="403" font-size="'+(big.length>5?44:66)+'">'+E(big)+'</text><text '+F2+' x="380" y="438">'+E(sm2)+'</text>';
+  $("dial").innerHTML='<svg viewBox="0 0 760 760" role="img" aria-label="'+E("24-hour dial, one ring for each of "+m+" days. "+plain(r))+'">'+h+'</svg>';
+}
+function plain(r){ return $("say").textContent; }
+function drawDays(r){
+  var D=r.days, m=D.length, wide=typeof innerWidth==="number"&&innerWidth>=700, W=wide?1160:360, L=wide?56:44, top=6, H=wide?150:170, cw=(W-L)/m, bw=Math.min(cw*.62,20), h="", y=function(s){return top+s/86400*H}, st="", SL='font-family="Sora" fill="#B9B0E6" font-weight="500" font-size="'+(wide?12.5:11.5)+'"';
+  [0,6,12,18,24].forEach(function(t){ h+='<text '+SL+' x="0" y="'+(y(t*3600)+(t===0?10:t===24?0:4))+'">'+(t<10?"0":"")+t+':00</text><path d="M'+L+' '+y(t*3600)+'H'+W+'" stroke="#33297A" stroke-width="1"/>'; });
+  var each=Math.ceil(m/(wide?14:5));
+  D.forEach(function(d,i){ var x=L+cw*(i+.5), sel=S.sel===i, dim=S.sel!==null&&!sel;
+    h+='<g class="day" data-i="'+i+'"><rect x="'+(L+cw*i).toFixed(2)+'" y="0" width="'+cw.toFixed(2)+'" height="'+(H+34)+'" fill="#17123F"/>'+(sel?'<rect x="'+(x-Math.min(cw,60)/2).toFixed(2)+'" y="0" width="'+Math.min(cw,60).toFixed(2)+'" height="'+(H+34)+'" fill="#3D328C"/>':"")+'<rect x="'+(x-bw/2).toFixed(2)+'" y="'+top+'" width="'+bw.toFixed(2)+'" height="'+H+'" fill="#221B5C"/>'+litParts(dark(d)).map(function(p){ return '<rect x="'+(x-bw/2).toFixed(2)+'" y="'+y(p[0]).toFixed(1)+'" width="'+bw.toFixed(2)+'" height="'+(y(p[1])-y(p[0])).toFixed(1)+'" fill="#58E1FF" opacity="'+(dim?.4:1)+'"/>'; }).join("")+'</g>';
+    d.calls.forEach(function(c){ st+='<path d="'+star(x,y(c.s),Math.max(3,Math.min(7,cw*.42)))+'" fill="#C9A6FF" stroke="#17123F" stroke-width=".8" pointer-events="none"/>'; });
+    if((m-1-i)%each===0){ var p=C.parts(d.day); st+='<text '+SL+' x="'+Math.min(x,W-(wide?22:20)).toFixed(1)+'" y="'+(H+26)+'" text-anchor="middle" pointer-events="none">'+E(C.dayName(d.day).slice(4))+'</text>'; } });
+  $("days").innerHTML='<svg viewBox="0 0 '+W+' '+(H+34)+'" aria-hidden="true">'+h+st+'</svg>';
+  $("striph").textContent=m===1?"The same day, unrolled":"The same "+m+" days, unrolled";
+  var q=S.sel===null?null:D[S.sel];
+  $("one").textContent=!q? "Tap a day, or step through them." : C.dayName(q.day)+": "+(q.off.length? "off "+q.off.map(function(o){ return C.hm(q.day+o[0])+" to "+(o[1]===86400?"24:00":C.hm(q.day+o[1])); }).join(" and ") : "no gap seen")+(q.calls.length? ", "+pl(q.calls.reduce(function(a,c){return a+c.count},0),"call")+" from "+pl(Object.keys(q.calls.reduce(function(a,c){a[c.who]=1;return a},{})).length,"person","people") : ", no missed call")+".";
+}
+function words(r){
+  var w=r.repeat&&!r.repeat.all?r.repeat:null, eve=w&&w.from>=34&&w.to<=46, unit=eve?"evening":"day", s, u;
+  if(r.stretches.length){ s="For at least <b>"+E(hrs(r.total))+"</b> in "+pl(r.n,"day")+", nobody could reach you.";
+    if(w) s+=" On "+w.days+" "+unit+(w.days===1?"":"s")+" the gap fell between <b>"+C.slotTime(w.from)+" and&nbsp;"+C.slotTime(w.to)+"</b>."; }
+  else { s="<b>"+pl(r.tries,"call")+"</b> found your phone off, from "+pl(r.callers.length,"person","people")+"."; if(w) s+=" "+(r.repeatTries===r.tries?"All":n(r.repeatTries))+" of them came between <b>"+C.slotTime(w.from)+" and "+C.slotTime(w.to)+"</b>."; }
+  u=(r.stretches.length? "<b>"+pl(r.tries,"call")+"</b> from <b>"+pl(r.callers.length,"person","people")+"</b> did not get through. The longest gap was <b>"+C.dur(r.longest.b-r.longest.a)+"</b>. " : "At least at these times. How long the phone stayed off isn't known without the backup file. ")+"Best time to call you: <b>"+C.slotTime(r.best.from)+" to "+C.slotTime(r.best.to)+"</b>.";
+  $("say").innerHTML=s; $("sub").innerHTML=u;
+}
+function detail(r){
+  var L=r.stretches.slice().sort(function(a,b){return (b.b-b.a)-(a.b-a.a)}), show=L.slice(0,6);
+  $("stretches").innerHTML=L.length? '<table><thead><tr><th>From</th><th>Back at</th><th>Calls</th><th>At least</th></tr></thead><tbody>'+show.map(function(s){ var same=Math.floor(s.a/86400)===Math.floor(s.b/86400); return "<tr><td><b>"+C.dayName(s.a)+"</b> "+C.hm(s.a)+"</td><td>"+(same?"":C.dayName(s.b)+" ")+C.hm(s.b)+"</td><td>"+s.calls+"</td><td><b>"+C.dur(s.b-s.a)+"</b></td></tr>"; }).join("")+"</tbody></table>"+(L.length>6?'<p class="p">And '+pl(L.length-6,"shorter one")+". The CSV has them all.</p>":"") : '<p class="p">The alerts say when people called, not when your phone came back, so no length can be given. An SMS backup file has both.</p>';
+  var K=r.callers.slice().sort(function(a,b){return b.tries-a.tries}), mx=K[0].tries;
+  $("callers").innerHTML='<table><thead><tr><th>Caller</th><th>Number ends in</th><th>Tries</th></tr></thead><tbody>'+K.slice(0,6).map(function(c){ return "<tr><td><b>"+E(c.name)+"</b></td><td>"+(c.hidden?"no number given":c.tail?E(c.tail):"hidden by the network")+'</td><td><b>'+n(c.tries)+"</b></td></tr>"; }).join("")+"</tbody></table>"+(K.length>6?'<p class="p">And '+pl(K.length-6,"other caller")+", "+pl(K.slice(6).reduce(function(a,c){return a+c.tries},0),"call")+".</p>":"");
+  $("family").textContent=C.familyLine(r); $("fam-note").textContent=r.best.days? "Between those hours a gap shows on "+r.best.days+" of "+r.n+" days. " : "No missed call shows a gap between those hours. An hour when nobody rang can still hide one."; op();
+}
+function op(){ if(S.r) $("operator").textContent=C.operatorText(S.r,$("place").value); }
+function report(){
+  var R=S.rep, z=S.set, h="", L=[]; if(S.sample){ $("read").innerHTML=""; $("b-clear").hidden=true; return; }
+  if(R){ L.push(pl(R.msgs,"message")+" looked at, "+pl(R.alerts.length,"missed-call alert")+" found."+(R.back?" "+pl(R.back,"\"now reachable\" note")+" left out.":"")+(R.other?" "+pl(R.other,"other message")+" skipped.":"")); }
+  var N=z.notes;
+  if(N.dup) L.push(pl(N.dup,"alert")+" appeared twice and "+(N.dup===1?"was":"were")+" counted once.");
+  if(N.quick) L.push(pl(N.quick,"alert")+" arrived within 2 minutes of the call, so the phone was probably on: counted as a call, not as a gap.");
+  if(N.late) L.push(pl(N.late,"alert")+" arrived more than 7 days after the call: the return time is treated as unknown.");
+  if(N.early) L.push(pl(N.early,"alert")+" arrived before the call reported, so a clock or time zone is different. Only the call time is used.");
+  if(N.early>=3||S.shift) L.push('<label class="tz">Time zone the phone was in <select id="tz">'+zones()+"</select></label>");
+  if(N.noYear) L.push(pl(N.noYear,"alert")+" gave no year. The latest year that fits was used.");
+  if(z.order.amb&&z.order.how!=="none"||z.order.how==="chosen") L.push("Dates such as 05/12 are read "+(z.order.order==="dmy"?"day":"month")+" first"+(z.order.how==="seen"?", because another date in your alerts settles it.":z.order.how==="arrival"?", because that fits the arrival times.":z.order.how==="assumed"?", which nothing in your alerts confirms.":".")+(z.order.how!=="seen"?' <button class="link" id="b-order" type="button">Read them '+(z.order.order==="dmy"?"month":"day")+" first instead</button>":""));
+  h="<ul>"+L.map(function(l){return "<li>"+l+"</li>"}).join("")+"</ul>";
+  var U=(R?R.unread:[]).concat(z.bad), un=(R?R.unreadCount:0)+z.bad.length;
+  if(un) h+='<details class="unread" open><summary>'+pl(un,"message")+" could not be read</summary><p>Type these calls by hand above if you know the day and time.</p><ul>"+U.slice(0,8).map(function(u){ return "<li><q>"+E(u.text)+"</q> Found: "+E(u.why)+".</li>"; }).join("")+"</ul></details>";
+  $("read").innerHTML=h; $("b-clear").hidden=false; var tz=$("tz"); if(tz) tz.onchange=function(){ S.shift=+tz.value; run(); say("Arrival times now use that time zone. The answer above is new."); }; var b=$("b-order"); if(b) b.onclick=function(){ S.order=z.order.order==="dmy"?"mdy":"dmy"; run(); };
+}
+function zones(){ var me=-new Date().getTimezoneOffset()/30, o=""; for(var z=-24;z<=28;z++) o+='<option value="'+(z-me)+'"'+(z-me===S.shift?" selected":"")+">UTC"+(z<0?"-":"+")+Math.floor(Math.abs(z)/2)+(z%2?":30":"")+(z-me===0?" (this device)":"")+"</option>"; return o; }
+function spans(all){ var d=all.n, o=[[21,"21 days"]]; if(d>21) o.push([90,"90 days"]); if(d>90) o.push([0,"All "+n(d)+" days"]); if(o.length<2){ $("span").innerHTML=""; return; }
+  $("span").innerHTML=o.map(function(x){return '<button type="button" data-d="'+x[0]+'" aria-pressed="'+(S.days===x[0])+'">'+x[1]+'</button>'}).join(""); }
+function paint(){ var r=S.r; words(r); drawDial(r); drawDays(r); detail(r); $("tag").textContent=S.sample?"Sample":"Your alerts"; $("tag").className="tag"+(S.sample?"":" mine"); }
+function run(){
+  var raw=S.sample?SMP.alerts:S.raw.concat(S.hand), set=C.settle(raw,{order:S.sample?null:S.order,shift:S.sample?0:S.shift,now:S.sample?C.wall(2026,12,29,12,0,0):undefined}); S.set=set;
+  if(!set.alerts.length) return false;
+  var span=S.sample?SMP.span:(S.rep&&S.rep.span); spans(C.analyse(set.alerts,{span:span})); S.r=C.analyse(set.alerts,{days:S.days,span:span}); if(S.sel!==null&&S.sel>=S.r.n) S.sel=null;
+  paint(); report(); return true;
+}
+function say(t,bad){ var u=!S.sample&&!bad&&S.set?(S.rep?S.rep.unreadCount:0)+S.set.bad.length:0; $("near").hidden=!t; $("near").className="near"+(bad?" bad":""); $("near").innerHTML=E(t).replace(" by hand above"," by hand below")+(u?' <a href="#read">'+pl(u,"message")+" could not be read</a>":""); $("status").hidden=!t; $("status").textContent=t; $("status").className="status"+(bad?" bad":""); }
+function got(R,from){
+  if(!R.alerts.length){
+    var m= R.calls&&!R.msgs? "This is the call list (calls-...xml). Choose the file whose name starts with sms-." :
+      !R.msgs? "There are no messages in this "+from+". An SMS backup file starts with sms- and ends in .xml." :
+      R.unreadCount? pl(R.unreadCount,"missed-call message")+" found, but no time could be read in "+(R.unreadCount===1?"it":"them")+". Type the calls by hand above." :
+      pl(R.msgs,"message")+" read, and none is a missed-call alert. Your network may not send them, or may word them another way. You can type a call by hand above.";
+    say(m,true); if(R.unreadCount){ $("read").innerHTML='<ul class="unread">'+R.unread.slice(0,8).map(function(u){return "<li><q>"+E(u.text)+"</q> Found: "+E(u.why)+".</li>"}).join("")+"</ul>"; } return; }
+  S.sample=false; S.rep=R; S.raw=R.alerts; S.order=null;S.shift=0; S.sel=null; S.days=21;
+  if(!run()){ var z=S.set; S.sample=!S.hand.length; S.raw=[];S.rep=null; run(); say(pl(z.bad.length,"alert")+" found, but no full date could be read"+(z.bad[0]?" ("+z.bad[0].why+")":"")+". Type the calls by hand above, with their day.",true); return; }
+  say("Done. "+pl(S.r.alerts,"alert")+" in the "+pl(S.r.n,"day")+" shown."); top_();
+}
+function top_(){ try{ window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}); }catch(e){ window.scrollTo(0,0); } }
+function bytes(blob){ return blob.arrayBuffer? blob.arrayBuffer() : new Promise(function(ok,no){ var f=new FileReader(); f.onload=function(){ok(f.result)}; f.onerror=no; f.readAsArrayBuffer(blob); }); }
+async function open(f){
+  if(!f) return; say("Reading "+f.name+" ..."); 
+  try{ var rd=C.reader(), step=2<<20, head=new Uint8Array(await bytes(f.slice(0,4))), enc=head[0]===0xff&&head[1]===0xfe?"utf-16le":head[0]===0xfe&&head[1]===0xff?"utf-16be":"utf-8";
+    if(head[0]===0x50&&head[1]===0x4b){ say("This file is zipped. Unzip it, then open the .xml file inside.",true); return; }
+    var dec=new TextDecoder(enc), xml=null, txt="";
+    for(var p=0;p<f.size;p+=step){ var s=dec.decode(await bytes(f.slice(p,p+step)),{stream:p+step<f.size}); if(xml===null&&(s.match(/[\u0000\ufffd]/g)||[]).length>3){ say("This is not an SMS backup or a text file. Choose the .xml file whose name starts with sms-.",true); return; }
+      if(xml===null) xml=/<\?xml|<smses|<sms\s|<call/i.test(s.slice(0,4000)); if(xml) rd.xml(s); else { txt+=s; if(txt.length>2e7){ say("This text file is very large. Paste only the missed-call alerts.",true); return; } }
+      if(f.size>step){ say("Reading "+f.name+": "+Math.min(100,Math.round((p+step)/f.size*100))+"%"); await new Promise(function(r){setTimeout(r,0)}); } }
+    if(!xml) rd.text(txt); got(rd.result(),"file");
+  }catch(e){ say("This file could not be opened ("+(e&&e.name||"unknown error")+"). Try the .xml file from SMS Backup & Restore.",true); }
+}
+async function save(blob,name){try{if(window.claude&&claude.use){const d=await claude.use("downloads");if(d){await d.save({filename:name,data:blob});return}}}catch(e){}const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+function copy(btn,el){ var t=el.textContent, was=btn.textContent, ok=function(){ btn.textContent="Copied"; setTimeout(function(){btn.textContent=was},1600); }, no=function(){ var r=document.createRange(); r.selectNodeContents(el); var s=getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent="Selected: now copy it"; setTimeout(function(){btn.textContent=was},2600); };
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok,no); else no(); }
+function hands(){ $("h-list").innerHTML=S.hand.map(function(h,i){ return "<li><span>"+C.dayName(h.w)+" "+C.hm(h.w)+(h.arr!==null?", back "+C.hm(h.arr):"")+'</span><button class="link" type="button" data-x="'+i+'" aria-label="Remove '+C.dayName(h.w)+" "+C.hm(h.w)+'">Remove</button></li>'; }).join(""); }
+
+$("b-file").onclick=$("b-file2").onclick=function(){ $("file").click(); };
+$("file").addEventListener("change",function(){ var f=this.files&&this.files[0]; open(f).then(function(){ try{$("file").value=""}catch(e){} }); });
+$("b-read").onclick=function(){ var t=$("paste").value; if(!t.trim()){ say("The box is empty. Copy a missed-call alert from your messages and paste it there.",true); return; } var rd=C.reader(); if(/<sms\s/.test(t)) rd.xml(t); else rd.text(t); got(rd.result(),"text"); };
+$("b-add").onclick=function(){
+  var d=/^(\d{4})-(\d\d)-(\d\d)$/.exec($("h-date").value), a=/^(\d\d):(\d\d)/.exec($("h-at").value), b=/^(\d\d):(\d\d)/.exec($("h-back").value);
+  if(!d||!a){ say("Fill in the day and the time they called.",true); return; }
+  var w=C.wall(+d[1],+d[2],+d[3],+a[1],+a[2],0), k=null; if(w===null){ say("That day does not exist. Check the date.",true); return; }
+  if(w>C.fromEpoch(Date.now())+3600){ say("That time is in the future. Check the date.",true); return; }
+  if(b){ k=C.wall(+d[1],+d[2],+d[3],+b[1],+b[2],0); if(k<w) k+=86400; }
+  S.hand.push({w:w,arr:k,who:"",count:1,raw:""}); if(S.sample){ S.sample=false; S.rep=null; S.raw=[]; S.days=21; } S.sel=null; hands(); run(); say("Added "+C.dayName(w)+" "+C.hm(w)+(b&&k-w>43200?". The phone came back the next day.":".")); };
+$("h-list").onclick=function(e){ var i=e.target.getAttribute&&e.target.getAttribute("data-x"); if(i===null||i===undefined) return; S.hand.splice(+i,1); hands(); if(!S.hand.length&&!S.raw.length) S.sample=true; run(); say("Removed."); };
+$("b-clear").onclick=function(){ S.sample=true;S.raw=[];S.hand=[];S.rep=null;S.order=null;S.shift=0;S.sel=null;S.days=21; $("paste").value=""; hands(); run(); say("Cleared. The sample is back on screen."); };
+$("span").onclick=function(e){ var d=e.target.getAttribute("data-d"); if(d===null) return; S.days=+d; S.sel=null; run(); };
+function pick(i){ S.sel=i; drawDial(S.r); drawDays(S.r); }
+$("days").onclick=function(e){ var g=e.target.closest?e.target.closest(".day"):null; if(g){ var i=+g.getAttribute("data-i"); pick(S.sel===i?null:i); } };
+$("prev").onclick=function(){ pick(S.sel===null?S.r.n-1:(S.sel+S.r.n-1)%S.r.n); }; $("next").onclick=function(){ pick(S.sel===null?0:(S.sel+1)%S.r.n); };
+$("place").oninput=op; $("c-family").onclick=function(){ copy(this,$("family")); }; $("c-op").onclick=function(){ copy(this,$("operator")); };
+$("b-csv").onclick=function(){ save(new Blob([C.csv(S.r,$("place").value)],{type:"text/csv"}),"unreachable_"+C.iso(S.r.d0)+".csv"); };
+function theme(){ var d=document.documentElement.getAttribute("data-theme")==="dark"; $("theme").textContent=d?"Light":"Dark"; $("theme").setAttribute("aria-label",d?"Switch to light":"Switch to dark"); }
+$("theme").onclick=function(){ var r=document.documentElement, d=r.getAttribute("data-theme")==="dark"?"light":"dark"; r.setAttribute("data-theme",d); try{localStorage.setItem("saano_theme",d)}catch(e){} theme(); }; theme();
+var rs; addEventListener("resize",function(){ clearTimeout(rs); rs=setTimeout(function(){ if(S.r) {drawDial(S.r);drawDays(S.r);} },150); });
+var q=C.reader(); q.xml(C.sampleXml()); SMP=q.result(); run();
+})();
+</script>
+<script src="/visits.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><script>(function(r,t){try{if(localStorage.getItem("saano_theme")==="dark")t="dark"}catch(e){}r.setAttribute("data-theme",t);addEventListener("beforeprint",function(){t=r.getAttribute("data-theme");r.setAttribute("data-theme","light")});addEventListener("afterprint",function(){r.setAttribute("data-theme",t)})})(document.documentElement,"light")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Was It Just Me?</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Was It Just Me?">
+<meta property="og:description" content="Ni njye gusa? When the power or the network went, did your neighbours go silent too? Your group chat knows. Your chat stays on your device.">
+<meta property="og:url" content="https://saano-io.pages.dev/just-me/">
+<meta property="og:image" content="https://saano-io.pages.dev/just-me/share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Was It Just Me? A street of houses at dusk with every window dark">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Cut off for an evening? Open a group chat export and see whether the whole group went silent or only you. It uses times only, on your own device.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://saano-io.pages.dev/just-me/">
+<meta name="theme-color" content="#FF8A3D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FF8A3D'/%3E%3Cpath d='M8 34 32 12l24 22v22H8z' fill='%234A1D4F'/%3E%3Crect x='24' y='34' width='16' height='14' fill='%23FFF3C4'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Baloo 2"; src:url("fonts/baloo-2.woff2") format("woff2"); font-weight:400 800; font-display:swap}
+@font-face{font-family:"Nunito"; src:url("fonts/nunito.woff2") format("woff2"); font-weight:200 1000; font-display:swap}
+/* One street at dusk across the whole width; the road under it carries the clock, the answer and the pulse of the group. */
+:root{color-scheme:only light;
+  --sky:#FF8A3D; --skyink:#3A1440; --road:#4A1D4F; --road2:#5E2A63; --lamp:#FFF3C4; --onroad:#FFF5EE; --soft:#E9C9DB; --hot:#FFB074;
+  --bg:#FFF5EE; --ink:#3A1440; --dim:#75506F; --line:#EBCFC6; --field:#FFFFFF; --mark:#B23A0E; --act:#4A1D4F; --actink:#FFF5EE; --bad:#A11D3A}
+:root[data-theme="dark"]{color-scheme:dark;
+  --sky:#6B2A3E; --skyink:#FFF3C4; --road:#2C1031; --road2:#451D4B;
+  --bg:#1C0A20; --ink:#FFF5EE; --dim:#D9B9CC; --line:#4C2A50; --field:#2C1031; --mark:#FFB074; --act:#FF8A3D; --actink:#2B0E2F; --bad:#FFA3B4}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg); color:var(--ink); font-family:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif; font-size:17px; line-height:1.5; -webkit-font-smoothing:antialiased; -webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul,ol{margin:0}
+h1,h2,h3,.say,.big{font-family:"Baloo 2","Nunito",system-ui,sans-serif}
+a{color:inherit; text-underline-offset:3px}
+button,input,select{font:inherit; font-size:17px}
+:focus-visible{outline:3px solid var(--mark); outline-offset:3px; border-radius:4px}
+.road :focus-visible{outline-color:var(--lamp)} .sky :focus-visible{outline-color:var(--skyink)}
+.in{max-width:1200px; margin:0 auto; padding-left:max(18px, env(safe-area-inset-left, 0px)); padding-right:max(18px, env(safe-area-inset-right, 0px))}
+.btn{appearance:none; -webkit-appearance:none; display:inline-block; min-height:50px; padding:12px 22px; border:0; border-radius:10px; background:var(--act); color:var(--actink); font-weight:800; line-height:1.4; cursor:pointer; text-align:center}
+.btn.alt{background:transparent; color:var(--ink); border:2px solid var(--ink); padding:10px 20px}
+.txt[aria-pressed="true"]{text-decoration:none; opacity:.75}
+.road .btn{background:var(--lamp); color:#3A1440}
+.txt{appearance:none; -webkit-appearance:none; border:0; background:none; color:inherit; font-weight:800; text-decoration:underline; text-underline-offset:4px; cursor:pointer; min-height:44px; padding:8px 0; text-align:left}
+
+.sky{background:var(--sky); color:var(--skyink)}
+.top{display:flex; justify-content:space-between; align-items:center; padding-top:max(8px, env(safe-area-inset-top, 0px)); font-weight:800; font-size:15px}
+.top button{appearance:none; -webkit-appearance:none; border:0; background:none; color:inherit; font-weight:800; font-size:15px; min-height:44px; padding:8px 4px; cursor:pointer}
+h1{font-weight:800; font-size:clamp(46px,13.4vw,92px); line-height:.92; letter-spacing:-.025em; margin-top:4px}
+.rw{font-family:"Baloo 2","Nunito",sans-serif; font-weight:700; font-size:clamp(21px,5.6vw,27px); line-height:1.2; margin-top:6px}
+.lede{margin-top:6px; font-size:16.5px; font-weight:600; max-width:47ch}
+.street{display:block; width:100%; line-height:0}
+.street svg{display:block; width:100%; height:auto}
+.lit{transition:opacity .35s}
+
+.road{background:var(--road); color:var(--onroad); padding-bottom:30px; margin-top:-2px; position:relative}
+.tape{display:grid; grid-template-columns:52px minmax(0,1fr); gap:14px; align-items:center; padding-top:12px}
+.tape button{appearance:none; -webkit-appearance:none; width:52px; height:52px; border:0; border-radius:26px; background:var(--lamp); padding:0; cursor:pointer}
+.tape svg{display:block; margin:14px auto; width:24px; height:24px}
+input[type=range]{width:100%; height:44px; accent-color:#FFB074; margin:0; background:transparent}
+.ends{display:flex; justify-content:space-between; font-size:14.5px; font-weight:700; color:var(--soft)}
+.answer{display:grid; grid-template-columns:minmax(0,1fr); gap:20px 56px; margin-top:20px}
+.tag{display:inline-block; background:var(--hot); color:#3A1440; font-weight:800; font-size:14.5px; padding:3px 12px; border-radius:6px; margin-bottom:10px}
+.say{font-weight:700; font-size:clamp(29px,8vw,46px); line-height:1.08; letter-spacing:-.015em}
+.say b{color:var(--lamp); font-weight:800}
+.why{margin-top:14px; font-size:17.5px; color:var(--soft); max-width:56ch}
+.why b{color:var(--onroad)}
+.near{margin-top:14px; font-weight:800} .near.bad{color:#FFC1CC}
+.go{display:flex; flex-wrap:wrap; gap:4px 20px; align-items:center}
+.go .btn{margin-bottom:6px}
+.safe{font-size:15.5px; color:var(--soft); margin-top:8px}
+.pulse{margin-top:26px; border-top:2px solid var(--road2); padding-top:16px}
+.pulse h2{font-size:21px; font-weight:700; line-height:1.2}
+.pulse svg{display:block; width:100%; height:auto; margin-top:8px}
+.pulse p{font-size:15.5px; color:var(--soft); margin-top:6px}
+
+section.b{padding:50px 0 0}
+h2{font-weight:800; font-size:clamp(30px,7.6vw,46px); line-height:1.02; letter-spacing:-.02em}
+h3{font-weight:700; font-size:23px; line-height:1.15}
+.p{margin-top:8px; color:var(--dim); max-width:66ch}
+label{display:block; font-weight:800; font-size:15.5px}
+input[type=date],input[type=time],input[type=text],select{display:block; width:100%; min-height:50px; margin-top:5px; padding:10px 12px; border:2px solid var(--line); border-radius:10px; background:var(--field); color:var(--ink); font-weight:600}
+.form{display:grid; grid-template-columns:minmax(0,1fr); gap:30px 64px; margin-top:22px}
+.q{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px}
+.q .full{grid-column:1 / span 2}
+.how-to{margin:12px 0 0; padding-left:20px; color:var(--dim)}
+.how-to li{margin-bottom:5px}
+.act{margin-top:18px}
+.status{margin-top:20px; font-weight:800} .status.bad{color:var(--bad)}
+.read{margin-top:8px; color:var(--dim); font-size:16px; max-width:80ch}
+.drop{border:2px dashed var(--mark); border-radius:14px; padding:20px 18px 22px}
+
+.quiet{list-style:none; padding:0; margin-top:20px; border-top:3px solid var(--ink)}
+.quiet li{display:grid; grid-template-columns:40px minmax(0,1fr); gap:2px 14px; padding:16px 0; border-bottom:2px solid var(--line)}
+.no{font-family:"Baloo 2",sans-serif; font-weight:800; font-size:22px; line-height:36px; width:36px; height:36px; justify-self:start; border-radius:18px; text-align:center; background:var(--mark); color:var(--bg)}
+.when{font-family:"Baloo 2",sans-serif; font-weight:700; font-size:22px; line-height:1.25}
+.odds{color:var(--dim); font-size:16px}
+.force{font-weight:800; color:var(--ink)}
+.row{display:flex; flex-wrap:wrap; gap:10px 14px; margin-top:18px}
+.two{display:grid; grid-template-columns:minmax(0,1fr); gap:26px 64px; margin-top:20px}
+.out{font-family:"Baloo 2",sans-serif; font-weight:600; font-size:21px; line-height:1.35; overflow-wrap:anywhere}
+
+.board{list-style:none; padding:0; margin-top:22px}
+.board li{display:grid; grid-template-columns:36px minmax(0,1fr); gap:0 14px; padding:15px 0; border-bottom:2px solid var(--line)}
+.board svg{width:30px; height:30px; margin-top:1px; stroke:var(--mark)}
+.board p{color:var(--dim)}
+.inside{margin-top:22px; font-weight:800}
+.how li{margin-bottom:10px; color:var(--dim)}
+.how b{color:var(--ink)}
+.how ul,.how ol{padding-left:20px}
+footer{margin-top:56px; background:var(--road); color:var(--soft); padding:22px 0 calc(30px + env(safe-area-inset-bottom, 0px)); font-size:16px}
+footer b{color:var(--onroad)} footer a{display:inline-block; padding:10px 0}
+@media (min-width:820px){
+  .head{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:0 40px; align-items:end}
+  .street{margin-top:0}
+  .answer{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); align-items:end}
+  .go{display:block} .go .btn{width:100%; margin-bottom:10px} .go .txt{margin-right:18px}
+  .form{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+  .two{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .quiet li{grid-template-columns:52px minmax(0,1.15fr) minmax(0,1.5fr) 90px; align-items:center}
+  .quiet .txt{text-align:right}
+  .board li{grid-template-columns:44px 330px minmax(0,1fr); align-items:center}
+  section.b{padding-top:74px}
+}
+@media (max-width:819px){ .odds,.quiet .txt{grid-column:2} .board p{grid-column:2} }
+@media (prefers-reduced-motion: reduce){ .lit{transition:none} }
+</style>
+</head>
+<body>
+<div class="sky">
+ <div class="in">
+  <div class="top"><span>SAANO</span><button id="theme" type="button">Dark</button></div>
+  <header class="head"><div><h1>Was It Just Me?</h1><p class="rw" lang="rw">Ni njye gusa?</p></div>
+  <p class="lede">When the power or the network goes, a neighbourhood group chat goes silent too. Open yours and see whether the whole street went dark, or only you.</p></header>
+ </div>
+ <div class="street" id="street"></div>
+</div>
+<main class="road"><div class="in">
+ <div class="tape"><button id="play" type="button" aria-label="Play the evening"></button><input type="range" id="time" min="0" max="100" value="0" step="1" aria-label="Move through the hours"></div>
+ <div class="ends"><span id="t0"></span><span id="t1"></span></div>
+ <div class="answer">
+  <div><span class="tag" id="tag">Sample</span><p class="say" id="say" aria-live="polite"></p><p class="why" id="why"></p></div>
+  <div class="go"><button class="btn" id="b-file" type="button">Open my group chat</button><input type="file" id="file" accept=".txt,.zip,text/plain,application/zip" hidden>
+   <span id="demo"><button class="txt" type="button" data-q="0">See 10 December</button> <button class="txt" type="button" data-q="1">See 2 December</button></span>
+   <p class="near" id="near" hidden></p>
+   <p class="safe">No upload, nothing saved. It works with your internet off. Only times and senders are used; the words are dropped as the file is read.</p></div>
+ </div>
+ <div class="pulse"><h2 id="pulse-h"></h2><div id="pulse"></div><p id="pulse-p"></p></div>
+</div></main>
+
+<div class="in">
+ <section class="b" id="mine">
+  <h2>Ask about your own evening</h2>
+  <div class="form">
+   <div class="drop"><h3>1. The chat file</h3>
+    <p class="p">Choose a group of people who live near you: a building, a street, a village, a school. This page reads the export that WhatsApp makes. It is not a WhatsApp product.</p>
+    <ul class="how-to"><li><b>Android:</b> open the group, tap the three dots, More, Export chat, Without media.</li><li><b>iPhone:</b> open the group, tap its name, Export Chat, Without Media. Save the .zip to Files.</li></ul>
+    <button class="btn act" id="b-file2" type="button">Choose the file</button></div>
+   <div><h3>2. When were you cut off?</h3>
+    <div class="q" style="margin-top:12px"><label class="full">Day<input type="date" id="q-day"></label><label>From<input type="time" id="q-from"></label><label>Until<input type="time" id="q-to"></label>
+     <label class="full">Your name in the group, to leave your own messages out<select id="me"></select></label></div>
+    <button class="btn act" id="b-ask" type="button">Was it just me?</button></div>
+  </div>
+  <p class="status" id="status" role="status" aria-live="polite" hidden></p>
+  <p class="read" id="read"></p>
+  <button class="txt" id="b-clear" type="button" hidden>Clear everything and show the sample</button>
+ </section>
+
+ <section class="b"><h2 id="q-h">Other times the group fell silent together</h2><p class="p" id="q-p"></p><ol class="quiet" id="quiet"></ol>
+  <div class="row"><button class="btn alt" id="b-csv" type="button">Save this list (CSV)</button></div></section>
+
+ <section class="b"><h2>What to say when you call</h2>
+  <div class="two"><div><label>Your area, if you want it in the text<input type="text" id="area" maxlength="60" autocomplete="off" placeholder="Village or street"></label><p class="p">For the power company, or the company that brings your internet.</p></div>
+  <div><p class="out" id="call"></p><button class="btn act" id="c-call" type="button">Copy this text</button></div></div></section>
+
+ <section class="b"><h2>What each one gets back</h2>
+  <ul class="board">
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="#B23A0E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /> <circle cx="12" cy="7" r="4" /></svg><h3>You</h3><p>An answer before you spend airtime on a call, and the hours to quote if you make one.</p></li>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="#B23A0E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5" /> <path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244" /> <path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05" /></svg><h3>A small shop or cybercafe</h3><p>A reason to claim for a lost evening, or to check your own router before you do.</p></li>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="#B23A0E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2z" /> <path d="M21 16v2a4 4 0 0 1-4 4h-5" /></svg><h3>An internet provider's help desk</h3><p>"Is it the street or the customer?" answered before the call, so a technician goes to the right place.</p></li>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="#B23A0E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20" /> <path d="M2 5h20" /> <path d="M3 3v2" /> <path d="M7 3v2" /> <path d="M17 3v2" /> <path d="M21 3v2" /> <path d="m19 5-7 7-7-7" /></svg><h3>A power company</h3><p>Possible outages with a start and an end, from streets that have no smart meters.</p></li>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="#B23A0E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 18v-7" /> <path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z" /> <path d="M14 18v-7" /> <path d="M18 18v-7" /> <path d="M3 22h18" /> <path d="M6 18v-7" /></svg><h3>A bank or fintech</h3><p>Whether one agent was off or the whole area was, before anyone marks that agent down.</p></li>
+   <li><svg viewBox="0 0 24 24" fill="none" stroke="#B23A0E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18" /> <path d="m19 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" /> <path d="m5 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M7 21h10" /></svg><h3>A regulator</h3><p>A sign of outages that comes from residents, to set beside the figures companies report.</p></li>
+  </ul>
+  <p class="inside">Want this inside your own app or menu? <a href="https://wa.me/250788312423?text=Hello%20Frutos%2C%20I%20would%20like%20%22Was%20It%20Just%20Me%3F%22%20inside%20our%20own%20app%20or%20menu." target="_blank" rel="noopener">Write to us on WhatsApp</a></p></section>
+
+ <section class="b how"><h2>How it works out the answer</h2>
+  <div class="two"><div><ol>
+   <li><b>Read the times.</b> Each message gives a time and a sender. Notices such as "joined" are left out. If day and month could be swapped, a number above 12 settles it, then the order of the messages and how close together they fall. If none of these does, you are asked.</li>
+   <li><b>Count the others.</b> How many messages, from how many people, in the hours you were cut off.</li>
+   <li><b>Compare.</b> The same hours on other weekdays, or other weekend days, up to 8 weeks before and after. If the group is often this silent then, the page says it can't tell.</li>
+   <li><b>Find the other silences.</b> The day is cut into quarter hours. For each silence of an hour or more, the page works out how likely it is in this group at that time, allowing for talk that comes in bursts and for quiet days. It keeps those that chance would rarely give in the whole export.</li>
+   <li><b>Strong, fair, weak.</b> The word says how hard the silence is to explain by chance. Strong also means that no comparable day was as silent.</li></ol></div>
+  <div><ul>
+   <li><b>A possible outage, never proof.</b> A match on TV, prayers, a holiday, an exam or a funeral can silence a street too.</li>
+   <li><b>Power or network?</b> The chat can't tell which one went. Phones with charge keep writing through a power cut while the mast nearby has power.</li>
+   <li><b>One place.</b> If members live far apart, one street's outage hardly shows.</li>
+   <li><b>Busy groups only.</b> The list needs 3 weeks of messages. We tested it on made-up groups with planted outages of 1.5 to 3.5 hours. It found 156 of 165 in groups with 600 messages a day, 117 of 165 with 300, 56 with 150 and 5 with 40.</li>
+   <li><b>False alarms.</b> In 180 made-up groups with no outage at all, it still listed 2 strong, 12 fair and 34 weak silences.</li></ul>
+   <h3 style="margin:20px 0 8px">Source, opened 29 December 2026</h3>
+   <ul><li>Rwanda's power company plans to go from 14.9 to 11.4 hours without power a year for the average customer, and from 21 to 17.4 interruptions (<a href="https://reg.rw/fileadmin/user_upload/REG-Strategic-Plan-2024-2034.pdf" target="_blank" rel="noopener">REG Strategic Plan 2024-2034</a>, page 10; the plan doesn't say which year the starting figures come from). An average says nothing about your street.</li></ul></div></div></section>
+</div>
+<footer><div class="in">Made by <b>Frutos Kamanzi</b>, SAANO AI NETWORKS<br><a href="https://wa.me/250788312423" target="_blank" rel="noopener">WhatsApp +250 788 312 423</a> · <a href="/privacy/">Privacy</a></div></footer>
+
+<script src="core.js"></script>
+<script>
+(function(){
+"use strict";
+var C=window.CORE, $=function(i){return document.getElementById(i)}, S={sample:true,R:null,D:null,M:null,list:[],me:-1,ord:null,ask:null,q:null,t:0,by:null,play:0}, SM=null, NS="http://www.w3.org/2000/svg";
+function E(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]}); }
+function n(x){ return Number(Math.round(x)).toLocaleString("en-US"); }
+function pl(k,a,b){ return n(k)+" "+(Math.round(k)===1?a:b||a+"s"); }
+function dark(){ return document.documentElement.getAttribute("data-theme")==="dark"; }
+function calm(){ return matchMedia("(prefers-reduced-motion: reduce)").matches; }
+function wide(){ return innerWidth>=820; }
+
+/* ---------- the street: one house for each person, the visitor's in front */
+function street(){
+  var W=wide(), VW=W?1200:390, VH=W?440:352, m=S.houses.length, rows=m<=7?1:m<=15?2:3, sizes=rows===1?[m]:rows===2?[Math.ceil(m*.55),0]:[Math.ceil(m*.38),Math.ceil(m*.34),0], i, r, h="", dk=dark(), K=0;
+  sizes[rows-1]=m-sizes.slice(0,-1).reduce(function(a,b){return a+b},0); 
+  var base=(W?[[250,.72],[318,.9],[410,1.22]]:[[196,.44],[250,.56],[326,.8]]).slice(3-rows), col=(dk?["#7E3350","#5A2347","#3D1642"]:["#C24E4B","#8C3557","#5F2558"]).slice(3-rows), roof=(dk?["#96405A","#6E2C52","#532258"]:["#DB6549","#A6445B","#7A3468"]).slice(3-rows), hill=dk?["#8A3B45","#6B2A48","#451D4B","#2C1031"]:["#FFA45C","#EF7A48","#A9405A","#4A1D4F"];
+  var sky=dk?["#6B2A3E","#8A3B45"]:["#FF8A3D","#FFC27D"], sunx=W?905:300, suny=W?205:150;
+  h+='<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+sky[0]+'"/><stop offset=".11" stop-color="'+sky[0]+'"/><stop offset=".62" stop-color="'+sky[1]+'"/></linearGradient></defs><rect width="'+VW+'" height="'+VH+'" fill="url(#sk)"/><circle cx="'+sunx+'" cy="'+suny+'" r="'+(W?84:46)+'" fill="'+(dk?"#B45A4C":"#FFE0A8")+'"/>';
+  function ridge(y,a,f,c,ph){ var p="M0 "+VH+"L0 "+(y+a*Math.sin(ph)).toFixed(1), x; for(x=0;x<=VW;x+=VW/40) p+="L"+x.toFixed(1)+" "+(y+a*Math.sin(x/VW*f+ph)+a*.35*Math.sin(x/VW*f*2.3+ph*2)).toFixed(1); return '<path d="'+p+"L"+VW+" "+VH+'Z" fill="'+c+'"/>'; }
+  h+=ridge(W?212:160,W?34:20,7,hill[0],1.1)+ridge(W?236:184,W?16:8,5,hill[1],3);
+  /* poles and wires along the back */
+  var px=[],py=W?150:128,pg=W?232:186; for(i=0;i<7;i++){ var X=(W?60:26)+i*(W?216:112); if(X<VW+40) px.push(X); } var wire=""; px.forEach(function(x,j){ h+='<path d="M'+x+" "+pg+"V"+py+"M"+(x-(W?16:9))+" "+(py+8)+"H"+(x+(W?16:9))+'" stroke="'+(dk?"#3D1642":"#7A3044")+'" stroke-width="'+(W?4:2.4)+'"/>'; if(j) wire+="M"+px[j-1]+" "+(py+8)+"Q"+(x+px[j-1])/2+" "+(py+(W?36:22))+" "+x+" "+(py+8); }); h+='<path d="'+wire+'" fill="none" stroke="'+(dk?"#3D1642":"#7A3044")+'" stroke-width="'+(W?2:1.2)+'"/>';
+  var order=[]; for(r=0;r<rows;r++){
+    var g=base[r][0], sc=base[r][1], c=sizes[r]; if(r) h+=ridge(g-(W?30:20),W?9:5,4+r,hill[r+1]||hill[2],r*2.1); 
+    for(i=0;i<c;i++){ var slot=(i+.5)/c, jit=((K*37)%11-5)/11*(VW/c)*.16, cx=VW*(.02+.96*slot)+jit, hw=Math.min(84*sc,VW/c*.84), s=hw/84, y=g+((K*53)%7-3)*s*1.6; h+=house(K,cx,y,s,col[r],roof[r],r===rows-1&&i===Math.floor(c/2)); K++; } }
+  h+='<rect x="0" y="'+(VH-(W?26:20))+'" width="'+VW+'" height="'+(W?26:20)+'" fill="'+(dk?"#2C1031":"#4A1D4F")+'"/>';
+  h+='<text id="clock" x="'+(W?1160:374)+'" y="'+(W?116:58)+'" text-anchor="end" font-family="Baloo 2" font-weight="800" font-size="'+(W?92:58)+'" fill="'+(dk?"#FFF3C4":"#3A1440")+'">00:00</text><text id="wrote" x="'+(W?1160:374)+'" y="'+(W?140:80)+'" text-anchor="end" font-family="Nunito" font-weight="800" font-size="'+(W?18:14)+'" fill="'+(dk?"#FFF3C4":"#3A1440")+'"></text>';
+  $("street").innerHTML='<svg viewBox="0 '+(W?44:0)+" "+VW+" "+(VH-(W?44:0))+'" role="img" aria-label="A street of '+m+' houses, one for each person. A window is lit when that person wrote in the last half hour.">'+h+"</svg>"; S.lights=[].slice.call($("street").querySelectorAll("g.lit"));
+}
+function house(k,x,y,s,body,roof,front){
+  var me=S.houses[k]===S.me, w=84, hh=50, t=me?1:k%4, f=function(a,b){return (x+a*s).toFixed(1)+" "+(y+b*s).toFixed(1)}, R=function(a,b,ww,h2,c){return '<rect x="'+(x+a*s).toFixed(1)+'" y="'+(y+b*s).toFixed(1)+'" width="'+(ww*s).toFixed(1)+'" height="'+(h2*s).toFixed(1)+'" fill="'+c+'"/>'}, o="", win=t===2?[[-34,-38,18,18],[-10,-38,18,18]]:t===3?[[-30,-36,24,17],[14,-36,18,17]]:[[-32,-37,20,20],[12,-37,20,20]], dead="#2B0E2F";
+  if(me){ body=dark()?"#8C3557":"#FFF5EE"; roof="#B23A0E"; }
+  o+=R(-42,-hh,w,hh+26,body);
+  if(t===0) o+='<path d="M'+f(-50,-hh)+"L"+f(0,-hh-30)+"L"+f(50,-hh)+'Z" fill="'+roof+'"/>'; else if(t===1) o+='<path d="M'+f(-50,-hh)+"L"+f(-28,-hh-24)+"L"+f(28,-hh-24)+"L"+f(50,-hh)+'Z" fill="'+roof+'"/>'; else if(t===2) o+='<path d="M'+f(-48,-hh+2)+"L"+f(-48,-hh-14)+"L"+f(48,-hh-5)+"L"+f(48,-hh+2)+'Z" fill="'+roof+'"/>'; else o+=R(-46,-hh-9,92,10,roof)+R(-26,-hh-22,30,14,roof);
+  o+=R(t===3?-4:t===2?18:-7,t===2?-36:-26,14,t===2?56:46,dead); win.forEach(function(q){ o+=R(q[0],q[1],q[2],q[3],dead); });
+  o+='<g class="lit" data-k="'+k+'" opacity="0">'+win.map(function(q){ return R(q[0]-3,q[1]-3,q[2]+6,q[3]+6,"#FF8A3D")+R(q[0],q[1],q[2],q[3],"#FFF3C4")+'<path d="M'+f(q[0]+q[2]/2,q[1])+"L"+f(q[0]+q[2]/2,q[1]+q[3])+'" stroke="#E39A4A" stroke-width="'+(2*s).toFixed(1)+'"/>'; }).join("")+"</g>";
+  if(me) o+='<path d="M'+f(0,-hh-24)+"L"+f(0,-hh-40)+'" stroke="'+(dark()?"#FFF3C4":"#3A1440")+'" stroke-width="'+(3*s).toFixed(1)+'"/><rect x="'+(x-30*s).toFixed(1)+'" y="'+(y-(hh+66)*s).toFixed(1)+'" width="'+(60*s).toFixed(1)+'" height="'+(28*s).toFixed(1)+'" rx="'+(5*s).toFixed(1)+'" fill="'+(dark()?"#FFF3C4":"#3A1440")+'"/><text x="'+x.toFixed(1)+'" y="'+(y-(hh+45.5)*s).toFixed(1)+'" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="'+(20*s).toFixed(1)+'" fill="'+(dark()?"#3A1440":"#FFF3C4")+'">You</text>';
+  return o;
+}
+function lower(A,x){ var a=0,b=A.length; while(a<b){ var m=(a+b)>>1; if(A[m]<x) a=m+1; else b=m; } return a; }
+function paintTime(){
+  var t=S.t, on=0, others=0; S.houses.forEach(function(w,k){ var T=S.by[w]||[], lit=lower(T,t+1)>lower(T,t-1800); if(w!==S.me){ others++; if(lit) on++; } if(S.lights[k]) S.lights[k].setAttribute("opacity",lit?1:0); });
+  var all=0; Object.keys(S.by).forEach(function(w){ if(+w!==S.me){ var T=S.by[w]; if(lower(T,t+1)>lower(T,t-1800)) all++; } });
+  $("clock").textContent=C.hm(t); $("wrote").textContent=(all===0?"nobody":all+" of "+S.M.people)+" wrote in the last 30 min"; $("time").value=Math.round((t-S.a)/60); $("time").setAttribute("aria-valuetext",C.hm(t)+", "+all+" of "+S.M.people+" wrote in the last 30 minutes");
+}
+var PLAY='<svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="#3A1440"/></svg>', STOP='<svg viewBox="0 0 24 24"><path d="M6 5h4.5v14H6zM13.5 5H18v14h-4.5z" fill="#3A1440"/></svg>';
+function stop(){ if(S.play) clearInterval(S.play); S.play=0; $("play").innerHTML=PLAY; $("play").setAttribute("aria-label","Play the evening"); }
+function play(){ if(S.play){ stop(); return; } if(S.t>=S.z-60||S.t===S.rest) S.t=S.a; $("play").innerHTML=STOP; $("play").setAttribute("aria-label","Pause"); var step=Math.max(60,Math.round((S.z-S.a)/60/110)*60); S.play=setInterval(function(){ S.t=Math.min(S.z,S.t+step); paintTime(); if(S.t>=S.z){ stop(); S.t=S.rest; setTimeout(function(){ if(!S.play&&S.t===S.rest) paintTime(); },900); } },calm()?400:80); }
+
+/* ---------- the pulse of the whole export, silences numbered */
+function pulse(){
+  var M=S.M, W=wide()?1160:354, H=wide()?132:112, mid=H/2+8, bins=Math.min(W/(wide()?2:1.5),M.nd*24), len=M.nd*C.DAY/bins, v=[],mx=1,i,h="",p=""; for(i=0;i<bins;i++){ var c=C.count(M,M.base+i*len,M.base+(i+1)*len); v.push(c); mx=Math.max(mx,c); }
+  for(i=0;i<bins;i++){ var a=v[i]/mx*(H/2-14)+.6, x=((i+.5)/bins*W).toFixed(1); p+="M"+x+" "+(mid-a).toFixed(1)+"V"+(mid+a).toFixed(1); }
+  h+='<path d="'+p+'" stroke="#FFB074" stroke-width="'+(W/bins*.62).toFixed(2)+'" fill="none"/>';
+  if(S.ask){ var q=(S.ask.from-M.base)/(M.nd*C.DAY)*W; h+='<path d="M'+q.toFixed(1)+" 14V"+(H+6)+'" stroke="#FFF3C4" stroke-width="2" stroke-dasharray="2 4"/>'; }
+  S.list.forEach(function(s,i){ if(i>=30) return; var x=((s.a+s.b)/2-M.base)/(M.nd*C.DAY)*W; x=Math.max(11,Math.min(W-11,x)); h+='<path d="M'+x.toFixed(1)+" 20V"+(H+6)+'" stroke="#FFF3C4" stroke-width="2.5"/><circle cx="'+x.toFixed(1)+'" cy="12" r="11" fill="#FFF3C4"/><text x="'+x.toFixed(1)+'" y="17" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="15" fill="#3A1440">'+(i+1)+"</text>"; });
+  var k=wide()?8:4; for(i=0;i<=k;i++){ var d=Math.round(i*(M.nd-1)/k), X=d/Math.max(1,M.nd-1)*W; h+='<text x="'+X.toFixed(1)+'" y="'+(H+24)+'" text-anchor="'+(i===0?"start":i===k?"end":"middle")+'" font-family="Nunito" font-weight="700" font-size="13" fill="#E9C9DB">'+E(C.dayName(M.base+d*C.DAY).slice(4))+"</text>"; }
+  $("pulse").innerHTML='<svg viewBox="0 0 '+W+" "+(H+30)+'" role="img" aria-label="Messages over '+M.nd+" days, with "+S.list.length+' shared silences marked">'+h+"</svg>";
+  $("pulse-h").textContent="The pulse of the group, "+pl(M.nd,"day"); $("pulse-p").textContent=n(M.T.length)+" messages from "+pl(M.people,"person","people")+(S.me>=0?" besides you":"")+". "+(S.list.length?"The numbered lines are the silences listed below.":"");
+}
+function answer(){
+  var r=S.ask, s="",w="",k=C.kind(r), same="On the "+n(r.days)+" other "+k+" in the same hours, the group was this silent <b>"+(r.same===0?"0 times":r.same===1?"once":n(r.same)+" times")+"</b>. Usual then: about "+pl(r.usual,"message")+".";
+  var sil=r.silence||(r.before&&r.after&&!r.messages?{a:r.before,b:r.after}:null), gap=sil?" Last message at <b>"+(C.iso(sil.a)!==C.iso(r.from)?C.dayName(sil.a)+", ":"")+C.hm(sil.a)+"</b>, next one at <b>"+(C.iso(sil.b)!==C.iso(r.from)?C.dayName(sil.b)+", ":"")+C.hm(sil.b)+"</b>.":"";
+  if(r.verdict==="all"){ s="<b>Not just you.</b> The whole group went silent too."; w=same+gap+(r.messages?" Only "+pl(r.messages,"message")+" came at the edges of your hours.":""); }
+  else if(r.verdict==="most"){ s="<b>Probably not just you.</b> Most of the group went silent: "+pl(r.messages,"message")+" from "+pl(r.people,"person","people")+"."; w=same; }
+  else if(r.verdict==="me"){ s="<b>It was only you.</b> Others kept talking: "+pl(r.messages,"message")+" from "+pl(r.people,"person","people")+"."; w=r.few?"There aren't enough comparable days in this export to say what is usual at that hour.":"Usual in these hours on "+k+": about "+pl(r.usual,"message")+"."; if(r.own) w+=" You wrote "+pl(r.own,"message")+" yourself in those hours, so check the times."; }
+  else if(r.verdict==="one"){ s="<b>Someone was still online.</b> "+pl(r.messages,"message")+" came from one person."; w="That is too little to speak for the whole street. "+(r.few?"":same); }
+  else if(r.verdict==="cant"){ s="<b>It can't tell.</b> This group is normally quiet at that hour."; w=same+" Try a busier group."; }
+  else if(r.verdict==="short"){ s="<b>Nobody wrote,</b> but there is too little to compare with."; w="It takes 3 weeks of messages and 8 comparable days to say what is usual at that hour. This export has "+pl(S.M.nd,"day")+" and "+pl(r.days,"comparable day")+"."; }
+  else { s="<b>That time is not in this export.</b>"; w="The chat runs from "+C.dayName(S.M.first)+" "+C.iso(S.M.first).slice(0,4)+" to "+C.dayName(S.M.last)+" "+C.iso(S.M.last).slice(0,4)+". Choose a day in between, or export the chat again."; }
+  $("say").innerHTML=s; $("why").innerHTML="<b>"+C.dayName(r.from)+", "+C.hm(r.from)+" to "+C.hm(r.to)+".</b> "+w; call();
+}
+function call(){ if(S.ask) $("call").textContent=C.callText(S.ask,$("area").value,S.M.people+(S.me>=0?1:0)); }
+function quiet(){
+  var L=S.list, M=S.M; $("q-h").textContent=S.sample||L.length?"Times the group fell silent together":"No shared silence stands out";
+  $("q-p").textContent=M.nd<21?"This export has "+pl(M.nd,"day")+". It takes at least 21 to learn what is usual in a group.":L.length?"Possible outages, "+(L.length===1?"one":n(L.length))+" in "+pl(M.nd,"day")+". Each was unusual for this group at that time of day.":"Either the area had no long outage, or the group writes too little for one to show ("+n(M.T.length/M.nd)+" messages a day).";
+  $("quiet").innerHTML=L.slice(-40).map(function(s,i){ i+=Math.max(0,L.length-40); var same=C.iso(s.a)===C.iso(s.b); return '<li><span class="no">'+(i+1)+'</span><span class="when">'+C.dayName(s.a)+", "+C.hm(s.a)+" to "+(same?"":C.dayName(s.b)+", ")+C.hm(s.b)+'</span><span class="odds"><span class="force">'+s.strength.charAt(0).toUpperCase()+s.strength.slice(1)+".</span> "+C.dur(s.b-s.a)+" without a message. As silent on "+n(s.same)+" of "+n(s.n)+" other "+(s.weekend?"weekend days":"weekdays")+'.</span><button class="txt" type="button" data-s="'+i+'" aria-label="Show '+C.dayName(s.a)+' on the street">Show</button></li>'; }).join("");
+  $("quiet").hidden=!L.length; $("b-csv").hidden=!L.length;
+}
+/* ---------- putting it together */
+function rebuild(){ S.M=C.model(S.D.msgs,S.me); if(!S.M) return false; S.list=C.silences(S.M); S.by={}; S.D.msgs.forEach(function(m){ (S.by[m[1]]=S.by[m[1]]||[]).push(m[0]); });
+  var ids=Object.keys(S.by).map(Number).filter(function(w){return w!==S.me}).sort(function(a,b){return S.by[b].length-S.by[a].length}), cap=28; S.houses=ids.slice(0,cap); /* spread the busy ones over the rows */ S.houses.sort(function(a,b){return (a*7919)%101-(b*7919)%101}); 
+  if(S.me>=0){ var m=S.houses.length+1, front=m<=7?m:m<=15?m-Math.ceil(m*.55):m-Math.ceil(m*.38)-Math.ceil(m*.34); S.houses.splice(m-front+Math.floor(front/2),0,S.me); } return true; }
+function query(from,to){ S.ask=C.ask(S.M,from,to,S.list); var r=S.ask; if(r.to<=r.from) r.to+=C.DAY; S.a=r.from-5400; S.z=r.to+5400; stop(); $("time").max=Math.round((S.z-S.a)/60); $("t0").textContent=C.hm(S.a); $("t1").textContent=C.hm(S.z); S.t=Math.round((r.from+(r.to-r.from)*.72)/60)*60; if(r.verdict==="me"){ var mx=-1,tt=S.t; for(var t=r.from+1800;t<=r.to;t+=300){ var c=0; S.houses.forEach(function(w){ var T=S.by[w]||[]; if(w!==S.me&&lower(T,t+1)>lower(T,t-1800)) c++; }); if(c>mx){ mx=c;tt=t; } } S.t=tt; } S.rest=S.t;
+  $("q-day").value=C.iso(from); $("q-from").value=C.hm(from); $("q-to").value=C.hm(r.to); street(); paintTime(); answer(); pulse(); quiet(); $("tag").textContent=S.sample?"Sample group":S.asked?"Your group":"Your group. Now choose your hours"; $("demo").hidden=!S.sample; [].forEach.call($("demo").children,function(b,i){ b.setAttribute("aria-pressed",String((i===0)===(C.iso(from)==="2026-12-10"))); }); }
+function names(){ $("me").innerHTML='<option value="-1">'+(S.sample?"Nobody":"I'm not in the list")+"</option>"+S.R.names.map(function(x,i){return [x,i]}).sort(function(a,b){return a[0].localeCompare(b[0])}).slice(0,1500).map(function(x){ return '<option value="'+x[1]+'"'+(x[1]===S.me?" selected":"")+">"+E(x[0])+"</option>"; }).join(""); }
+function say(t,bad){ ["status","near"].forEach(function(i){ $(i).hidden=!t; $(i).textContent=t; $(i).className=i+(bad?" bad":""); }); }
+function start(R,sample){
+  var o=C.order(R.rows); if(S.ord&&!sample) o={order:S.ord,how:"chosen",odd:0}; var D=C.dated(R,o.order); if(!D.msgs.length) return false; S.R=R;S.D=D;S.sample=sample;S.asked=false; S.me=sample?R.names.indexOf(C.SAMPLE.me):-1; names(); rebuild();
+  if(sample){ $("read").textContent=""; $("b-clear").hidden=true; query(C.wall(2026,12,10,19,15,0),C.wall(2026,12,10,21,0,0)); return true; }
+  $("b-clear").hidden=false; var h=n(R.messages)+" messages read, from "+pl(R.names.length,"person","people")+". "+n(R.system)+" notices and "+n(R.extra)+" second lines of long messages were set aside."+(R.odd+D.bad?" "+pl(R.odd+D.bad,"line")+" could not be read and "+(R.odd+D.bad===1?"was":"were")+" left out.":"")+" Dates are read "+(o.order==="dmy"?"day":"month")+" first"+(o.how==="seen"?", as a number above 12 shows.":o.how==="sequence"?", because the messages then follow in time.":o.how==="close"?", because the messages then fall on days next to each other.":".");
+  $("read").innerHTML=E(h)+(o.how==="ask"||o.how==="chosen"||o.how==="close"?' <button class="txt" type="button" id="swap">'+(o.how==="ask"?"Nothing in the file settles it. ":"")+"Read them "+(o.order==="dmy"?"month":"day")+" first instead</button>":""); var b=$("swap"); if(b) b.onclick=function(){ S.ord=o.order==="dmy"?"mdy":"dmy"; start(R,false); };
+  var L=S.list[S.list.length-1]; if(L&&L.b-L.a<43200) query(L.a,L.b); else { var d=S.M.base+Math.max(0,S.M.nd-2)*C.DAY; query(d+19*3600,d+21*3600); }
+  say("Read. Now choose your name, the day and the hours you were cut off."); return true;
+}
+function bytes(b){ return b.arrayBuffer? b.arrayBuffer() : new Promise(function(ok,no){ var f=new FileReader(); f.onload=function(){ok(f.result)}; f.onerror=no; f.readAsArrayBuffer(b); }); }
+async function open(f){
+  if(!f) return; say("Reading "+f.name+" ..."); try{
+    var rd=C.reader(), read=async function(a,b){ return new Uint8Array(await bytes(f.slice(a,b))); }, h=await read(0,4), src=f, step=1<<21;
+    if(h[0]===0x50&&h[1]===0x4b){ try{ var u=await C.unzip(read,f.size); src=new Blob([u]); }catch(e){ say(e.message==="no text"?"There is no chat text in this .zip. Export the chat again, Without Media.":e.message==="locked"?"This .zip has a password. Open it, then choose the .txt file inside.":"This browser can't open the .zip. Open it in Files, then choose the .txt file inside.",true); return; } }
+    var enc=h[0]===0xff&&h[1]===0xfe?"utf-16le":"utf-8", dec=new TextDecoder(enc); for(var p=0;p<src.size;p+=step){ var s=dec.decode(await bytes(src.slice(p,p+step)),{stream:p+step<src.size}); if(p===0&&(s.match(/[\u0000\ufffd]/g)||[]).length>20){ say("This is not a chat export. Choose the .txt or .zip file that the export made.",true); return; } rd.push(s); if(src.size>step){ say("Reading "+f.name+": "+Math.min(100,Math.round((p+step)/src.size*100))+"%"); await new Promise(function(r){setTimeout(r,0)}); } }
+    var R=rd.end(); S.ord=null; if(R.messages<2||!start(R,false)) say(R.head?"This export has dates but no messages with a sender. Is it a group chat?":"No message with a date and a name was found in this file. Choose the .txt or .zip that Export chat made.",true); else document.getElementById("mine").scrollIntoView();
+  }catch(e){ say("This file could not be opened ("+(e&&e.name||"unknown error")+"). Export the chat again, without media.",true); }
+}
+function readForm(){ var d=/^(\d{4})-(\d\d)-(\d\d)$/.exec($("q-day").value),a=/^(\d\d):(\d\d)/.exec($("q-from").value),b=/^(\d\d):(\d\d)/.exec($("q-to").value); if(!d||!a||!b){ say("Fill in the day and both times.",true); return null; } var f=C.wall(+d[1],+d[2],+d[3],+a[1],+a[2],0),t=C.wall(+d[1],+d[2],+d[3],+b[1],+b[2],0); if(f===null){ say("That day does not exist.",true); return null; } if(t<=f) t+=C.DAY; return [f,t]; }
+async function save(blob,name){try{if(window.claude&&claude.use){const d=await claude.use("downloads");if(d){await d.save({filename:name,data:blob});return}}}catch(e){}const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+function up(){ window.scrollTo(0,0); }
+function show(){ if(!calm()){ S.t=S.a; paintTime(); play(); } }
+$("b-file").onclick=$("b-file2").onclick=function(){ $("file").click(); }; $("file").addEventListener("change",function(){ var f=this.files&&this.files[0]; open(f).then(function(){ try{$("file").value=""}catch(e){} }); });
+$("b-ask").onclick=function(){ var q=readForm(); if(!q) return; S.asked=true; var me=+$("me").value; if(me!==S.me){ var was=S.me; S.me=me; if(!rebuild()){ S.me=was; rebuild(); say("Only one person wrote in this chat, so there is nobody to compare with.",true); return; } } query(q[0],q[1]); say(""); up(); show(); };
+$("demo").onclick=function(e){ var q=e.target.getAttribute("data-q"); if(q===null) return; if(q==="0") query(C.wall(2026,12,10,19,15,0),C.wall(2026,12,10,21,0,0)); else query(C.wall(2026,12,2,18,45,0),C.wall(2026,12,2,21,15,0)); show(); };
+$("quiet").onclick=function(e){ var i=e.target.getAttribute("data-s"); if(i===null) return; var s=S.list[+i]; S.asked=true; query(Math.ceil(s.a/60)*60+60,Math.max(Math.floor(s.b/60)*60,Math.ceil(s.a/60)*60+120)); up(); show(); };
+$("b-clear").onclick=function(){ S.ord=null; start(SM,true); say(""); up(); };
+$("time").oninput=function(){ stop(); S.t=S.a+this.value*60; paintTime(); }; $("play").onclick=play; $("area").oninput=call; $("b-csv").onclick=function(){ save(new Blob([C.csv(S.list)],{type:"text/csv"}),"shared-silences.csv"); };
+$("c-call").onclick=function(){ var b=this,el=$("call"),was="Copy this text",no=function(){ var r=document.createRange(); r.selectNodeContents(el); var s=getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent="Selected: now copy it"; setTimeout(function(){b.textContent=was},2600); }; if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(el.textContent).then(function(){ b.textContent="Copied"; setTimeout(function(){b.textContent=was},1600); },no); else no(); };
+function theme(){ $("theme").textContent=dark()?"Light":"Dark"; $("theme").setAttribute("aria-label",dark()?"Switch to light":"Switch to dark"); }
+$("theme").onclick=function(){ var d=dark()?"light":"dark"; document.documentElement.setAttribute("data-theme",d); try{localStorage.setItem("saano_theme",d)}catch(e){} theme(); street(); paintTime(); }; theme();
+var rs,lw=innerWidth; addEventListener("resize",function(){ if(innerWidth===lw) return; lw=innerWidth; clearTimeout(rs); rs=setTimeout(function(){ if(S.M){ street(); paintTime(); pulse(); } },150); });
+var q=C.reader(); q.push(C.sampleText()); SM=q.end(); start(SM,true); show();
+})();
+</script>
+<script src="/visits.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><script>(function(r,t){try{if(localStorage.getItem("saano_theme")==="dark")t="dark"}catch(e){}r.setAttribute("data-theme",t);addEventListener("beforeprint",function(){t=r.getAttribute("data-theme");r.setAttribute("data-theme","light")});addEventListener("afterprint",function(){r.setAttribute("data-theme",t)})})(document.documentElement,"light")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Could Two Clinic Trips Be One?</title>
+<meta name="description" content="Type the dates on your family's appointment cards. See which visits to the same clinic are only days apart, and take the right question to the nurse. The dates never leave your phone.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://saano-io.pages.dev/clinic-trips/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Could Two Clinic Trips Be One?">
+<meta property="og:description" content="Ingendo ebyiri zo kwa muganga zaba rumwe? Type the dates on your family's cards and get the question to ask the clinic.">
+<meta property="og:url" content="https://saano-io.pages.dev/clinic-trips/">
+<meta property="og:image" content="https://saano-io.pages.dev/clinic-trips/share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Could Two Clinic Trips Be One? Footprints on a wall calendar, two of them joined by a stitched thread">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23DDEBFF'/%3E%3Cg fill='%23D6336C'%3E%3Cellipse cx='22' cy='30' rx='8' ry='14'/%3E%3Cellipse cx='23' cy='52' rx='6' ry='6'/%3E%3Cellipse cx='43' cy='20' rx='8' ry='14'/%3E%3Cellipse cx='42' cy='42' rx='6' ry='6'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Lexend"; src:url("fonts/lexend.woff2") format("woff2"); font-weight:100 900; font-display:swap}
+/* Layout: a wall calendar with a footpath. Large flat fields, no frames. White page, pale sky calendar, one navy road across the page. */
+:root{color-scheme:only light;
+  --bg:#FFFFFF; --ink:#14213D; --dim:#4A5876; --field:#DDEBFF; --field2:#CADFFF; --cut:#FFFFFF; --rose:#D6336C; --rose-ink:#B3215A; --on-rose:#FFFFFF; --line:#B9C9E4;
+  --road:#14213D; --road-ink:#FFFFFF; --road-dim:#B7C6E6; --road-rose:#FF86AE; --knot:#14213D; --knot-ink:#FFFFFF; --in:#FFFFFF}
+:root[data-theme="dark"]{color-scheme:dark;
+  --bg:#0B1428; --ink:#EAF1FF; --dim:#A9B8D6; --field:#1B3159; --field2:#25406F; --cut:#0B1428; --rose:#FF86AE; --rose-ink:#FF9DBE; --on-rose:#1C0A12; --line:#3B5484;
+  --road:#13233F; --knot:#EAF1FF; --knot-ink:#0B1428; --in:#0B1428}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg); color:var(--ink); font-family:"Lexend",system-ui,-apple-system,"Segoe UI",sans-serif; font-weight:350; font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased; -webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+a{color:inherit; text-underline-offset:3px}
+.w{max-width:1200px; margin:0 auto; padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px))}
+b,strong{font-weight:600}
+h1{font-weight:800; font-size:clamp(39px,10.6vw,64px); line-height:1; letter-spacing:-.035em; margin:0; text-wrap:balance}
+h2{font-weight:700; font-size:clamp(25px,6.4vw,36px); line-height:1.12; letter-spacing:-.025em; margin:0; text-wrap:balance}
+.rw{font-weight:600; font-size:18px; color:var(--rose-ink); margin:12px 0 0}
+.lede{margin:12px 0 0; max-width:46ch; color:var(--dim)}
+.top{display:flex; justify-content:space-between; align-items:center; padding-top:max(14px,env(safe-area-inset-top,0px)); padding-bottom:14px}
+.top a{font-weight:700; letter-spacing:.02em; text-decoration:none; padding:10px 0}
+button,.btn{font:inherit; cursor:pointer}
+.theme{background:none; border:0; color:var(--ink); min-height:44px; padding:0 4px; font-size:15px; font-weight:550; text-decoration:underline; text-underline-offset:4px}
+.btn{appearance:none; -webkit-appearance:none; display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:52px; padding:12px 24px; border:0; border-radius:0; background:var(--field); color:var(--ink); font-weight:600; font-size:16.5px; text-decoration:none; line-height:1.2}
+.btn svg{width:21px; height:21px; flex:none}
+.btn.main{background:var(--rose); color:var(--on-rose)}
+.btn:hover{background:var(--field2)} .btn.main:hover{background:var(--rose-ink)}
+:focus-visible{outline:3px solid var(--rose); outline-offset:3px}
+.btn.main:focus-visible{outline-color:var(--ink)}
+/* answer + calendar */
+.hero{display:grid; gap:16px}
+.tag{display:inline-block; font-size:13px; font-weight:700; color:var(--on-rose); background:var(--rose); padding:3px 10px}
+.rw{text-wrap:balance}
+.ans{font-weight:800; font-size:clamp(33px,9.6vw,54px); line-height:1.04; letter-spacing:-.03em; margin:10px 0 0}
+.ans em{font-style:normal; color:var(--rose-ink)}
+.sub{margin:0; max-width:42ch}
+.go{display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; margin-top:18px}
+.priv{text-wrap:balance; font-size:14.5px; color:var(--dim); margin:12px 0 0; max-width:46ch}
+.cal div svg{display:block; width:100%; height:auto}
+.wide{display:none!important}
+.key{font-size:14px; color:var(--dim); margin:10px 0 0; padding:0; list-style:none}
+.key li{display:inline-block; margin:0 18px 6px 0; white-space:nowrap}
+.key svg{display:inline-block; vertical-align:middle; margin-right:7px}
+/* the road */
+.road{background:var(--road); color:var(--road-ink); margin-top:30px; padding:30px 0 34px}
+.road h2 span{color:var(--road-rose)}
+.road .hint{color:var(--road-dim); margin:8px 0 14px; max-width:60ch}
+.road svg{display:block; width:100%; height:auto}
+.nums{display:grid; grid-template-columns:1fr 1fr; gap:18px 20px; margin:24px 0 0}
+.nums div{min-width:0}
+.nums dt{font-size:14px; color:var(--road-dim)} .nums dd{margin:0; font-weight:700; font-size:clamp(24px,6.6vw,38px); letter-spacing:-.025em; line-height:1.15; overflow-wrap:anywhere}
+.nums dd small{font-size:.5em; font-weight:600; letter-spacing:0} .nums p{margin:2px 0 0; font-size:14px; color:var(--road-dim)}
+/* sections */
+.sec{padding-top:44px}
+.two{display:grid; gap:26px}
+textarea,input,select{font:inherit; font-size:16px; color:var(--ink); background:var(--in); border:2px solid var(--line); border-radius:0; min-height:48px; padding:10px 12px; width:100%; min-width:0}
+textarea{min-height:178px; line-height:1.6; resize:vertical; display:block}
+textarea:focus,input:focus,select:focus{border-color:var(--rose); outline:none}
+input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--rose); outline-offset:1px}
+label,.lab{display:block; font-weight:600; font-size:15px; margin-bottom:6px}
+.help{font-size:14.5px; color:var(--dim); margin:8px 0 0; max-width:62ch}
+.status{font-weight:600; margin:12px 0 0}
+.warn{margin:10px 0 0; padding:0; list-style:none; font-size:14.5px; display:grid; gap:6px}
+.warn li{padding-left:14px; border-left:4px solid var(--rose); overflow-wrap:anywhere}
+.sm{font-size:20px; font-weight:700; margin:34px 0 12px; letter-spacing:-.01em}
+.set{display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:end}
+.set .full{grid-column:span 2}
+/* the cards as read */
+.rows{list-style:none; margin:12px 0 0; padding:0}
+.rows li{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) 44px; gap:8px; padding:12px 0; border-top:2px solid var(--field)}
+.rows .x{grid-column:3; grid-row:1} .rows .date{grid-column:1; grid-row:2} .rows .stay{grid-column:2/4; grid-row:2}
+.rows .date input{padding-left:8px; padding-right:4px}
+.stay{display:flex; align-items:center; gap:9px; min-height:48px; margin:0; font-weight:450; font-size:15px; cursor:pointer}
+.stay input{width:24px; height:24px; min-height:0; flex:none; accent-color:var(--rose); margin:0}
+.x{border:0; background:none; color:var(--ink); width:44px; height:48px; display:grid; place-items:center; padding:0} .x svg{width:20px; height:20px}
+.rows .pastnote{grid-column:1/-1; font-size:14px; color:var(--rose-ink); margin:0}
+/* the sheet for the clinic */
+.sheet{background:var(--field); padding:24px 18px 26px}
+.sheet h3{font-size:16px; font-weight:700; margin:20px 0 4px; display:flex; align-items:center; gap:8px}
+.sheet h3:first-child{margin-top:0}
+.sheet ol{list-style:none; margin:0; padding:0}
+.sheet ol li{display:grid; grid-template-columns:38px minmax(0,1fr); gap:10px; padding:11px 0; font-size:clamp(18px,4.8vw,22px); line-height:1.32; font-weight:500; overflow-wrap:anywhere}
+.sheet .n{width:32px; height:32px; border-radius:50%; background:var(--knot); color:var(--knot-ink); font-weight:700; font-size:16px; line-height:32px; text-align:center; align-self:start}
+.only{margin:18px 0 0; padding-top:16px; border-top:3px dashed var(--ink); font-size:16px} .only b{display:block; font-size:19px}
+.outs{display:grid; gap:12px; align-content:start}
+.outs .btn{width:100%; justify-content:flex-start; text-align:left} .outs p{margin:0 0 8px; font-size:14.5px; color:var(--dim)}
+/* what each gets */
+.who{list-style:none; margin:22px 0 0; padding:0; display:grid; gap:20px}
+.who li{display:grid; grid-template-columns:44px minmax(0,1fr); gap:14px}
+.who svg{width:36px; height:36px; color:var(--rose-ink)} .who b{display:block; font-size:18px} 
+.org{margin:26px 0 0; font-weight:600; font-size:17px}
+.how{display:grid; gap:22px} .how h3{margin:0 0 6px; font-size:18px; font-weight:700} .how p{margin:0 0 10px} .how div{max-width:66ch}
+footer{margin-top:52px; background:var(--field); padding:24px 0 calc(28px + env(safe-area-inset-bottom,0px)); font-size:15px}
+footer a{display:inline-block; padding:10px 0}
+@media (min-width:640px){ .who{grid-template-columns:1fr 1fr; gap:26px 40px} .nums{grid-template-columns:repeat(4,1fr)} .rows li{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) 158px 130px 44px; padding:8px 0} .rows .date{grid-column:3; grid-row:1} .rows .stay{grid-column:4; grid-row:1} .rows .x{grid-column:5} .rows .pastnote{grid-column:1/-1} .sheet{padding:32px 34px} }
+@media (min-width:980px){
+  .w{padding-left:36px; padding-right:36px}
+  .wide{display:block!important} .slim{display:none!important}
+  .hero{grid-template-columns:392px minmax(0,1fr); gap:0 44px; align-items:start}
+  .cal{grid-column:2; grid-row:1/5} .sub{margin-top:10px} .txt{grid-column:1} .key{margin-top:12px}
+  h1{font-size:58px} .answer{margin-top:28px; padding-top:24px; border-top:3px dashed var(--ink)}
+  .road{margin-top:40px; padding:40px 0 44px} .sec{padding-top:64px}
+  .two{grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:52px} .two.sh{grid-template-columns:minmax(0,1fr) 300px}
+  .who{grid-template-columns:repeat(3,1fr)} .how{grid-template-columns:1fr 1fr; gap:26px 52px}
+  .set{grid-template-columns:1.15fr 1fr 1.5fr 1.15fr .75fr .95fr 1.15fr; gap:16px} .set .full{grid-column:auto}
+}
+.print{display:none}
+@media (prefers-reduced-motion:no-preference){ .go-in{animation:gi .5s ease-out both} @keyframes gi{from{opacity:0; transform:translateY(10px)}to{opacity:1; transform:none}} html{scroll-behavior:smooth} }
+@media print{ @page{size:A5; margin:14mm} body>*:not(.print){display:none!important} .print{display:block; color:#000; font-size:12.5pt; line-height:1.45} .print h1{font-size:18pt; letter-spacing:-.01em} .print h2{font-size:13pt; margin:14pt 0 4pt} .print p{margin:0 0 7pt} .print .tick{display:block; margin:0 0 10pt; padding-left:0; color:#333} .print .k{border-top:1pt solid #000; padding-top:8pt; margin-top:14pt} }
+</style>
+</head>
+<body>
+<header class="w top"><a href="/">SAANO</a><button class="theme" id="b-theme" type="button">Dark</button></header>
+<main>
+<div class="w hero" id="top">
+  <div class="txt">
+    <h1>Could two clinic trips be one?</h1>
+    <p class="rw" lang="rw">Ingendo ebyiri zo kwa muganga zaba rumwe?</p>
+    <p class="lede">Type the dates on your family’s appointment cards, see which visits are only days apart, and get the question to ask the clinic.</p>
+  </div>
+  <div class="txt answer" id="answer"><span class="tag" id="tag">Sample</span><p class="ans" id="ans"></p></div>
+  <div class="cal" id="cal"></div>
+  <div class="txt">
+    <p class="sub" id="sub"></p>
+    <div class="go"><a class="btn main" id="b-own" href="#cards">Use our own cards</a></div>
+    <p class="priv">No upload, nothing saved. It works with your internet off.</p>
+  </div>
+</div>
+
+<section class="road" aria-labelledby="h-road"><div class="w">
+  <h2 id="h-road"></h2>
+  <p class="hint" id="roadhint"></p>
+  <div id="road"></div>
+  <dl class="nums" id="nums"></dl>
+</div></section>
+
+<section class="w sec" id="cards" aria-labelledby="h-cards">
+  <div class="two">
+    <div>
+      <h2 id="h-cards">Your family’s cards</h2>
+      <p class="help">One visit a line: who, date, clinic. Reminder messages can be pasted as they came.</p>
+      <div style="margin-top:16px"><label for="t">The dates on the cards</label>
+      <textarea id="t" spellcheck="false" autocomplete="off" placeholder="A. 12/02 Kimironko&#10;E. 16 Feb Kimironko&#10;K. 03/03 Kimironko fixed"></textarea></div>
+      <p class="help">An initial is enough. Leave out why the person goes: the page never needs it. Write <b>fixed</b> after a visit that must stay on its day.</p>
+      <div class="go"><button class="btn main" id="b-read" type="button">Show our trips</button><button class="btn" id="b-sample" type="button">See the sample again</button></div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+      <ul class="warn" id="warn"></ul>
+    </div>
+    <div>
+      <h2>What the page read</h2>
+      <p class="help" id="readnote"></p>
+      <ul class="rows" id="rows"></ul>
+      <div class="go"><button class="btn" id="b-more" type="button" hidden>Show more visits</button><button class="btn" id="b-add" type="button">Add a visit</button></div>
+    </div>
+  </div>
+  <h3 class="sm">What counts as near, and what a trip costs</h3>
+  <div class="set">
+    <div><label for="near">Days apart that is near</label><input id="near" inputmode="numeric" autocomplete="off"></div>
+    <div><label for="order">12/02 means</label><select id="order"><option value="d">12 February</option><option value="m">December 2</option></select></div>
+    <div class="full"><label for="along">Who goes along on every trip</label><select id="along"></select></div>
+    <div><label for="fare">Fare there and back, each</label><input id="fare" inputmode="decimal" autocomplete="off"></div>
+    <div><label for="cur">Currency</label><input id="cur" maxlength="6" autocomplete="off" value="RWF"></div>
+    <div><label for="hours">Hours one trip takes</label><input id="hours" inputmode="decimal" autocomplete="off"></div>
+    <div><label for="pay">A day’s work brings</label><input id="pay" inputmode="decimal" autocomplete="off"></div>
+  </div>
+</section>
+
+<section class="w sec" id="ask" aria-labelledby="h-ask">
+  <h2 id="h-ask">Take this to the clinic</h2>
+  <div class="two sh" style="margin-top:18px">
+    <div class="sheet" id="sheet"></div>
+    <div class="outs">
+      <button class="btn main" id="b-copy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg>Copy the questions</button>
+      <button class="btn" id="b-print" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /> <rect x="6" y="14" width="12" height="8" rx="1" /></svg>Print one small page</button>
+      <button class="btn" id="b-ics" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="M8 13h.01" /> <path d="M12 13h.01" /> <path d="M16 13h.01" /> <path d="M8 17h.01" /> <path d="M12 17h.01" /> <path d="M16 17h.01" /></svg>Save the dates to a calendar</button>
+      <p>The calendar file holds every date exactly as it is on the cards. Nothing in it is moved.</p>
+      <p class="status" id="did" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section class="w sec" aria-labelledby="h-who">
+  <h2 id="h-who">What each one gets back</h2>
+  <ul class="who">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg><div><b>The family</b>Fares and days at home, counted before anyone asks the clinic.</div></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12h.01" /> <path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" /> <path d="M22 13a18.15 18.15 0 0 1-20 0" /> <rect width="20" height="14" x="2" y="6" rx="2" /></svg><div><b>An employer</b>Fewer mornings off for the parent who goes along, known weeks ahead.</div></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5" /> <path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244" /> <path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05" /></svg><div><b>A small shop</b>The owner closes for one morning, not two, when the clinic agrees.</div></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v4" /> <path d="M14 21v-3a2 2 0 0 0-4 0v3" /> <path d="M14 9h-4" /> <path d="M18 11h2a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h2" /> <path d="M18 21V5a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16" /></svg><div><b>A clinic or hospital</b>One clear question with names and dates, and fewer separate visits to register when the answer is yes.</div></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17" /> <path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9" /> <path d="m2 16 6 6" /> <circle cx="16" cy="9" r="2.9" /> <circle cx="6" cy="5" r="3" /></svg><div><b>A health insurer or fintech that pays transport</b>Fares per family, now and possible, before the money goes out.</div></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 18v-7" /> <path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z" /> <path d="M14 18v-7" /> <path d="M18 18v-7" /> <path d="M3 22h18" /> <path d="M6 18v-7" /></svg><div><b>A health ministry or programme</b>Trips saved per family: a measure of joined-up care that can be counted from the home side.</div></li>
+  </ul>
+  <p class="org">Want this inside your own app or menu? <a href="https://wa.me/250788312423?text=Hi%20Frutos%2C%20I%20would%20like%20Could%20Two%20Clinic%20Trips%20Be%20One%20inside%20our%20own%20app%20or%20menu." target="_blank" rel="noopener">WhatsApp +250 788 312 423</a></p>
+</section>
+
+<section class="w sec" aria-labelledby="h-how">
+  <h2 id="h-how" style="margin-bottom:18px">How it works out the answer</h2>
+  <div class="how">
+    <div><h3>The count</h3>
+      <p>For each clinic the dates are put in order. Dates that fit inside your number of days form one group, with at most one visit that must stay on its day. The page then looks for the smallest number of groups. If two ways give the same number, it takes the one whose dates sit closest together.</p>
+      <p>Two people seen at the same clinic on the same day already count as one trip. Two clinics on one day count as two.</p></div>
+    <div><h3>The money and the hours</h3>
+      <p>On a shared day everyone with a visit still pays a fare. What is saved is the fare of the person who goes along, or of someone who would have gone twice. Hours are the trips saved times the hours you typed, and 8 hours make one working day. A shared day may take longer than a single visit, so read this as an estimate.</p></div>
+    <div><h3>What it can’t tell</h3>
+      <p>It knows only the dates you typed. It knows nothing about anyone’s health, the clinic’s opening days or its free places, and it never moves a date. Only the nurse or doctor can say which visits can share a day.</p></div>
+    <div><h3>Where the idea comes from</h3>
+      <p>In Gauteng, South Africa, a mother may have to come to the clinic up to 11 or 12 times in her baby’s first six months. Early results from a project there suggest that care given together could bring this to five (<a href="https://allafrica.com/stories/202511190112.html" target="_blank" rel="noopener">allAfrica, 19 November 2025</a>).</p>
+      <p>In a study of 410 people at health centres in Rwanda, the overall waiting time was 211 minutes, about three and a half hours (<a href="https://ajol.info/index.php/rjmhs/article/view/269006" target="_blank" rel="noopener">Rwanda Journal of Medicine and Health Sciences, 2024</a>).</p></div>
+  </div>
+</section>
+</main>
+<footer><div class="w">Made by <b>Frutos Kamanzi</b>, SAANO AI NETWORKS<br><a href="https://wa.me/250788312423" target="_blank" rel="noopener">WhatsApp +250 788 312 423</a> · <a href="/privacy/">Privacy</a></div></footer>
+<div class="print" id="print"></div>
+<script src="core.js"></script>
+<script>
+(function(){
+"use strict";
+var C = window.CORE, $ = function(i){ return document.getElementById(i); };
+function E(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return "&#" + c.charCodeAt(0) + ";"; }); }
+function money(n){ return Math.round(n).toLocaleString("en-US"); }
+function few(n){ return (Math.round(n * 10) / 10).toLocaleString("en-US"); }
+function pl(n, a, b){ return n + " " + (n === 1 ? a : b || a + "s"); }
+function cut(s, n){ var a = Array.from(s || ""); return a.length > n ? a.slice(0, n - 1).join("") + "…" : a.join(""); }
+var TODAY = (function(){ var d = new Date(); return C.toDay(d.getFullYear(), d.getMonth() + 1, d.getDate()); })();
+var S = null, P = null, shown = 60, weeksShown = 14;
+
+function opts(){ return {near:$("near").value, fare:$("fare").value, hours:$("hours").value, dayPay:$("pay").value, along:$("along").value, today:S.sample ? C.sample.today : TODAY}; }
+function cur(){ return E($("cur").value.trim() || ""); }
+
+/* ---------- pictures ---------- */
+/* colours and sizes go on each shape itself, so the picture is the same wherever it is opened or printed */
+var LIGHT = {cell:"#DDEBFF", alt:"#C9DEFF", ink:"#14213D", dim:"#4A5876", f:["#D6336C","#14213D","#0B7A75","#7A4BC8","#A85A00"], knot:"#14213D", knotInk:"#FFFFFF", road:"#14213D"},
+    DARK = {cell:"#1B3159", alt:"#25406F", ink:"#EAF1FF", dim:"#B7C6E6", f:["#FF86AE","#CFE0FF","#5FD9CF","#C3A5FF","#FFC078"], knot:"#EAF1FF", knotInk:"#0B1428", road:"#13233F"},
+    ROAD = ["#FF86AE","#9CC4FF","#6FE0D6","#CDB4FF","#FFC078"];
+function paint(svg, wide){
+  var K = document.documentElement.getAttribute("data-theme") === "dark" ? DARK : LIGHT, F = 'font-family="Lexend,system-ui,sans-serif" ';
+  function tx(col, s, b, w){ return F + 'fill="' + col + '" font-size="' + (wide ? b : s) + '" font-weight="' + w + '"'; }
+  var M = {"cell":'fill="' + K.cell + '"', "cell alt":'fill="' + K.alt + '"', "t-d":tx(K.dim, 11, 12, 400), "t-w":tx(K.dim, 12, 13, 500), "t-m":tx(K.ink, 14, 17, 700), "t-n":tx(K.ink, 12, 14, 600),
+    "th0":'stroke="' + K.cell + '"', "th":'stroke="' + K.ink + '"', "kn":'fill="' + K.knot + '"', "kt":F + 'fill="' + K.knotInk + '" font-size="13" font-weight="700"', "pin":'stroke="' + K.ink + '"',
+    "r-l":tx("#FFFFFF", 12, 15, 500), "r-d":tx("#B7C6E6", 12, 15, 400), "r-h":tx("#FFFFFF", 15, 18, 700), "st":'stroke="' + K.road + '"'};
+  for(var i = 0; i < 5; i++){ M["f" + i] = 'fill="' + K.f[i] + '"'; M["s" + i] = 'stroke="' + ROAD[i] + '"'; M["g" + i] = 'fill="' + ROAD[i] + '"'; }
+  return svg.replace(/ class="([^"]+)"/g, function(m, c){ return M[c] ? " " + M[c] : m; });
+}
+function foot(x, y, k, s, rot){ return '<g class="' + k + '" transform="translate(' + x + ' ' + y + ') rotate(' + rot + ') scale(' + s + ')"><path d="M0-12C4.6-12 6-7.6 5.2-3.2 4.7-.6 3.4 1.2 3.2 3H-3.4C-3.7 1-5.1-.8-5.4-3.4-5.9-7.8-4.4-12 0-12Z"/><path d="M-3.3 5.2H3.2C3.7 8.8 2.7 11 0 11S-3.9 8.8-3.3 5.2Z"/></g>'; }
+function feet(x, y, k, s){ return foot(x - 6.6 * s, y + 2.4 * s, k, s, -7) + foot(x + 6.6 * s, y - 2.4 * s, k, s, 7); }
+function col(c){ return Math.min(c, 4); }
+function pin(x, y, s){ return '<g class="pin" transform="translate(' + (x - s / 2) + ' ' + (y - s / 2) + ') scale(' + s / 24 + ')" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></g>'; }
+
+function calendar(p, wide){
+  var cw = wide ? 92 : 45.2, ch = wide ? 60 : 54, lab = wide ? 58 : 38, head = wide ? 30 : 24, W = lab + 7 * cw, o = [], y = head;
+  var mon = function(d){ return d - (C.parts(d).w + 6) % 7; };
+  var first = mon(p.items[0].day), last = mon(p.items[p.items.length - 1].day), used = new Set(p.items.map(function(v){ return mon(v.day); })), rows = [], w, gap = 0;
+  var lastM = -1;
+  for(w = first; w <= last && rows.length < weeksShown; w += 7){
+    if(!used.has(w)){ var n = 0, z = w; while(z <= last && !used.has(z)){ n++; z += 7; } if(n >= 3){ rows.push({gap:n}); w = z - 7; continue; } }
+    rows.push({w:w});
+  }
+  var Y = new Map(), more = w <= last;
+  ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].forEach(function(d, i){ o.push('<text class="t-w" x="' + (lab + i * cw + cw / 2) + '" y="' + (head - 9) + '" text-anchor="middle">' + d + '</text>'); });
+  rows.forEach(function(r){
+    if(r.gap){ o.push('<text class="t-w" x="' + (lab + 8) + '" y="' + (y + 19) + '">' + r.gap + ' weeks with no visits</text>'); y += 30; return; }
+    Y.set(r.w, y);
+    for(var i = 0; i < 7; i++){ var q = C.parts(r.w + i);
+      o.push('<rect class="cell' + (q.m % 2 ? "" : " alt") + '" x="' + (lab + i * cw + 1) + '" y="' + (y + 1) + '" width="' + (cw - 2) + '" height="' + (ch - 2) + '"/><text class="t-d" x="' + (lab + i * cw + 5) + '" y="' + (y + 13) + '">' + q.d + '</text>');
+      if(q.m !== lastM && (i === 0 || q.d === 1)){ var my = q.d === 1 && i > 0 && lastM !== -1 ? null : y; if(my != null){ o.push('<text class="t-m" x="0" y="' + (y + ch / 2 + 5) + '">' + C.MON[q.m - 1].slice(0, 3) + '</text>'); lastM = q.m; } }
+    }
+    y += ch;
+  });
+  var XY = function(d){ var m = mon(d); return Y.has(m) ? [lab + (d - m) * cw + cw / 2, Y.get(m) + (wide ? 27 : 26)] : null; };
+  /* threads first, feet on top */
+  var kn = [];
+  p.questions.forEach(function(q){
+    var ds = q.trips.map(function(t){ return p.now[t].day; });
+    for(var i = 0; i < ds.length - 1; i++){
+      var a = XY(ds[i]), b = XY(ds[i + 1]); if(!a || !b) continue;
+      var same = a[1] === b[1], d, m, off = wide ? 22 : 13;
+      if(same){ d = "M" + (a[0] + off) + " " + a[1] + "Q" + (a[0] + b[0]) / 2 + " " + (a[1] + 16) + " " + (b[0] - off) + " " + b[1]; m = [(a[0] + b[0]) / 2, a[1] + 8]; }
+      else { /* down to the line between two weeks, along it, and up or down to the other foot */
+        var dir = b[0] > a[0] + 1 ? 1 : -1, near = Math.abs(b[0] - a[0]) < cw * 1.1, yb = b[1] - (wide ? 28 : 27), x1 = a[0] + dir * off, x2 = b[0] - (near ? dir * -1 : dir) * off;
+        if(near){ x1 = a[0] + off; x2 = b[0] + off; d = "M" + x1 + " " + a[1] + "C" + (x1 + cw * .5) + " " + a[1] + " " + (x2 + cw * .5) + " " + b[1] + " " + x2 + " " + b[1]; m = [(x1 + x2) / 2 + cw * .37, (a[1] + b[1]) / 2]; }
+        else { var g1 = x1 + dir * cw * .5, g2 = x2 - dir * cw * .5; d = "M" + x1 + " " + a[1] + "C" + (x1 + dir * cw * .32) + " " + a[1] + " " + (x1 + dir * cw * .1) + " " + yb + " " + g1 + " " + yb + "L" + g2 + " " + yb + "C" + (x2 - dir * cw * .1) + " " + yb + " " + (x2 - dir * cw * .32) + " " + b[1] + " " + x2 + " " + b[1]; m = [(g1 + g2) / 2, yb]; } }
+      o.push('<path class="th0" d="' + d + '" fill="none" stroke-width="' + (wide ? 9 : 7) + '"/><path class="th" d="' + d + '" fill="none" stroke-width="' + (wide ? 4 : 3) + '" stroke-dasharray="' + (wide ? "10 6" : "7 5") + '" stroke-linecap="butt"/>');
+      if(i === 0) kn.push([m[0], m[1], q.q]);
+    }
+  });
+  var byDay = new Map(); p.items.forEach(function(v){ if(!byDay.has(v.day)) byDay.set(v.day, []); byDay.get(v.day).push(v); });
+  byDay.forEach(function(V, d){
+    var a = XY(d); if(!a) return; var cs = []; V.forEach(function(v){ if(cs.indexOf(v.c) < 0) cs.push(v.c); });
+    var s = wide ? 1.12 : .98, nm = V[0].who || "?", extra = V.length - 1;
+    if(cs.length > 1){ o.push(feet(a[0] - 11 * s, a[1], "f" + col(cs[0]), s * .8)); o.push(feet(a[0] + 11 * s, a[1], "f" + col(cs[1]), s * .8)); } else o.push(feet(a[0], a[1], "f" + col(cs[0]), s));
+    o.push('<text class="t-n" x="' + a[0] + '" y="' + (a[1] + (wide ? 28 : 24)) + '" text-anchor="middle">' + E(cut(nm, (wide ? 11 : 6) - (extra ? 2 : 0))) + (extra ? " +" + extra : "") + '</text>');
+    if(V.some(function(v){ return v.fixed; })) o.push(pin(a[0] + cw / 2 - (wide ? 13 : 9), a[1] - (wide ? 14 : 14), wide ? 18 : 14));
+  });
+  kn.forEach(function(k){ o.push('<circle class="kn" cx="' + k[0] + '" cy="' + k[1] + '" r="' + (k[2] > 9 ? 12 : 10.5) + '"/><text class="kt" x="' + k[0] + '" y="' + (k[1] + 4.7) + '" text-anchor="middle">' + k[2] + '</text>'); });
+  return {svg:'<svg class="' + (wide ? "wide" : "slim") + '" viewBox="0 0 ' + W + ' ' + (y + 2) + '" role="img" aria-label="' + E(calText(p)) + '">' + o.join("") + '</svg>', more:more};
+}
+function calText(p){ return "Calendar of " + pl(p.visits, "visit") + ". " + p.items.slice(0, 40).map(function(v){ return (v.who || "someone") + ", " + (v.place || "no clinic") + ", " + C.sayDate(v.day, p.year); }).join("; ") + "."; }
+
+function road(p, wide){
+  var MAX = 48, now = p.now.slice(0, MAX), g = [], seen = {}; now.forEach(function(t){ if(!seen[t.g]){ seen[t.g] = 1; g.push(t.g); } });
+  var n = now.length, sp = n > 24 ? (wide ? 18 : 17) : wide ? 31 : 27, W = wide ? 1128 : 358, H = n * sp + (wide ? 60 : 54), top = wide ? 52 : 46, o = [];
+  var xl = wide ? 316 : 98, xr = wide ? 800 : 236, bw = wide ? 11 : 9;
+  var ly = function(i){ return top + i * sp + sp / 2; }, rs = g.length > 1 ? (n - 1) * sp / (g.length - 1) : 0, ry = {};
+  g.forEach(function(k, i){ ry[k] = g.length > 1 ? top + sp / 2 + i * rs : top + n * sp / 2; });
+  o.push('<text class="r-h" x="' + (wide ? 150 : 0) + '" y="20">' + (wide ? "Home" : pl(p.t.now, "trip")) + '</text><text class="r-h" x="' + (wide ? 822 : W) + '" y="20"' + (wide ? "" : ' text-anchor="end"') + '>' + (wide ? "At the clinic" : p.t.then + (p.questions.length ? " if yes" : " trips")) + '</text>');
+  now.forEach(function(t, i){
+    var a = ly(i), b = ry[t.g], q = p.then[t.g].q, sum = p.then[t.g].trips.filter(function(x){ return x < MAX; }), k = sum.indexOf(i), b2 = b + (k - (sum.length - 1) / 2) * bw * .95, m = (xl + xr) / 2;
+    var d = "M" + xl + " " + a + "C" + m + " " + a + " " + m + " " + b2 + " " + xr + " " + b2;
+    o.push('<path class="s' + col(t.c) + '" d="' + d + '" fill="none" stroke-width="' + bw + '"/>' + (q ? '<path class="st" d="' + d + '" fill="none" stroke-width="2.4" stroke-dasharray="7 6"/>' : ""));
+    var nm = t.items.map(function(v){ return v.who || "?"; }).join(", ");
+    if(wide) o.push('<text class="r-d" x="' + (xl - 112) + '" y="' + (a + 5) + '" text-anchor="end">' + E(cut(nm, 14)) + '</text><text class="r-l" x="' + (xl - 14) + '" y="' + (a + 5) + '" text-anchor="end">' + C.sayDate(t.day).replace(/^(\d+ \w{3})\w*$/, "$1") + '</text>');
+    else o.push('<text class="r-l" x="' + (xl - 9) + '" y="' + (a + 4.5) + '" text-anchor="end">' + E(cut(nm, 6)) + ' ' + C.shortDate(t.day) + '</text>');
+  });
+  g.forEach(function(k){
+    var t = p.then[k], b = ry[k], nm = t.items.map(function(v){ return v.who || "?"; }).filter(function(x, i, a){ return a.indexOf(x) === i; }), h = Math.max(1, t.trips.length) * bw * .95 / 2 + 3;
+    o.push('<rect class="g' + col(t.c) + '" x="' + (xr - 1) + '" y="' + (b - h) + '" width="6" height="' + 2 * h + '"/>');
+    if(wide) o.push('<text class="r-l" x="' + (xr + 22) + '" y="' + (b + 5) + '">' + E(cut(nm.length > 1 ? nm.slice(0, 3).join(" and ") + (nm.length > 3 ? " +" + (nm.length - 3) : "") : nm[0], 30)) + (t.q ? '<tspan class="r-d" dx="8">question ' + t.q + '</tspan>' : '<tspan class="r-d" dx="8">as on the card</tspan>') + '</text>');
+    else o.push('<text class="' + (t.q ? "r-l" : "r-d") + '" x="' + (xr + 12) + '" y="' + (b + 4.5) + '">' + E(cut(t.q ? nm.slice(0, 2).join(" + ") : nm[0], 16)) + '</text>');
+  });
+  if(wide){ var hy = top + n * sp / 2; 
+    o.push('<g transform="translate(0 ' + (hy - 74) + ')"><path fill="#FF86AE" d="M0 58 64 6l64 52z"/><path fill="#FFFFFF" d="M14 58h100v78H14z"/><path fill="#14213D" d="M52 92h26v44H52z"/><path fill="#9CC4FF" d="M26 74h18v18H26zM86 74h18v18H86z"/></g>');
+    o.push('<g transform="translate(1012 ' + (hy - 78) + ')"><path fill="#DDEBFF" d="M0 40h112v100H0z"/><path fill="#9CC4FF" d="M20 8h72v132H20z"/><path fill="#D6336C" d="M49 22h14v12h12v14H63v12H49V48H37V34h12z"/><path fill="#14213D" d="M42 100h28v40H42z"/><path fill="#14213D" d="M4 62h10v14H4zM98 62h10v14H98zM4 92h10v14H4zM98 92h10v14H98z"/></g>'); }
+  return '<svg class="' + (wide ? "wide" : "slim") + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + p.t.now + " trips on the cards, " + p.t.then + ' if the clinic says yes to every question">' + o.join("") + '</svg>';
+}
+
+/* ---------- the answer ---------- */
+function draw(){
+  var o = opts(); P = C.plan(S.items, o); var p = P, t = p.t, any = p.visits > 0, q = p.questions.length;
+  $("tag").hidden = !S.sample; $("tag").textContent = S.touched ? "Sample, changed by you" : "Sample";
+  $("answer").setAttribute("aria-live", "off");
+  if(!any){
+    $("ans").textContent = S.items.length ? "No visits still to come" : "Your calendar is empty";
+    $("sub").textContent = S.items.length ? "Every date here has already passed. Check the year in the list below." : "Type the first card below and press Show our trips.";
+    $("cal").innerHTML = '<p class="help">The calendar appears here with the first date.</p>'; document.querySelector(".road").hidden = true; $("ask").hidden = true; extras(p); return;
+  }
+  document.querySelector(".road").hidden = false; $("ask").hidden = false;
+  if(q){
+    $("ans").innerHTML = t.now + ' trips could be <em>' + t.then + '.</em>';
+    $("sub").textContent = (p.people > 1 ? p.people + " people, " : "") + pl(p.clinics.length, "clinic") + ". " + (q === 1 ? "One thread is one question to ask, and the clinic decides." : "Each stitched thread is a question to ask, and the clinic decides.");
+  } else {
+    $("ans").textContent = pl(t.now, "trip") + ", and no question to ask";
+    $("sub").textContent = "No two visits to the same clinic are within " + pl(p.near, "day") + " of each other. A larger number of days below may show some.";
+  }
+  var a = calendar(p, false), b = calendar(p, true);
+  var names = p.clinics.slice(0, 4).map(function(c, i){ return '<li><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">' + feet(13, 13, "f" + col(i), .92) + '</svg>' + E(c.name || "No clinic given") + '</li>'; }).join("") + (p.clinics.length > 4 ? '<li><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">' + feet(13, 13, "f4", .92) + '</svg>' + pl(p.clinics.length - 4, "other clinic") + '</li>' : "");
+  $("cal").innerHTML = '<div class="go-in">' + paint(a.svg) + paint(b.svg, true) + '</div>' + paint('<ul class="key">' + names + (p.items.some(function(v){ return v.fixed; }) ? '<li><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">' + pin(9, 9, 17) + '</svg>must stay on its day</li>' : "") + (q ? '<li><svg width="42" height="22" viewBox="0 0 42 22" aria-hidden="true"><path class="th" d="M0 11H42" fill="none" stroke-width="3" stroke-dasharray="7 5"/><circle class="kn" cx="21" cy="11" r="10"/><text class="kt" x="21" y="15.6" text-anchor="middle">1</text></svg>a question</li>' : "") + '</ul>') + (a.more ? '<div class="go"><button class="btn" type="button" id="b-weeks">Show more weeks</button></div>' : "");
+  $("h-road").innerHTML = q ? "The walk to the clinic: " + t.now + " roads, or <span>" + t.then + "</span>" : "The walk to the clinic: " + pl(t.now, "road");
+  $("roadhint").textContent = (S.sample ? "Sample. " : "") + "Each line is one trip from home. Stitched lines meet where two dates could become one day." + (p.now.length > 48 ? " The first 48 trips are drawn; the figures count all " + p.now.length + "." : "");
+  $("road").innerHTML = paint(road(p, false)) + paint(road(p, true), true);
+  var n = [], fare = C.num(o.fare, 0, 1e9, 0), hrs = C.num(o.hours, 0, 72, 0), pay = C.num(o.dayPay, 0, 1e9, 0);
+  if(q){
+    n.push(["Trips saved", String(t.saved), "if the clinic says yes to " + (q === 1 ? "the question" : "all " + q + " questions")]);
+    if(fare) n.push(["Less in fares", money(t.moneySaved) + " <small>" + cur() + "</small>", money(t.moneyNow) + " now, " + money(t.moneyThen) + " then"]);
+    if(hrs) n.push(["Hours back", few(t.hoursSaved), few(hrs) + " hours a trip"]);
+    if(hrs) n.push(["Working days back", few(t.daysSaved), "of 8 hours" + (pay ? ", worth " + money(t.paySaved) + " " + cur() : "")]);
+    if(!fare && !hrs) n.push(["Fares and hours", "Not set", "Type what one trip costs you, below the cards, to see them"]);
+  } else if(fare) n.push(["Fares for these trips", money(t.moneyNow) + " <small>" + cur() + "</small>", pl(t.faresNow, "fare")]);
+  $("nums").innerHTML = n.map(function(x){ return "<div><dt>" + x[0] + "</dt><dd>" + x[1] + "</dd><p>" + x[2] + "</p></div>"; }).join("");
+  /* the sheet */
+  var by = [], html = "", pr = "<h1>Questions for the clinic</h1>";
+  p.questions.forEach(function(x){ (by[x.c] = by[x.c] || []).push(x); });
+  if(q){
+    by.forEach(function(qs, c){ var nm = E(p.clinics[c].name || "Clinic"); html += '<h3><svg width="24" height="24" viewBox="0 0 26 26" aria-hidden="true">' + paint(feet(13, 13, "f" + col(c), .92)) + "</svg>" + nm + "</h3><ol>"; pr += "<h2>" + nm + "</h2>";
+      qs.slice(0, 60).forEach(function(x){ html += '<li><span class="n">' + x.q + "</span><span>" + E(x.text) + "</span></li>"; pr += "<p>" + x.q + ". " + E(x.text) + '</p><span class="tick">Yes, on: ______________ &nbsp;&nbsp; No: ____</span>'; }); html += "</ol>"; if(qs.length > 60) html += "<p>" + (qs.length - 60) + " more questions are in the copied text.</p>"; });
+    html += '<p class="only"><b>Only the nurse or doctor can say yes.</b>' + E(C.KEEP.replace("Only the nurse or doctor can say yes. ", "")) + " Keep every date until the clinic has answered.</p>";
+    pr += '<p class="k">' + E(C.KEEP) + " We keep every date as it is until you say otherwise.</p>";
+  } else html = '<p style="margin:0;font-size:19px;font-weight:600">There is nothing to ask for now.</p><p style="margin:8px 0 0">Keep every date as it is on the cards. You can still save them to a calendar.</p>';
+  if(S.sample) html = '<span class="tag">Sample</span>' + html;
+  $("sheet").innerHTML = html; $("print").innerHTML = pr; $("b-copy").hidden = $("b-print").hidden = !q;
+  extras(p);
+}
+/* things to look at again */
+function extras(p){
+  var w = [];
+  (S.skipped || []).slice(0, 8).forEach(function(x){ w.push("Not read: “" + E(cut(x.line, 70)) + "”: " + E(x.why) + "."); });
+  if((S.skipped || []).length > 8) w.push((S.skipped.length - 8) + " more lines were not read.");
+  (S.notes || []).slice(0, 8).forEach(function(x){ w.push("“" + E(cut(x.line, 60)) + "”: " + E(x.why) + "."); });
+  if(S.swapped) w.push(pl(S.swapped, "date") + " could only be read with the month first. Check " + (S.swapped === 1 ? "it" : "them") + " in the list.");
+  if(S.duplicates) w.push(pl(S.duplicates, "line") + " said the same person, clinic and day again and " + (S.duplicates === 1 ? "was" : "were") + " counted once.");
+  if(p.past) w.push(pl(p.past, "date") + " already passed and " + (p.past === 1 ? "is" : "are") + " left out of the count.");
+  if(p.undated) w.push(pl(p.undated, "visit") + " in the list still " + (p.undated === 1 ? "needs" : "need") + " a date.");
+  if(p.unnamed) w.push(pl(p.unnamed, "visit") + " with no clinic " + (p.unnamed === 1 ? "stays" : "stay") + " alone. Add the clinic in the list.");
+  p.alike.slice(0, 3).forEach(function(a){ w.push("“" + E(a[0]) + "” and “" + E(a[1]) + "” are counted as two clinics. If they are the same one, write them the same way."); });
+  $("warn").innerHTML = w.map(function(x){ return "<li>" + x + "</li>"; }).join("");
+}
+function rows(){
+  var n = S.items.length, t = S.sample ? C.sample.today : TODAY;
+  $("readnote").textContent = n ? (S.sample ? "This is the sample family. Change anything here and the calendar follows." : pl(n, "visit") + " read. Compare with the cards; change anything that is wrong.") : "Nothing yet. Type the cards, or add a visit here.";
+  $("rows").innerHTML = S.items.slice(0, shown).map(function(v, i){
+    return '<li data-i="' + i + '"><input data-k="who" aria-label="Who, visit ' + (i + 1) + '" placeholder="Who" maxlength="24" value="' + E(v.who) + '"><input data-k="place" aria-label="Clinic, visit ' + (i + 1) + '" placeholder="Clinic" maxlength="40" value="' + E(v.place) + '"><span class="date"><input data-k="day" type="date" aria-label="Date, visit ' + (i + 1) + '" value="' + (v.day == null ? "" : C.iso(v.day)) + '"></span><label class="stay"><input data-k="fixed" type="checkbox"' + (v.fixed ? " checked" : "") + '>Must stay</label><button class="x" type="button" data-k="del" aria-label="Remove visit ' + (i + 1) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg></button>' + (v.day != null && v.day < t ? '<p class="pastnote">This date has passed.</p>' : "") + '</li>'; }).join("");
+  $("b-more").hidden = n <= shown;
+}
+function people(keep){
+  var seen = new Map(); S.items.forEach(function(v){ var k = C.whoKey(v.who); if(k && !seen.has(k)) seen.set(k, v.who); });
+  var h = '<option value="extra">One more adult, not on a card</option><option value="none">Nobody, each goes alone</option>'; Array.from(seen.values()).slice(0, 200).forEach(function(w){ h += '<option value="p:' + E(w) + '">' + E(w) + '</option>'; });
+  $("along").innerHTML = h; var ok = Array.from($("along").options).some(function(x){ return x.value === keep; }); $("along").value = ok ? keep : "extra";
+}
+function show(st){ S = st; shown = st.sample ? 4 : 60; weeksShown = 14; people(st.along || $("along").value); rows(); draw(); }
+function sample(){
+  var s = C.sample, r = C.read(s.text, {today:s.today});
+  $("near").value = s.near; $("fare").value = money(s.fare); $("hours").value = s.hours; $("pay").value = money(s.dayPay); $("cur").value = s.cur; $("order").value = "d";
+  show({items:r.items, skipped:[], notes:[], sample:true, along:s.along});
+}
+function readText(jump){
+  var tx = $("t").value;
+  if(!tx.trim()){ $("status").textContent = "Type at least one line first, for example: A. 12/02 Kimironko"; $("t").focus(); return; }
+  var r = C.read(tx, {today:TODAY, monthFirst:$("order").value === "m"});
+  if(!r.items.length){ $("status").textContent = "No date could be read. Write the day and month like 12/02 or 12 Feb, one visit a line."; $("warn").innerHTML = r.skipped.slice(0, 8).map(function(x){ return "<li>Not read: “" + E(cut(x.line, 70)) + "”: " + E(x.why) + ".</li>"; }).join(""); return; }
+  if(S.sample){ if(C.num($("fare").value, 0, 1e9, 0) === C.sample.fare) $("fare").value = ""; if($("hours").value === String(C.sample.hours)) $("hours").value = ""; if(C.num($("pay").value, 0, 1e9, 0) === C.sample.dayPay) $("pay").value = ""; }
+  show({items:r.items, skipped:r.skipped, notes:r.notes, swapped:r.swapped, duplicates:r.duplicates, along:$("along").value});
+  $("status").textContent = pl(r.items.length, "visit") + " read" + (r.skipped.length ? ", " + pl(r.skipped.length, "line") + " not read (see below)" : "") + ".";
+  if(jump && !r.skipped.length && !r.notes.length) $("answer").scrollIntoView({block:"center"});
+}
+
+/* ---------- pressing things ---------- */
+$("b-own").addEventListener("click", function(e){ e.preventDefault(); if(S.sample){ S.items.length && ($("t").value = ""); } $("cards").scrollIntoView(); $("t").focus({preventScroll:true}); });
+$("b-read").addEventListener("click", function(){ readText(true); });
+$("b-sample").addEventListener("click", function(){ $("status").textContent = ""; sample(); $("top").scrollIntoView(); });
+["near","fare","hours","pay","cur","along"].forEach(function(i){ $(i).addEventListener("input", draw); $(i).addEventListener("change", draw); });
+$("order").addEventListener("change", function(){ if(!S.sample && $("t").value.trim()) readText(false); });
+function edit(e){
+  var k = e.target.getAttribute && e.target.getAttribute("data-k"), li = e.target.closest && e.target.closest("li"); if(!k || !li || k === "del") return; var v = S.items[+li.getAttribute("data-i")]; if(!v) return;
+  if(k === "fixed") v.fixed = e.target.checked; else if(k === "day") v.day = C.fromIso(e.target.value); else v[k] = e.target.value.trim();
+  if(S.sample) S.touched = true; if(k === "who") people($("along").value); draw();
+}
+$("rows").addEventListener("change", edit);
+$("rows").addEventListener("click", function(e){ var b = e.target.closest("[data-k=del]"); if(!b) return; S.items.splice(+b.closest("li").getAttribute("data-i"), 1); if(S.sample) S.touched = true; people($("along").value); rows(); draw(); });
+$("b-add").addEventListener("click", function(){ var l = S.items[S.items.length - 1]; S.items.push({who:"", place:l ? l.place : "", day:null, fixed:false}); shown = Math.max(shown, S.items.length); if(S.sample) S.touched = true; rows(); draw(); var a = $("rows").querySelectorAll("[data-k=who]"); a[a.length - 1].focus(); });
+$("b-more").addEventListener("click", function(){ shown += 200; rows(); });
+$("cal").addEventListener("click", function(e){ if(e.target.id === "b-weeks"){ weeksShown += 26; draw(); } });
+function did(s){ $("did").textContent = s; setTimeout(function(){ if($("did").textContent === s) $("did").textContent = ""; }, 6000); }
+$("b-copy").addEventListener("click", function(){
+  var tx = C.letter(P);
+  function old(){ var a = document.createElement("textarea"); a.value = tx; a.setAttribute("aria-label", "Text to copy"); $("did").after(a); a.focus(); a.select(); var ok = false; try{ ok = document.execCommand("copy"); }catch(e){} if(ok){ a.remove(); did("Copied. Paste it in a message to the clinic."); } else did("Press and hold the text below to copy it."); }
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(tx).then(function(){ did("Copied. Paste it in a message to the clinic."); }, old); else old();
+});
+$("b-print").addEventListener("click", function(){ window.print(); });
+async function save(blob,name){try{if(window.claude&&claude.use){const d=await claude.use("downloads");if(d){await d.save({filename:name,data:blob});return}}}catch(e){}const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+$("b-ics").addEventListener("click", function(){ var st = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, ""); save(new Blob([C.ics(P.items, st)], {type:"text/calendar"}), "clinic-dates.ics"); did(pl(P.visits, "date") + " saved, unchanged. Open the file to add them to your calendar."); });
+function theme(){ var d = document.documentElement.getAttribute("data-theme") === "dark"; $("b-theme").textContent = d ? "Light" : "Dark"; $("b-theme").setAttribute("aria-label", d ? "Switch to light colours" : "Switch to dark colours"); }
+$("b-theme").addEventListener("click", function(){ var d = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"; document.documentElement.setAttribute("data-theme", d); try{ localStorage.setItem("saano_theme", d); }catch(e){} theme(); draw(); });
+theme(); sample();
+})();
+</script>
+<script src="/visits.js" defer></script>
+</body>
+</html>

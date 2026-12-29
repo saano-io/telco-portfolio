@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><script>(function(r,t){try{if(localStorage.getItem("saano_theme")==="dark")t="dark"}catch(e){}r.setAttribute("data-theme",t);addEventListener("beforeprint",function(){t=r.getAttribute("data-theme");r.setAttribute("data-theme","light")});addEventListener("afterprint",function(){r.setAttribute("data-theme",t)})})(document.documentElement,"light")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Was My Harvest Paid Right?</title>
+<meta name="description" content="Type your weighing slips, the price and what you were paid. See whether they agree, and if not, which slip or price fits the difference. Your slips stay on your phone.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://saano-io.pages.dev/harvest/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Was My Harvest Paid Right?">
+<meta property="og:description" content="Umusaruro wanjye wishyuwe neza? Add up your weighing slips, compare with the payment, and get one polite question for the cooperative.">
+<meta property="og:url" content="https://saano-io.pages.dev/harvest/">
+<meta property="og:image" content="https://saano-io.pages.dev/harvest/share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Was My Harvest Paid Right? A terraced hill of coffee, one terrace empty">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#EAF6FF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23EAF6FF'/%3E%3Cpath d='M20 18h24v12H20z' fill='%238CC152'/%3E%3Cpath d='M12 32h40v12H12z' fill='%23fff' stroke='%231F5D2B' stroke-width='3' stroke-dasharray='5 4'/%3E%3Cpath d='M4 46h56v14H4z' fill='%231F5D2B'/%3E%3Ccircle cx='26' cy='18' r='5' fill='%23C1121F'/%3E%3Ccircle cx='38' cy='18' r='5' fill='%23C1121F'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Bitter"; src:url("fonts/bitter.woff2") format("woff2"); font-weight:100 900; font-display:swap}
+@font-face{font-family:"Source Sans 3"; src:url("fonts/source-sans-3.woff2") format("woff2"); font-weight:200 900; font-display:swap}
+/* Layout: a panorama. Sky with a hanging spring scale, a hill whose terraces are the slips, the sum on the ground below, then plain white. */
+:root{color-scheme:only light;
+  --bg:#FFFFFF; --ink:#15301B; --dim:#48604D; --sky:#EAF6FF; --ground:#1F5D2B; --ground-ink:#FFFFFF; --ground-dim:#CFE8C4; --cherry:#C1121F; --cherry-ink:#B00F1B; --on-cherry:#FFFFFF; --leaf:#1F5D2B; --line:#BFD3BF; --wash:#EFF7E8; --in:#FFFFFF}
+:root[data-theme="dark"]{color-scheme:dark;
+  --bg:#0A1A11; --ink:#EAF6E6; --dim:#AFC7B1; --sky:#0F2A1E; --ground:#17462A; --cherry:#FF7A80; --cherry-ink:#FF9298; --on-cherry:#2A0508; --leaf:#A6DB72; --line:#355A42; --wash:#12301F; --in:#0A1A11}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg); color:var(--ink); font-family:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif; font-size:17.5px; line-height:1.5; -webkit-font-smoothing:antialiased; -webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+a{color:inherit; text-underline-offset:3px}
+.w{max-width:1200px; margin:0 auto; padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px))}
+b,strong{font-weight:700}
+h1,h2,h3{font-family:"Bitter",Georgia,serif; text-wrap:balance; margin:0}
+h1{font-weight:800; font-size:clamp(40px,11.4vw,68px); line-height:1; letter-spacing:-.018em}
+h2{font-weight:700; font-size:clamp(27px,7vw,38px); line-height:1.1; letter-spacing:-.012em}
+h3{font-weight:700; font-size:20px; line-height:1.25}
+.rw{font-family:"Bitter",Georgia,serif; font-weight:600; font-size:19px; color:var(--leaf); margin:10px 0 0; text-wrap:balance}
+.lede{margin:10px 0 0; max-width:44ch; color:var(--dim)}
+.top{display:flex; justify-content:space-between; align-items:center; padding-top:max(12px,env(safe-area-inset-top,0px)); padding-bottom:12px}
+.top a{font-family:"Bitter",Georgia,serif; font-weight:700; text-decoration:none; padding:10px 0}
+button{font:inherit; cursor:pointer}
+.theme{background:none; border:0; color:var(--ink); min-height:44px; padding:0 4px; font-size:16px; font-weight:600; text-decoration:underline; text-underline-offset:4px}
+.btn{appearance:none; -webkit-appearance:none; display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:52px; padding:12px 24px; border:2px solid var(--leaf); border-radius:30px; background:transparent; color:var(--leaf); font-weight:700; font-size:17.5px; line-height:1.2; text-decoration:none; text-align:left}
+.btn svg{width:21px; height:21px; flex:none}
+.btn.main{background:var(--cherry); border-color:var(--cherry); color:var(--on-cherry)}
+.btn:hover{background:var(--wash)} .btn.main:hover{background:var(--cherry-ink)}
+:focus-visible{outline:3px solid var(--cherry); outline-offset:3px} .btn.main:focus-visible{outline-color:var(--ink)}
+/* panorama */
+.sky{background:var(--sky); position:relative; overflow:hidden}
+.tag{display:inline-block; font-size:14px; font-weight:700; color:var(--on-cherry); background:var(--cherry); padding:2px 11px; border-radius:12px}
+.ans{font-family:"Bitter",Georgia,serif; font-weight:800; font-size:clamp(32px,8.8vw,46px); line-height:1.05; letter-spacing:-.015em; margin:8px 0 0}
+.ans em{font-style:normal; color:var(--cherry-ink)}
+.sub{margin:8px 0 0; max-width:44ch; font-size:19px; line-height:1.4}
+.go{display:flex; flex-wrap:wrap; gap:10px 14px; align-items:center; margin-top:16px}
+.priv{font-size:15.5px; color:var(--dim); margin:10px 0 0; text-wrap:balance}
+.answer{margin-top:20px}
+.scale{display:grid; grid-template-columns:158px minmax(0,1fr); gap:14px; align-items:end; margin-top:14px}
+.scale svg{display:block; width:100%; height:auto}
+.hands{margin:0 0 12px; font-size:15.5px} .hands dt{color:var(--dim); line-height:1.25} .hands dd{margin:0 0 10px; font-family:"Bitter",Georgia,serif; font-weight:700; font-size:24px; line-height:1.2}
+.hands .hs{border-left:6px solid var(--leaf); padding-left:10px} .hands .hp{border-left:6px dotted var(--cherry); padding-left:10px}
+.hill svg{display:block; width:100%; height:auto}
+.wide,.wide-go{display:none!important}
+
+/* the sum on the ground */
+.ground{background:var(--ground); color:var(--ground-ink); padding:22px 0 24px}
+.sum{display:grid; gap:12px; margin:0}
+.sum div{display:flex; justify-content:space-between; gap:12px; align-items:baseline; flex-wrap:wrap}
+.sum dt{color:var(--ground-dim); font-size:16px} .sum dd{margin:0; font-family:"Bitter",Georgia,serif; font-weight:700; font-size:22px; line-height:1.2; overflow-wrap:anywhere} .sum small{font-size:15px; font-weight:600; color:var(--ground-dim)}
+.sum .res{border-top:2px solid var(--ground-dim); padding-top:12px}
+/* sections */
+.sec{padding-top:46px}
+.two{display:grid; gap:24px} .two.gap{gap:0} .calm:empty{display:none}
+textarea,input,select{font:inherit; font-size:17px; color:var(--ink); background:var(--in); border:2px solid var(--line); border-radius:10px; min-height:50px; padding:10px 13px; width:100%; min-width:0}
+textarea{display:block; line-height:1.55; resize:vertical}
+#slips{min-height:270px} #ded{min-height:84px} #paid{min-height:112px}
+textarea:focus,input:focus,select:focus{border-color:var(--cherry); outline:none}
+input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--cherry); outline-offset:1px}
+label{display:block; font-weight:700; margin-bottom:5px}
+.f{margin-bottom:18px} .pair{display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:12px}
+.help{font-size:16px; color:var(--dim); margin:6px 0 0; max-width:62ch}
+.status{font-weight:700; margin:12px 0 0}
+.warn{margin:10px 0 0; padding:0; list-style:none; font-size:16px; display:grid; gap:6px} .warn li{padding-left:13px; border-left:4px solid var(--cherry); overflow-wrap:anywhere}
+/* what fits */
+.fits{list-style:none; padding:0; margin:18px 0 0}
+.fits li{border-top:2px solid var(--line)} .fits li:last-child{border-bottom:2px solid var(--line)}
+.fit{display:grid; grid-template-columns:30px minmax(0,1fr); gap:12px; width:100%; text-align:left; background:none; border:0; color:var(--ink); padding:15px 0; align-items:start}
+.fit i{width:26px; height:26px; border-radius:50%; border:3px solid var(--leaf); display:block; margin-top:1px} .fit[aria-pressed="true"] i{background:var(--cherry); border-color:var(--cherry)}
+.fit b{display:block; font-family:"Bitter",Georgia,serif; font-size:20px; line-height:1.3; overflow-wrap:anywhere} .fit span span{display:block; color:var(--dim); font-size:16px}
+.calm{margin:18px 0 0; font-size:19px; max-width:58ch}
+.note{margin:16px 0 0; padding:14px 16px; background:var(--wash); border-radius:10px; max-width:66ch}
+/* the page to hand over */
+.paper{background:var(--wash); padding:22px 18px; border-radius:0 0 0 46px; white-space:pre-wrap; overflow-wrap:anywhere; font-size:17.5px; line-height:1.5}
+.outs{display:grid; gap:12px; align-content:start} .outs .btn{width:100%; justify-content:flex-start}
+.who{list-style:none; margin:20px 0 0; padding:0; display:grid; gap:20px} .who li{display:grid; grid-template-columns:42px minmax(0,1fr); gap:14px} .who svg{width:34px; height:34px; color:var(--cherry-ink)} .who b{display:block; font-family:"Bitter",Georgia,serif; font-size:19px}
+.org{margin:26px 0 0; font-weight:700}
+.how{display:grid; gap:22px} .how p{margin:6px 0 0; max-width:66ch}
+footer{margin-top:54px; background:var(--ground); color:var(--ground-ink); padding:22px 0 calc(26px + env(safe-area-inset-bottom,0px)); font-size:16px} footer a{display:inline-block; padding:10px 0}
+@media (min-width:640px){ .who{grid-template-columns:1fr 1fr; gap:26px 40px} }
+@media (min-width:980px){
+  .w{padding-left:36px; padding-right:36px}
+  .wide{display:block!important} .wide-go{display:flex!important} .slim,.slim-go{display:none!important}
+  .top{position:relative; z-index:2}
+  .head{padding-right:500px}
+  .scale{position:absolute; top:0; right:64px; width:392px; display:block; margin:0} .hands{display:flex; gap:26px; justify-content:center; margin:6px 0 0} .hands dd{font-size:27px; margin:0} .scale .hands div{padding-top:2px}
+  .hill{margin-top:4px} .ans{font-size:50px}
+  .sum{grid-template-columns:1.1fr .8fr 1fr 1.6fr; gap:30px} .sum div{display:block} .sum dd{font-size:29px} .sum .res{border-top:0; padding-top:0; border-left:2px solid var(--ground-dim); padding-left:30px}
+  .sec{padding-top:66px} .two{grid-template-columns:1fr 1fr; gap:54px} .two.gap{gap:54px} .two.sh{grid-template-columns:minmax(0,1fr) 300px} .paper{padding:34px 40px; border-radius:0 0 0 90px}
+  .who{grid-template-columns:repeat(3,1fr)} .how{grid-template-columns:1fr 1fr; gap:28px 54px}
+}
+.print{display:none}
+@media (prefers-reduced-motion:no-preference){ html{scroll-behavior:smooth} .drop{animation:dr .55s ease-out both} @keyframes dr{from{opacity:0; transform:translateY(-10px)}to{opacity:1; transform:none}} }
+@media print{ @page{size:A4; margin:18mm} body>*:not(.print){display:none!important} .print{display:block; color:#000; font-size:12pt; line-height:1.45; white-space:pre-wrap} }
+</style>
+</head>
+<body>
+<main>
+<div class="sky" id="top">
+  <header class="w top"><a href="/">SAANO</a><button class="theme" id="b-theme" type="button">Dark</button></header>
+  <div class="w head">
+    <h1>Was my harvest paid right?</h1>
+    <p class="rw" lang="rw">Umusaruro wanjye wishyuwe neza?</p>
+    <p class="lede">Your weighing slips on one side, the payment on the other. If they differ, see which slip or price fits the gap.</p>
+    <div class="answer" id="answer"><span class="tag" id="tag">Sample</span><p class="ans" id="ans"></p><p class="sub" id="sub"></p>
+    <div class="go wide-go"><a class="btn main" data-own href="#mine">Use my own slips</a><p class="priv" style="margin:0">No upload, nothing saved.<br>It works with your internet off.</p></div></div>
+  </div>
+  <div class="w"><div class="scale" id="scale"></div></div>
+  <div class="hill" id="hill"></div>
+</div>
+<div class="ground"><div class="w"><dl class="sum" id="sum"></dl></div></div>
+<div class="w go slim-go" style="margin-top:24px"><a class="btn main" data-own href="#mine">Use my own slips</a><p class="priv" style="margin:0">No upload, nothing saved. It works with your internet off.</p></div>
+
+<section class="w sec" id="mine" aria-labelledby="h-mine" style="padding-top:44px">
+  <h2 id="h-mine">Your slips and your payment</h2>
+  <div class="two" style="margin-top:18px">
+    <div>
+      <div class="f"><label for="product">What you delivered</label><select id="product"><option value="cherry">Coffee cherries (kg)</option><option value="tea">Tea leaf (kg)</option><option value="milk">Milk (litres)</option><option value="other">Something else (kg)</option></select></div>
+      <div><label for="slips">The slips, one a line: day, then weight</label><textarea id="slips" spellcheck="false" autocomplete="off" placeholder="12/03 48.5&#10;15 Mar 62 kg&#10;20/03 55 @700"></textarea>
+      <p class="help">12/03 is read as 12 March. If a slip had its own price, add it with @.</p></div>
+    </div>
+    <div>
+      <div class="f pair"><div><label for="price">Price for one kg</label><input id="price" inputmode="decimal" autocomplete="off"></div><div><label for="cur">Currency</label><input id="cur" maxlength="6" autocomplete="off" value="RWF"></div></div>
+      <div class="f"><label for="ded">Deductions you were told about</label><textarea id="ded" spellcheck="false" autocomplete="off" placeholder="Fertiliser 15,000&#10;Dues 2%&#10;Transport 10 per kg"></textarea><p class="help">One a line: a sum, a percentage, or so much per kg. Leave empty if none.</p></div>
+      <div><label for="paid">What you were paid</label><textarea id="paid" spellcheck="false" autocomplete="off" placeholder="Paste the payment message, or type 71,250"></textarea><p class="help" id="paidread">Several payments? Paste them all, they are added up. Balances and fees are left out.</p></div>
+    </div>
+  </div>
+  <div class="go"><button class="btn main" id="b-read" type="button">Check my payment</button><button class="btn" id="b-sample" type="button">See the sample again</button></div>
+  <p class="status" id="status" role="status" aria-live="polite"></p>
+  <ul class="warn" id="warn"></ul>
+</section>
+
+<section class="w sec" id="why" aria-labelledby="h-why">
+  <h2 id="h-why">What fits the gap</h2>
+  <p class="help" id="whyhint"></p>
+  <div class="two gap"><ul class="fits" id="fits"></ul>
+  <div><p class="calm" id="calm"></p><p class="note" id="floor" hidden></p></div></div>
+</section>
+
+<section class="w sec" id="hand" aria-labelledby="h-hand">
+  <h2 id="h-hand">One page to hand over</h2>
+  <div class="two sh" style="margin-top:18px">
+    <div class="paper" id="paper"></div>
+    <div class="outs">
+      <button class="btn main" id="b-copy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg>Copy the text</button>
+      <button class="btn" id="b-print" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /> <rect x="6" y="14" width="12" height="8" rx="1" /></svg>Print it</button>
+      <button class="btn" id="b-csv" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18" /> <path d="M9 3v18" /> <rect x="3" y="3" width="18" height="18" rx="2" /></svg>Save the slips as a table</button>
+      <p class="help">The table (CSV) opens in any spreadsheet: every slip, the deductions, what was expected and what came.</p>
+      <p class="status" id="did" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section class="w sec" aria-labelledby="h-who">
+  <h2 id="h-who">What each one gets back</h2>
+  <ul class="who">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3" /> <path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4" /> <path d="M5 21h14" /></svg><div><b>The farmer</b>The gap in money, the slip or price that fits it, and a calm way to ask.</div></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 21a8 8 0 0 0-16 0" /> <circle cx="10" cy="8" r="5" /> <path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3" /></svg><div><b>A cooperative</b>A question that names the slip, so the clerk opens one line of the book, not the whole season.</div></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16h.01" /> <path d="M16 16h.01" /> <path d="M3 19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5a.5.5 0 0 0-.769-.422l-4.462 2.844A.5.5 0 0 1 15 10.5v-2a.5.5 0 0 0-.769-.422L9.77 10.922A.5.5 0 0 1 9 10.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z" /> <path d="M8 16h.01" /></svg><div><b>A washing station or buyer</b>The same sum the farmer sees, with every weight and day to compare.</div></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 18v-7" /> <path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z" /> <path d="M14 18v-7" /> <path d="M18 18v-7" /> <path d="M3 22h18" /> <path d="M6 18v-7" /></svg><div><b>A bank or fintech</b>Season income a farmer can show, with the slips behind each amount.</div></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.9 16.1C1 12.2 1 5.8 4.9 1.9" /> <path d="M7.8 4.7a6.14 6.14 0 0 0-.8 7.5" /> <circle cx="12" cy="9" r="2" /> <path d="M16.2 4.8c2 2 2.26 5.11.8 7.47" /> <path d="M19.1 1.9a9.96 9.96 0 0 1 0 14.1" /> <path d="M9.5 18h5" /> <path d="m8 22 4-11 4 11" /></svg><div><b>A mobile operator</b>Bulk payments whose questions go to the buyer with the facts, not to the call centre.</div></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18" /> <path d="m19 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" /> <path d="m5 8 3 8a5 5 0 0 1-6 0zV7" /> <path d="M7 21h10" /></svg><div><b>A regulator or crop board</b>The minimum price seen from the farm side, slip by slip.</div></li>
+  </ul>
+  <p class="org">Want this inside your own app or menu? <a href="https://wa.me/250788312423?text=Hi%20Frutos%2C%20I%20would%20like%20Was%20My%20Harvest%20Paid%20Right%20inside%20our%20own%20app%20or%20menu." target="_blank" rel="noopener">WhatsApp +250 788 312 423</a></p>
+</section>
+
+<section class="w sec" aria-labelledby="h-how">
+  <h2 id="h-how" style="margin-bottom:18px">How it works out the answer</h2>
+  <div class="how">
+    <div><h3>The sum</h3><p>Every weight times its price, added up, less the deductions you typed. A percentage is taken from the whole amount before other deductions. A difference of a few francs is treated as rounding.</p></div>
+    <div><h3>The search</h3><p>It tries each of these against the gap: one slip left out, two slips left out, a deduction taken twice, weights cut to whole kilos, two digits that changed places (84 written 48), another round price for all slips or for the days before or after a date, and a round sum nobody mentioned. It keeps only what fits to the franc, the simplest first. If nothing does, it shows what comes close, up to 100 francs away when the payment itself is a round number.</p></div>
+    <div><h3>What it can’t tell</h3><p>It works from the slips you type and can’t weigh anything. Several reasons can fit the same gap, and the real one may not be on the list. A lower grade can have a lower price. A difference alone does not prove a loss.</p></div>
+    <div><h3>Prices and deductions, with sources</h3>
+      <p>Coffee, Rwanda: for the 2026 season the minimum for quality ripe cherries is 750 RWF a kilo, up from 600, announced on 13 January 2026. Buyers may pay more (<a href="https://www.naeb.gov.rw/fileadmin/user_upload/NAEB/Publications/NewsLetters/NAEB_NEWSLETTER_ISSUE_04_January-March_2026.pdf" target="_blank" rel="noopener">NAEB newsletter, January to March 2026</a>; <a href="https://allafrica.com/stories/202601140085.html" target="_blank" rel="noopener">allAfrica, 14 January 2026</a>).</p>
+      <p>Tea and milk: we found no current official price, so you type it.</p>
+      <p>Deductions are normal and vary. A report on tea in Rwanda found that at the end of 2015 cooperatives kept about 24% of the price per kilo on average (<a href="https://docs.aiddata.org/ad4/pdfs/usaid-archive/txt/PA00W7QN.txt" target="_blank" rel="noopener">USAID evaluation, June 2017</a>).</p></div>
+  </div>
+</section>
+</main>
+<footer><div class="w">Made by <b>Frutos Kamanzi</b>, SAANO AI NETWORKS<br><a href="https://wa.me/250788312423" target="_blank" rel="noopener">WhatsApp +250 788 312 423</a> · <a href="/privacy/">Privacy</a></div></footer>
+<div class="print" id="print"></div>
+<script src="core.js"></script>
+<script>
+(function(){
+"use strict";
+var C = window.CORE, $ = function(i){ return document.getElementById(i); };
+function E(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return "&#" + c.charCodeAt(0) + ";"; }); }
+function pl(n, a, b){ return n.toLocaleString("en-US") + " " + (n === 1 ? a : b || a + "s"); }
+var TODAY = (function(){ var d = new Date(); return C.toDay(d.getFullYear(), d.getMonth() + 1, d.getDate()); })();
+var sample = true, R = null, O = null, IN = null, pick = 0, picked = false;
+function cur(){ return $("cur").value.trim().slice(0, 6); }
+function unit(){ return $("product").value === "milk" ? "litre" : "kg"; }
+function U(){ return unit() === "litre" ? "litres" : "kg"; }
+
+/* ---------- pictures ---------- */
+var LIGHT = {t:["#2F7A35","#1F5D2B","#3A7F3C"], dome:"#8CC152", far:"#CBE6AE", far2:"#DDF0CB", empty:"#FFFFFF", emptyInk:"#15301B", edge:"#15301B", ink:"#15301B", dim:"#48604D", cherry:"#C1121F", dial:"#FFFFFF", rim:"#1F5D2B", hand:"#1F5D2B", wedge:"#F7C9CC", sun:"#FFFFFF", rope:"#48604D"},
+    DARK = {t:["#2F7A35","#256B33","#3A7F3C"], dome:"#1C5230", far:"#153E27", far2:"#123522", empty:"#0F2A1E", emptyInk:"#EAF6E6", edge:"#EAF6E6", ink:"#EAF6E6", dim:"#AFC7B1", cherry:"#FF6B72", dial:"#143524", rim:"#8CC152", hand:"#A6DB72", wedge:"#5A2B2E", sun:"#1D4A33", rope:"#8FAE94"};
+function K(){ return document.documentElement.getAttribute("data-theme") === "dark" ? DARK : LIGHT; }
+var SF = ' font-family="Source Sans 3,system-ui,sans-serif"', BF = ' font-family="Bitter,Georgia,serif"';
+
+function marks(){ /* which terraces the chosen reason points at, and how */
+  var f = R.fits[pick], m = {}; if(!f) return m;
+  if(f.kind === "one" || f.kind === "twice" || f.kind === "swap") f.slips.forEach(function(i){ m[i] = f.kind; });
+  else if(f.kind === "two" && f.count <= 3) f.pairs[0].slice(0, 2).forEach(function(i){ m[i] = "one"; });
+  else if(f.kind === "from") for(var i = f.at; i < R.n; i++) m[i] = "price"; else if(f.kind === "until") for(var j = 0; j < f.at; j++) m[j] = "price";
+  return m;
+}
+function hill(wide){
+  var k = K(), W = wide ? 1200 : 390, th = wide ? 27 : 27, M = marks(), MAX = 26, rows = [], n = R.n, o = [];
+  /* a long season is bundled: neighbours share a terrace, the slips in question keep their own */
+  var size = n > MAX ? Math.ceil(n / (MAX - Math.min(8, Object.keys(M).length))) : 1, b = null, own = Object.keys(M).length <= 8;
+  R.slips.forEach(function(s, i){ if(M[i] && own){ b = null; rows.push({q:s.q, a:i, b:i, m:M[i]}); } else if(size === 1){ rows.push({q:s.q, a:i, b:i, m:M[i]}); } else { if(!b || b.b - b.a + 1 >= size){ b = {q:0, a:i, b:i}; rows.push(b); } b.q += s.q; b.b = i; } });
+  var mx = Math.max.apply(null, rows.map(function(r){ return r.q; })) || 1, top = wide ? 34 : 26, H = top + rows.length * (th + 5) + 14, wm = wide ? 860 : 350, mn = wide ? 150 : 104;
+  o.push('<path fill="' + k.far2 + '" d="M0 ' + H * .5 + 'C' + W * .12 + ' ' + H * .2 + ' ' + W * .24 + ' ' + H * .28 + ' ' + W * .36 + ' ' + H * .52 + 'C' + W * .5 + ' ' + H * .2 + ' ' + W * .8 + ' ' + H * .1 + ' ' + W + ' ' + H * .42 + 'V' + H + 'H0Z"/><path fill="' + k.far + '" d="M0 ' + H * .78 + 'C' + W * .1 + ' ' + H * .52 + ' ' + W * .22 + ' ' + H * .6 + ' ' + W * .34 + ' ' + H * .86 + 'L' + W * .62 + ' ' + H * .9 + 'C' + W * .78 + ' ' + H * .5 + ' ' + W * .92 + ' ' + H * .52 + ' ' + W + ' ' + H * .66 + 'V' + H + 'H0Z"/>');
+  var e1 = wide ? .13 : .02, e2 = !wide ? .1 : Math.max(rows[0].q, rows[1] ? rows[1].q : 0) > mx * .55 ? .06 : .2;
+  o.push('<path fill="' + k.dome + '" d="M' + W * -.03 + ' ' + H + 'C' + W * e1 + ' ' + H * .82 + ' ' + W * e2 + ' ' + H * .02 + ' ' + W * .5 + ' ' + 2 + 'C' + W * (1 - e2) + ' ' + H * .02 + ' ' + W * (1 - e1) + ' ' + H * .82 + ' ' + W * 1.03 + ' ' + H + 'Z"/>');
+  rows.forEach(function(r, i){
+    var w = Math.max(mn, r.q / mx * wm), cx = W / 2 + Math.sin(i * 1.1 + .6) * (wide ? 26 : 7) * (1 - w / wm * .5), x = cx - w / 2, y = top + i * (th + 5), bend = wide ? 3 : 3, e = r.m === "one";
+    if(x < 8) x = 8; if(x + w > W - 8) x = W - 8 - w;
+    var d = "M" + (x + 7) + " " + (y + bend) + "Q" + (x + w / 2) + " " + (y - bend) + " " + (x + w - 7) + " " + (y + bend) + "Q" + (x + w) + " " + (y + bend) + " " + (x + w) + " " + (y + bend + 7) + "V" + (y + th - 3) + "Q" + (x + w / 2) + " " + (y + th - 3 - bend * 1.6) + " " + x + " " + (y + th - 3) + "V" + (y + bend + 7) + "Q" + x + " " + (y + bend) + " " + (x + 7) + " " + (y + bend) + "Z";
+    o.push('<path d="' + d + '" fill="' + (r.m ? k.empty : k.t[i % 3]) + '"' + (r.m ? ' stroke="' + k.edge + '" stroke-width="2.6" stroke-dasharray="7 5"' : "") + '/>');
+    var dots = Math.max(2, Math.round(w / (wide ? 20 : 15))), rr = wide ? 5.2 : 4.1;
+    for(var j = 0; j < dots; j++){ var u = (j + .5) / dots, px = x + 6 + u * (w - 12), py = y + bend - 4 * bend * u * (1 - u) - 1.5 + ((j * 7 + i * 3) % 3 - 1) * 1.2; o.push('<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="' + rr + '" ' + (e ? 'fill="' + k.empty + '" stroke="' + k.edge + '" stroke-width="1.6"' : 'fill="' + k.cherry + '"') + '/>'); }
+    var ink = r.m ? k.emptyInk : "#FFFFFF", fs = wide ? 15 : 13.5, ty = y + th - (wide ? 7.5 : 7.5), s = R.slips[r.a], lab = r.a === r.b ? C.shortDate(s.day) : C.shortDate(s.day) + (R.slips[r.b].day != null && w > 220 ? " to " + C.shortDate(R.slips[r.b].day) : "+"), pad = 10;
+    o.push('<text x="' + (x + pad) + '" y="' + ty + '" fill="' + ink + '" font-size="' + fs + '" font-weight="600"' + SF + '>' + E(lab) + '</text><text x="' + (x + w - pad) + '" y="' + ty + '" text-anchor="end" fill="' + ink + '" font-size="' + fs + '" font-weight="700"' + SF + '>' + C.fq(r.q) + '</text>');
+    if(r.m && w > 235 && (e || r.m === "swap" || r.m === "twice")) o.push('<text x="' + (x + w / 2) + '" y="' + (ty - 1.5) + '" text-anchor="middle" fill="' + ink + '" font-size="' + fs + '" font-weight="700"' + SF + '>' + (e ? (w > 330 ? "was this slip counted?" : "counted?") : r.m === "swap" ? "written as " + C.fq(R.fits[pick].wrote) + "?" : "counted twice?") + '</text>');
+  });
+  return '<svg class="' + (wide ? "wide" : "slim") + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + E("Each terrace is one slip, as wide as its weight. " + R.slips.slice(0, 40).map(function(s, i){ return C.sayDate(s.day) + ", " + C.fq(s.q) + " " + U() + (M[i] ? " (in question)" : ""); }).join("; ")) + '">' + o.join("") + '</svg>';
+}
+function nice(v){ var p = Math.pow(10, Math.floor(Math.log10(v))), m = v / p; return (m <= 1 ? 1 : m <= 1.5 ? 1.5 : m <= 2 ? 2 : m <= 3 ? 3 : m <= 4 ? 4 : m <= 5 ? 5 : m <= 6 ? 6 : m <= 8 ? 8 : 10) * p; }
+function short(v){ return v >= 1e6 ? (Math.round(v / 1e5) / 10) + "m" : v >= 1e4 ? Math.round(v / 1e3) + "k" : v >= 1000 ? (Math.round(v / 100) / 10) + "k" : String(Math.round(v)); }
+function scale(){
+  var k = K(), due = Math.max(0, R.due), paid = R.paid, mx = nice(Math.max(due, paid || 0, 1) * 1.04), A = function(v){ return (-135 + 270 * v / mx) * Math.PI / 180; }, o = [], cx = 200, cy = 196, r = 118;
+  function P(a, q){ return (cx + Math.sin(a) * q).toFixed(1) + " " + (cy - Math.cos(a) * q).toFixed(1); }
+  o.push('<path d="M200 0V50" stroke="' + k.rope + '" stroke-width="7"/><path d="M200 48a13 13 0 1 0 .1 0" fill="none" stroke="' + k.rope + '" stroke-width="6"/><circle cx="200" cy="196" r="131" fill="' + k.rim + '"/><circle cx="200" cy="196" r="118" fill="' + k.dial + '"/>');
+  if(paid != null && Math.abs(due - paid) > 1){ var a = A(Math.min(due, paid)), b = A(Math.max(due, paid)); o.push('<path d="M' + cx + ' ' + cy + 'L' + P(a, 104) + 'A104 104 0 ' + (b - a > Math.PI ? 1 : 0) + ' 1 ' + P(b, 104) + 'Z" fill="' + k.wedge + '"/>'); }
+  for(var i = 0; i <= 20; i++){ var t = A(mx * i / 20), big = i % 5 === 0; o.push('<path d="M' + P(t, 114) + 'L' + P(t, big ? 98 : 106) + '" stroke="' + k.dim + '" stroke-width="' + (big ? 4 : 2) + '"/>'); if(big){ var q = P(t, 77).split(" "); o.push('<text x="' + q[0] + '" y="' + (+q[1] + (i % 20 ? 6 : 16)) + '" text-anchor="middle" font-size="18" font-weight="600" fill="' + k.dim + '"' + SF + '>' + short(mx * i / 20) + '</text>'); } }
+  o.push('<text x="200" y="288" text-anchor="middle" font-size="19" font-weight="700" fill="' + k.ink + '"' + SF + '>' + E(cur()) + '</text>');
+  o.push('<path d="M' + P(A(due) + Math.PI, 22) + 'L' + P(A(due), 108) + '" stroke="' + k.hand + '" stroke-width="9" stroke-linecap="round"/>');
+  if(paid != null) o.push('<path d="M' + P(A(paid), 14) + 'L' + P(A(paid), 96) + '" stroke="' + k.cherry + '" stroke-width="7" stroke-dasharray="9 5"/>');
+  o.push('<circle cx="200" cy="196" r="13" fill="' + k.ink + '"/>');
+  /* the basket */
+  o.push('<path d="M200 327V344M200 344 146 372M200 344 254 372" stroke="' + k.rope + '" stroke-width="5" fill="none"/>');
+  [[160,366],[176,360],[192,364],[208,359],[224,364],[240,367],[184,352],[202,349],[218,353]].forEach(function(p){ o.push('<circle cx="' + p[0] + '" cy="' + p[1] + '" r="9.5" fill="' + k.cherry + '"/>'); });
+  o.push('<path d="M136 370H264L250 408H150Z" fill="' + k.rim + '"/><path d="M142 384H258M147 396H253" stroke="' + k.dial + '" stroke-width="3" stroke-dasharray="9 6"/>');
+  var alt = "Spring scale: the slips say " + C.fmt(due) + (paid != null ? ", the payment says " + C.fmt(paid) : "");
+  return '<svg viewBox="50 0 300 412" role="img" aria-label="' + E(alt) + '">' + o.join("") + '</svg><dl class="hands"><div class="hs"><dt>The slips say</dt><dd>' + C.fmt(R.due) + '</dd></div><div class="hp"><dt>You were paid</dt><dd>' + (paid == null ? "?" : C.fmt(paid)) + '</dd></div></dl>';
+}
+
+/* ---------- reading and showing ---------- */
+function collect(){
+  var price = C.cash($("price").value), today = sample ? C.sample.today : TODAY;
+  var s = C.readSlips($("slips").value, {today:today, price:price > 0 ? price : 0}), d = C.readDeductions($("ded").value), p = C.readPaid($("paid").value);
+  IN = {s:s, d:d, p:p}; if(p.currency && !cur()) $("cur").value = p.currency;
+  O = {price:price > 0 ? price : 0, deductions:d.list, paid:p.total, product:$("product").value, currency:cur(), unit:unit()};
+  R = C.work(s.slips, O); if(!picked || pick >= R.fits.length) pick = 0;
+}
+function draw(){
+  var c = E(cur()), G = R.gap == null ? 0 : Math.abs(R.gap), f = R.fits, ok = R.n > 0;
+  $("tag").hidden = !sample;
+  if(!ok){ $("ans").textContent = "No slips yet"; $("sub").textContent = "Type them below, one a line."; }
+  else if(R.noPrice){ $("ans").textContent = C.fq(R.kilos) + " " + U() + " on " + pl(R.n, "slip"); $("sub").textContent = "Type the price to see what they add up to."; }
+  else if(R.paid == null){ $("ans").innerHTML = "The slips say <em>" + C.fmt(R.due) + " " + c + "</em>"; $("sub").textContent = "Add what you were paid to compare."; }
+  else if(R.state === "agree"){ $("ans").textContent = "The slips and the payment agree"; $("sub").textContent = C.fq(R.kilos) + " " + U() + " on " + pl(R.n, "slip") + (G >= 1 ? ", within " + C.fmt(G) + " " + cur() + " of rounding." : ", to the franc.".replace("franc", /^(rwf|frw|rf|bif|fbu|cfa|fcfa|xof|xaf)$/i.test(cur()) ? "franc" : "last coin")); }
+  else {
+    $("ans").innerHTML = R.gap > 0 ? "<em>" + C.fmt(G) + " " + c + "</em> less than the slips say" : "<em>" + C.fmt(G) + " " + c + "</em> more than the slips say";
+    var ex = f.length && f[0].exact;
+    var st = f.filter(function(x){ return x.kind !== "more" && x.kind !== "share"; });
+    $("sub").textContent = !f.length ? "None of the usual reasons fits this gap. Ask how the amount was worked out."
+      : !st.length ? "No slip or usual price fits. It is a round " + (f[0].kind === "more" ? "sum" : "share, " + f[0].pct + "%") + ", so it may be a deduction you were not told about."
+      : (f.length === 1 ? (ex ? "One reason fits exactly. " : "One reason comes close. ") : f.length + (ex ? " reasons fit exactly. The simplest: " : " reasons come close. The closest: ")) + C.say(f[0], R, O).head + ".";
+  }
+  $("scale").innerHTML = ok && !R.noPrice ? scale() : ""; $("scale").hidden = !(ok && !R.noPrice);
+  $("hill").innerHTML = ok ? '<div class="drop">' + hill(false) + hill(true) + '</div>' : "";
+  var mixed = R.slips.some(function(s){ return s.p !== R.slips[0].p; }), L = [];
+  if(ok){ L.push(["", pl(R.n, "slip"), C.fq(R.kilos) + " " + U() + (R.noPrice ? "" : mixed ? " <small>at their own prices</small>" : " <small>x " + C.fmt(R.slips[0].p) + "</small>")]);
+    if(!R.noPrice){ L.push(["", "Less " + (R.deductions.length ? (R.deductions.length === 1 ? E(R.deductions[0].name) : pl(R.deductions.length, "deduction")) : "deductions"), R.deductions.length ? C.fmt(R.off) : "none"]); L.push(["", "So the slips say", C.fmt(R.due) + " <small>" + c + "</small>"]); if(R.paid != null) L.push(["res", "Paid, and the difference", C.fmt(R.paid) + " <small>" + (R.state === "agree" ? "agrees" : (R.gap > 0 ? "less by " : "more by ") + C.fmt(G)) + "</small>"]); } }
+  $("sum").innerHTML = L.map(function(x){ return '<div class="' + x[0] + '"><dt>' + x[1] + '</dt><dd>' + x[2] + '</dd></div>'; }).join(""); document.querySelector(".ground").hidden = !ok;
+  why(); hand(); warn();
+}
+function why(){
+  var gap = R.state === "short" || R.state === "over", f = R.fits; $("why").hidden = !gap; 
+  if(gap){
+    var ex = f.length && f[0].exact;
+    $("whyhint").textContent = (sample ? "Sample. " : "") + (!f.length ? "" : (ex ? (f.length === 1 ? "One reason fits to the last franc." : f.length + " reasons fit equally well, so the numbers alone can’t choose. The simplest comes first.") : "Nothing fits exactly. " + (f.length === 1 ? "This comes close." : "These come close.")) + (f.length > 1 ? " Press one to see it on the hill." : ""));
+    $("fits").innerHTML = f.slice(0, 12).map(function(x, i){ var s = C.say(x, R, O), z = Math.round(x.off); return '<li><button class="fit" type="button" data-i="' + i + '" aria-pressed="' + (i === pick) + '"><i></i><span><b>' + E(s.head) + '</b><span>' + (x.exact ? "Fits the gap of " + C.fmt(Math.abs(R.gap)) + " " + E(cur()) + " exactly" : "Within " + C.fmt(Math.max(1, z)) + " " + E(cur()) + " of the gap") + '</span></span></button></li>'; }).join("");
+    $("fits").hidden = !f.length;
+    $("calm").textContent = f.length ? "A difference alone does not prove a loss. Ask first: there may be a deduction or a price you were not told about." : "No single slip, pair of slips, price or deduction explains it. A difference alone does not prove a loss, so ask how the amount was worked out.";
+  }
+  var low = C.floorNote(O.price, O.product, O.currency, R), p2 = f[pick] && f[pick].price && C.floorNote(f[pick].price, O.product, O.currency, R) ? f[pick].price : 0, h = $("floor");
+  h.hidden = !(low || p2); if(low || p2){ $("why").hidden = false; h.innerHTML = "The price of " + C.fmt(low ? O.price : p2) + " RWF is under 750 RWF a kilo, the minimum for quality ripe cherries in Rwanda’s 2026 season. A lower grade can have a lower price, so it is worth asking which grade was written down."; }
+  $("h-why").textContent = gap ? "What fits the gap" : "About the price"; if(!gap){ $("fits").innerHTML = ""; $("fits").hidden = true; $("calm").textContent = ""; $("whyhint").textContent = ""; }
+}
+function text(){ return R.gap == null || R.state === "agree" ? record() : C.letter(R, O); }
+function record(){ /* no gap to ask about: the slips themselves, as a record */
+  var u = U(), c = cur(); return ["My deliveries of " + C.CROP[O.product] + (C.span(R) ? ", " + C.span(R) : ""), "", R.n + " slips, " + C.fq(R.kilos) + " " + u].concat(R.noPrice ? [] : ["Value: " + C.fmt(R.gross) + " " + c, "Deductions: " + C.fmt(R.off) + " " + c, "Expected: " + C.fmt(R.due) + " " + c]).concat(R.paid == null ? [] : ["Received: " + C.fmt(R.paid) + " " + c]).concat([""], R.slips.map(function(s){ return (s.day == null ? "no date" : C.sayDate(s.day, true)) + ": " + C.fq(s.q) + " " + u + (s.p ? " = " + C.fmt(s.v) + " " + c : ""); })).join("\n"); }
+function hand(){ $("hand").hidden = !R.n; if(!R.n) return; var t = text(), l = t.split("\n"); $("paper").innerHTML = (sample ? '<span class="tag">Sample</span>\n\n' : "") + E(l.length > 90 ? l.slice(0, 80).join("\n") + "\n... and " + (l.length - 80) + " more lines in the copy" : t); $("print").textContent = t; $("h-hand").textContent = R.state === "short" || R.state === "over" ? "One page to hand over" : "Your record of the season"; }
+function warn(){
+  var w = [], s = IN.s, d = IN.d, p = IN.p;
+  s.skipped.slice(0, 8).forEach(function(x){ w.push("Not read: “" + E(x.line) + "”: " + E(x.why) + "."); }); if(s.skipped.length > 8) w.push((s.skipped.length - 8) + " more lines were not read.");
+  s.notes.slice(0, 8).forEach(function(x){ w.push("“" + E(x.line) + "”: " + E(x.why) + "."); }); if(s.notes.length > 8) w.push((s.notes.length - 8) + " more lines to look at.");
+  if(s.swapped) w.push(pl(s.swapped, "date") + " could only be read with the month first. Check " + (s.swapped === 1 ? "it" : "them") + " on the hill.");
+  if(s.undated) w.push(pl(s.undated, "slip") + " with no date " + (s.undated === 1 ? "is" : "are") + " counted, and listed last.");
+  d.skipped.forEach(function(x){ w.push("Deduction not read: “" + E(x.line) + "”: " + x.why + "."); });
+  if(p.unclear) w.push("No amount could be read from the payment. Type it as a number, for example 71,250.");
+  if(R.n && R.due < 0) w.push("The deductions are larger than the value of the slips. Check them.");
+  if(!sample && R.n && R.noPrice) w.push("Type the price for one " + unit() + ".");
+  $("warn").innerHTML = w.map(function(x){ return "<li>" + x + "</li>"; }).join("");
+  $("paidread").textContent = p.amounts.length > 1 ? "Read " + p.amounts.length + " payments, " + C.fmt(p.total) + " in all." : p.amounts.length ? "Read: " + C.fmt(p.total) + ". Balances and fees are left out." : "Several payments? Paste them all, they are added up. Balances and fees are left out.";
+}
+function run(){ collect(); draw(); }
+function status(){ $("status").textContent = R.n ? pl(R.n, "slip") + " read, " + C.fq(R.kilos) + " " + U() + "." + (IN.s.skipped.length ? " " + pl(IN.s.skipped.length, "line") + " not read, see below." : "") : "No slip could be read. Write the day and the weight, for example 12/03 48.5"; }
+function load(){
+  var s = C.sample; sample = true; picked = false; pick = 0; $("product").value = s.product; $("slips").value = s.slips; $("price").value = s.price; $("cur").value = s.currency; $("ded").value = s.deductions; $("paid").value = s.paid; $("status").textContent = ""; labels(); run();
+}
+function labels(){ document.querySelector('label[for="price"]').textContent = "Price for one " + unit(); }
+function mine(){ if(!sample) return; sample = false; }
+
+Array.from(document.querySelectorAll("[data-own]")).forEach(function(b){ b.addEventListener("click", function(e){ e.preventDefault(); if(sample){ ["slips","price","ded","paid"].forEach(function(i){ $(i).value = ""; }); own = true; } $("mine").scrollIntoView(); $("slips").focus({preventScroll:true}); }); });
+var own = false, timer = 0;
+$("b-read").addEventListener("click", function(){ if(!$("slips").value.trim()){ $("status").textContent = "Type at least one slip first, for example: 12/03 48.5"; $("slips").focus(); return; } if($("slips").value !== C.sample.slips || own) mine(); picked = false; run(); status(); if(R.n && !IN.s.skipped.length && !IN.s.notes.length && !R.noPrice && R.paid != null) $("answer").scrollIntoView({block:"center"}); });
+["slips","price","cur","ded","paid","product"].forEach(function(i){ $(i).addEventListener("input", function(){ if(i === "product") labels(); clearTimeout(timer); timer = setTimeout(function(){ if(!$("slips").value.trim()) return; mine(); picked = false; run(); if($("status").textContent) status(); }, 350); }); });
+$("b-sample").addEventListener("click", function(){ own = false; load(); $("top").scrollIntoView(); });
+$("fits").addEventListener("click", function(e){ var b = e.target.closest("[data-i]"); if(!b) return; pick = +b.getAttribute("data-i"); picked = true; draw(); var x = $("fits").querySelector('[data-i="' + pick + '"]'); if(x) x.focus({preventScroll:true}); if(Object.keys(marks()).length) $("hill").scrollIntoView({block:"center"}); });
+function did(s){ $("did").textContent = s; setTimeout(function(){ if($("did").textContent === s) $("did").textContent = ""; }, 6000); }
+$("b-copy").addEventListener("click", function(){
+  var tx = text(), done = "Copied. Paste it in a message, or print it.";
+  function old(){ var a = document.createElement("textarea"); a.value = tx; a.setAttribute("aria-label", "Text to copy"); $("did").after(a); a.focus(); a.select(); var ok = false; try{ ok = document.execCommand("copy"); }catch(e){} if(ok){ a.remove(); did(done); } else did("Press and hold the text below to copy it."); }
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(tx).then(function(){ did(done); }, old); else old();
+});
+$("b-print").addEventListener("click", function(){ window.print(); });
+async function save(blob,name){try{if(window.claude&&claude.use){const d=await claude.use("downloads");if(d){await d.save({filename:name,data:blob});return}}}catch(e){}const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+$("b-csv").addEventListener("click", function(){ save(new Blob([C.csv(R, O)], {type:"text/csv"}), "my-slips.csv"); did(pl(R.n, "slip") + " saved as a table."); });
+function theme(){ var d = document.documentElement.getAttribute("data-theme") === "dark"; $("b-theme").textContent = d ? "Light" : "Dark"; $("b-theme").setAttribute("aria-label", d ? "Switch to light colours" : "Switch to dark colours"); }
+$("b-theme").addEventListener("click", function(){ var d = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"; document.documentElement.setAttribute("data-theme", d); try{ localStorage.setItem("saano_theme", d); }catch(e){} theme(); draw(); });
+theme(); load();
+})();
+</script>
+<script src="/visits.js" defer></script>
+</body>
+</html>

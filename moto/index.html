@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><script>(function(r,t){try{if(localStorage.getItem("saano_theme")==="dark")t="dark"}catch(e){}r.setAttribute("data-theme",t);addEventListener("beforeprint",function(){t=r.getAttribute("data-theme");r.setAttribute("data-theme","light")});addEventListener("afterprint",function(){r.setAttribute("data-theme",t)})})(document.documentElement,"light")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Would an Electric Moto Keep More of My Day?</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Would an Electric Moto Keep More of My Day?">
+<meta property="og:description" content="Moto y'amashanyarazi yansigira menshi? Petrol against battery changes on the days you really rode, from your own phone's history.">
+<meta property="og:url" content="https://saano-io.pages.dev/moto/">
+<meta property="og:image" content="https://saano-io.pages.dev/moto/share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Would an Electric Moto Keep More of My Day? A dashboard with a petrol needle and an electric needle">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Open your Google Timeline or a GPX track and compare petrol with battery changes on the days you really rode. See what an electric moto may cost you a day and still be worth it. Works offline.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://saano-io.pages.dev/moto/">
+<meta name="theme-color" content="#20242A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2320242A'/%3E%3Cpath d='M14 46a22 22 0 1 1 36 0' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M32 36L22 18' stroke='%23B7F000' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M32 36l14-9' stroke='%23FF5A1F' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Saira Condensed";src:url("fonts/saira-condensed-600.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Saira Condensed";src:url("fonts/saira-condensed-700.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Saira Condensed";src:url("fonts/saira-condensed-800.woff2") format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Saira";src:url("fonts/saira.woff2") format("woff2");font-weight:300 800;font-display:swap}
+/* Layout: the rider's dashboard on top, then the road of one day running down the page with the tool's settings on its verge. */
+:root{color-scheme:only light;--tar:#20242A;--tar2:#2D333B;--tar3:#4A525D;--lime:#B7F000;--red:#FF6A33;--bg:#F1F4EA;--ink:#1B1F24;--dim:#4D5650;--rule:#C3CBB6;--field:#FFFFFF;--elec:#4B6B00;--petr:#BD3A08;--road:#20242A;--bay:#59626D;--verge:#E1E8D3;--link:#3F5A00;--go:#B7F000;--goink:#1B1F24}
+:root[data-theme="dark"]{color-scheme:dark;--tar:#15181C;--tar2:#22272D;--bg:#1B1F24;--ink:#F1F4EA;--dim:#B3BBB0;--rule:#3C444D;--field:#262C33;--elec:#B7F000;--petr:#FF8A5C;--road:#0E1013;--bay:#5A636E;--verge:#232A28;--link:#C9F54A}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Saira",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16.5px;line-height:1.5;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+p{margin:0}a{color:var(--link)}
+.w{max-width:1200px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+.i{width:20px;height:20px;flex:none}
+h1,h2,h3,.sc{font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1;margin:0;letter-spacing:-.005em;text-wrap:balance}
+h2{font-size:clamp(32px,5vw,44px)}
+button,input{font:inherit}
+.b{appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:10px 20px;border:2px solid var(--ink);background:transparent;color:var(--ink);font-weight:600;font-size:16px;line-height:1.2;border-radius:999px;cursor:pointer;white-space:nowrap;text-decoration:none}
+.b.go{background:var(--go);border-color:var(--go);color:var(--goink)}
+.b:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,.day:focus-visible,.seg input:focus-visible+span{outline:3px solid #3D8BFF;outline-offset:2px}
+/* dashboard */
+.dash{background:var(--tar);color:#fff;padding:max(12px,env(safe-area-inset-top,0px)) 0 0}
+.dash .b{border-color:#fff;color:#fff}.dash .b.go{border-color:var(--lime);background:var(--lime);color:#1B1F24;min-height:56px;font-size:18px}
+.top{display:flex;justify-content:space-between;align-items:center;min-height:44px;font-weight:600}
+.th{appearance:none;-webkit-appearance:none;border:2px solid #7A848F;background:none;color:#fff;min-height:44px;padding:0 16px;border-radius:999px;font-weight:600;font-size:15px;cursor:pointer}
+.hero{display:grid;gap:20px;padding-top:10px}
+h1{font-size:clamp(50px,14vw,80px);line-height:.9}
+.rw{font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:600;font-size:clamp(22px,5.8vw,27px);color:var(--lime);line-height:1.1;margin-top:10px}
+.lede{margin-top:10px;max-width:46ch;color:#E4E8EC}
+.ans{margin-top:20px;display:grid;gap:10px}
+.tag{justify-self:start;background:#fff;color:#1B1F24;font-weight:700;font-size:14px;padding:2px 10px;border-radius:3px}
+.ans .sm{font-weight:500;color:#E4E8EC}
+.ans .big{font-size:clamp(29px,7.7vw,37px);line-height:1.05}
+.ans .big b{color:var(--lime)}
+.limit{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;align-items:center;margin-top:4px}
+.limit svg{display:block;width:112px;height:112px}
+.limit p{font-size:16.5px;line-height:1.4}
+.dial{margin:0;min-width:0}
+.dial figcaption{text-align:center;font-weight:600;margin-bottom:8px}
+.dial svg{display:block;width:100%;height:auto}
+.dial text{font-family:"Saira Condensed","Arial Narrow",sans-serif}
+.own,.in{display:grid;gap:10px;align-content:start}
+.own p{color:#D3D9DF;font-size:15.5px}
+.msg{font-weight:600;color:#fff!important;border-left:5px solid var(--red);padding:6px 0 6px 12px}
+.own details{color:#D3D9DF;font-size:15.5px}
+.own summary{cursor:pointer;font-weight:600;color:#fff;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:3px}
+.own ul{margin:0 0 8px;padding-left:20px}
+.wk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:4px}
+.wk label{font-weight:600;font-size:14.5px;display:block}
+.wk input{width:100%}
+.f{min-height:46px;font-size:16px;font-weight:600;padding:0 10px;border:2px solid var(--rule);border-radius:6px;background:var(--field);color:var(--ink);width:100%}
+.dash .f{background:#fff;color:#1B1F24;border-color:#fff}
+/* strip of days */
+.strip{margin-top:22px;background:var(--tar2);padding:14px 0 16px}
+.strip .hd{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.key{display:flex;gap:16px;font-size:14.5px;font-weight:500;flex-wrap:wrap}
+.key i{display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px}
+.days{display:flex;gap:4px;overflow-x:auto;padding:4px 4px 8px;scrollbar-width:thin}
+.day{appearance:none;-webkit-appearance:none;flex:0 0 44px;background:var(--tar);border:2px solid transparent;border-radius:5px;color:#fff;padding:6px 0 4px;cursor:pointer;font-size:13.5px;font-weight:600;line-height:1.15;display:block;text-align:center}
+.day svg{display:block;margin:0 auto 4px;width:26px;height:70px}
+.day[aria-pressed="true"]{border-color:#fff;background:#000}
+/* the road */
+.ride{display:grid;gap:26px;padding-top:34px}
+.nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.road svg{display:block;width:100%;height:auto;margin-top:12px}
+.road .wide{display:none}
+.road text{font-family:"Saira",Arial,sans-serif}
+.road .c{font-family:"Saira Condensed","Arial Narrow",sans-serif}
+.set{display:grid;gap:14px;align-content:start}
+.set label.q,.set .q{display:grid;grid-template-columns:minmax(0,1fr) 116px;gap:4px 12px;align-items:center;border-bottom:1px solid var(--rule);padding-bottom:12px}
+.set .q b{font-weight:600;display:block;line-height:1.3}
+.set .q small{color:var(--dim);font-size:14px;line-height:1.35;display:block}
+.set .q input{text-align:right}
+.seg{display:flex}
+.seg label{flex:1;position:relative}
+.seg input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg span{display:grid;place-items:center;min-height:46px;border:2px solid var(--ink);margin-left:-2px;font-weight:600;font-size:15px;text-align:center;line-height:1.15;padding:3px 8px}
+.seg input:checked+span{background:var(--ink);color:var(--bg)}
+.dash .seg span{border-color:#fff}.dash .seg input:checked+span{background:#fff;color:#1B1F24}
+main section{padding-top:48px}
+.nums{margin:18px 0 0;border-top:3px solid var(--ink)}
+.nums div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 18px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--rule)}
+.nums dt{font-weight:500}.nums dd{margin:0;font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:29px;line-height:1;text-align:right;white-space:nowrap}
+.two{display:grid;gap:36px}
+.sub{color:var(--dim);margin-top:10px;max-width:62ch}
+.wait svg{display:block;width:100%;height:auto;margin-top:16px}
+.wait text{font-family:"Saira",Arial,sans-serif}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.toast{font-weight:600;color:var(--elec);min-height:24px;margin-top:8px}
+.signs{display:grid;gap:0;margin-top:20px;border-top:3px solid var(--ink)}
+.signs div{padding:16px 0 16px 58px;position:relative;border-bottom:1px solid var(--rule)}
+.signs .i{position:absolute;left:0;top:16px;width:42px;height:42px;padding:9px;background:var(--ink);color:var(--bg);border-radius:9px}
+.signs h3{font-size:24px;margin-bottom:5px}
+.signs p{color:var(--dim)}
+.org{margin-top:22px;font-weight:600}
+.how{display:grid;gap:26px;margin-top:18px}
+.how h3{font-size:24px;margin-bottom:8px}
+.how ul,.how ol{margin:0;padding-left:20px;color:var(--dim)}
+.how li{margin-bottom:9px}
+footer{border-top:3px solid var(--ink);margin-top:48px;padding:20px 0 calc(30px + env(safe-area-inset-bottom,0px));color:var(--dim);font-size:15.5px}
+footer b{color:var(--ink)}
+@media (prefers-reduced-motion:no-preference){.nd{transition:transform .7s cubic-bezier(.2,.8,.2,1)}}
+@media (min-width:620px){.wk{grid-template-columns:repeat(7,minmax(0,1fr))}.signs{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:36px}}
+@media (min-width:960px){
+ .w{padding:0 32px}
+ .hero{grid-template-columns:470px minmax(0,1fr);grid-template-areas:"t d" "o o";column-gap:40px;align-items:start}
+ .t{grid-area:t}.dial{grid-area:d}.own{grid-area:o}
+ .in{grid-template-columns:470px minmax(0,1fr) minmax(0,1fr);column-gap:28px;align-items:start;padding-top:6px}
+ h1{font-size:76px}
+ .day{flex:1 1 0;min-width:30px}
+ .wk{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .ride{grid-template-columns:minmax(0,1fr) 420px;gap:56px;padding-top:44px}
+ .road .wide{display:block}.road .tall{display:none}
+ .two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+ main section{padding-top:64px}
+ .signs{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .how{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+}
+</style>
+</head>
+<body>
+<header class="dash"><div class="w">
+ <div class="top"><b>SAANO</b><button class="th" id="theme" type="button">Dark</button></div>
+ <div class="hero">
+  <div class="t">
+   <h1>Would an electric moto keep more of my day?</h1>
+   <p class="rw" lang="rw">Moto y'amashanyarazi yansigira menshi?</p>
+   <p class="lede">Petrol against battery changes, worked out on the days you really rode.</p>
+   <div class="ans" aria-live="polite"><span class="tag" id="tag">Sample</span><p class="sm" id="sm"></p><p class="sc big" id="big"></p>
+    <div class="limit"><svg id="sign" viewBox="0 0 112 112" aria-hidden="true"></svg><p id="lim"></p></div></div>
+  </div>
+  <figure class="dial"><figcaption id="cap"></figcaption><svg id="dial" viewBox="0 0 600 590" role="img"></svg></figure>
+  <div class="own" id="own"><div class="in">
+   <div class="row" style="margin-top:0"><button class="b go" id="open" type="button"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12" /><path d="m17 8-5-5-5 5" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /></svg>Open my own days</button><button class="b" id="type" type="button" aria-expanded="false" aria-controls="typed">Type my km</button><button class="b" id="back" type="button" hidden>Back to the sample</button></div>
+   <input type="file" id="file" accept=".json,.gpx,application/json,application/gpx+xml" hidden>
+   <p>Google Timeline (Timeline.json) or a GPX track. No upload, nothing saved. It works with your internet off.</p>
+   <details><summary>Where do I find my Timeline file?</summary><ul><li>Android: Settings, Location, Location services, Timeline, Export Timeline data.</li><li>iPhone: Google Maps, your picture, Settings, Personal content, Export Timeline data.</li><li>Names differ a little between phones. If Timeline was off, there is nothing to export: turn it on for two weeks, or type your kilometres.</li></ul></details>
+   </div>
+   <p class="msg" id="msg" role="status" hidden></p>
+   <form id="typed" hidden><p style="color:#fff;font-weight:600;margin-bottom:6px">Kilometres on a usual week. Leave a rest day empty.</p><div class="wk" id="wk"></div><button class="b go" type="submit" style="margin-top:12px">Work it out</button></form>
+  </div>
+ </div></div>
+ <div class="strip"><div class="w">
+  <div class="hd"><span class="key"><span><i style="background:#FF6A33"></i>petrol</span><span><i style="background:#B7F000"></i>battery changes</span></span>
+   <div class="seg" id="cut" hidden><label><input type="radio" name="cut" value="30" checked><span>Last 30 days</span></label><label><input type="radio" name="cut" value="90"><span>90 days</span></label><label><input type="radio" name="cut" value="0"><span>All</span></label></div></div>
+  <div class="days" id="days"></div>
+ </div></div>
+</header>
+
+<main class="w">
+ <section class="ride" style="padding-top:36px" aria-label="One day and the prices">
+  <div class="road"><h2 id="dt"></h2><p class="sub" id="dsub" style="margin-top:8px"></p>
+   <div class="nav"><button class="b" id="prev" type="button">Day before</button><button class="b" id="next" type="button">Day after</button></div>
+   <svg class="wide" id="rw" role="img"></svg><svg class="tall" id="rt" role="img"></svg></div>
+  <form class="set" id="set"><h2>Your prices</h2>
+   <label class="q"><span><b>Petrol, a litre</b><small>RWF, Rwanda, seen 27 Dec 2026</small></span><input class="f" id="petrol" inputmode="decimal" autocomplete="off"></label>
+   <label class="q"><span><b>Kilometres on a litre</b><small>35 to 40 for a petrol moto</small></span><input class="f" id="kmpl" inputmode="decimal" autocomplete="off"></label>
+   <label class="q"><span><b>One battery change</b><small>RWF, one operator, June 2026</small></span><input class="f" id="swap" inputmode="decimal" autocomplete="off"></label>
+   <label class="q"><span><b>Kilometres on a battery</b><small>Advertised. Hills and load cut it.</small></span><input class="f" id="range" inputmode="decimal" autocomplete="off"></label>
+   <label class="q"><span><b>Minutes for a change</b><small>Our assumption, put your own</small></span><input class="f" id="mins" inputmode="decimal" autocomplete="off"></label>
+   <label class="q"><span><b>What the electric bike costs you more, a day</b><small>RWF: loan or lease, insurance, minus the servicing you save. Empty means not counted.</small></span><input class="f" id="extra" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+   <label class="q"><span><b>A working day starts at</b><small>Kilometres. Shorter days are left out of the answer.</small></span><input class="f" id="work" inputmode="decimal" autocomplete="off"></label>
+   <div><p style="font-weight:600;margin-bottom:7px">How batteries are paid</p><div class="seg"><label><input type="radio" name="whole" value="1" checked><span>Whole changes</span></label><label><input type="radio" name="whole" value="0"><span>By energy used</span></label></div></div>
+   <p class="msg" id="bad" style="color:var(--ink)!important" role="status" hidden></p>
+   <button class="b" id="reset" type="button">Put the first prices back</button></form>
+ </section>
+ <section class="two">
+  <div><h2>What decides it</h2><dl class="nums" id="nums"></dl>
+   <div class="row"><button class="b go" id="copy" type="button"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg>Copy the summary</button><button class="b" id="csv" type="button"><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /></svg>Save the days</button></div><p class="toast" id="toast" role="status"></p>
+   <p class="sub" style="margin-top:0">The file has one line a day with money, kilometres and waiting minutes. No places are in it.</p></div>
+  <div class="wait"><h2>When the bike stands still</h2><p class="sub" id="wsub"></p><svg id="hours" viewBox="0 0 540 270" role="img"></svg><p class="sub" id="wspot"></p></div>
+ </section>
+ <section><h2>What each one gets back</h2>
+  <div class="signs">
+   <div><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17.5v-2.672a2 2 0 0 0-.586-1.414l-2.006-2.006a.5.5 0 0 1 .053-.754l3.116-2.337a.5.5 0 0 1 .716.123l1.113 1.67a2 2 0 0 0 1.664.89H17" /><circle cx="16" cy="5" r="1" fill="currentColor" /><circle cx="18.5" cy="17.5" r="3.5" /><circle cx="5.5" cy="17.5" r="3.5" /></svg><h3>The rider</h3><p>One number to hold against any offer: the most the electric bike may cost more in a day.</p></div>
+   <div><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 21a8 8 0 0 0-16 0" /><circle cx="10" cy="8" r="5" /><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3" /></svg><h3>A cooperative</h3><p>Which members gain, and what instalment each can carry, from their own days.</p></div>
+   <div><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 18v-7" /><path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z" /><path d="M14 18v-7" /><path d="M18 18v-7" /><path d="M3 22h18" /><path d="M6 18v-7" /></svg><h3>A lender or leasing company</h3><p>An instalment set under what three working days in four leave over, before the loan is signed.</p></div>
+   <div><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 7-3 5h4l-3 5" /><path d="M14.856 6H16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.935" /><path d="M22 14v-4" /><path d="M5.14 18H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2.936" /></svg><h3>A battery operator</h3><p>The hours when bikes already stand still, so changes cost riders no fares.</p></div>
+   <div><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 12h4" /><path d="M10 8h4" /><path d="M14 21v-3a2 2 0 0 0-4 0v3" /><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" /><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" /></svg><h3>A city or energy ministry</h3><p id="lit"></p></div>
+   <div><svg class="i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.9 16.1C1 12.2 1 5.8 4.9 1.9" /><path d="M7.8 4.7a6.14 6.14 0 0 0-.8 7.5" /><circle cx="12" cy="9" r="2" /><path d="M16.2 4.8c2 2 2.26 5.11.8 7.47" /><path d="M19.1 1.9a9.96 9.96 0 0 1 0 14.1" /><path d="M9.5 18h5" /><path d="m8 22 4-11 4 11" /></svg><h3>A tower owner</h3><p>Where riders wait near a tower with power, a battery cabinet could stand. Waiting time shows which sites to look at.</p></div>
+  </div>
+  <p class="org">Want this inside your own app or menu? <a href="https://wa.me/250788312423?text=Hello%20Frutos%2C%20I%20would%20like%20%22Would%20an%20Electric%20Moto%20Keep%20More%20of%20My%20Day%22%20inside%20our%20app%20or%20menu." target="_blank" rel="noopener">Write to Frutos on WhatsApp</a></p>
+ </section>
+ <section><h2>How it works out the answer</h2>
+  <div class="how">
+   <div><h3>The sum</h3><ol>
+    <li>Kilometres come from the trips in the file. Where a trip has only points, the distance between them is added up. Walks, trains and flights are left out.</li>
+    <li>Petrol: kilometres, divided by kilometres on a litre, times the price of a litre.</li>
+    <li>Electric: one change for every battery started, or by energy used if you choose that. The day starts with a full battery and the last change is made after work.</li>
+    <li>A wait is 10 minutes or more between two trips. Changes are put in waits that are long enough; the others are counted as time lost on the road.</li>
+    <li>The limit on the sign is the average left over per working day.</li></ol></div>
+   <div><h3>What it can't tell</h3><ul>
+    <li>The bike itself, insurance, tyres, servicing and loan are not in the sum until you type them.</li>
+    <li>A battery's advertised range falls with load, hills and age.</li>
+    <li>It doesn't know where battery stations are. A 2025 study found the savings hold only where one is within ten minutes of the rider's stage.</li>
+    <li>Phones miss some trips, and Google can file a moto trip under car, bus or bicycle. Those are counted as rides.</li></ul></div>
+   <div><h3>Sources</h3><ul>
+    <li><a href="https://openvan.camp/en/tools/fuel-prices/rwanda">Petrol in Rwanda, 2,938 RWF a litre</a>, page updated 27 December 2026</li>
+    <li><a href="https://www.ktpress.rw/2026/06/how-electric-motorcycles-are-putting-more-money-in-rwandas-riders-pockets/">KT Press, June 2026</a>: a change about 2,450 RWF for up to 75 km, 35 to 40 km on a litre</li>
+    <li><a href="https://www.theigc.org/sites/default/files/2025-07/Kalisa-et-al-Policy-brief-June-2025.pdf">International Growth Centre, June 2025</a>: battery station within ten minutes</li>
+    <li><a href="https://pdf.usaid.gov/pdf_docs/PA00ZVSF.pdf">USAID report, 2022</a>: motos in Kigali average 160 km a day, six days a week</li></ul></div>
+  </div>
+ </section>
+ <footer>Made by <b>Frutos Kamanzi</b>, SAANO AI NETWORKS · <a href="https://wa.me/250788312423" target="_blank" rel="noopener">WhatsApp +250 788 312 423</a> · <a href="/privacy/">Privacy</a></footer>
+</main>
+<script src="core.js"></script>
+<script>
+(function(){
+"use strict";
+var C=window.CORE,$=function(i){return document.getElementById(i)},N=function(v){return Math.round(v).toLocaleString("en-US")},K=function(v){return (v>=100?Math.round(v):Math.round(v*10)/10).toLocaleString("en-US")},V=function(n){return getComputedStyle(document.documentElement).getPropertyValue("--"+n).trim()||"#888"};
+var MO=["January","February","March","April","May","June","July","August","September","October","November","December"],ALL=[],D=[],S=null,at=0,sample=true,win=30,P={},FL=["petrol","kmpl","swap","range","mins","extra","work"];
+function wd(d){ return d.typed?d.wd:(new Date(d.date+"T00:00Z").getUTCDay()+6)%7 }
+function name(d){ if(d.typed)return C.WD[d.wd]; var p=d.date.split("-"); return C.WD[wd(d)]+" "+ +p[2]+" "+MO[p[1]-1]+" "+p[0] }
+function sht(d){ var p=d.date.split("-"); return +p[2]+" "+MO[p[1]-1].slice(0,3)+" "+p[0] }
+function days(n){ return N(n)+(n===1?" day":" days") }
+
+/* ---- the dial: two needles on one scale, in RWF spent that day ---- */
+function dial(d,b){ var cx=300,cy=292,R=232,mx=Math.max(4000,Math.ceil(Math.max.apply(0,S.bills.map(function(q){return Math.max(q.petrol,q.electric)}))/2000)*2000),step=mx<=16000?1000:mx<=40000?2000:mx/20,A=function(v){return (135+270*Math.min(1,v/mx))},X=function(a,r){a*=Math.PI/180;return (cx+Math.cos(a)*r).toFixed(1)+" "+(cy+Math.sin(a)*r).toFixed(1)},arc=function(a,z,r){return "M"+X(a,r)+"A"+r+" "+r+" 0 "+(z-a>180?1:0)+" 1 "+X(z,r)},s="";
+ s+='<circle cx="'+cx+'" cy="'+cy+'" r="286" fill="#2D333B"/><circle cx="'+cx+'" cy="'+cy+'" r="270" fill="#0F1215"/>';
+ s+='<path d="'+arc(135,405,R)+'" stroke="#4A525D" stroke-width="10" fill="none"/>'; var e=A(b.electric),p=A(b.petrol);
+ s+='<path d="'+arc(135,Math.max(135.1,Math.min(e,p)),R)+'" stroke="'+(e<=p?"#B7F000":"#FF6A33")+'" stroke-width="16" fill="none"/>';
+ if(Math.abs(p-e)>.3)s+='<path d="'+arc(Math.min(e,p),Math.max(e,p),R)+'" stroke="'+(p>=e?"#FF6A33":"#B7F000")+'" stroke-width="16" fill="none"/>';
+ for(var v=0;v<=mx+1;v+=step){ var big=Math.round(v/step)%2===0,a=A(v); s+='<path d="M'+X(a,R+22)+"L"+X(a,R+(big?6:14))+'" stroke="#fff" stroke-width="'+(big?5:3)+'"/>'; if(big){ var q=X(a,R-50).split(" "); s+='<text x="'+q[0]+'" y="'+(+q[1]+11)+'" font-size="31" font-weight="700" fill="#fff" text-anchor="middle">'+(v/1000)+"</text>" } }
+ s+='<text x="'+cx+'" y="'+(cy+228)+'" font-size="22" font-weight="600" fill="#C6CDD4" text-anchor="middle">dial in</text><text x="'+cx+'" y="'+(cy+252)+'" font-size="22" font-weight="600" fill="#C6CDD4" text-anchor="middle">1,000 RWF</text>';
+ function nd(a,c,l,w){ return '<g class="nd" transform="rotate('+a.toFixed(2)+" "+cx+" "+cy+')"><path d="M'+(cx-34)+" "+(cy-w)+"L"+(cx+l)+" "+(cy-2)+"L"+(cx+l)+" "+(cy+2)+"L"+(cx-34)+" "+(cy+w)+'Z" fill="'+c+'"/></g>' }
+ s+=nd(p,"#FF6A33",R-14,9)+nd(e,"#B7F000",R-14,9)+'<circle cx="'+cx+'" cy="'+cy+'" r="25" fill="#fff"/><circle cx="'+cx+'" cy="'+cy+'" r="11" fill="#20242A"/>';
+ /* odometer */
+ var kr=String(Math.round(d.km)),km=("000"+kr).slice(-Math.max(3,kr.length)).split(""),w=36,x0=cx-(km.length*w)/2-14; km.forEach(function(c,i){ s+='<rect x="'+(x0+i*w)+'" y="'+(cy+56)+'" width="'+(w-3)+'" height="48" rx="4" fill="'+"#2D333B"+'"/><text x="'+(x0+i*w+w/2-1.5)+'" y="'+(cy+93)+'" font-size="37" font-weight="700" fill="'+"#fff"+'" text-anchor="middle">'+c+"</text>" }); s+='<text x="'+(x0+km.length*w+5)+'" y="'+(cy+92)+'" font-size="28" font-weight="600" fill="#fff">km</text>';
+ s+='<text x="'+cx+'" y="'+(cy+158)+'" font-size="56" font-weight="800" fill="#fff" text-anchor="middle">'+N(Math.abs(b.saved))+'</text><text x="'+cx+'" y="'+(cy+186)+'" font-size="23" font-weight="600" fill="#fff" text-anchor="middle">'+(b.saved>=0?"RWF left over with electric":"RWF more with electric")+"</text>";
+ s+='<g><rect x="4" y="506" width="222" height="80" rx="12" fill="#2D333B" stroke="#FF6A33" stroke-width="4"/><text x="22" y="535" font-size="23" font-weight="600" fill="#fff">Petrol</text><text x="22" y="573" font-size="38" font-weight="800" fill="#FF8A5C">'+N(b.petrol)+'</text></g><g><rect x="374" y="506" width="222" height="80" rx="12" fill="#2D333B" stroke="#B7F000" stroke-width="4"/><text x="391" y="535" font-size="21" font-weight="600" fill="#fff">'+(S.p.whole?b.swaps+(b.swaps===1?" battery change":" battery changes"):"Battery energy")+'</text><text x="391" y="573" font-size="38" font-weight="800" fill="#B7F000">'+N(b.electric)+"</text></g>";
+ $("dial").innerHTML=s; $("dial").setAttribute("aria-label",name(d)+": "+K(d.km)+" km. Petrol "+N(b.petrol)+" RWF, electric "+N(b.electric)+" RWF.") }
+
+/* ---- the road of the day ---- */
+function road(d,b,tall){ var el=$(tall?"rt":"rw"),W=tall?358:560,cx=tall?120:200,rw=tall?72:104,ph=tall?56:62,h0=Math.max(0,Math.floor(d.trips[0].s/60)),h1=Math.ceil(d.trips[d.trips.length-1].e/60+.4),top=26,Y=function(m){return top+(m/60-h0)*ph},H=Math.round(Y(h1*60)+64),s="",z=tall?13.5:16,f1=function(n){return Math.round(n*10)/10};
+ var tx=function(x,y,t,c,o){ o=o||{}; return '<text x="'+f1(x)+'" y="'+f1(y)+'" font-size="'+(o.z||z)+'" fill="'+(c||V("ink"))+'" text-anchor="'+(o.a||"start")+'" font-weight="'+(o.w||500)+'"'+(o.c?' class="c"':"")+">"+t+"</text>" };
+ var L=cx-rw/2,RR=cx+rw/2,road=V("road"),bay=V("bay");
+ s+='<rect x="'+(L-10)+'" y="0" width="'+(rw+20)+'" height="'+H+'" fill="'+V("verge")+'"/>';
+ d.stops.forEach(function(q){ var y=Y(q.s),e=Y(q.e),k=Math.min(10,(e-y)/2),o=tall?30:40; s+='<path d="M'+RR+" "+f1(y)+"h"+(o-k)+"q"+k+" 0 "+k+" "+k+"V"+f1(e-k)+"q0 "+k+" -"+k+" "+k+"h-"+(o-k)+'Z" fill="'+bay+'"/>' });
+ s+='<rect x="'+L+'" y="0" width="'+rw+'" height="'+H+'" fill="'+road+'"/><path d="M'+(L+5)+" 0V"+H+"M"+(RR-5)+" 0V"+H+'" stroke="#fff" stroke-width="2.500" opacity=".85"/>';
+ d.trips.forEach(function(t){ s+='<path d="M'+cx+" "+f1(Y(t.s))+"V"+f1(Y(t.e))+'" stroke="#fff" stroke-width="5" stroke-dasharray="12 9"/>' });
+ for(var h=h0+1;h<=h1;h++){ var y=Y(h*60),c=0; d.trips.forEach(function(t){ c+=t.km*Math.max(0,Math.min(1,(h*60-t.s)/(t.e-t.s))) }); var sx=L-(tall?58:72),sw=tall?42:52; s+='<path d="M'+sx+" "+(y+20)+"V"+(y-8)+"q0 -14 "+sw/2+" -14q"+sw/2+" 0 "+sw/2+" 14V"+(y+20)+'Z" fill="'+V("field")+'" stroke="'+V("ink")+'" stroke-width="2"/>'+tx(sx+sw/2,y+1,("0"+h%24).slice(-2)+"h",V("ink"),{a:"middle",w:800,z:tall?17:20,c:1})+tx(sx+sw/2,y+15,Math.round(c)+" km",V("dim"),{a:"middle",z:tall?12:13,w:600}) }
+ var x=RR+(tall?40:54),used=[],free=function(y,g){ return used.every(function(u){return Math.abs(u-y)>=g}) },fl=function(y,col,ink,t1,t2){ used.push(y,y+18); return '<path d="M'+(RR+8)+" "+(y+24)+"V"+(y-16)+'" stroke="'+V("ink")+'" stroke-width="3" stroke-linecap="round"/><path d="M'+(RR+9)+" "+(y-16)+"h"+(tall?26:34)+"l-7 10 7 10h-"+(tall?26:34)+'Z" fill="'+col+'" stroke="'+V("ink")+'" stroke-width="1.500"/><path d="M'+(RR+21)+" "+(y-13)+"l-5 8h6l-3 7 9 -9h-6l3 -6z"+'" fill="'+ink+'"/>'+tx(x,y-2,t1,V("ink"),{w:700})+tx(x,y+16,t2,V("dim")) };
+ b.plan.at.forEach(function(q){ var y=Y(q.t)+(q.stop?Math.min(18,(Y(q.stop.e)-Y(q.stop.s))/2):0); s+=q.stop?fl(y,"#B7F000","#1B1F24","Battery change","in a wait of "+Math.round(q.stop.m)+" min"):fl(y,"#FF6A33","#1B1F24","Battery change","on the road, "+S.p.mins+" min lost") });
+ var ye=Y(d.trips[d.trips.length-1].e)+20; if(free(ye,30))s+=fl(ye,"#B7F000","#1B1F24","Last change","after work, "+C.hm(d.trips[d.trips.length-1].e));
+ d.stops.slice().sort(function(a,q){return q.m-a.m}).forEach(function(q){ var y=(Y(q.s)+Y(q.e))/2+5; if(q.m>=12&&free(y,20)){ used.push(y); s+=tx(x+(tall?0:0),y,Math.round(q.m)+" min wait",V("dim")) } });
+ el.setAttribute("viewBox","0 0 "+W+" "+H); el.innerHTML=s; el.setAttribute("aria-label","The road of "+name(d)+": "+d.trips.length+" trips, "+d.stops.length+" waits, "+b.plan.n+" battery changes during work.") }
+
+function hours(){ var H=S.hours,mx=Math.max(1,Math.max.apply(0,H)),a=0,z=23,s="",hi=H.indexOf(mx); while(a<23&&H[a]<1)a++; while(z>a&&H[z]<1)z--; if(z-a<9)z=Math.min(23,a+9); var n=z-a+1,w=540/n; for(var h=a;h<=z;h++){ var x=(h-a)*w,k=H[h]/mx*196,m=H[h]/S.n; s+='<rect x="'+(x+2).toFixed(1)+'" y="'+(222-k).toFixed(1)+'" width="'+(w-4).toFixed(1)+'" height="'+Math.max(2,k).toFixed(1)+'" fill="'+(h===hi?V("elec"):V("bay"))+'"/>'; if(h===hi||(H[h]>mx*.45&&w>34))s+='<text x="'+(x+w/2).toFixed(1)+'" y="'+(214-k).toFixed(1)+'" font-size="16" font-weight="700" fill="'+V("ink")+'" text-anchor="middle">'+Math.round(m)+"</text>"; if(n<=14||(h-a)%2===0)s+='<text x="'+(x+w/2).toFixed(1)+'" y="246" font-size="16" fill="'+V("ink")+'" text-anchor="middle">'+("0"+h).slice(-2)+"h</text>" }
+ $("hours").innerHTML=s; $("hours").setAttribute("aria-label","Waiting minutes on an average working day, by hour. Most between "+hi+" and "+(hi+1)+" o'clock."); return hi }
+
+function pick(i,scroll){ at=Math.max(0,Math.min(D.length-1,i)); var d=D[at],b=S.bills[at]; dial(d,b); [].forEach.call($("days").children,function(e,k){e.setAttribute("aria-pressed",k===at)}); if(scroll){var c=$("days").children[at]; if(c)$("days").scrollLeft=c.offsetLeft-$("days").clientWidth/2}
+ $("dt").textContent=name(d); $("prev").disabled=at===0; $("next").disabled=at===D.length-1; var t=!d.typed&&d.trips.length; $("rw").style.display=$("rt").style.display=t?"":"none"; $("cap").textContent=name(d)+(at===S.busy&&S.n>1?", the longest day":"");
+ var pl=b.plan; $("dsub").textContent=K(d.km)+" km"+(t?" in "+d.trips.length+(d.trips.length===1?" trip":" trips")+", "+Math.round(d.idle)+" minutes of waiting. ":". ")+(pl.n?pl.n+(pl.n===1?" battery change":" battery changes")+" during work"+(t?pl.road?", "+pl.road+" of them on the road, "+N(pl.road*S.p.mins)+" minutes lost.":pl.n===1?", inside a wait.":", all inside waits.":", about "+N(pl.n*S.p.mins)+" minutes."):"One battery is enough for the work.")+(t?"":" Open a Timeline or GPX file to see the waits."); if(t){road(d,b,false);road(d,b,true)} }
+
+function paint(keep){ D=C.cut(ALL,win); S=C.sum(D,P); var p=S.p,n=S.n,g=S.each,w=S.typed?(n===1?"typed day":"typed days"):n===1?"working day":"working days"; if(!keep||at>=D.length)at=S.busy>=0?S.near:0; if(!keep&&S.busy>=0)at=S.busy;
+ $("tag").hidden=!sample; $("cut").hidden=ALL.length<=30||S.typed; 
+ $("sm").textContent=n?(S.typed?days(n)+" from the kilometres you typed":N(n)+" working "+(n===1?"day":"days")+", "+sht(D[S.work[0]])+(n>1?" to "+sht(D[S.work[n-1]]):""))+(S.short?". "+S.short+" shorter "+(S.short===1?"day":"days")+" left out.":"."):"No day reaches "+K(p.work)+" km.";
+ var ex=p.extra>0,net=g-p.extra;
+ $("big").innerHTML=!n?"There is no working day to compare yet. Lower the kilometres that make a working day.":ex?(S.better>n/2?"With the bike counted, electric leaves more on <b>"+N(S.better)+" of "+N(n)+"</b> "+(n===1?"day":"days"):"With the bike counted, petrol leaves more on <b>"+N(n-S.better)+" of "+N(n)+"</b> "+(n===1?"day":"days"))+". Over all of them, "+(net>=0?"electric":"petrol")+" leaves <b>"+N(Math.abs(net))+" RWF</b> more a day.":S.better===0?"Petrol costs less than battery changes on every one of these days.":"Battery changes cost less than petrol on <b>"+N(S.better)+" of "+N(n)+"</b> "+(n===1?"day":"days")+". That leaves "+(g>=0?"about <b>"+N(Math.round(g/100)*100)+" RWF</b> more a day":"less over the whole period")+", before the bike itself.";
+ $("lim").textContent=!n?"":g>0?ex?"The limit is "+N(g)+" RWF a day. You typed "+N(p.extra)+".":"It is worth it while the electric bike costs you less than "+N(g)+" RWF a day more than the bike you have.":"With these prices an electric bike would have to cost less than the one you have.";
+ $("sign").innerHTML='<circle cx="56" cy="56" r="54" fill="#fff"/><circle cx="56" cy="56" r="45" fill="#fff" stroke="#E2341D" stroke-width="13"/><text x="56" y="'+(n&&g>0?63:68)+'" font-family="Saira Condensed,Arial Narrow,sans-serif" font-weight="800" font-size="'+(g>=10000?26:31)+'" text-anchor="middle" fill="#1B1F24">'+(n&&g>0?N(g):"0")+'</text>'+(n&&g>0?'<text x="56" y="80" font-family="Saira Condensed,Arial Narrow,sans-serif" font-weight="700" font-size="15" text-anchor="middle" fill="#1B1F24">RWF a day</text>':"");
+ var mx=Math.max.apply(0,S.bills.map(function(q){return Math.max(q.petrol,q.electric)}).concat([1])); $("days").innerHTML=D.map(function(d,i){ var b=S.bills[i],a=b.petrol/mx*66,e=b.electric/mx*66,q=d.typed?C.WD[d.wd].slice(0,2):d.date.slice(8).replace(/^0/,""); return '<button class="day" type="button" data-i="'+i+'" aria-pressed="false" aria-label="'+name(d)+", "+K(d.km)+" km, petrol "+N(b.petrol)+", electric "+N(b.electric)+'"><svg viewBox="0 0 26 70" aria-hidden="true"><rect x="1" y="'+(70-a).toFixed(1)+'" width="11" height="'+a.toFixed(1)+'" fill="#FF6A33"/><rect x="14" y="'+(70-e).toFixed(1)+'" width="11" height="'+e.toFixed(1)+'" fill="#B7F000"/></svg>'+q+"</button>" }).join("");
+ if(!D.length)return; pick(at,!keep);
+ var q=[]; if(n){ q.push(["A typical working day",K(S.typ)+" km"],["The longest, "+(D[S.busy].typed?name(D[S.busy]):name(D[S.busy]).replace(/ \d{4}$/,"")),K(D[S.busy].km)+" km"],["Petrol over "+n+" "+w,N(S.petrol)],[p.whole?"Battery changes, "+N(S.swaps)+" in all":"Battery energy",N(S.electric)],["Left over, RWF",N(S.saved)],["Three working days in four leave at least",N(S.safe)]);
+  if(p.whole)q.push(["Petrol is cheaper on days shorter than",K(S.even)+" km"]); if(!S.typed)q.push(["Changes during work that fit in a wait",S.wait+" of "+(S.wait+S.road)]); }
+ $("nums").innerHTML=q.map(function(r){return "<div><dt>"+r[0]+"</dt><dd>"+r[1]+"</dd></div>"}).join("");
+ var has=S.idle>0&&n; $("hours").style.display=has?"":"none"; if(has){ var hi=hours(); $("wsub").textContent="Minutes of waiting in each hour of an average working day. Most of it falls between "+hi+":00 and "+(hi+1)+":00, a good hour for a battery change."; var t=S.spots.slice(0,3).reduce(function(a,b){return a+b.m},0); $("wspot").textContent=S.spots.length>3?"The three places where the bike waited longest hold "+Math.round(100*t/S.idle)+" % of the waiting. A battery station near one of them would cost the fewest fares. Their positions stay on this device." :"" } else { $("wsub").textContent=S.typed?"Typed kilometres don't show waits. A Timeline or GPX file does.":"No wait of 10 minutes or more was found between trips."; $("wspot").textContent="" }
+ $("lit").textContent="Petrol not imported, counted on real days: "+(sample?"in the sample, ":"")+N(S.km/p.kmpl)+" litres for one rider over "+days(n)+"." }
+
+function prices(){ var bad=[]; FL.forEach(function(k){ var r=$(k).value.replace(/[\s,\u00a0]/g,""),v=r===""?null:Number(r),need=k!=="extra"&&k!=="mins"&&k!=="work"; if(r!==""&&(!isFinite(v)||v<0||(need&&v===0))){bad.push($(k).closest("label").querySelector("b").textContent);v=null} P[k]=v }); P.whole=$("set").querySelector('input[name="whole"]:checked').value==="1"; $("bad").hidden=!bad.length; $("bad").textContent=bad.length?"This needs a number above 0: "+bad.join(", ")+". The first price is used until then.":""; paint(true) }
+function fill(){ FL.forEach(function(k){ $(k).value=k==="extra"?"":k==="kmpl"?C.DEF[k]:N(C.DEF[k]) }) }
+function say(t){ $("msg").hidden=!t; $("msg").textContent=t||"" }
+var WHY={empty:"The file is empty.",cut:"The file looks cut off or damaged, so it can't be read. Export it again and wait for the export to finish.",kind:"This isn't a Timeline or GPX file. Look for Timeline.json, or a file ending in .gpx.",none:"No trips were found in this file. If Timeline was off, turn it on for two weeks, or type your kilometres.",foot:"Only walks, trains or flights were found in this file, no rides. You can type your kilometres instead."};
+function open(f){ say("Reading "+f.name+"..."); var r=new FileReader(); r.onerror=function(){say("The file couldn't be opened. Copy it to your phone's own storage and try again.")}; r.onload=function(){ setTimeout(function(){ var tz=-new Date().getTimezoneOffset(),q=C.read(r.result,{tz:tz}); $("file").value=""; if(q.error){say(WHY[q.error]+(sample?" The sample is still shown.":""));return} ALL=C.days(q.trips); sample=false; win=30; $("cut").querySelector('[value="30"]').checked=true; $("back").hidden=false; $("typed").hidden=true; $("type").setAttribute("aria-expanded","false"); paint(false);
+  var n=q.n,x=[]; if(n.foot)x.push(N(n.foot)+" walks, trains or flights"); if(n.dup)x.push(N(n.dup)+" trips listed twice"); if(n.jump)x.push(N(n.jump)+" jumps too fast for a road"); if(n.bad)x.push(N(n.bad)+" entries with no usable time or place"); say(q.kind+": "+N(q.trips.length)+(q.trips.length===1?" ride on ":" rides on ")+days(ALL.length)+"."+(x.length?" Left out: "+x.join(", ")+".":"")) },30) }; r.readAsText(f) }
+async function save(blob,name){try{if(window.claude&&claude.use){const d=await claude.use("downloads");if(d){await d.save({filename:name,data:blob});return}}}catch(e){}const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+function copy(t){ var done=function(){$("toast").textContent="Copied."}; function old(){ var a=document.createElement("textarea"); a.value=t; a.style.cssText="width:100%;min-height:150px;font-size:16px"; $("toast").textContent="Select the text and copy it:"; $("toast").appendChild(a); a.select(); try{ if(document.execCommand("copy"))done() }catch(e){} } if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,old); else old() }
+
+$("open").addEventListener("click",function(){$("file").click()}); $("file").addEventListener("change",function(){if(this.files[0])open(this.files[0])});
+$("wk").innerHTML=C.WD.map(function(d,i){return "<label>"+d+'<input class="f" inputmode="decimal" data-w="'+i+'" autocomplete="off" aria-label="Kilometres on '+d+'"></label>'}).join("");
+$("type").addEventListener("click",function(){ var h=$("typed").hidden; $("typed").hidden=!h; this.setAttribute("aria-expanded",h); if(h)$("wk").querySelector("input").focus() });
+$("typed").addEventListener("submit",function(e){ e.preventDefault(); var v=[].map.call($("wk").querySelectorAll("input"),function(i){return i.value.trim()===""?0:Number(i.value.replace(",","."))}); if(v.some(function(x){return !isFinite(x)||x<0||x>1000})){say("Use plain numbers of kilometres, for example 140.");return} if(!v.some(function(x){return x>0})){say("Type the kilometres of at least one day.");return} ALL=C.typed(v).filter(function(d){return d.km>0}); sample=false; $("back").hidden=false; say(""); paint(false) });
+$("back").addEventListener("click",function(){ this.hidden=true; say(""); first() });
+$("days").addEventListener("click",function(e){ var b=e.target.closest(".day"); if(b)pick(+b.dataset.i) });
+$("days").addEventListener("keydown",function(e){ var k=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0; if(k){ e.preventDefault(); pick(at+k); $("days").children[at].focus() } });
+$("prev").addEventListener("click",function(){pick(at-1,true)}); $("next").addEventListener("click",function(){pick(at+1,true)});
+$("set").addEventListener("input",prices); $("set").addEventListener("submit",function(e){e.preventDefault()}); $("reset").addEventListener("click",function(){ fill(); $("set").querySelector('[name="whole"][value="1"]').checked=true; prices() });
+$("cut").addEventListener("change",function(e){ win=+e.target.value; paint(false) });
+$("csv").addEventListener("click",function(){ save(new Blob([C.csv(D,P)],{type:"text/csv"}),"moto-days.csv"); $("toast").textContent="Saved as moto-days.csv, "+days(D.length)+"." });
+$("copy").addEventListener("click",function(){ var p=S.p; copy([(sample?"Sample. ":"")+S.n+(S.n===1?" working day, ":" working days, ")+K(S.typ)+" km on a typical day.","Petrol: "+N(S.petrol)+" RWF ("+N(p.petrol)+" a litre, "+K(p.kmpl)+" km on a litre).","Battery changes: "+N(S.electric)+" RWF ("+N(p.swap)+" each, "+K(p.range)+" km).","Left over before the bike itself: "+N(S.each)+" RWF a working day on average; three days in four leave at least "+N(S.safe)+"."].concat(S.typed?[]:["Changes during work that fit in a wait: "+S.wait+" of "+(S.wait+S.road)+"."]).concat(["Not counted: the bike, insurance, servicing, tyres. https://saano-io.pages.dev/moto/"]).join("\n")) });
+function th(){ $("theme").textContent=document.documentElement.getAttribute("data-theme")==="dark"?"Light":"Dark" } $("theme").addEventListener("click",function(){ var t=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark"; document.documentElement.setAttribute("data-theme",t); try{localStorage.setItem("saano_theme",t)}catch(e){} th(); paint(true) }); th();
+function first(){ sample=true; win=30; ALL=C.days(C.read(C.sample()).trips); paint(false) }
+fill(); first();
+})();
+</script>
+<script src="/visits.js" defer></script>
+</body>
+</html>
