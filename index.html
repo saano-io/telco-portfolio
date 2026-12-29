@@ -333,7 +333,7 @@ section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margi
   #career .tl li{animation:hop linear both; animation-timeline:view(); animation-range:entry 0% cover 26%} .tl li:nth-child(2){--n:1}.tl li:nth-child(3){--n:2}.tl li:nth-child(4){--n:3}.tl li:nth-child(5){--n:4}.tl li:nth-child(6){--n:5}
 }}
 @media print{#line,.leg,.dock,.way,.guide{display:none!important}}
-/* the introduction video: a picture and one line first; the film opens in the same place when Play is pressed */
+/* the introduction video: it starts by itself in the full size (.live); without that, a picture and Play */
 .nav a{font-size:13px}
 /* prices, all in one place */
 .ladder.prices{gap:14px} .prices .rung{display:flex; flex-direction:column; gap:8px} .prices .rung::before{content:none} .prices .rung h3{margin:0}
@@ -366,12 +366,14 @@ section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margi
   .tour-c b{grid-column:1; grid-row:auto; margin-top:6px}
 }
 .tour.on .wrap{justify-content:center; grid-template:auto auto minmax(0,1fr)/auto minmax(0,400px)} .tour.on .tour-v{grid-row:1/4} .tour.on .tour-c{grid-column:2; grid-row:3; align-self:start; margin-top:20px}
-.tour.on .tour-v{width:min(540px,calc((100svh - 100px)*.8))} .tour.on .tour-v video{object-fit:contain} .tour.on [data-tour].btn{display:none}
+.tour.on .tour-v{width:min(540px,calc((100svh - 100px)*.8))} .tour.on .tour-v video{object-fit:contain} .tour.live [data-tour].btn,.tour.live .tour-v b{display:none}
+.tour-v video+img{position:absolute; inset:0} .tour-go .btn[hidden]{display:none} .tour.live .tour-go .btn{min-width:172px; justify-content:center} .tour.live .tour-go .btn+.btn+.btn{min-width:104px}
 @media (min-width:921px){ .stage>.wrap{min-height:max(600px,min(860px,calc(100svh - 283px)))} }
 @media (max-width:620px){
   .tour .wrap{gap:0 14px; align-items:start} .tour-v{grid-row:1; width:116px} .tour p{font-size:14.5px; margin-top:6px} .tour-go{grid-column:1/-1} .tour-go .btn{flex:1 0 auto; justify-content:center}
   .tour.on .wrap{grid-template:none/minmax(0,1fr); gap:10px} .tour.on .tour-v,.tour.on .tour-c{grid-row:auto; grid-column:1} .tour.on .tour-c{margin-top:4px}
   .tour-c{grid-template-columns:minmax(0,1fr); margin-top:12px} .tour-c b{grid-column:1; grid-row:auto; margin-top:7px} .tour-c strong{font-size:18.5px} .tour.on .tour-v{width:min(100%,calc((100svh - 80px)*.8)); margin:0 auto}
+  .tour.live .tour-v{width:min(100%,calc((100svh - 176px)*.8)); min-width:min(100%,250px)} .tour.live .tour-go{order:1; margin:0; gap:8px} .tour.live .wrap>div:not(.tour-v):not(.tour-go){order:2} .tour.live .tour-c{order:3} .tour.live .tour-go .btn{flex:1 1 auto; min-width:0}
 }
 @media (max-width:620px){
   section[id]:not(.tour),.leg,#prices,#g-send,.fold{scroll-margin-top:112px} .tour{scroll-margin-top:96px}
@@ -719,10 +721,18 @@ section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margi
   <button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button>
 </div><div class="way" aria-hidden="true"><b></b><i style="left:10%"></i><i style="left:30%"></i><i style="left:50%"></i><i style="left:70%"></i><i style="left:90%"></i></div></header>
 
-<section class="tour" id="tour" aria-label="Introduction video"><div class="wrap">
-  <a class="tour-v" href="/watch/" data-tour aria-label="Play the introduction video, 1 minute 35 seconds"><img src="/watch/tour-small.webp" width="432" height="540" alt="" fetchpriority="high"><b></b></a>
+<section class="tour" id="tour" aria-label="Introduction video"><script>
+/* Decided before the first paint, so nothing jumps: the film starts by itself when the site is opened from outside, but not for
+   someone who asked for less motion or less data, is on a very slow line, or comes back here from another page of the site. */
+(function(){ var c=navigator.connection||{}, n=(performance.getEntriesByType&&performance.getEntriesByType("navigation")[0]||{}).type, m=window.matchMedia||function(){return {};};
+  if(c.saveData||/2g/.test(c.effectiveType||"")||m("(prefers-reduced-motion:reduce)").matches||m("(prefers-reduced-data:reduce)").matches) return;
+  if(n!=="reload"&&(n==="back_forward"||document.referrer.indexOf(location.origin+"/")===0)) return;
+  if(!document.createElement("video").canPlayType("video/mp4")) return;
+  document.getElementById("tour").className="tour on live"; })();
+</script><div class="wrap">
+  <a class="tour-v" href="/watch/" data-tour aria-label="Play the introduction video, 1 minute 35 seconds"><img src="/watch/tour-small.webp" srcset="/watch/tour-small.webp 432w, /watch/tour.webp 1080w" sizes="(max-width:620px) 92vw, 540px" width="432" height="540" alt="" fetchpriority="high"><b></b></a>
   <div><strong>Watch this first, then browse with ease</strong><p>SAANO finds the weak points in a network or service, and the cause when one has failed. This 95-second film shows you round.</p></div>
-  <div class="tour-go"><a class="btn ghost" href="/watch/" data-tour>Play the video</a></div>
+  <div class="tour-go"><a class="btn ghost" href="/watch/" data-tour>Play the video</a><button class="btn" type="button" id="tour-s" hidden>Turn the sound on</button><button class="btn ghost" type="button" id="tour-p" hidden>Pause</button></div>
   <a class="tour-c" href="tools/#catalogue"><strong>All 235 tools and their products</strong><span>Every tool is open to run. Products are concepts, not built yet.</span><b>Open the full catalogue</b></a>
 </div></section>
 
@@ -1496,21 +1506,64 @@ section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margi
 
 
 <script>
-/* Introduction video: nothing of the film is loaded before Play. The first source is cut in short pieces at two sizes, because this
-   host sends whole files only and iPhones refuse a whole MP4; the second is for browsers that cannot read the first. */
+/* Introduction video. It starts with sound where the browser allows that. Most refuse it before the first tap, so then it starts
+   silent at once and the first tap, click or key press on the page turns the sound on. "Sound off" is kept for the next visit.
+   The first source is cut in short pieces, because this host sends whole files only and iPhones refuse a whole MP4; the second is
+   for browsers that cannot read the first. Phones get a lighter copy. Out of sight, the film waits and loads no more. */
 (function(){
-  var t=document.getElementById("tour"), c=navigator.connection||{}, a=t.querySelectorAll("[data-tour]");
-  function play(e){
-    if(e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey) return;
-    var v=document.createElement("video"), box=document.createElement("div"); if(!v.canPlayType||!v.canPlayType("video/mp4")) return;
-    e.preventDefault();
-    v.controls=true; v.playsInline=true; v.setAttribute("playsinline",""); v.poster="/watch/tour.webp"; v.preload="auto"; v.setAttribute("aria-label","Introduction video");
-    [["/watch/film/tour.m3u8","application/vnd.apple.mpegurl"],["/watch/saano-tour-720.mp4","video/mp4"]].slice(c.saveData?1:0).forEach(function(x){ var s=document.createElement("source"); s.src=x[0]; s.type=x[1]; v.appendChild(s); });
-    box.className="tour-v"; box.appendChild(v); a[0].replaceWith(box); t.classList.add("on");
-    var p=v.play(); if(p&&p.catch) p.catch(function(){}); v.focus({preventScroll:true}); t.scrollIntoView({block:"start"});
-    try{ document.dispatchEvent(new CustomEvent("saano-step",{detail:"tour-play"})); }catch(x){}
+  var t=document.getElementById("tour"), links=t.querySelectorAll("[data-tour]"), S=document.getElementById("tour-s"), P=document.getElementById("tour-p"),
+      pic=links[0], small=window.matchMedia&&matchMedia("(max-width:620px)").matches, KEY="saano_sound", v=null, box, mute=false, held=false, seen=true, counted=false, down=null, sound=true;
+  try{ sound=localStorage.getItem(KEY)!=="off"; }catch(e){}
+  function keep(on){ sound=on; try{ if(on) localStorage.removeItem(KEY); else localStorage.setItem(KEY,"off"); }catch(e){} }
+  function count(){ if(counted) return; counted=true; try{ document.dispatchEvent(new CustomEvent("saano-step",{detail:"tour-play"})); }catch(x){} }
+  function hush(x){ mute=x; v.muted=x; }
+  function draw(){ if(!v) return; var on=!v.muted; S.textContent=on?"Sound off":"Turn the sound on"; S.classList.toggle("ghost",on); P.textContent=v.ended?"Play again":held?"Play":"Pause"; }
+  function full(){ return document.fullscreenElement||document.webkitFullscreenElement||v.webkitDisplayingFullscreen||document.pictureInPictureElement; }
+  function open(){
+    v=document.createElement("video"); box=document.createElement("div"); box.className="tour-v";
+    v.playsInline=true; v.setAttribute("playsinline",""); v.preload="auto"; v.setAttribute("aria-label","Introduction video"); v.volume=.8;
+    [["/watch/film/"+(small?"phone":"tour")+".m3u8","application/vnd.apple.mpegurl"],["/watch/saano-tour-"+(small?540:720)+".mp4","video/mp4"]].forEach(function(x){ var s=document.createElement("source"); s.src=x[0]; s.type=x[1]; v.appendChild(s); });
+    v.lastChild.addEventListener("error",shut);
+    var img=pic.querySelector("img").cloneNode(); box.appendChild(v); box.appendChild(img); pic.replaceWith(box); if(io){ io.unobserve(pic); io.observe(box); }
+    v.addEventListener("playing",function(){ img.remove(); draw(); });
+    v.addEventListener("ended",draw);
+    v.addEventListener("click",function(){ if(!v.controls) setTimeout(function(){ if(v) v.controls=true; },0); });
+    /* the browser's own buttons count as the visitor's word too */
+    v.addEventListener("volumechange",function(){ if(v.muted!==mute){ mute=v.muted; keep(!mute); } draw(); });
+    v.addEventListener("pause",function(){ if(v.controls&&seen&&!v.ended&&!document.hidden) held=true; draw(); });
+    v.addEventListener("play",function(){ held=false; draw(); });
+    S.hidden=P.hidden=false; draw();
   }
-  [].forEach.call(a,function(x){ x.addEventListener("click",play); });
+  /* the browser will not start it: back to the picture with Play */
+  function shut(){ if(!v) return; var x=v; v=null; x.pause(); box.replaceWith(pic); t.classList.remove("live"); S.hidden=P.hidden=true; }
+  function run(){ var p=v.play(); return p&&p.then?p:Promise.resolve(); }
+  function go(){
+    if(!v||held||v.ended) return;
+    run().then(draw,function(e){ if(!v||e.name==="AbortError") return;
+      if(!v.muted&&e.name==="NotAllowedError"){ hush(true); run().then(draw,function(e){ if(e.name!=="AbortError") shut(); }); } else shut(); });
+  }
+  function loud(){ if(v.currentTime<12&&!v.controls) v.currentTime=0; hush(false); go(); draw(); }
+  function first(e){
+    if(!v||!sound||!v.muted||held||!seen||v.ended) return;
+    if(e.type==="touchend"){ var q=e.changedTouches[0]; if(!down||Math.abs(q.clientX-down[0])+Math.abs(q.clientY-down[1])>12) return; }
+    if(e.type==="keydown"&&(e.ctrlKey||e.metaKey||e.altKey||/^(Tab|Esc|Escape|Shift|Control|Alt|Meta|CapsLock|NumLock|F\d+)$/.test(e.key))) return;
+    var a=e.target&&e.target.closest&&e.target.closest("a[href],#tour-s,#tour-p"); if(a&&!/^#/.test(a.getAttribute("href")||"")) return;
+    loud();
+  }
+  document.addEventListener("touchstart",function(e){ var q=e.touches[0]; down=e.touches.length===1?[q.clientX,q.clientY]:null; },{passive:true,capture:true});
+  ["touchend","click","keydown"].forEach(function(n){ document.addEventListener(n,first,true); });
+  S.addEventListener("click",function(){ if(!v) return; if(v.muted){ keep(true); held=false; count(); if(v.ended) v.currentTime=0; loud(); } else { keep(false); hush(true); draw(); } });
+  P.addEventListener("click",function(){ if(!v) return; if(v.ended){ v.currentTime=0; go(); } else if(held||v.paused){ held=false; go(); } else { held=true; v.pause(); } draw(); });
+  function wait(){ if(v&&!v.paused&&!full()) v.pause(); }
+  var io=window.IntersectionObserver?new IntersectionObserver(function(es){ var e=es[es.length-1]; if(!e.target.isConnected) return; seen=e.intersectionRatio>=.25;
+    if(!v){ if(seen&&t.classList.contains("live")){ open(); hush(!sound); go(); } } else if(seen) go(); else wait(); },{threshold:[0,.25,.5]}):null;
+  if(io) io.observe(pic); else t.classList.remove("live");
+  document.addEventListener("visibilitychange",function(){ if(document.hidden) wait(); else if(seen) go(); });
+  function press(e){
+    if(v||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!document.createElement("video").canPlayType("video/mp4")) return;
+    e.preventDefault(); e.stopPropagation(); t.classList.add("on","live"); held=false; open(); v.controls=true; hush(!sound); go(); v.focus({preventScroll:true}); t.scrollIntoView({block:"start"}); count();
+  }
+  [].forEach.call(links,function(x){ x.addEventListener("click",press); });
 })();
 </script>
 <script src="/ep/ep.js" defer></script>
