@@ -54,6 +54,15 @@
 /5g/ /#prices 302
 /s/promo /s/ 302
 /s/promo/ /s/ 302
+# Earlier previews that showed an old offer.
+/tools/deal-sizer/preview.png /tools/deal-sizer/share.jpg 302
+/tools/fiscal-check/preview.png /tools/fiscal-check/share.jpg 302
+/tools/import-guard/preview.png /tools/import-guard/share.jpg 302
+/tools/pusch-power/preview.png /tools/pusch-power/share.jpg 302
+/tools/site-check/preview.png /tools/site-check/share.jpg 302
+/tools/vonr-loss/preview.png /tools/vonr-loss/share.jpg 302
+/tools/saano-fabric/preview.png /tools/saano-fabric/share.jpg 302
+
 # The portfolio under its earlier name.
 /Frutos_Kamanzi_Portfolio_v3.0_17Oct2026.pdf /Frutos_Kamanzi_Portfolio_v3.1_30Dec2026.pdf 302
 
