@@ -251,7 +251,7 @@ function draw(){
   if(!d||!d.n){ box.appendChild(h("p",{class:"said",text:"No answers from this district yet."})); clear($("said")); return; }
   var W=box.clientWidth||1200, wide=W>=820, left=d.n, per=Math.max(1,Math.ceil(d.no/ (wide?170:120))), per2=per<3?per:per<=5?5:Math.ceil(per/10)*10;
   var g=GATE.map(function(x){ var parts=x[1].filter(function(w){return d.why[w];}).map(function(w){return {w:w,n:d.why[w]};}), n=parts.reduce(function(a,p){return a+p.n;},0); return {t:x[0],n:n,parts:parts}; });
-  var sv, i, desc=f(d.n)+" people asked. "+g.filter(function(x){return x.n;}).map(function(x){return f(x.n)+" missed it at the step: "+x.t.toLowerCase();}).join("; ")+". "+f(d.yes)+" got the warning.";
+  var sv, i, desc=pl(d.n,"person","people")+" asked. "+g.filter(function(x){return x.n;}).map(function(x){return f(x.n)+" missed it at the step: "+x.t.toLowerCase();}).join("; ")+". "+f(d.yes)+" got the warning.";
   function dots(x,y,parts,cols,step){ var k=0, G=s("g",{class:"drop"}); parts.forEach(function(p){ var m=Math.max(1,Math.round(p.n/per2)); for(var j=0;j<m;j++,k++){ var c=C.WHY[p.w].o, un=["partsent","norecord","notasked","unsolved"].indexOf(p.w)>=0; G.appendChild(s("circle",{cx:(x+(k%cols)*step).toFixed(1),cy:(y+Math.floor(k/cols)*step).toFixed(1),r:step*.38,fill:un?"none":"var(--"+c+")",stroke:un?"var(--N)":"none","stroke-width":un?2:0})); } }); return {g:G,rows:Math.ceil(k/cols)}; }
   if(wide){
     var w=1200, top=64, H=118, seg=128, x0=88, y1=top+H, mx=0, items=[];
@@ -353,7 +353,7 @@ function may(r){ if(OPEN.exp*1000>Date.now()) return true; var v=tget(), n=test(
   tset({d:join2(v.d,n.d),day:join2(v.day,n.day),t:v.t}); return true; }
 function when(ms){ return new Date(ms).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}); }
 function trial(){ var v=tget(), t="With your own records you have one trial: one test, worked out as often as you need for "+DAYS+" days from its first result. Files that stop with an error don't use it.";
-  if(OPEN.exp*1000>Date.now()) t="Open with your code until "+when(OPEN.exp*1000)+"."; else if(v&&live(v)) t="Your trial is running for this test until "+when(v.t+DAYS*864e5)+". Add districts and lists to it as they come in."; else if(v) t="Your trial has ended. The sample, the forms and the questions stay open.";
+  if(OPEN.exp*1000>Date.now()) t="Open with your code until "+when(OPEN.exp*1000)+"."; else if(v&&live(v)) t="Your trial is running until "+when(v.t+DAYS*864e5)+", for the test you loaded first. Add its districts and lists as they come in."; else if(v) t="Your trial has ended. The sample, the forms and the questions stay open.";
   $("trial").textContent=t; if(v&&!live(v)&&!(OPEN.exp*1000>Date.now())) $("more").hidden=false; }
 function blocked(o){ var v=tget(); o.appendChild(h("p",{class:"no",text:live(v)?"These records are from another test. Your one trial is running for the first test you loaded.":"Your one trial has ended, so these records were not worked out."})); trial(); $("more").hidden=false; }
 var K=null; function kit(){ return K||(K=new Promise(function(ok,no){ var e=h("script",{src:"/tools/kit/kit.js"}); e.onload=function(){ try{ ok(TK.gate); }catch(x){ no(x); } }; e.onerror=function(){K=null;no(new Error("kit"));}; document.head.appendChild(e); })); }
