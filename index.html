@@ -394,6 +394,23 @@ section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margi
 }
 @media (min-aspect-ratio:5/4) and (max-aspect-ratio:7/4){ .tour.live .tour-v{top:calc((var(--h) - 56.25vw)*.36); height:56.25vw} }
 @media (min-aspect-ratio:5/4) and (max-width:940px){ .tour.live .tour-c{display:none} .tour.live .tour-go{gap:6px; padding:8px max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left))} .tour.live .btn,.tour.live #tour-s,.tour.live #tour-p,.tour.live #tour-f{padding:8px 12px; font-size:14.5px} .tour.live #tour-s{min-width:150px} .tour.live #tour-p,.tour.live #tour-f{min-width:0} .tour.live .btn.tour-x{width:auto} }
+/* what SAANO does, on the first screen: under the film on a phone, in the button bar on a wide window */
+.tour-n,.tour-h,.tour-l{display:none}
+@media (max-aspect-ratio:3/5){
+  .tour.live .wrap>div:not(.tour-v):not(.tour-go){padding:0 16px; text-align:center}
+  .tour.live .tour-n{display:block; margin:0 0 6px; padding-top:9px; border-top:1px solid rgba(255,255,255,.18); font-family:var(--mono); font-size:11.5px; font-weight:600; letter-spacing:.13em; text-transform:uppercase; color:#9DB6D3}
+  .tour.live .tour-h{display:block; font-size:clamp(21px,6.6vw,30px); font-weight:800; font-stretch:125%; line-height:1.08; letter-spacing:-.015em; color:#fff; text-wrap:balance} .tour.live .tour-h em{font-style:normal; color:#7FD0FF}
+  .tour.live .tour-l{display:block; margin:7px 0 0; font-size:15px; line-height:1.4; color:#D5E2F2; text-wrap:pretty}
+  .tour.live .wrap strong{margin-top:9px; font-size:13.5px; font-weight:600; font-stretch:100%; letter-spacing:0; color:#F6C667}
+}
+@media (max-aspect-ratio:3/5) and (min-height:791px){ .tour.live .tour-v{width:min(100vw,calc((var(--h) - 354px)*.8))} }
+@media (max-aspect-ratio:3/5) and (max-height:790px){ .tour.live .tour-v{width:min(100vw,calc((var(--h) - 292px)*.8))} .tour.live .tour-n,.tour.live .wrap strong{display:none} .tour.live .tour-h{margin-top:4px} }
+@media (max-aspect-ratio:3/5) and (max-height:700px){ .tour.live .tour-v{width:min(100vw,calc((var(--h) - 236px)*.8))} .tour.live .tour-l{font-size:13.5px; line-height:1.32; margin-top:4px} }
+@media (min-aspect-ratio:5/4) and (min-width:1180px){
+  .tour.live .wrap>div:not(.tour-v):not(.tour-go){display:block; position:absolute; left:16px; right:16px; bottom:76px; z-index:1; width:max-content; max-width:min(720px,60vw); padding:12px 18px 13px; border-radius:14px; background:rgba(8,24,48,.9)}
+  .tour.live .tour-h{display:block; font-size:27px; font-weight:800; font-stretch:125%; line-height:1.1; letter-spacing:-.015em; color:#fff} .tour.live .tour-h em{font-style:normal; color:#7FD0FF}
+  .tour.live .tour-l{display:block; margin:5px 0 0; font-size:16px; line-height:1.4; color:#D5E2F2} .tour.live .wrap strong{display:none}
+}
 @media (min-width:921px){ .stage>.wrap{min-height:max(600px,min(860px,calc(100svh - 283px)))} }
 @media (max-width:620px){
   .tour .wrap{gap:0 14px; align-items:start} .tour-v{grid-row:1; width:116px} .tour p{font-size:14.5px; margin-top:6px} .tour-go{grid-column:1/-1} .tour-go .btn{flex:1 0 auto; justify-content:center}
@@ -759,7 +776,7 @@ section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margi
 function saanoWide(on){ var p=document.querySelector("#tour picture"), s=p.querySelector("source"); if(!on){ if(s) s.remove(); return; } if(s) return; s=document.createElement("source"); s.media="(min-aspect-ratio:5/4)"; s.srcset="/watch/wide-small.webp 960w, /watch/wide.webp 1920w"; s.sizes="100vw"; p.insertBefore(s,p.firstChild); }
 if(document.documentElement.classList.contains("film")) saanoWide(true);
 </script>
-  <div><strong>Watch this first, then browse with ease</strong><p>SAANO finds the weak points in a network or service, and the cause when one has failed. This 95-second film shows you round.</p></div>
+  <div><b class="tour-n">SAANO AI Networks</b><b class="tour-h">Your next outage, <em>found first</em>.</b><span class="tour-l">SAANO finds the weak points in networks and payments before customers notice, and the cause when something has failed.</span><strong>Watch this first, then browse with ease</strong><p>SAANO finds the weak points in a network or service, and the cause when one has failed. This 95-second film shows you round.</p></div>
   <div class="tour-go"><a class="btn ghost" href="/watch/" data-tour>Play the video</a><button class="btn" type="button" id="tour-s" hidden>Turn the sound on</button><button class="btn ghost" type="button" id="tour-p" hidden>Pause</button><button class="btn ghost" type="button" id="tour-f" hidden>Full screen</button><a class="btn tour-x" href="#top">Go to the site</a></div>
   <a class="tour-c" href="tools/#catalogue"><strong>All 235 tools and their products</strong><span>Every tool is open to run. Products are concepts, not built yet.</span><b>Open the full catalogue</b></a>
 </div></section>
