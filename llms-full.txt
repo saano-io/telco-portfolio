@@ -37,7 +37,7 @@ Official website: https://saano-io.pages.dev/ (short form: saano-io.pages.dev). 
 - [RURA Obligation Map](https://saano-io.pages.dev/tools/rura-obligation-map/): what a licensee in Rwanda owes the regulator, by date and owner
 
 ## Tools
-- [Trial tools](https://saano-io.pages.dev/tools/): all 235 telecom tools plus checks for banks, insurers, utilities, government and transport; each reads an export in the browser and uploads nothing
+- [Tools](https://saano-io.pages.dev/tools/): all 235 telecom tools plus checks for banks, insurers, utilities, government and transport; each reads an export in the browser and uploads nothing
 - [SAANO Cause Decoder](https://saano-io.pages.dev/tools/cause-decoder/): SIP, Q.850, Diameter, GTPv2 and 5GMM causes decoded and ranked
 - [3G Switch-off Readiness](https://saano-io.pages.dev/tools/sunset-readiness/): VoLTE readiness and 3G-only devices by area
 - [3G Device Census](https://saano-io.pages.dev/tools/device-census/): devices that stop working at the switch-off
@@ -54,7 +54,7 @@ Official website: https://saano-io.pages.dev/ (short form: saano-io.pages.dev). 
 - VoLTE and 3G switch-off readiness pilot, one cluster, 5 working days: RWF 2,500,000 (USD 1,700)
 - Network energy baseline and MRV, up to 50 sites, 10 working days: RWF 5,000,000 (USD 3,300)
 - 5G hands-on training, 2 days, up to 12 people: RWF 2,000,000 (USD 1,300)
-- Full version of the tools open on the website: RWF 300,000 a month (USD 200 outside Rwanda); each tool takes your own files three times free, then a free 3-day trial code
+- Full version of the tools open on the website: RWF 300,000 a month (USD 200 outside Rwanda)
 - Order: WhatsApp +250 788 312 423 or email; prices on https://saano-io.pages.dev/#prices
 
 ## Company

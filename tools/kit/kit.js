@@ -1883,11 +1883,11 @@ TK.svgRaster = (svg, type, scale) => new Promise((res, rej) => {
   img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(s.replace(/<svg /, '<svg width="' + w + '" height="' + h + '" '));
 });
 
-/* App shell for the pages at /tools/<name>/: files, settings, result, downloads, worth, free runs and trial codes.
+/* App shell for the pages at /tools/<name>/: files, settings, result, downloads, worth, the free run and codes.
    Nothing in this file sends data anywhere: files are read, worked on and saved inside the browser. */
 TK.CONTACTS = [["WhatsApp", "+250 788 312 423"], ["Phone", "+250 731 000 163"], ["Email", "saanoainetworks@gmail.com"]];
 TK.WA = "250788312423";
-TK.FREE_RUNS = 3;
+TK.FREE_RUNS = 1;
 TK.store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage off: the count restarts on each load */ } },
@@ -1985,14 +1985,14 @@ TK.ui = {
   pill(text, tone) { return { pill: text, tone }; },
 };
 
-/* ---------- trial codes: the same signed 3-day codes as every other tool on the site ---------- */
+/* ---------- codes: signed, handed out by SAANO, the same on every tool ---------- */
 TK.gate = (() => {
   const PUB = { kty: "EC", crv: "P-256", x: "dd_RAcn7vNcw2otkFdNpoI6U3_RyeEOu6SawgbThnho", y: "zjKzBb8ADm1xZQ2tioXLYUyj-bstyz4fIcvI6VBocrA" }, KID = "fk1-AqEPEA", LS = "fk_codes";
   /* codes withdrawn on 24 Dec 2026, as hashes of their ids */
   const ENDED = ["01b5fdfa1190","03422ed58489","0344a821af7c","040de8380ad6","05d495cec75d","064671544d12","0aa62e43553c","113a1159c1f6","15ddd800d182","181342e2a295","2006a5b37283","201998340880","23b803976da5","24587fa7d992","25ed0f01bb47","2e0df6b099c8","314c995be328","33bc10975e8d","3ceffa168fc0","420c50d2ffec","459dcac5039e","495313a082e0","4a6543619ff8","4be3aeb15822","4ca223db13b6","4e9c2d56e581","50d08cec720f","519cb8c181d4","5531f9a472ba","5658ccba0ec5","5c4d4758178f","61462927c620","6306176676cd","6348112a6277","636af3092ec9","693de829ef36","6d2677c3ff9a","70c8b1cb8f34","7186a89ec6dc","71d666f23198","7268c5d655a0","7b15d5490a2c","7e992b0b66ac","7f5c619d40cb","803ecf233abd","822d12debef8","827ab12b9a9f","86e9eb9b1957","89aa81b26f0d","89ee0b8b940c","8c676a6e3819","8c7237f0e5a7","8c771aca85b3","8cebfe7e02cf","8ea5b6e5ec4d","92b279a1b1aa","9313a441d6f8","98ea3d2b3e20","9a89ee5412fd","9ba14f8337e9","a2413c9a1427","a421d0e882d0","a574b08092c2","a74851c8da97","a7c97792357e","aa0811efdf17","ab4e4c54ea34","b1f191e1ed87","b3c8daeb8726","b4883211bb62","b8eb55fcac7d","bb46a9468481","c0656343984b","c09905a07e55","c0aacc5f69d7","c47bb23686be","c5a7a2191019","c9a954b413f5","cbe472d3baa6","ceab7e6f53ea","d2652ef170f2","d8f89be536f5","d9a284adb485","daab407d25c0","db61b20866df","deaf3270d789","ebaad07e6336","f2ed4b5ece6f","f9f3dfa3e419","fa241987ee02","ff870389a937"];
   const MSG = {
     bad: "That code is not valid. Check that it was copied in full, or ask for a new one.", scope: "That code is for another tool. Ask for a code for this one.",
-    expired: "That code's trial has ended. Ask for a new one.", early: "That code is not active yet. Check the date and time on this device.",
+    expired: "That code has ended.", early: "That code is not active yet. Check the date and time on this device.",
     nocrypto: "This browser cannot check trial codes. Open the page in Chrome, Edge, Safari or Firefox.", ended: "That code has been withdrawn. Write to saanoainetworks@gmail.com for a new one.",
   };
   const okC = !!(typeof crypto !== "undefined" && crypto.subtle && typeof TextEncoder !== "undefined");
@@ -2028,13 +2028,13 @@ TK.gate = (() => {
     const el = $("runs"); if (!el) return; el.innerHTML = "";
     const link = (t) => TK.h("button.glink", { type: "button", onclick: () => open("") }, t);
     if (ok()) el.append(TK.h("span.gdot.ok"), TK.h("span", "Trial unlocked for ", TK.h("b", st.org || "you"), " · " + left(st.exp - now())), link("Change code"));
-    else if (freeLeft() > 0) el.append(TK.h("span.gdot.ok"), TK.h("span", "Sample: free · Your own files: ", TK.h("b", `${freeLeft()} of ${TK.FREE_RUNS} free runs left`)), link("I have a code"));
-    else el.append(TK.h("span.gdot.end"), TK.h("span", "Sample: free · Your ", String(TK.FREE_RUNS), " free runs are used"), link("Enter a code"));
+    else if (freeLeft() > 0) el.append(TK.h("span.gdot.ok"), TK.h("span", `Your first run on your own ${/own figures/.test($("unlock").textContent) ? "figures" : "file"} is free. After that: `, TK.h("a", { href: "#prices" }, "RWF 300,000 a month for all the tools"), "."), link("I have a code"));
+    else el.append(TK.h("span.gdot.end"), TK.h("span", "Your free run is used. To go on: ", TK.h("a", { href: "#prices" }, "RWF 300,000 a month for all the tools"), "."), link("I have a code"));
   }
   const err = (m) => { const e = $("uerr"); if (m) { e.textContent = m; e.hidden = false; } else e.hidden = true; };
   function open(m) {
     const u = $("unlock"); u.hidden = false; err(m); const n = ($("inst") && $("inst").value.trim()) || "my organisation";
-    $("uwa").href = `https://wa.me/${TK.WA}?text=${encodeURIComponent(`Muraho Frutos. Please send a 3-day trial code for ${title} for ${n}.`)}`;
+    $("uwa").href = `https://wa.me/${TK.WA}?text=${encodeURIComponent(`Muraho Frutos. I ran ${title} on our own file and we would like to order all the tools for ${n} (RWF 300,000 a month, USD 200 outside Rwanda).`)}`;
     u.scrollIntoView({ behavior: "smooth", block: "center" }); setTimeout(() => { try { $("ucode").focus({ preventScroll: true }); } catch (e) { /* focus is a nicety */ } }, 60);
   }
   async function activate(code, quiet) {
@@ -2056,7 +2056,7 @@ TK.gate = (() => {
   }
   return { init, ok, freeLeft, paint, open, check,
     allowed: () => ok() || freeLeft() > 0,
-    ask(fn) { waiting = fn; open(st.state === "expired" ? "Your 3-day trial has ended. Enter a new code, or ask for one." : ""); },
+    ask(fn) { waiting = fn; open(st.state === "expired" ? "Your code has ended." : "Your free run is used."); },
     count() { if (ok()) return; const u = TK.store.get("saano_free", {}) || {}; u[slug] = used() + 1; TK.store.set("saano_free", u); paint(); } };
 })();
 
@@ -2221,14 +2221,14 @@ TK.boot = function () {
       const vd = TK.h("div.verdict", { role: "status" }, TK.h("p.vh", S.sample && S.touched && hasFiles ? "The sample, worked out with your figure · made-up data" : S.sample || (!hasFiles && !S.touched) ? "What the sample shows · made-up data" : hasFiles ? "What your files show" : "What your figures show")); if (v) vd.appendChild(TK.h("p", { html: TK.esc(v).replace(/&lt;(\/?)b&gt;/g, "<$1b>") }));
       const ld = $("lead"); if (ld) { ld.innerHTML = ""; ld.append(vd); const tl = body.dataset.layout === "hero" && el.querySelector(".tiles"); if (tl) ld.append(tl); }
       rep.innerHTML = ""; if (!ld) rep.append(vd); rep.append(el); rep.hidden = false; rep.dataset.kind = body.dataset.run = S.sample || (!hasFiles && !S.touched) ? "sample" : "own";
-      if (!S.sample && !again) { TK.gate.count(); S.ownDone = true; TK.toast(hasFiles ? "Done. The result and the downloads below are from your files." : S.touched ? "Done. The result and the downloads below are from your figures." : "These are still the sample figures. Change one to see your own answer."); }
+      if (!S.sample && !again) { if (hasFiles || S.touched) TK.gate.count(); S.ownDone = true; TK.toast(hasFiles ? "Done. The result and the downloads below are from your files." : S.touched ? "Done. The result and the downloads below are from your figures." : "These are still the sample figures. Change one to see your own answer."); }
       drawDeliver(); drawValue(); log("Done.", "o");
       if (!again && !boot) (S.sample ? rep : ld || rep).scrollIntoView({ behavior: "smooth", block: "start" });
     } catch (e) {
       const known = e instanceof TK.FailClosed; if (!known) console.error(e); S.res = null; rep.innerHTML = ""; if ($("lead")) $("lead").innerHTML = ""; rep.hidden = true; drawDeliver(); errEl.innerHTML = "";
       errEl.append(TK.h("b", known ? "More is needed before this can run. " : "These files could not be read. "), TK.h("span", e.message));
       if (known && e.request) errEl.append(TK.h("ul", e.request.map((r) => TK.h("li", TK.h("b", r.what + ": "), r.how))));
-      errEl.append(TK.h("p", "Nothing was guessed, and a run that stops does not use one of your free runs.")); errEl.hidden = false; log("Stopped: " + e.message, "e");
+      errEl.append(TK.h("p", "Nothing was guessed, and a run that stops does not use your free run.")); errEl.hidden = false; log("Stopped: " + e.message, "e");
       if (again && $("lead")) $("lead").append(TK.h("div.verdict", { role: "status" }, TK.h("p.vh", "No answer with that figure"), TK.h("p", e.message)));
       else if (!boot) errEl.scrollIntoView({ behavior: "smooth", block: "center" });
     }

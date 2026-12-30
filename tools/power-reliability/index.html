@@ -6,7 +6,7 @@
 <title>Power Reliability Index · SAANO</title>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Power Reliability Index · SAANO">
-<meta property="og:description" content="A self-serve trial that computes IEEE 1366 reliability indices (SAIFI, SAIDI, CAIDI, MAIFI, ASAI) from an outage log and ranks feeders by customer-minutes lost. Prepared by Frutos Kamanzi, Founder, SAANO AI NETWORKS.">
+<meta property="og:description" content="A tool that computes IEEE 1366 reliability indices (SAIFI, SAIDI, CAIDI, MAIFI, ASAI) from an outage log and ranks feeders by customer-minutes lost. Prepared by Frutos Kamanzi, Founder, SAANO AI NETWORKS.">
 <meta property="og:url" content="https://saano-io.pages.dev/tools/power-reliability/">
 <meta property="og:image" content="https://saano-io.pages.dev/tools/power-reliability/share.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Power Reliability Index: How often are customers without power, and which feeders cause it?">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="A self-serve trial that computes IEEE 1366 reliability indices (SAIFI, SAIDI, CAIDI, MAIFI, ASAI) from an outage log and ranks feeders by customer-minutes lost. Prepared by Frutos Kamanzi, Founder, SAANO AI NETWORKS.">
+<meta name="description" content="A tool that computes IEEE 1366 reliability indices (SAIFI, SAIDI, CAIDI, MAIFI, ASAI) from an outage log and ranks feeders by customer-minutes lost. Prepared by Frutos Kamanzi, Founder, SAANO AI NETWORKS.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://saano-io.pages.dev/tools/power-reliability/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -221,7 +221,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
   <header class="head">
     <div class="head-top">
       <div>
-        <p class="brandline">Power supply · Trial</p>
+        <p class="brandline">Power supply</p>
         <h1 class="title">Power Reliability Index</h1>
         <p class="dec">How often are customers without power, and which feeders cause it?</p>
         <p class="subtitle">Turn an outage log into the standard reliability indices: how often customers lose power, for how long, and which feeders cause most of it.</p>
@@ -235,7 +235,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
     </dl>
   </header>
   <section class="first" aria-label="What the sample shows"><div id="lead" aria-live="polite"><div class="verdict" data-still><p class="vh">What the sample shows · made-up data</p><p>In <b>September 2026</b>, the average customer lost power <b>3.00 times</b> (SAIFI) for <b>450 minutes</b> in all (SAIDI). Each interruption lasted <b>150 minutes</b> on average (CAIDI), and supply was available <b>98.958%</b> of the time (ASAI). <b>F-07</b> alone caused <b>37.9%</b> of all customer-minutes lost. A further <b>1.13</b> momentary interruptions per customer (MAIFI, 5 minutes or less) are kept out of SAIFI and SAIDI, as IEEE 1366 requires.</p></div></div>
-    <div class="ask ask-s"><a class="btn" href="#intake">Use my own file</a><p>You need: an outage log as a CSV. Read in your browser only. Free three times, then for 3 days with a code. To keep it: <a href="/#prices">RWF 300,000 a month for all the tools</a>.</p></div>
+    <div class="ask ask-s"><a class="btn" href="#intake">Use my own file</a><p>You need: an outage log as a CSV. Read in your browser only. To keep using it: <a href="/#prices">RWF 300,000 a month for all the tools</a>.</p></div>
     <div class="ask ask-o"><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20ran%20Power%20Reliability%20Index%20on%20our%20own%20data%20and%20we%20would%20like%20to%20order%20all%20the%20tools%20%28RWF%20300%2C000%20a%20month%2C%20USD%20200%20outside%20Rwanda%29." target="_blank" rel="noopener">Order on WhatsApp</a><p><b>This answer is from your own file.</b> <a href="/#prices">RWF 300,000 a month</a> for all the tools, cancel any month.</p></div>
   </section>
   <section class="intake" id="intake">
@@ -246,14 +246,14 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
       <div class="runs" id="runs" aria-live="polite"></div>
       <div class="unlock" id="unlock" hidden>
         <button class="uclose" id="uclose" type="button" aria-label="Close">×</button>
-        <h3>Enter your 3-day trial code</h3>
-        <p>The sample stays free. To read more of your own exports, enter the 3-day code Frutos sent you. Your file still never leaves this page.</p>
+        <h3>Go on with your own files</h3>
+        <p>All the tools open on this site for your whole organisation, unlimited runs on your own files: <b>RWF 300,000 a month</b>, USD 200 outside Rwanda, cancel any month. The sample stays open, and your file never leaves this page.</p>
         <form id="uform" autocomplete="off">
-          <label for="ucode">Trial code</label>
+          <label for="ucode">Have a code from SAANO?</label>
           <div class="urow"><input id="ucode" name="code" spellcheck="false" autocapitalize="off" placeholder="FK1… or the full link"><button class="btn" type="submit">Unlock</button></div>
         </form>
         <p class="uerr" id="uerr" role="alert" hidden></p>
-        <p class="uask">No code yet? <a id="uwa" href="#" target="_blank" rel="noopener">Message Frutos on WhatsApp</a> · or call +250 731 000 163</p>
+        <p class="uask"><a id="uwa" href="#" target="_blank" rel="noopener">Order on WhatsApp</a> · or call +250 731 000 163</p>
       </div>
       <p class="err" id="err" hidden></p>
     </div>
@@ -263,7 +263,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
   
   <!--fol--><link rel="stylesheet" href="/ep/ep.css"><div class="fol"><p>The next tool and episode:</p><a href="https://www.linkedin.com/company/saano-ai-networks/" target="_blank" rel="noopener">Follow SAANO on LinkedIn</a><a href="https://www.youtube.com/channel/UC08ML4lmmLkpsr9o-29PZ_Q?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a></div><!--/fol-->
   <section id="gate" class="gate" hidden>
-    <h2>Your 3-day trial has ended</h2>
+    <h2>Your code has ended</h2>
     <p>The full version computes the indices every month for every feeder, separates major event days, and shows where reinforcement buys the most minutes back. Let's set it up for <b id="gate-inst">your network</b>.</p>
     <p class="price" style="margin-top:-4px"><b>Full version: RWF 300,000 a month</b> for your organisation, USD 200 outside Rwanda. All the tools open on this site, unlimited runs on your own data, cancel any month.</p>
     <a class="btn" id="gate-wa" href="#" target="_blank" rel="noopener">Message Frutos on WhatsApp</a>
@@ -340,7 +340,7 @@ var TOOL={
 <script>
 (function(){
 "use strict";
-var CFG={"slug": "power-reliability", "wa": "250788312423", "defaultFor": "your network", "files": 1, "fileLabels": [], "summaryTitle": "Regulator-ready summary", "waMsg": "Muraho Frutos. I tried the Power Reliability Index for {name} and I'd like the full version.", "foot": "Read entirely in your browser \u00b7 your file is not uploaded \u00b7 personal numbers are masked on sight. Three free runs on your own files, then a 3-day trial code. \u00a9 2026 Frutos.", "plainTitle": "Power Reliability Index", "preset": "", "api": ""}, SAMPLES=["feeder,start,end,customers_affected,customers_served,cause\nF-06,2026-09-01 09:22:00,2026-09-01 14:24:39,4133,5400,Planned works\nF-07,2026-09-01 16:39:00,2026-09-01 16:49:21,5699,9600,Fault\nF-01,2026-09-01 19:30:00,2026-09-01 19:33:45,4200,4200,Fault\nF-07,2026-09-01 20:33:00,2026-09-01 20:36:29,9600,9600,Storm or vegetation\nF-14,2026-09-02 06:08:00,2026-09-02 06:12:49,8200,8200,Fault\nF-09,2026-09-02 18:35:00,2026-09-02 19:38:54,5337,7300,Overload\nF-05,2026-09-02 21:07:00,2026-09-03 01:42:53,9639,12000,Unknown\nF-08,2026-09-02 22:28:00,2026-09-02 22:32:59,2800,2800,Fault\nF-14,2026-09-03 20:35:00,2026-09-03 20:54:29,5038,8200,Overload\nF-07,2026-09-04 00:05:00,2026-09-04 00:38:31,7520,9600,Fault\nF-13,2026-09-04 13:35:00,2026-09-04 13:59:15,3487,3900,Fault\nF-05,2026-09-05 04:42:00,2026-09-05 04:44:34,12000,12000,Fault\nF-11,2026-09-05 09:01:00,2026-09-05 09:42:59,2086,4900,Storm or vegetation\nF-11,2026-09-05 09:40:00,2026-09-05 19:57:38,4309,4900,Fault\nF-07,2026-09-05 18:48:00,2026-09-05 19:31:29,4682,9600,Overload\nF-11,2026-09-06 02:47:00,2026-09-06 02:49:56,4900,4900,Fault\nF-03,2026-09-07 17:55:00,2026-09-07 18:47:29,1841,8800,Fault\nF-02,2026-09-07 19:05:00,2026-09-07 21:00:45,5338,6100,Storm or vegetation\nF-14,2026-09-07 21:55:00,2026-09-07 22:10:44,5048,8200,Fault\nF-11,2026-09-08 01:43:00,2026-09-08 01:50:59,3113,4900,Unknown\nF-09,2026-09-08 11:22:00,2026-09-08 17:09:00,2258,7300,Planned works\nF-05,2026-09-08 21:43:00,2026-09-08 22:13:19,2789,12000,Overload\nF-03,2026-09-09 11:34:00,2026-09-09 14:34:15,4397,8800,Planned works\nF-11,2026-09-09 19:58:00,2026-09-09 19:58:39,4900,4900,Storm or vegetation\nF-02,2026-09-10 19:17:00,2026-09-10 20:22:14,4051,6100,Fault\nF-07,2026-09-10 20:54:00,2026-09-10 21:08:03,3497,9600,Overload\nF-05,2026-09-10 22:10:00,2026-09-10 22:42:15,9036,12000,Storm or vegetation\nF-09,2026-09-11 10:03:00,2026-09-11 10:15:09,6907,7300,Fault\nF-02,2026-09-11 11:15:00,2026-09-11 16:09:51,5785,6100,Planned works\nF-11,2026-09-13 05:43:00,2026-09-13 06:18:00,1972,4900,Storm or vegetation\nF-05,2026-09-13 10:17:00,2026-09-13 14:23:26,6087,12000,Planned works\nF-11,2026-09-13 10:18:00,2026-09-13 12:46:34,3367,4900,Fault\nF-11,2026-09-13 12:42:00,2026-09-13 13:22:00,3530,4900,Unknown\nF-14,2026-09-13 20:44:00,2026-09-13 21:10:57,2708,8200,Overload\nF-07,2026-09-13 23:58:00,2026-09-14 01:48:36,2637,9600,Fault\nF-07,2026-09-14 09:16:00,2026-09-14 09:20:46,9600,9600,Fault\nF-11,2026-09-14 10:24:00,2026-09-14 13:30:04,1787,4900,Planned works\nF-07,2026-09-14 16:00:00,2026-09-14 22:54:35,8198,9600,Storm or vegetation\nF-11,2026-09-14 16:10:00,2026-09-14 20:29:05,3996,4900,Storm or vegetation\nF-02,2026-09-14 16:37:00,2026-09-14 21:09:55,3937,6100,Storm or vegetation\nF-11,2026-09-16 04:34:00,2026-09-16 04:36:47,4900,4900,Fault\nF-09,2026-09-16 05:10:00,2026-09-16 06:29:16,5404,7300,Fault\nF-11,2026-09-16 09:23:00,2026-09-16 14:06:31,2857,4900,Planned works\nF-14,2026-09-16 13:12:00,2026-09-16 13:59:15,1739,8200,Unknown\nF-07,2026-09-16 18:23:00,2026-09-16 20:11:46,6994,9600,Overload\nF-06,2026-09-16 21:01:00,2026-09-16 21:11:47,4454,5400,Storm or vegetation\nF-09,2026-09-17 03:19:00,2026-09-17 07:45:53,4550,7300,Unknown\nF-07,2026-09-17 05:49:00,2026-09-17 06:54:20,9099,9600,Storm or vegetation\nF-07,2026-09-17 08:18:00,2026-09-17 13:36:20,4440,9600,Planned works\nF-14,2026-09-17 15:40:00,2026-09-17 15:42:30,8200,8200,Unknown\nF-03,2026-09-17 15:55:00,2026-09-17 17:10:42,4343,8800,Fault\nF-11,2026-09-19 01:19:00,2026-09-19 02:15:08,1048,4900,Storm or vegetation\nF-07,2026-09-20 02:43:00,2026-09-20 02:44:49,9600,9600,Fault\nF-09,2026-09-20 03:08:00,2026-09-20 03:12:28,7300,7300,Fault\nF-11,2026-09-21 19:35:00,2026-09-21 21:32:28,1143,4900,Overload\nF-07,2026-09-22 13:00:00,2026-09-22 15:13:11,6205,9600,Storm or vegetation\nF-10,2026-09-23 01:40:00,2026-09-23 02:55:26,7870,10500,Fault\nF-09,2026-09-23 16:00:00,2026-09-23 20:37:02,5965,7300,Storm or vegetation\nF-07,2026-09-23 16:37:00,2026-09-23 21:11:16,9496,9600,Storm or vegetation\nF-13,2026-09-23 16:49:00,2026-09-23 21:03:01,2767,3900,Storm or vegetation\nF-07,2026-09-25 07:58:00,2026-09-25 09:18:07,5278,9600,Fault\nF-01,2026-09-25 21:48:00,2026-09-25 21:48:52,4200,4200,Fault\nF-01,2026-09-26 14:22:00,2026-09-26 14:26:29,4200,4200,Fault\nF-05,2026-09-26 21:17:00,2026-09-26 21:51:22,5322,12000,Overload\nF-04,2026-09-27 19:57:00,2026-09-27 19:59:57,3500,3500,Fault\nF-07,2026-09-27 20:15:00,2026-09-27 20:57:18,2957,9600,Storm or vegetation\nF-07,2026-09-28 13:09:00,2026-09-28 19:13:45,7374,9600,Fault\nF-08,2026-09-29 10:13:00,2026-09-29 15:01:10,1860,2800,Planned works\nF-09,2026-09-29 11:44:00,2026-09-29 15:46:50,3309,7300,Planned works\nF-07,2026-09-30 06:06:00,2026-09-30 09:32:23,5801,9600,Fault\nF-03,2026-09-30 23:52:00,2026-09-30 23:58:00,6948,8800,Fault\n"];
+var CFG={"slug": "power-reliability", "wa": "250788312423", "defaultFor": "your network", "files": 1, "fileLabels": [], "summaryTitle": "Regulator-ready summary", "waMsg": "Muraho Frutos. I tried the Power Reliability Index for {name} and I'd like the full version.", "foot": "Read entirely in your browser \u00b7 your file is not uploaded \u00b7 personal numbers are masked on sight. \u00a9 2026 Frutos.", "plainTitle": "Power Reliability Index", "preset": "", "api": ""}, SAMPLES=["feeder,start,end,customers_affected,customers_served,cause\nF-06,2026-09-01 09:22:00,2026-09-01 14:24:39,4133,5400,Planned works\nF-07,2026-09-01 16:39:00,2026-09-01 16:49:21,5699,9600,Fault\nF-01,2026-09-01 19:30:00,2026-09-01 19:33:45,4200,4200,Fault\nF-07,2026-09-01 20:33:00,2026-09-01 20:36:29,9600,9600,Storm or vegetation\nF-14,2026-09-02 06:08:00,2026-09-02 06:12:49,8200,8200,Fault\nF-09,2026-09-02 18:35:00,2026-09-02 19:38:54,5337,7300,Overload\nF-05,2026-09-02 21:07:00,2026-09-03 01:42:53,9639,12000,Unknown\nF-08,2026-09-02 22:28:00,2026-09-02 22:32:59,2800,2800,Fault\nF-14,2026-09-03 20:35:00,2026-09-03 20:54:29,5038,8200,Overload\nF-07,2026-09-04 00:05:00,2026-09-04 00:38:31,7520,9600,Fault\nF-13,2026-09-04 13:35:00,2026-09-04 13:59:15,3487,3900,Fault\nF-05,2026-09-05 04:42:00,2026-09-05 04:44:34,12000,12000,Fault\nF-11,2026-09-05 09:01:00,2026-09-05 09:42:59,2086,4900,Storm or vegetation\nF-11,2026-09-05 09:40:00,2026-09-05 19:57:38,4309,4900,Fault\nF-07,2026-09-05 18:48:00,2026-09-05 19:31:29,4682,9600,Overload\nF-11,2026-09-06 02:47:00,2026-09-06 02:49:56,4900,4900,Fault\nF-03,2026-09-07 17:55:00,2026-09-07 18:47:29,1841,8800,Fault\nF-02,2026-09-07 19:05:00,2026-09-07 21:00:45,5338,6100,Storm or vegetation\nF-14,2026-09-07 21:55:00,2026-09-07 22:10:44,5048,8200,Fault\nF-11,2026-09-08 01:43:00,2026-09-08 01:50:59,3113,4900,Unknown\nF-09,2026-09-08 11:22:00,2026-09-08 17:09:00,2258,7300,Planned works\nF-05,2026-09-08 21:43:00,2026-09-08 22:13:19,2789,12000,Overload\nF-03,2026-09-09 11:34:00,2026-09-09 14:34:15,4397,8800,Planned works\nF-11,2026-09-09 19:58:00,2026-09-09 19:58:39,4900,4900,Storm or vegetation\nF-02,2026-09-10 19:17:00,2026-09-10 20:22:14,4051,6100,Fault\nF-07,2026-09-10 20:54:00,2026-09-10 21:08:03,3497,9600,Overload\nF-05,2026-09-10 22:10:00,2026-09-10 22:42:15,9036,12000,Storm or vegetation\nF-09,2026-09-11 10:03:00,2026-09-11 10:15:09,6907,7300,Fault\nF-02,2026-09-11 11:15:00,2026-09-11 16:09:51,5785,6100,Planned works\nF-11,2026-09-13 05:43:00,2026-09-13 06:18:00,1972,4900,Storm or vegetation\nF-05,2026-09-13 10:17:00,2026-09-13 14:23:26,6087,12000,Planned works\nF-11,2026-09-13 10:18:00,2026-09-13 12:46:34,3367,4900,Fault\nF-11,2026-09-13 12:42:00,2026-09-13 13:22:00,3530,4900,Unknown\nF-14,2026-09-13 20:44:00,2026-09-13 21:10:57,2708,8200,Overload\nF-07,2026-09-13 23:58:00,2026-09-14 01:48:36,2637,9600,Fault\nF-07,2026-09-14 09:16:00,2026-09-14 09:20:46,9600,9600,Fault\nF-11,2026-09-14 10:24:00,2026-09-14 13:30:04,1787,4900,Planned works\nF-07,2026-09-14 16:00:00,2026-09-14 22:54:35,8198,9600,Storm or vegetation\nF-11,2026-09-14 16:10:00,2026-09-14 20:29:05,3996,4900,Storm or vegetation\nF-02,2026-09-14 16:37:00,2026-09-14 21:09:55,3937,6100,Storm or vegetation\nF-11,2026-09-16 04:34:00,2026-09-16 04:36:47,4900,4900,Fault\nF-09,2026-09-16 05:10:00,2026-09-16 06:29:16,5404,7300,Fault\nF-11,2026-09-16 09:23:00,2026-09-16 14:06:31,2857,4900,Planned works\nF-14,2026-09-16 13:12:00,2026-09-16 13:59:15,1739,8200,Unknown\nF-07,2026-09-16 18:23:00,2026-09-16 20:11:46,6994,9600,Overload\nF-06,2026-09-16 21:01:00,2026-09-16 21:11:47,4454,5400,Storm or vegetation\nF-09,2026-09-17 03:19:00,2026-09-17 07:45:53,4550,7300,Unknown\nF-07,2026-09-17 05:49:00,2026-09-17 06:54:20,9099,9600,Storm or vegetation\nF-07,2026-09-17 08:18:00,2026-09-17 13:36:20,4440,9600,Planned works\nF-14,2026-09-17 15:40:00,2026-09-17 15:42:30,8200,8200,Unknown\nF-03,2026-09-17 15:55:00,2026-09-17 17:10:42,4343,8800,Fault\nF-11,2026-09-19 01:19:00,2026-09-19 02:15:08,1048,4900,Storm or vegetation\nF-07,2026-09-20 02:43:00,2026-09-20 02:44:49,9600,9600,Fault\nF-09,2026-09-20 03:08:00,2026-09-20 03:12:28,7300,7300,Fault\nF-11,2026-09-21 19:35:00,2026-09-21 21:32:28,1143,4900,Overload\nF-07,2026-09-22 13:00:00,2026-09-22 15:13:11,6205,9600,Storm or vegetation\nF-10,2026-09-23 01:40:00,2026-09-23 02:55:26,7870,10500,Fault\nF-09,2026-09-23 16:00:00,2026-09-23 20:37:02,5965,7300,Storm or vegetation\nF-07,2026-09-23 16:37:00,2026-09-23 21:11:16,9496,9600,Storm or vegetation\nF-13,2026-09-23 16:49:00,2026-09-23 21:03:01,2767,3900,Storm or vegetation\nF-07,2026-09-25 07:58:00,2026-09-25 09:18:07,5278,9600,Fault\nF-01,2026-09-25 21:48:00,2026-09-25 21:48:52,4200,4200,Fault\nF-01,2026-09-26 14:22:00,2026-09-26 14:26:29,4200,4200,Fault\nF-05,2026-09-26 21:17:00,2026-09-26 21:51:22,5322,12000,Overload\nF-04,2026-09-27 19:57:00,2026-09-27 19:59:57,3500,3500,Fault\nF-07,2026-09-27 20:15:00,2026-09-27 20:57:18,2957,9600,Storm or vegetation\nF-07,2026-09-28 13:09:00,2026-09-28 19:13:45,7374,9600,Fault\nF-08,2026-09-29 10:13:00,2026-09-29 15:01:10,1860,2800,Planned works\nF-09,2026-09-29 11:44:00,2026-09-29 15:46:50,3309,7300,Planned works\nF-07,2026-09-30 06:06:00,2026-09-30 09:32:23,5801,9600,Fault\nF-03,2026-09-30 23:52:00,2026-09-30 23:58:00,6948,8800,Fault\n"];
 var $=function(id){return document.getElementById(id);};
 var inst=$("inst"), errEl=$("err"), isSample=false, lastParsed=null, texts=[null,null];
 var U={};
@@ -444,7 +444,7 @@ var G=(function(H){
   var hasCrypto=!!(window.crypto&&window.crypto.subtle&&window.TextEncoder&&window.TextDecoder&&window.Promise);
   var MSG={bad:"That code isn't valid. Check it was copied in full, or ask Frutos for a new one.",
     scope:"That code is for another tool. Ask Frutos for a code for the "+TITLE+".",
-    expired:"That code's trial has ended. Ask Frutos for a new one.",
+    expired:"That code has ended.",
     early:"That code isn't active yet. Check the date and time on this device.",
     nocrypto:"This browser cannot check trial codes; open the link in Chrome, Safari or Firefox.",
     revoked:"That code has been withdrawn. Ask Frutos for a new one.",
@@ -485,20 +485,20 @@ var G=(function(H){
   function when(ts){ var d=new Date(ts*1000); return d.getDate()+" "+MON[d.getMonth()]+", "+("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2); }
   function orgName(){ var v=inst.value.trim(); return (v&&v!==CFG.defaultFor)?v:"my organisation"; }
   function used(){ try{ return Number((JSON.parse(localStorage.getItem("saano_free")||"{}")||{})[CFG.slug])||0; }catch(e){ return 0; } }
-  function freeLeft(){ return Math.max(0,3-used()); }
+  function freeLeft(){ return Math.max(0,1-used()); }
   function count(){ if(st.state==="ok") return; try{ var u=JSON.parse(localStorage.getItem("saano_free")||"{}")||{}; u[CFG.slug]=used()+1; localStorage.setItem("saano_free",JSON.stringify(u)); }catch(e){} paint(); }
   function paint(){
     var el=$("runs"), h;
     if(!hasCrypto) h='<span class="gdot end"></span><span>'+esc(MSG.nocrypto)+'</span>';
     else if(st.state==="ok") h='<span class="gdot ok"></span><span>Trial unlocked for <b>'+esc(st.org||"you")+'</b> · '+left(st.exp-now())+'</span><button type="button" class="glink" id="gopen">Change code</button>';
-    else if(st.state==="expired") h='<span class="gdot end"></span><span>Your 3-day trial ended on '+when(st.exp)+'</span><button type="button" class="glink" id="gopen">Enter a new code</button>';
-    else h='<span class="gdot"></span><span>Sample: free · Your own files: '+freeLeft()+' of 3 free runs left</span><button type="button" class="glink" id="gopen">Enter a code</button>';
+    else if(st.state==="expired") h='<span class="gdot end"></span><span>Your code ended on '+when(st.exp)+'</span><button type="button" class="glink" id="gopen">Enter a new code</button>';
+    else h='<span class="gdot"></span><span>'+(freeLeft()?'Your first run on your own file is free. After that: ':'Your free run is used. To go on: ')+'<a href="/#prices" style="color:inherit">RWF 300,000 a month for all the tools</a>.</span><button type="button" class="glink" id="gopen">I have a code</button>';
     el.innerHTML=h; var b=$("gopen"); if(b) b.addEventListener("click",function(){ open(""); });
   }
   function msgEl(m){ var e=$("uerr"); if(m){ e.textContent=m; e.hidden=false; } else e.hidden=true; }
   function open(m){
     var u=$("unlock"); u.hidden=false; msgEl(m);
-    $("uwa").href="https://wa.me/"+CFG.wa+"?text="+encodeURIComponent("Muraho Frutos. Please send a 3-day trial code for the "+TITLE+" for "+orgName()+".");
+    $("uwa").href="https://wa.me/"+CFG.wa+"?text="+encodeURIComponent("Muraho Frutos. I ran the "+TITLE+" on our own file and we would like to order all the tools for "+orgName()+" (RWF 300,000 a month, USD 200 outside Rwanda).");
     u.scrollIntoView({behavior:"smooth",block:"center"}); setTimeout(function(){ try{ $("ucode").focus({preventScroll:true}); }catch(e){ $("ucode").focus(); } },60);
   }
   function close(){ $("unlock").hidden=true; }
@@ -569,8 +569,8 @@ var G=(function(H){
   return {
     ok:function(){ if(st.state==="ok"&&now()>=st.exp){ st.state="expired"; paint(); } return st.state==="ok"||freeLeft()>0; },
     ask:function(arr){ pending=arr;
-      if(st.state==="expired"){ open("Your 3-day trial ended on "+when(st.exp)+". Enter a new code, or ask Frutos for one."); closing(false); }
-      else open("Your three free runs are used."); },
+      if(st.state==="expired"){ open("Your code ended on "+when(st.exp)+"."); closing(false); }
+      else open("Your free run is used."); },
     ran:function(){ count(); api("run"); },
     init:init
   };
