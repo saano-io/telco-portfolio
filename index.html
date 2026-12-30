@@ -425,7 +425,7 @@ section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margi
 @media (max-width:370px){ .top .wrap{gap:0 6px} .mark{font-size:11.5px; letter-spacing:.02em} .star,.theme{font-size:11.5px; padding:5px 7px} .nav a,.top .nav a{font-size:11.5px; padding:12px 3px; letter-spacing:-.02em} }
 @media print{.tour{display:none!important}}
 @media (prefers-reduced-motion:reduce){.tour-v b{transition:none}}
-</style>
+.early{display:flex;gap:18px;align-items:center;margin:14px 0 24px;padding:16px 18px;background:#ECE9E1;color:#15181C;text-decoration:none;border-left:5px solid #A3241B;max-width:74ch}.early svg{flex:none}.early b{display:block;font-size:20px;line-height:1.25;margin-bottom:3px}.early:hover b{text-decoration:underline}</style>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -838,6 +838,7 @@ if(document.documentElement.classList.contains("film")) saanoWide(true);
 <section class="guide prevent" id="prevent" aria-labelledby="pv-h">
   <h2 id="pv-h">What could fail next?</h2>
   <p class="intro">Pick the one that worries you. Its tool opens with the answer on sample data, then reads your own export.</p>
+  <a class="early" href="/before/"><svg viewBox="0 0 60 72" width="60" height="72" aria-hidden="true"><path d="M8 8h44v60H8z" fill="#fff" stroke="#15181C" stroke-width="2"/><path d="M4 4h44v60H4z" fill="#fff" stroke="#15181C" stroke-width="2"/><path d="M11 15h15M11 26h30M11 34h26" stroke="#15181C" stroke-width="3"/><path d="M11 42h30M11 50h18" stroke="#C9C4B6" stroke-width="3"/><path d="M33 15h8" stroke="#A3241B" stroke-width="3"/></svg><span><b>Read the report before the outage</b>Five incident reports from a made-up network, dated in the year ahead. Move the day and each one writes itself. Then stop it in time.</span></a>
   <div class="asks">
     <div><h3>Networks and sites</h3><a href="tools/revenue-at-risk/">One failure stops our revenue<small>Revenue At Risk</small></a><a href="tools/capacity-runway/">Capacity runs out before we order<small>Capacity Runway</small></a><a href="tools/backup-autonomy/">Power cuts outlast our batteries<small>Backup Autonomy</small></a><a href="tools/sunset-readiness/">Customers lose calls when 3G ends<small>Sunset Readiness</small></a></div>
     <div><h3>Standby, backup and change</h3><a href="tools/core-config-compare/">The standby cannot carry everyone<small>Core Config Compare</small></a><a href="tools/restore-proof-board/">A backup cannot be restored<small>Restore Proof Board</small></a><a href="tools/countdown-board/">A certificate or licence expires<small>Countdown Board</small></a><a href="tools/change-script/">A change goes wrong and stays wrong<small>Change Script</small></a></div>

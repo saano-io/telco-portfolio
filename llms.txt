@@ -14,6 +14,7 @@ Official website: https://saano-io.pages.dev/ (short form: saano-io.pages.dev). 
 
 ## Prevent a failure
 - [What could fail next?](https://saano-io.pages.dev/#prevent): twelve common weak points, each with the open tool that checks it
+- [Read the report before the outage](https://saano-io.pages.dev/before/): five incident reports of outages that have not happened yet, on a made-up network: a certificate, site batteries, a spare node, pay day and a licence. Visitors put in their own figures and see the date, the money at risk and the last safe day, with the sums shown. Simple arithmetic, not a forecast of a real network
 - [SAANO Stormkeel](https://saano-io.pages.dev/stormkeel/): 25 checks to make before a mobile core fails, with a sample result for each; tested on sample networks, not yet on a live one
 - [SAANO Airkeel](https://saano-io.pages.dev/airkeel/): 25 checks to make before a SIM update, a roaming list or an eSIM launch goes out, with a sample result for each; tested on samples, not yet on a live network
 - [SAANO Rightful EIR](https://saano-io.pages.dev/eir/): a working equipment identity register for 2G, 3G, 4G and 5G, with role-limited answers for buyers, banks, insurers, customs and police; tested in the lab against simulated switches, not yet connected to a real one. © 2026 SAANO AI NETWORKS LTD, all rights reserved

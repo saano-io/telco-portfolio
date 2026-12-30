@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="worker-src 'self' blob:; script-src 'self' 'sha256-aW8QK25sZcW8yL9RlqQc6XtIbuo9ND7w+8ff1w6RHh8=' 'sha256-2WfV3hflqQzBWH1I6Qsf+pcylU0SkQDJlp/9d9vG13Q=' 'sha256-F+IXjqalHeSva+MnIMg6MOW++Ypr2mUbU0jXdXZnLLE=' 'sha256-fSUICCK/l4SBSge+/1B76aLG/4nb0ezTvKrR4WFOXLE='"><script>(function(r,t){try{if(localStorage.getItem("saano_theme")==="dark")t="dark"}catch(e){}r.setAttribute("data-theme",t);addEventListener("beforeprint",function(){t=r.getAttribute("data-theme");r.setAttribute("data-theme","light")});addEventListener("afterprint",function(){r.setAttribute("data-theme",t)})})(document.documentElement,"light")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Read the report before the outage | SAANO</title>
+<meta name="description" content="Five incident reports for outages that have not happened yet, each with its date, its signs, its cost and the last day to stop it. Put in your own figures.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://saano-io.pages.dev/before/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="SAANO AI Networks">
+<meta property="og:title" content="Read the report before the outage"><meta property="og:description" content="Five incident reports for outages that have not happened yet, each with its date, its signs, its cost and the last day to stop it. Put in your own figures.">
+<meta property="og:url" content="https://saano-io.pages.dev/before/"><meta property="og:image" content="https://saano-io.pages.dev/before/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="An incident report marked: has not happened yet. A certificate ran out, and payments stopped"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ECE9E1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M12 4h30l12 12v44H12z' fill='%23fff' stroke='%2315181C' stroke-width='4'/%3E%3Cpath d='M20 28h24M20 38h24M20 48h12' stroke='%23A3241B' stroke-width='5'/%3E%3C/svg%3E">
+<style>@font-face{font-family:Archivo;font-weight:400 900;font-stretch:100% 125%;font-display:swap;src:url(/f/archivo-cd2b3d51.woff2) format("woff2")}@font-face{font-family:ArA;font-weight:400 550;font-stretch:100%;src:local("Arial"),local("ArialMT"),local("Liberation Sans");size-adjust:98.8%;ascent-override:88.9%;descent-override:21.3%;line-gap-override:0%}@font-face{font-family:ArR;font-weight:400 550;font-stretch:100%;src:local("Roboto"),local("Roboto-Regular");size-adjust:98.9%;ascent-override:88.8%;descent-override:21.2%;line-gap-override:0%}@font-face{font-family:ArA;font-weight:551 900;font-stretch:100%;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("Arial");size-adjust:98%;ascent-override:89.6%;descent-override:21.4%;line-gap-override:0%}@font-face{font-family:ArR;font-weight:551 900;font-stretch:100%;src:local("Roboto Bold"),local("Roboto-Bold"),local("Roboto");size-adjust:104.1%;ascent-override:84.3%;descent-override:20.2%;line-gap-override:0%}
+/* One sheet of paper with a date on it that has not come yet. The words arrive as the days pass. */
+:root{color-scheme:light;--bg:#ECE9E1;--sheet:#FFFFFF;--edge:#D9D4C7;--ink:#15181C;--dim:#575C63;--line:#C9C4B6;--mark:#A3241B;--ok:#0F6B44;--num:#0A4FA3;--numbg:#E8F0FB;--btn:#15181C;--onbtn:#FFFFFF;--tab:#DEDACE}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#14171B;--sheet:#1F242A;--edge:#2E353D;--ink:#F0EFEB;--dim:#A9AFB7;--line:#3C444D;--mark:#FF9A8F;--ok:#7FD9AE;--num:#9CC5FF;--numbg:#22344D;--btn:#F0EFEB;--onbtn:#14171B;--tab:#262C33}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "Archivo",ArA,ArR,system-ui,sans-serif}
+[hidden]{display:none!important}
+a{color:var(--num);text-underline-offset:3px}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--num);outline-offset:3px;border-radius:3px}
+.w{max-width:1180px;margin:0 auto;padding:0 20px}
+.bar{display:flex;justify-content:space-between;align-items:center;min-height:60px}
+.bar a{display:inline-flex;align-items:center;min-height:44px;font-weight:800;font-stretch:125%;color:var(--ink);text-decoration:none}
+.bar button{min-height:44px;padding:0 14px;background:none;border:1px solid var(--line);border-radius:4px;cursor:pointer}
+h1{margin:18px 0 10px;font-weight:800;font-stretch:112%;font-size:clamp(34px,5.4vw,66px);line-height:1.02;letter-spacing:-.02em;max-width:15ch}
+.intro{margin:0 0 26px;max-width:62ch;color:var(--dim)}
+.desk{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:44px;align-items:start}
+/* the day */
+.day{position:sticky;top:18px}
+.date{margin:0;font-weight:800;font-stretch:125%;font-variant-numeric:tabular-nums;line-height:.92;letter-spacing:-.03em}
+.date b{display:block;font-size:clamp(92px,12.5vw,168px)}
+.date span{display:block;font-size:clamp(24px,2.7vw,36px);letter-spacing:-.01em;margin-top:10px}
+.state{margin:18px 0 0;min-height:3.1em;font-weight:600;max-width:34ch}
+.state.bad{color:var(--mark)} .state.ok{color:var(--ok)}
+.run{position:relative;margin:8px 0 2px}
+.run input{display:block;width:100%;height:48px;margin:0;background:none;-webkit-appearance:none;appearance:none;cursor:ew-resize;position:relative;z-index:1}
+.run input::-webkit-slider-runnable-track{height:3px;background:var(--ink)}
+.run input::-moz-range-track{height:3px;background:var(--ink)}
+.run input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-13.5px;border-radius:50%;background:var(--ink);border:5px solid var(--bg);box-shadow:0 0 0 2px var(--ink)}
+.run input::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--ink);border:5px solid var(--bg);box-shadow:0 0 0 2px var(--ink)}
+.tick{position:absolute;top:12px;width:3px;height:24px;margin-left:-1.5px;background:var(--mark)}
+.tick.done{background:var(--ok);height:12px;top:18px}
+.ends{display:flex;justify-content:space-between;font-size:15px;color:var(--dim)}
+.sum{margin:20px 0 0;padding-top:14px;border-top:3px solid var(--ink);display:grid;grid-template-columns:auto 1fr;gap:2px 18px;align-items:baseline}
+.sum b{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums} .sum span{color:var(--dim);font-size:16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+/* the sheets */
+.tabs{display:flex;gap:4px;padding:0 10px;margin:0;list-style:none}
+.tabs li{flex:1 1 0;min-width:0}
+.tabs button{width:100%;min-height:46px;padding:6px 4px;border:1px solid var(--edge);border-bottom:0;border-radius:7px 7px 0 0;background:var(--tab);cursor:pointer;font-weight:600;font-size:15px;white-space:nowrap}
+.tabs button[aria-pressed="true"]{background:var(--sheet);box-shadow:0 1px 0 var(--sheet);position:relative;z-index:1}
+.tabs .done button{color:var(--ok);text-decoration:line-through}
+.pile{position:relative}
+.sheet{position:relative;background:var(--sheet);border:1px solid var(--edge);border-radius:3px;padding:30px clamp(20px,4vw,48px) 36px;font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;font-size:18.5px;line-height:1.6;box-shadow:0 1px 2px rgba(0,0,0,.08),0 18px 40px -22px rgba(0,0,0,.35)}
+.pile i{position:absolute;left:0;right:0;bottom:0;height:40px;background:var(--sheet);border:1px solid var(--edge);border-radius:3px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;font:600 15px/1.4 "Archivo",ArA,ArR,sans-serif;color:var(--dim);border-bottom:1px solid var(--line);padding-bottom:12px}
+.head .no{color:var(--mark)} .stopped .head .no{color:var(--ok)}
+.sheet h2{margin:18px 0 6px;font-size:clamp(25px,3vw,34px);line-height:1.18;font-weight:700;letter-spacing:-.01em}
+.sheet h3{margin:20px 0 2px;font:700 16px/1.4 "Archivo",ArA,ArR,sans-serif}
+.sheet p{margin:6px 0}
+.ln{display:grid;grid-template-columns:7.2em 1fr;gap:0 14px;margin:7px 0;opacity:.14;transition:opacity .5s}
+.ln.on{opacity:1}
+.ln time{font:600 15.5px/1.85 "Archivo",ArA,ArR,sans-serif;font-variant-numeric:tabular-nums;color:var(--dim)}
+.now time{color:var(--mark)}
+.n{display:inline;padding:1px 5px;margin:0 -1px;border:0;border-bottom:2px solid var(--num);border-radius:3px 3px 0 0;background:var(--numbg);color:var(--num);cursor:pointer;font-weight:600;white-space:nowrap}
+.set{margin:10px 0 14px;padding:14px 16px;background:var(--numbg);border-left:4px solid var(--num);font:400 16px/1.45 "Archivo",ArA,ArR,sans-serif}
+.set label{display:block;font-weight:600;margin-bottom:8px}
+.set div{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.set input{width:8.5em;height:46px;padding:0 10px;border:1px solid var(--line);border-radius:4px;background:var(--sheet)}
+.set button{min-width:46px;height:46px;padding:0 14px;border:1px solid var(--line);border-radius:4px;background:var(--sheet);cursor:pointer;font-weight:600}
+.stop{margin-top:22px;padding-top:16px;border-top:3px solid var(--ok)}
+.go{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:14px;font:400 16px/1.4 "Archivo",ArA,ArR,sans-serif}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:10px 20px;border:2px solid var(--btn);border-radius:4px;background:var(--btn);color:var(--onbtn);font-weight:700;text-decoration:none;cursor:pointer}
+.btn.o{background:none;color:var(--ink)}
+.stopped .body{position:relative;color:var(--dim)}
+.stopped .body .ln,.stopped .body h2{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--ok)}
+.how{margin:64px 0 0;padding-top:26px;border-top:3px solid var(--ink);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:10px 44px}
+.how h2{margin:0;font-weight:800;font-stretch:112%;font-size:30px;line-height:1.1}
+.how dl{margin:0} .how dt{font-weight:700;margin-top:14px} .how dt:first-child{margin-top:0} .how dd{margin:2px 0 0;max-width:68ch}
+.how p{max-width:68ch}
+.order{margin:56px 0 0;padding:34px 0 60px;border-top:3px solid var(--ink)}
+.order h2{margin:0 0 8px;font-weight:800;font-stretch:112%;font-size:clamp(26px,3.4vw,40px);line-height:1.08;max-width:22ch}
+.order p{max-width:66ch;margin:0 0 6px}
+.last td,.last th{text-align:left;padding:9px 14px 9px 0;border-bottom:1px solid var(--line);vertical-align:top;font:400 16px/1.4 "Archivo",ArA,ArR,sans-serif}
+.last th{font-weight:700} .last{border-collapse:collapse;width:100%;margin:12px 0}
+@media (max-width:860px){
+ h1{margin-top:6px;font-size:33px} .intro{margin-bottom:12px;font-size:16px;line-height:1.45}
+ .desk{grid-template-columns:minmax(0,1fr);gap:14px}
+ .day{top:0;z-index:5;background:var(--bg);margin:0 -20px;padding:8px 20px 8px;border-bottom:1px solid var(--line)}
+ .day .top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
+ .date{display:flex;align-items:baseline;gap:8px} .date b{font-size:50px;min-width:1.32em;text-align:right} .date span{font-size:16px;margin:0;line-height:1.1;max-width:6.4em}
+ .state{margin:0;min-height:3.9em;font-size:15px;line-height:1.3;display:flex;align-items:center}
+ .run{margin:0} .run input{height:44px} .tick{top:10px} .tick.done{top:16px} .ends{display:none}
+ .sum{margin:0;padding:0;border:0;display:flex;flex-wrap:wrap;gap:0 7px;font-size:15px} .sum b,.sum span{font-size:15px} .sum #lt{margin-right:8px}
+ .ln{grid-template-columns:minmax(0,1fr)} .ln time{line-height:1.5}
+ .tabs{padding:0 4px;gap:3px} .tabs button{font-size:14px;letter-spacing:-.01em}
+ .sheet{font-size:17.5px;padding-top:18px} .how{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ln{transition:none}}
+@media print{.bar,.tabs,.run,.ends,.go,.noprint{display:none!important}.ln{opacity:1!important}body{background:#fff}.desk{display:block}.sheet{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="w"><header class="bar"><a href="/">SAANO</a><button type="button" id="theme">Dark</button></header></div>
+<main class="w">
+<h1>Read the report before the outage</h1>
+<p class="intro"><span id="whose">This network is made up.</span> The sheet below is the report of an outage that is still to come. Move the day and the report writes itself, signs first. Press a marked number to put in your own.</p>
+<div class="desk">
+ <div class="day">
+  <div class="top"><p class="date"><b id="d1">&nbsp;</b><span id="d2">&nbsp;</span></p><p class="state" id="state"></p></div>
+  <div class="run"><div id="ticks" aria-hidden="true"></div><input type="range" id="day" min="0" max="365" step="1" value="0" aria-label="The day"></div>
+  <p class="sr" id="say" aria-live="polite"></p><div class="ends"><span>Today</span><span id="end"></span></div>
+  <div class="sum"><b id="left">5</b><span id="lt">reports ahead</span><b id="money">&nbsp;</b><span>at risk</span></div>
+ </div>
+ <div><ul class="tabs" id="tabs"></ul><div class="pile" id="pile"><div id="under" aria-hidden="true"></div><article class="sheet" id="sheet"><noscript>This page works its reports out in your browser and needs JavaScript. How each date is found is written below.</noscript></article></div></div>
+</div>
+<section class="how" id="how"><h2>How the dates are worked out</h2><div><dl>
+<dt>Certificate</dt><dd>The date is in the certificate. The last safe day is that date less the days renewal takes.</dd>
+<dt>Power</dt><dd>Hours the batteries hold today, less what they lose each month, until they hold less than the longest cut.</dd>
+<dt>Spare node</dt><dd>The load of both nodes together, growing each month, until it passes what one node can carry.</dd>
+<dt>Pay day</dt><dd>Payments a second at the busiest moment, growing each month, until the first month end that passes the limit of the switch.</dd>
+<dt>Licence</dt><dd>Phones connected in the busy hour, growing each month, until they pass the number the licence allows.</dd>
+<dt>Money</dt><dd>Payments lost times the fee, or customers times their spend for the hours without service. Nothing else is counted.</dd></dl>
+<p>These are dates from five sums, not a forecast of your network. Growth changes and parts fail early. Your figures are not sent anywhere.</p></div></section>
+<section class="order"><h2>Get the reports your own records already hold</h2>
+<p><b>Next Outage Review:</b> one network or one payment service, 5 working days, read-only. The weak points ranked by money, what to change first with the way back for each change, and the checks that show it held.</p>
+<p>RWF 2,500,000, or USD 1,700 outside Rwanda. <a href="/#prices">All prices</a></p>
+<div class="go"><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20We%20would%20like%20to%20order%3A%20Next%20Outage%20Review%20%28RWF%202%2C500%2C000%29.">Order on WhatsApp</a><a class="btn o" href="/tools/">Open the tools</a></div></section>
+</main>
+<script>/* The five weak points of a made-up network, and the day each one gives way. Plain arithmetic, shown on the page. */
+var DAY = 864e5, MONTH = 365.25 / 12;
+/* id: start value, least, most, step, unit, what it is */
+var FIG = {
+  arpu: [3000, 100, 100000, 100, "RWF", "What one customer spends in a month"],
+  fee: [45, 1, 5000, 1, "RWF", "What one payment earns"],
+  left: [43, 1, 360, 1, "days", "Days until the certificate ends"],
+  ph: [38000, 100, 5000000, 1000, "", "Payments in an hour"],
+  ch: [4, 0.5, 48, 0.5, "hours", "Hours to find the cause"],
+  hold: [3.4, 0.5, 24, 0.1, "hours", "Hours the batteries hold today"],
+  fade: [0.25, 0.01, 3, 0.01, "hours", "Hours of battery lost each month"],
+  cut: [2.5, 0.5, 23, 0.1, "hours", "The longest power cut you see"],
+  bc: [64000, 100, 20000000, 1000, "", "Customers behind the hub site"],
+  crew: [3, 0.5, 48, 0.5, "hours", "Hours until a crew brings a generator"],
+  load: [44, 5, 95, 1, "%", "Load on each of the two nodes in the busy hour"],
+  lg: [2.2, 0.1, 25, 0.1, "%", "Growth of that load in a month"],
+  sc: [210000, 100, 50000000, 1000, "", "Customers on the two nodes"],
+  sh: [2, 0.5, 48, 0.5, "hours", "Hours until the first node is back"],
+  peak: [14, 1, 5000, 1, "", "Payments a second at the busiest moment today"],
+  most: [18, 1, 9000, 1, "", "Payments a second the switch can take"],
+  pg: [3.6, 0.1, 40, 0.1, "%", "Growth of payments in a month"],
+  pq: [3, 0.5, 24, 0.5, "hours", "Hours the queue takes to clear"],
+  used: [412000, 100, 50000000, 1000, "", "Phones connected in the busy hour today"],
+  lic: [500000, 100, 60000000, 1000, "", "Phones the licence allows"],
+  ug: [1.8, 0.1, 25, 0.1, "%", "Growth of connected phones in a month"],
+  rc: [30000, 100, 50000000, 1000, "", "Customers refused"],
+  rh: [6, 0.5, 72, 0.5, "hours", "Hours until room is made"]
+};
+/* months for a value to grow from a to b at g percent a month */
+function grow(a, b, g) { return a >= b ? 0 : Math.log(b / a) / Math.log(1 + g / 100); }
+function monthEnd(t0, d) { /* first last-day-of-month on or after day d */
+  var x = new Date(t0 + d * DAY), e = new Date(Date.UTC(x.getUTCFullYear(), x.getUTCMonth() + 1, 0));
+  return Math.round((e - t0) / DAY);
+}
+function people(v, n, h) { return n * v.arpu / 730 * h; }
+/* every outage: day from today, soonest and latest day if growth runs a quarter faster or slower, days the remedy takes, money lost */
+var CASES = [
+  { id: "cert", lead: 5, tool: ["Countdown Board", "countdown-board"],
+    at: function (v) { return v.left; }, cost: function (v) { return v.ph * v.fee * v.ch; } },
+  { id: "power", lead: 45, tool: ["Backup Autonomy", "backup-autonomy"],
+    at: function (v, k) { return Math.max(0, (v.hold - v.cut) / (v.fade * k)) * MONTH; }, cost: function (v) { return people(v, v.bc, v.crew); } },
+  { id: "spare", lead: 60, tool: ["Headroom Board", "headroom-board"],
+    at: function (v, k) { return grow(2 * v.load, 100, v.lg * k) * MONTH; }, cost: function (v) { return people(v, v.sc, v.sh); } },
+  { id: "payday", lead: 30, tool: ["Festive Peak Forecaster", "festive-peak-forecaster"],
+    at: function (v, k, t0) { return monthEnd(t0, grow(v.peak, v.most, v.pg * k) * MONTH); }, cost: function (v) { return v.most * 3600 * v.fee * v.pq; } },
+  { id: "room", lead: 90, tool: ["Capacity Runway", "capacity-runway"],
+    at: function (v, k) { return grow(v.used, v.lic, v.ug * k) * MONTH; }, cost: function (v) { return people(v, v.rc, v.rh); } }
+];
+function work(v, t0) {
+  return CASES.map(function (c) {
+    var d = Math.ceil(c.at(v, 1, t0) - 1e-9), a = Math.ceil(c.at(v, 1.25, t0) - 1e-9), b = Math.ceil(c.at(v, .75, t0) - 1e-9);
+    return { id: c.id, day: d, soon: a, late: b, by: d - c.lead, lead: c.lead, cost: Math.round(c.cost(v) / 1e4) * 1e4, tool: c.tool };
+  }).sort(function (x, y) { return x.day - y.day; });
+}
+
+(function(){"use strict";
+var $=function(i){return document.getElementById(i)},NOW=new Date(),T=Date.UTC(NOW.getFullYear(),NOW.getMonth(),NOW.getDate()),YEAR=365,
+MON=["January","February","March","April","May","June","July","August","September","October","November","December"],WD=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+v={},done={},cur="",day=0,open="",rows=[],still=matchMedia("(prefers-reduced-motion:reduce)").matches,raf=0,touched=false;
+for(var k in FIG)v[k]=FIG[k][0];
+function D(d){return new Date(T+d*DAY)}
+function full(d){var x=D(d);return x.getUTCDate()+" "+MON[x.getUTCMonth()]}
+function long(d){var x=D(d);return WD[x.getUTCDay()]+" "+x.getUTCDate()+" "+MON[x.getUTCMonth()]+" "+x.getUTCFullYear()}
+function tab(d){var x=D(d);return x.getUTCDate()+" "+MON[x.getUTCMonth()].slice(0,3)}
+function num(x){return (Math.round(x*100)/100).toLocaleString("en-US")}
+function rwf(x){return "RWF "+num(x)}
+function n(id){var f=FIG[id],w=(f[4]==="RWF"?"RWF ":"")+num(v[id])+(f[4]&&f[4]!=="RWF"?(f[4]==="%"?" %":" "+(v[id]===1?f[4].replace(/s$/,""):f[4])):"");return '<button type="button" class="n" data-f="'+id+'" aria-label="'+w+". "+f[5]+'. Press to change.">'+w+"</button>"}
+function clock(h,m){m=Math.round(m);h+=Math.floor(m/60);m%=60;return (h%24<10?"0":"")+h%24+":"+(m<10?"0":"")+m}
+/* what each sheet says: [days before, words] for the signs, [minutes, words] for the day itself */
+var SAY={
+cert:function(r){return{t:"A certificate ran out, and payments stopped",down:num(v.ph)+" payments an hour are failing.",
+ pre:[[r.day,"The certificate on the payment gateway has "+n("left")+" left. The end date is written inside it. No calendar holds it."],[Math.min(14,r.day),"Two weeks left. The person who set it up has moved to another team."],[1,"The gateway writes a warning to a log that nobody opens."]],
+ at:0,ev:[[0,"The certificate ends. Every new connection to the gateway is refused."],[3,n("ph")+" payments an hour start to fail, at "+n("fee")+" each."],[40,"Customers call. The payment servers look healthy, so the search starts in the wrong place."],[v.ch*60,"The cause is found after "+n("ch")+". A new certificate goes in and payments return."]],
+ fix:"Renew the certificate on or before <b>"+full(r.by)+"</b>. Renewal and testing take "+r.lead+" days."}},
+power:function(r){return{t:"A power cut outlasted the batteries of a hub site",down:num(v.bc)+" customers have no signal.",
+ pre:[[r.day,"The batteries at the hub hold "+n("hold")+". They lose "+n("fade")+" every month, and the longest cut here lasts "+n("cut")+"."],[Math.min(60,r.day*.55),"The last cut left them nearly empty. The site stayed up, so no alarm was raised."],[7,"What the batteries hold is now shorter than the longest cut, by minutes."]],
+ at:18,ev:[[0,"The mains fail, as on many evenings."],[v.cut*60-10,"The batteries stop. The hub goes dark, and so does every site that sends its traffic through it."],[v.cut*60+5,n("bc")+" customers lose calls, data and mobile money."],[v.cut*60-10+v.crew*60,"A crew arrives with a generator after "+n("crew")+"."]],
+ fix:"Order the batteries on or before <b>"+full(r.by)+"</b>. Delivery and fitting take "+r.lead+" days."}},
+spare:function(r){return{t:"One node stopped, and its twin could not carry both",down:num(v.sc)+" customers cannot connect.",
+ pre:[[r.day,"Each of the two core nodes runs at "+n("load")+" in the busy hour. Together that is "+num(2*v.load)+" % of one node, so one can still carry both."],[Math.min(90,r.day*.6),"The load grows by "+n("lg")+" a month. The dashboard shows two green nodes at half load."],[1,"Together they pass 100 %. From now on, the first failure of either one is enough. The day it fails cannot be worked out from these figures; the day it starts to matter can."]],
+ at:20,ev:[[0,"A board fails in the first node. It is an ordinary fault."],[1,"All its traffic moves to the second node, which takes more than it can carry."],[6,"The second node stops too. "+n("sc")+" customers cannot connect."],[v.sh*60,"The first node is back after "+n("sh")+", and phones return in groups."]],
+ fix:"Add capacity, or move load away, on or before <b>"+full(r.by)+"</b>. The change takes "+r.lead+" days."}},
+payday:function(r){return{t:"Salaries came in, and the payment switch fell behind",down:"Payments wait, time out and are sent again.",
+ pre:[[r.day,"The busiest moment today is "+n("peak")+" payments a second. The switch takes "+n("most")+"."],[Math.min(62,r.day*.5),"Payments grow by "+n("pg")+" a month. The last two month ends were slow for a few minutes."],[1,"The daily average is far below the limit, so the report on it is green."]],
+ at:16,ev:[[0,"Salaries arrive. People pay rent, school fees and shops in the same hour."],[12,"The switch passes "+num(v.most)+" payments a second. The queue starts to grow."],[25,"Waiting payments time out. Customers press again, and each press adds one more."],[v.pq*60,"The queue is clear after "+n("pq")+". Some customers have paid twice."]],
+ fix:"Raise the limit, or spread the salary runs, on or before <b>"+full(r.by)+"</b>. The work takes "+r.lead+" days."}},
+room:function(r){return{t:"The core reached its licence, and new phones were refused",down:num(v.rc)+" customers are refused.",
+ pre:[[r.day,n("used")+" phones are connected in the busy hour. The licence allows "+n("lic")+"."],[Math.min(120,r.day*.5),"The number grows by "+n("ug")+" a month. An order placed now would still arrive in time."],[30,"The warning level is passed. The order goes out, and the supplier needs three months."]],
+ at:19,ev:[[0,"The last place in the licence is taken."],[2,"Every phone that restarts or comes back into coverage is refused. Phones already connected keep working, so the network looks fine."],[35,n("rc")+" customers are without service."],[v.rh*60,"Room is made after "+n("rh")+" by moving customers to another node."]],
+ fix:"Order the extra capacity on or before <b>"+full(r.by)+"</b>. Order and installation take "+r.lead+" days."}}
+};
+var OWN={cert:["left","ph","fee","ch"],power:["hold","fade","cut","bc","crew"],spare:["load","lg","sc","sh"],payday:["peak","most","pg","pq"],room:["used","lic","ug","rc","rh"]};
+var NAME={cert:"Certificate",power:"Power",spare:"Spare node",payday:"Pay day",room:"Licence"};
+function inYear(){return rows.filter(function(r){return r.day<=YEAR})}
+function row(id){return rows.filter(function(r){return r.id===id})[0]}
+function calc(){rows=work(v,T)}
+function pick(){var a=inYear().filter(function(r){return !done[r.id]});return a.length?a[0].id:""}
+/* draw the sheet once; the day only turns lines on and off */
+function sheet(){
+ var r=row(cur),h="";$("tabs").innerHTML=inYear().map(function(q){return '<li class="'+(done[q.id]?"done":"")+'"><button type="button" data-t="'+q.id+'" aria-pressed="'+(q.id===cur)+'" aria-label="'+tab(q.day)+", "+NAME[q.id]+(done[q.id]?", prevented":"")+'">'+tab(q.day)+"</button></li>"}).join("");
+ $("ticks").innerHTML=inYear().map(function(q){return '<span class="tick'+(done[q.id]?" done":"")+'" style="left:calc(15px + (100% - 30px)*'+(q.day/YEAR).toFixed(4)+')"></span>'}).join("");
+ if(!r){last();return}
+ if(r.day>YEAR){far(r);return}
+ var s=SAY[r.id](r),x=done[r.id],pre=s.pre.filter(function(p,i,a){return i===0||p[0]<r.day&&p[0]<a[i-1][0]});
+ h='<div class="head"><span>Incident report, '+long(r.day)+'</span><span class="no">'+(x?"Prevented":"Has not happened yet")+'</span></div><div class="body"><h2>'+s.t+"</h2><h3>The signs before it</h3>";
+ pre.forEach(function(p){var d=Math.round(r.day-p[0]);h+='<div class="ln" data-d="'+d+'"><time>'+(d===0?"Today":full(d))+"</time><span>"+p[1]+"</span></div>"});
+ h+="<h3>The day itself</h3>";
+ s.ev.forEach(function(p,i){h+='<div class="ln now" data-d="'+r.day+'" style="transition-delay:'+(still?0:i*.35)+'s"><time>'+clock(s.at,p[0])+"</time><span>"+p[1]+"</span></div>"});
+ h+='<div class="ln now" data-d="'+r.day+'" style="transition-delay:'+(still?0:1.4)+'s"><time>Lost</time><span><b>'+rwf(r.cost)+"</b>"+(r.id==="cert"||r.id==="payday"?" in payment fees.":", at "+n("arpu")+" a customer a month.")+" Compensation, fines and customers who leave are not counted.</span></div></div>";
+ var rg=r.soon!==r.late?" If this runs a quarter faster or slower, the day falls between "+full(r.soon)+" and "+full(r.late)+".":"";
+ h+='<div class="stop"><h3>What stops it</h3><p>'+s.fix+(r.by<0?" That day has passed. Starting today can shorten this outage; it may not stop it.":"")+rg+'</p><div class="go">'+(r.by<0&&!x?(after(r)?'<button type="button" class="btn" id="next">Read the next report</button>':""):'<button type="button" class="btn" id="fix">'+(x?"Put it back":"Do it in time")+"</button>")+'<a href="/tools/'+r.tool[1]+'/">See the tool that finds it: '+r.tool[0]+"</a></div></div>";
+ $("sheet").className="sheet"+(x?" stopped":"");$("sheet").innerHTML=h;show();if(open)figure(open);
+}
+function after(r){return inYear().filter(function(q){return !done[q.id]&&q.id!==r.id&&q.day>=r.day})[0]}
+function far(r){
+ var never=!isFinite(r.day)||r.day>3650,o=inYear().filter(function(q){return !done[q.id]})[0];
+ $("sheet").className="sheet";$("sheet").innerHTML='<div class="head"><span>Incident report, '+NAME[r.id].toLowerCase()+'</span><span class="no" style="color:var(--ok)">Not within a year</span></div><h2>'+(never?"With these figures this one does not come within ten years":"With these figures this one comes on "+long(r.day))+'</h2><p>It is off the line of days above, and its money is no longer counted.</p><div class="go">'+(o?'<button type="button" class="btn" id="next">Read the next report</button>':"")+'<button type="button" class="btn o" id="back">Put its first figures back</button></div>';show()}
+function last(){
+ var a=inYear(),h='<div class="head"><span>'+long(YEAR)+'</span><span class="no" style="color:var(--ok)">Nothing to report</span></div><h2>No outage left in these figures</h2><p>'+(a.length?"Each one had a last safe day. Miss the day and its report comes back.":"With these figures none of the five reaches its limit within a year.")+"</p>";
+ if(a.length)h+='<table class="last"><tr><th scope="col">Do it by</th><th scope="col">What</th><th scope="col">Money kept</th></tr>'+a.slice().sort(function(p,q){return p.by-q.by}).map(function(r){return "<tr><td>"+(r.by<0?"Today":full(r.by))+"</td><td>"+DO[r.id]+"</td><td>"+rwf(r.cost)+"</td></tr>"}).join("")+"</table>";
+ h+="<p>What is not in the figures is not seen. Your records hold more than five weak points.</p>"+'<div class="go">'+(a.length?'<button type="button" class="btn" id="ics">Put these days in my calendar</button>':"")+'<button type="button" class="btn o" id="again">Start again</button></div>';
+ cur="";$("sheet").className="sheet";$("sheet").innerHTML=h;show()
+}
+var DO={cert:"Renew the payment gateway certificate",power:"Order batteries for the hub site",spare:"Add capacity to the two core nodes",payday:"Raise the limit of the payment switch",room:"Order more room in the core licence"};
+function show(){
+ var x=D(day),r=row(cur),a=inYear(),l=a.filter(function(q){return !done[q.id]}),i,e=$("sheet").querySelectorAll(".ln");
+ $("d1").textContent=x.getUTCDate();$("d2").textContent=MON[x.getUTCMonth()]+" "+x.getUTCFullYear();
+ for(i=0;i<e.length;i++){var on=day>=+e[i].getAttribute("data-d")||!!(r&&done[r.id]);e[i].classList.toggle("on",on);e[i].inert=!on}
+ var s=$("state"),hit=l.filter(function(q){return q.day===day})[0],nx=l.filter(function(q){return q.day>day})[0],w,c="";
+ if(hit){w=NAME[hit.id]+": "+SAY[hit.id](hit).down.replace(/<[^>]+>/g,"");c="bad"}
+ else if(!l.length){w="Everything works on this day, as far as these figures show.";c="ok"}
+ else if(nx)w="Everything still works. "+(nx.day-day===1?"One day":num(nx.day-day)+" days")+" until the next report.";
+ else w="The last report of the year was "+tab(l[l.length-1].day)+".";
+ if(s.textContent!==w){s.textContent=w;s.className="state "+c}
+ $("day").value=day;$("day").setAttribute("aria-valuetext",long(day)+". "+w);
+ $("left").textContent=l.length;$("lt").textContent=l.length===1?"report ahead":"reports ahead";$("money").textContent=rwf(l.reduce(function(t,q){return t+q.cost},0));
+ $("pile").style.setProperty("--k",l.length);var p=$("under"),m=Math.max(0,Math.min(4,l.length-1)),y="";for(i=m;i>0;i--)y+='<i style="transform:translate('+(i*3)+'px,'+(i*5)+'px)"></i>';if(p.innerHTML!==y)p.innerHTML=y;
+}
+function run(to,ms){cancelAnimationFrame(raf);var f=day,t0=0;if(still||f===to){day=to;show();return}
+ (function go(t){if(!t){raf=requestAnimationFrame(go);return}if(!t0)t0=t;var p=Math.min(1,(t-t0)/ms),q=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;day=Math.round(f+(to-f)*q);show();if(p<1)raf=requestAnimationFrame(go);else $("say").textContent=long(day)+". "+$("state").textContent})()}
+function figure(id){
+ var b=$("sheet").querySelector('[data-f="'+id+'"]'),f=FIG[id],o=$("set");if(o)o.remove();if(!b)return;open=id;
+ var d=document.createElement("div");d.className="set";d.id="set";d.innerHTML='<label for="fv">'+f[5]+(f[4]?" ("+f[4]+")":"")+'</label><div><button type="button" data-s="-1" aria-label="Less">&minus;</button><input id="fv" type="number" inputmode="decimal" min="'+f[1]+'" max="'+f[2]+'" step="any" value="'+v[id]+'"><button type="button" data-s="1" aria-label="More">+</button><button type="button" data-s="0">Done</button></div>';
+ var l=b.closest(".ln")||b.closest("p");l.parentNode.insertBefore(d,l.nextSibling);
+}
+function put(id,x){var f=FIG[id];x=Math.max(f[1],Math.min(f[2],x));if(!isFinite(x))return;v[id]=Math.round(x*100)/100;
+ if(id==="cut"&&v.cut>v.hold||id==="hold"&&v.hold<v.cut)v.hold=Math.max(v.hold,v.cut);
+ if(!touched){touched=true;document.dispatchEvent(new CustomEvent("saano-step",{detail:"own-figure"}));$("whose").textContent="Your figures are in it now. They stay in this browser."}
+ calc();var r=row(cur);sheet();if(r&&r.day<=YEAR)run(r.day,500)}
+$("sheet").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var id=b.getAttribute("data-f"),s=b.getAttribute("data-s");
+ if(id){if(open===id&&$("set")){$("set").remove();open=""}else{figure(id);$("fv").focus({preventScroll:true})}return}
+ if(s!==null){if(s==="0"){var o=open;open="";$("set").remove();var q=$("sheet").querySelector('[data-f="'+o+'"]');if(q)q.focus();return}
+  var f=FIG[open];put(open,Math.round((v[open]+s*f[3])*1000)/1000);var z=$("set")&&$("set").querySelector('[data-s="'+s+'"]');if(z)z.focus({preventScroll:true});return}
+ if(b.id==="fix"){open="";var x=cur;if(done[x]){delete done[x];sheet();run(row(x).day,600);return}
+  done[x]=1;sheet();var nx=pick();setTimeout(function(){if(cur!==x)return;cur=nx;sheet();if(nx)run(row(nx).day,1500);else run(YEAR,1500);$("tabs").scrollIntoView({block:"nearest"})},still?300:1300);return}
+ if(b.id==="next"){var g=row(cur),h=g.day>YEAR?inYear().filter(function(q){return !done[q.id]})[0]:after(g);open="";cur=h.id;sheet();run(h.day,1200);return}
+ if(b.id==="back"){OWN[cur].forEach(function(k){v[k]=FIG[k][0]});calc();sheet();run(row(cur).day,600);return}
+ if(b.id==="again"){done={};for(var k in FIG)v[k]=FIG[k][0];calc();cur=pick();day=0;sheet();run(row(cur).day,2600);return}
+ if(b.id==="ics")cal()});
+$("sheet").addEventListener("change",function(e){if(e.target.id==="fv")put(open,parseFloat(e.target.value))});
+$("sheet").addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.id==="fv"){put(open,parseFloat(e.target.value))}if(e.key==="Escape"&&$("set")){$("set").remove();open=""}});
+$("tabs").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;open="";cur=b.getAttribute("data-t");sheet();run(row(cur).day,900);var q=$("tabs").querySelector('[data-t="'+cur+'"]');if(q)q.focus({preventScroll:true})});
+$("day").addEventListener("input",function(){cancelAnimationFrame(raf);day=+this.value;
+ var a=inYear().filter(function(q){return !done[q.id]}),r=a.filter(function(q){return q.day>=day})[0]||a[a.length-1];if(r&&Math.abs(r.day-day)<=3){day=r.day}
+ if(r&&r.id!==cur){cur=r.id;open="";sheet()}else show()});
+function cal(){var z=function(d){var x=D(d);return x.toISOString().slice(0,10).replace(/-/g,"")},s=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//SAANO//Read the report before the outage//EN"];
+ inYear().forEach(function(r){var d=Math.max(0,r.by);s.push("BEGIN:VEVENT","UID:"+r.id+"-"+z(d)+"@saano-io.pages.dev","DTSTAMP:"+z(0)+"T000000Z","DTSTART;VALUE=DATE:"+z(d),"SUMMARY:Last safe day: "+DO[r.id].toLowerCase(),"DESCRIPTION:Worked out from the figures on saano-io.pages.dev/before/. After this day the outage of "+full(r.day)+" may not be stopped in time.","END:VEVENT")});s.push("END:VCALENDAR");
+ var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([s.join("\r\n")],{type:"text/calendar"}));a.download="last-safe-days.ics";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},4000)}
+var th=$("theme"),root=document.documentElement;function lab(){th.textContent=root.getAttribute("data-theme")==="dark"?"Light":"Dark"}
+th.addEventListener("click",function(){var t=root.getAttribute("data-theme")==="dark"?"light":"dark";root.setAttribute("data-theme",t);try{localStorage.setItem("saano_theme",t)}catch(e){}lab()});lab();
+$("end").textContent=long(YEAR).replace(/^\w+ /,"");$("day").max=YEAR;calc();cur=pick();sheet();
+setTimeout(function(){if(day===0&&!touched)run(row(cur).day,3200)},still?0:900);
+})();</script>
+<script data-from="/visits.js">(function(){"use strict";var u=navigator,a=location,O=document.currentScript,C="saano_visits",s="";try{s=localStorage.getItem(C)||""}catch{}(u.globalPrivacyControl===!0||u.doNotTrack==="1"||window.doNotTrack==="1")&&(s="off");var S="";try{var h=new URLSearchParams(a.search);if(h.has("via")){S=(h.get("via")||"").toLowerCase(),h.delete("via");var $=h.toString();history.replaceState(history.state,"",a.pathname+($?"?"+$:"")+a.hash)}}catch{}if(s==="off"||!u.sendBeacon||!/^https?:$/.test(a.protocol))return;var I=O&&O.getAttribute("data-page")==="not-found",p={},c="",_=I?"/not-found":a.pathname.replace(/index\.html$/,"");function l(e){e.p=_,s==="own"&&(e.own=1),u.webdriver&&(e.auto=1);try{u.sendBeacon("/visits",new Blob([JSON.stringify(e)],{type:"application/json"}))}catch{}}function r(e){p[e]||(p[e]=1,l({k:"step",w:e}))}function i(e){p["c"+e]||(p["c"+e]=1,l({k:"click",w:e}))}function F(){try{if(!document.referrer)return"";var e=new URL(document.referrer);return e.host===a.host?/^\/t\//.test(e.pathname)?"trial-link":"inside":e.hostname}catch{return""}}function N(){l({k:"open",s:F(),v:I?a.pathname:S})}document.prerendering?document.addEventListener("prerenderingchange",N,{once:!0}):N();var P=function(){return document.documentElement.scrollHeight-innerHeight};addEventListener("scroll",function(){var e=P();if(!(e<200)){var t=scrollY/e;t>.5&&r("half-read"),t>.92&&r("end-read")}},{passive:!0});var A=document.getElementById("prices");A&&window.IntersectionObserver&&new IntersectionObserver(function(e,t){e[0].isIntersecting&&(t.disconnect(),r("prices-seen"))}).observe(A),document.addEventListener("saano-step",function(e){/^(need|for)-[a-z]{2,8}$|^list-kept$|^(video|tour)-play$|^own-(figure|rows)$|^code-read$|^to-computer$/.test(e.detail||"")&&(e.detail==="own-rows"&&(c="own"),r(e.detail))});function M(e){var t=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(t){var n=t.getAttribute("href")||"";if(t.hasAttribute("data-ep")&&e.type==="click"&&!(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)){r("video-play");return}/wa\.me\/|api\.whatsapp\.com/.test(n)?i("whatsapp"):/^mailto:/i.test(n)?i("email"):/^tel:/i.test(n)?i("call"):/#prices$/.test(n)?i("prices"):/github\.com\//.test(n)?i(/\bstar\b/i.test(t.textContent)?"github-star":"github"):/linkedin\.com\/company\/saano/.test(n)?i("linkedin-follow"):/linkedin\.com\//.test(n)?i("linkedin"):/youtube\.com\/(@SAANO|channel\/UC08ML4)/.test(n)?i(/sub_confirmation/.test(n)?"youtube-subscribe":"youtube-channel"):/youtube\.com\/|youtu\.be\//.test(n)?i("youtube"):(t.hasAttribute("download")||/\.(pdf|zip|csv|xlsx)$/i.test(n))&&i("download")}}document.addEventListener("click",M,!0),document.addEventListener("auxclick",function(e){e.button===1&&M(e)},!0),addEventListener("error",function(e){e.filename&&e.filename.indexOf(a.origin)===0&&r("script-error-"+(e.lineno|0))});var o=function(e){return document.getElementById(e)},b=!1,m=o("unlock"),g=o("report"),w=o("err"),y=o("gate"),d=o("runs"),v=o("main"),k=!!(m&&g&&o("sample")),x=!k&&!!(o("rail")&&v);if(!k&&!x)return;function U(){try{for(var e=JSON.parse(localStorage.getItem("fk_codes")||"null"),t=(e&&e.length?e[0]:e||{}).c,n=t.split(".")[1].replace(/-/g,"+").replace(/_/g,"/");n.length%4;)n+="=";return/"n":"([A-Za-z0-9]{4,12})"/.exec(atob(n))[1]}catch{return""}}function L(e){if(c){var t=c;if(c="",r(e+"-"+t),t==="own"&&k&&b&&s!=="own"){var n=U();n&&l({k:"trial",c:n,w:e})}}}document.addEventListener("click",function(e){var t=e.target&&e.target.closest?e.target.closest("button"):null;t&&((t.id==="sample"||x&&/^(re)?load (the )?(demo|sample)/i.test(t.textContent.trim()))&&(c="sample",r("sample")),(t.id==="pdf"||t.id==="copy")&&r("saved"))},!0);function T(){c="own",r("own-file")}if(document.addEventListener("change",function(e){var t=e.target;t&&(t.type==="file"?t.files&&t.files.length&&T():/^(number|range)$/.test(t.type)&&t.closest&&t.closest("#report,.assume")&&r("own-figure"))},!0),document.addEventListener("drop",function(e){var t=e.dataTransfer;t&&t.files&&t.files.length&&T()},!0),!window.MutationObserver)return;if(x){new MutationObserver(function(){c&&v.querySelector('[role="tablist"]')&&!v.querySelector(".empty")&&L("result")}).observe(v,{childList:!0,subtree:!0});return}new MutationObserver(function(){g.firstChild&&L("result")}).observe(g,{childList:!0}),w&&new MutationObserver(function(){w.hidden||L("error")}).observe(w,{attributes:!0,attributeFilter:["hidden"]}),y&&new MutationObserver(function(){y.hidden||r("trial-ended")}).observe(y,{attributes:!0,attributeFilter:["hidden"]}),new MutationObserver(function(){m.hidden||r("code-box")}).observe(m,{attributes:!0,attributeFilter:["hidden"]});function B(){var e=document.createElement("p"),t=document.createElement("button"),n=document.createElement("a");return e.style.cssText="margin:12px 0;max-width:72ch;font-size:13.5px;line-height:1.5;opacity:.85",e.appendChild(document.createTextNode("When you run your own file with a trial code, SAANO records the code, the tool, the hour and whether it gave a result, to fix faults and see which trials are in use. Your file, its name and its contents are never sent. ")),n.href="/privacy/#trial",n.textContent="Privacy",n.style.color="inherit",e.appendChild(n),e.appendChild(document.createTextNode(" \xB7 ")),t.type="button",t.textContent="Don't record on this device",t.style.cssText="font:inherit;color:inherit;background:none;border:0;padding:4px 0;text-decoration:underline;cursor:pointer",t.addEventListener("click",function(){try{localStorage.setItem(C,"off")}catch{}b=!1,s="off",l=function(){},H.forEach(function(f){f.textContent="Nothing is recorded on this device. Your code works as before."})}),e.appendChild(t),window.IntersectionObserver&&new IntersectionObserver(function(f){f[0].isIntersecting&&s!=="off"&&(b=!0)},{threshold:.5}).observe(e),e}var K=B(),E=B(),H=[K,E],z=o("uform");if(z&&m.insertBefore(K,z),d){d.parentNode.insertBefore(E,d.nextSibling);var Y=function(){E.hidden=!/Trial unlocked/.test(d.textContent)};Y(),new MutationObserver(Y).observe(d,{childList:!0,subtree:!0})}})();</script>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.*"}}]},"eagerness":"conservative"}]}</script>
+</body></html>
