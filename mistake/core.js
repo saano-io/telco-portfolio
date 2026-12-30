@@ -246,6 +246,75 @@ function list(R,iso,hide,max){
 function tail(n){return [n.nat.length-3,n.nat.length-2,n.nat.length-1]}
 function label(name,word){word=clean(word).replace(/[()]/g,"");return word?name+" ("+word+")":name}
 
+/* ---------- shop codes: any length from 3 to 14 digits, no list of merchants behind it */
+var KIND={near:0,digit:1,swap:2,drop:3,miss:4,extra:5};
+function codeOf(raw,iso){
+  var t=String(raw==null?"":raw).normalize("NFKC").replace(/[\s\u200b-\u200f\u202a-\u202e]/g,""),r={code:"",amount:""},m;
+  if(/[*#]/.test(t)){
+    m=t.match(/^\*?182\*8\*1(?:\*(\d*)(?:\*(\d*)(\*.*)?)?)?#?$/); if(!m)return {bad:"menu",code:"",amount:""};
+    r.dial=true;r.code=m[1]||"";r.amount=m[2]||"";r.pin=/\d/.test(m[3]||"");
+  }else{r.code=digitsOf(t); var n=norm(raw,iso||"RW"); r.phone=!n.bad&&/^[^\d+]*(\+|0)/.test(String(raw))||r.code.length>10&&!n.bad}
+  if(!r.code)r.bad="empty"; else if(r.code.length<3)r.bad="short"; else if(r.code.length>14)r.bad="long";
+  return r;
+}
+function group(c){return c.replace(/(\d{3})(?=\d)/g,"$1 ")}
+/* x is the right code, y the wrong one: how one slip turns x into y, or null. at = places in x, to = places in y */
+function codeSlip(x,y){
+  var i=0,a=x.length,b=y.length; if(x===y)return null;
+  if(a===b){while(x[i]===y[i])i++;
+    if(x.slice(i+1)===y.slice(i+1))return {kind:beside(x[i],y[i])?"near":"digit",at:[i],to:[i],x:x[i],y:y[i]};
+    if(x[i]===y[i+1]&&x[i+1]===y[i]&&x.slice(i+2)===y.slice(i+2))return {kind:"swap",at:[i,i+1],to:[i,i+1],x:x.substr(i,2),y:y.substr(i,2)};
+    return null}
+  if(a===b+1){while(i<b&&x[i]===y[i])i++; if(x.slice(i+1)!==y.slice(i))return null; return i&&x[i-1]===x[i]?{kind:"drop",at:[i-1,i],to:[i-1],x:x[i],y:""}:{kind:"miss",at:[i],to:[],x:x[i],y:""}}
+  if(b===a+1){while(i<a&&x[i]===y[i])i++; if(x.slice(i)!==y.slice(i+1))return null; return {kind:"extra",at:[],to:[i],x:"",y:y[i],twice:i>0&&y[i-1]===y[i]}}
+  return null;
+}
+/* the likely wrong codes for one code: a neighbouring key, two digits swapped, a doubled digit pressed once */
+function codeSlips(c){
+  var out=[],seen={},i,d; function add(y){var q=codeSlip(c,y);if(q&&!seen[y]&&y.length>1){seen[y]=1;q.code=y;out.push(q)}}
+  for(i=0;i<c.length;i++)for(d=0;d<10;d++)if(beside(c[i],d))add(c.slice(0,i)+d+c.slice(i+1));
+  for(i=0;i+1<c.length;i++)if(c[i]!==c[i+1])add(c.slice(0,i)+c[i+1]+c[i]+c.slice(i+2));
+  for(i=0;i+1<c.length;i++)if(c[i]===c[i+1])add(c.slice(0,i)+c.slice(i+1));
+  return out;
+}
+function readShops(text){
+  var shops=[],unread=[],seen={}; String(text||"").split(/\r\n|\n|\r/).forEach(function(l){
+    l=clean(l.normalize("NFKC")); if(!l)return; var m=l.match(/\*?182\*8\*1\*(\d{3,14})[\d*]*#?/),code="",name="";
+    if(m){code=m[1];name=l.replace(m[0]," ")}
+    else{var w=l.split(/[\s,;:|\t"]+/).filter(Boolean),i=w.length-1,digits=/^\d+$/; 
+      if(i>=0&&digits.test(w[i])){code=w[i--]; if(code.length<=3)while(i>=0&&digits.test(w[i])&&w[i].length<=3&&code.length<9)code=w[i--]+code; name=w.slice(0,i+1).join(" ")}
+      else if(i>0&&digits.test(w[0])&&w[0].length>2){code=w[0];name=w.slice(1).join(" ")}}
+    name=clean(name.replace(/^[\s,;:=\-•|]+|[\s,;:=\-|(]+$/g,"")).slice(0,60);
+    if(code.length<3||code.length>14){unread.push(l.slice(0,80));return}
+    name=name||"Shop "+group(code); if(seen[name+"|"+code])return; seen[name+"|"+code]=1; shops.push({name:name,code:code})});
+  return {shops:shops.slice(0,1000),unread:unread};
+}
+function findShops(shops){
+  var o=[],i,j,q; for(i=0;i<shops.length;i++)for(j=i+1;j<shops.length;j++){var a=shops[i],b=shops[j];
+    if(a.code===b.code){o.push({kind:"same",a:a,b:b,at:[],to:[]});continue}
+    q=codeSlip(a.code,b.code); if(q){q.a=a;q.b=b;o.push(q)}}
+  return o.sort(function(p,q){return (p.kind==="same"?9:KIND[p.kind])-(q.kind==="same"?9:KIND[q.kind])});
+}
+function checkCode(raw,shops,iso){
+  var r=codeOf(raw,iso); shops=shops||[]; if(r.bad)return r;
+  var own=shops.filter(function(s){return s.code===r.code}),by={},hits=[];
+  r.shop=own.map(function(s){return s.name});
+  shops.forEach(function(s){if(s.code===r.code)return;var q=codeSlip(r.code,s.code);if(q){if(by[s.code]){by[s.code].name+=" or "+s.name;return}q.code=s.code;q.name=s.name;by[s.code]=q;hits.push(q)}});
+  hits.sort(function(a,b){return KIND[a.kind]-KIND[b.kind]});
+  r.hits=hits; r.slips=hits.concat(codeSlips(r.code).filter(function(q){return !by[q.code]}));
+  if(r.amount&&!own.length)r.crossed=shops.filter(function(s){return s.code===r.amount}).map(function(s){return s.name})[0]||"";
+  return r;
+}
+function sayCode(q){
+  var to=q.name?"the money goes to "+q.name:"you are paying "+group(q.code)+", not this shop";
+  return stop({near:"Press "+q.y+" instead of "+q.x,digit:"Press "+q.y+" instead of "+q.x,swap:"Type "+q.y+" instead of "+q.x,drop:"Press "+q.x+" once instead of twice",miss:"Leave out one "+q.x,extra:q.twice?"Press "+q.y+" twice instead of once":"Press "+q.y+" by accident"}[q.kind]+", and "+to);
+}
+function whyCode(q){
+  return {near:"Keys "+q.x+" and "+q.y+" sit side by side on the keypad.",digit:"Keys "+q.x+" and "+q.y+" do not touch, so this slip is less likely.",swap:"The same two digits, typed in the other order.",drop:"A digit that comes twice is easy to press once.",miss:"One digit is missing, so the code is shorter.",extra:"One digit too many, so the code is longer.",same:"One code is saved under two names."}[q.kind];
+}
+function dialString(code){return "*182*8*1*"+code+"#"}
+function sampleShops(){return "Corner Grocery 003 416\nBread Shop 003 419\nPharmacy 008 205\nButcher 008 250\nHair Salon 001 778\nHardware 004 962"}
+
 /* ---------- the sample: invented people, invented numbers, written the way phones export them */
 function sample(){
   var A=["Aline M.|0780 003 412","Eric Plumber|+250780006412","Mama Keza|0780 005 127","Moto Hassan|0780 008 127","Rent Mr Alphonse|250780004916","School Fees Office|+250 780 004 196","Water Technician|0780 007 350","Yvette Tailor|0780 002 350","Solange Salon|0780 009 083","Papa Bosco|0780 009 080",
@@ -263,6 +332,7 @@ function sample(){
     else o.push("BEGIN:VCARD\r\nVERSION:4.0\r\nFN:"+n+"\r\nitem1.TEL;VALUE=uri;TYPE=\"voice,cell\":tel:"+(t[0]==="0"?"+250"+t.slice(1):t).replace(/ /g,"-")+"\r\nEND:VCARD")});
   return o.join("\r\n")+"\r\n";
 }
-g.CORE={COUNTRIES:COUNTRIES,beside:beside,norm:norm,local:local,pretty:pretty,read:read,find:find,check:check,say:say,because:because,list:list,label:label,tail:tail,bytesToText:bytesToText,sample:sample,nameKey:nameKey};
+g.CORE={COUNTRIES:COUNTRIES,beside:beside,norm:norm,local:local,pretty:pretty,read:read,find:find,check:check,say:say,because:because,list:list,label:label,tail:tail,bytesToText:bytesToText,sample:sample,nameKey:nameKey,
+ codeOf:codeOf,group:group,codeSlip:codeSlip,codeSlips:codeSlips,readShops:readShops,findShops:findShops,checkCode:checkCode,sayCode:sayCode,whyCode:whyCode,dialString:dialString,sampleShops:sampleShops};
 if(typeof module!=="undefined")module.exports=g.CORE;
 })(typeof window!=="undefined"?window:globalThis);

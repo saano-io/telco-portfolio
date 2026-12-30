@@ -50,7 +50,7 @@ Official website: https://saano-io.pages.dev/ (short form: saano-io.pages.dev). 
 
 ## Everyday questions
 Eleven small pages for anyone with a phone. Each opens on a sample, then reads the visitor's own file or figures in the browser.
-- [Who Could I Pay by Mistake?](https://saano-io.pages.dev/mistake/): contacts one wrong key apart, found in your own contacts file
+- [Who Could I Pay by Mistake?](https://saano-io.pages.dev/mistake/): contacts one wrong key apart, found in your own contacts file, and the wrong merchant codes one slip away from the code on a shop's sign (https://saano-io.pages.dev/mistake/#shop)
 - [When Was I Unreachable?](https://saano-io.pages.dev/unreachable/): the hours a phone was off the network, read from its missed-call texts
 - [Was It Just Me?](https://saano-io.pages.dev/just-me/): whether a whole street lost power or network, or only you, from the times in a group chat
 - [What Did My Photo Cost the Group?](https://saano-io.pages.dev/photo-cost/): the mobile data everyone else pays to open what you sent, and a lighter copy

@@ -6,7 +6,7 @@
 <title>Who Could I Pay by Mistake?</title>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Who Could I Pay by Mistake?">
-<meta property="og:description" content="Ni nde nakwishyura nibeshye? Find the numbers in your own contacts that sit one slip of the thumb apart. Your contacts stay on your phone.">
+<meta property="og:description" content="Ni nde nakwishyura nibeshye? Find the numbers in your own contacts that sit one slip of the thumb apart, and the wrong codes you could hit when you pay in a shop. Nothing you type is uploaded.">
 <meta property="og:url" content="https://saano-io.pages.dev/mistake/">
 <meta property="og:image" content="https://saano-io.pages.dev/mistake/share.png">
 <meta property="og:image:type" content="image/png">
@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A large phone keypad with keys 3 and 6 lit: one slip sends the money to someone else">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Open your contacts file and see which saved numbers are one slip of the thumb apart, and which names are easy to tap for each other. Read on your own phone.">
+<meta name="description" content="Open your contacts file and see which saved numbers are one slip of the thumb apart, and which names are easy to tap for each other. Paying in a shop? See the wrong codes one slip away from the one on the sign.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://saano-io.pages.dev/mistake/">
 <meta name="theme-color" content="#00474F">
@@ -100,6 +100,14 @@ h1{font-weight:800;font-size:clamp(34px,9.6vw,60px);line-height:1;letter-spacing
 .dial::placeholder{color:#3C6E6B;opacity:1}
 .verdict{margin:14px 0 0;min-height:132px}
 .verdict p{margin:0 0 8px}
+.verdict.slim{min-height:0;margin:14px 0}
+.btn.onband,:root[data-theme="dark"] .btn.onband{margin-top:16px;border-color:var(--mint);color:var(--mint);font-variant-numeric:tabular-nums}
+.till{list-style:none;counter-reset:t;margin:0;padding:0}
+.till li{counter-increment:t;display:grid;grid-template-columns:46px minmax(0,1fr);gap:0 14px;padding:14px 0;border-top:1px solid var(--rule)}
+.till li::before{content:counter(t);width:44px;height:44px;border-radius:11px;background:var(--band);color:#BDF5E1;border-bottom:4px solid var(--band2);font-weight:700;font-size:19px;line-height:40px;text-align:center;align-self:start}
+:root[data-theme="dark"] .till li::before{background:var(--key)}
+.till b{display:block;font-size:18px}
+.till p{margin:0} .till p+p{color:var(--dim)}
 .verdict .big{font-weight:600;font-size:clamp(23px,6.2vw,33px);line-height:1.18;overflow-wrap:anywhere}
 .quiet{background:none;border:0;text-decoration:underline;text-underline-offset:4px;padding:10px 0;min-height:44px;color:var(--mint);font-weight:500}
 
@@ -140,6 +148,7 @@ details li{margin:4px 0}
 .rows .p i{font-style:normal;font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
 .rows .p i u{text-decoration:none;font-weight:700;background:var(--pink);color:#fff;border-radius:4px;padding:0 3px}
 .rows .t{color:var(--dim);font-size:15px;margin:0}
+.rows.two li{grid-template-columns:46px minmax(0,1fr)} .rows.two .k{grid-row:span 2}
 .names{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:8px}
 .twin{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;border-left:6px solid var(--mint);padding-left:14px}
 :root[data-theme="light"] .twin{border-left-color:#6FD3B4}
@@ -157,6 +166,7 @@ details li{margin:4px 0}
 .how a{overflow-wrap:anywhere}
 footer{border-top:1px solid var(--rule);padding:26px 0 calc(34px + env(safe-area-inset-bottom,0px));color:var(--dim);font-size:15.5px}
 footer p{margin:0 0 4px} footer b{color:var(--ink)} footer a{display:inline-block;padding:8px 0}
+@media (max-width:389px){.tabs button{font-size:15px;padding-left:8px;padding-right:8px}}
 @media (min-width:900px){
  .stage{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:0 64px;padding-bottom:52px;padding-top:8px}
  .padbox{grid-column:1;grid-row:1 / span 2}
@@ -167,7 +177,7 @@ footer p{margin:0 0 4px} footer b{color:var(--ink)} footer a{display:inline-bloc
  .book{min-height:712px;padding:26px 0;border-radius:30px} .book .q{margin:0 28px 18px;font-size:18px;padding:14px 18px} .book .r{min-height:84px;padding:10px 28px;font-size:25px;gap:20px} .book .w{display:flex} .book .r span{width:52px;height:52px;line-height:52px;font-size:20px} .book .r small{font-size:16px}
  .own,.how{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px}
  main section{padding:64px 0}
- .rows li{grid-template-columns:52px minmax(0,1.25fr) minmax(0,1fr);gap:4px 26px} .rows .k{grid-row:auto}
+ .rows:not(.two) li{grid-template-columns:52px minmax(0,1.25fr) minmax(0,1fr);gap:4px 26px} .rows:not(.two) .k{grid-row:auto}
  .names{grid-template-columns:repeat(3,minmax(0,1fr));gap:34px}
  .each{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 64px}
 }
@@ -181,13 +191,14 @@ footer p{margin:0 0 4px} footer b{color:var(--ink)} footer a{display:inline-bloc
   <div class="head">
    <h1>Who Could I Pay by Mistake?</h1>
    <p class="rw" lang="rw">Ni nde nakwishyura nibeshye?</p>
-   <p class="lede">It reads your contacts and finds the numbers one slip of the thumb apart, and the names easy to tap for each other.</p>
+   <p class="lede">It reads your contacts and finds the numbers one slip of the thumb apart, and the names easy to tap for each other. Paying in a shop? Check its code too.</p>
   </div>
   <div class="padbox" id="padbox"></div>
   <div class="right">
    <div class="tabs" role="tablist" aria-label="What to look at">
     <button type="button" role="tab" id="t-pairs" aria-controls="v-pairs" aria-selected="true">Pairs to watch</button>
-    <button type="button" role="tab" id="t-live" aria-controls="v-live" aria-selected="false" tabindex="-1">Check a number</button>
+    <button type="button" role="tab" id="t-live" aria-controls="v-live" aria-selected="false" tabindex="-1">A number</button>
+    <button type="button" role="tab" id="t-shop" aria-controls="v-shop" aria-selected="false" tabindex="-1">A shop code</button>
    </div>
    <div id="v-pairs" role="tabpanel" aria-labelledby="t-pairs">
     <p class="kick"><span class="flag" data-sample>Sample</span><span id="count"></span></p>
@@ -199,6 +210,16 @@ footer p{margin:0 0 4px} footer b{color:var(--ink)} footer a{display:inline-bloc
     <input class="dial" id="dial" type="tel" inputmode="tel" autocomplete="off" placeholder="07..">
     <div class="verdict" id="verdict" role="status" aria-live="polite"></div>
     <p class="kick"><span class="flag" data-sample>Sample</span><span id="against"></span></p>
+   </div>
+   <div id="v-shop" role="tabpanel" aria-labelledby="t-shop" hidden>
+    <p class="rw" lang="rw" style="margin:0 0 12px">Ni iyihe kode nakwishyura nibeshye?</p>
+    <label for="code" style="margin-bottom:8px">The code on the shop's sign</label>
+    <input class="dial" id="code" type="text" inputmode="tel" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Any length">
+    <div class="verdict" id="cv" role="status" aria-live="polite"></div>
+    <div id="cslip"></div>
+    <div class="nav" id="cnav"><button type="button" id="cprev" aria-label="Slip before"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" id="cnext" aria-label="Next slip"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button><p id="cwhere"></p></div>
+    <div id="ccopy" hidden><button class="btn onband" id="b-dial" type="button"></button><p class="why" style="margin-top:8px">Type the code once, here. Paste this where you dial, then follow the prompts. Never put your PIN on this page.</p></div>
+    <p class="kick" style="margin-top:14px"><span class="flag" data-shop-sample>Sample</span><span id="cagainst"></span></p>
    </div>
   </div>
  </div>
@@ -223,6 +244,30 @@ footer p{margin:0 0 4px} footer b{color:var(--ink)} footer a{display:inline-bloc
    <div class="stack"><label for="country">Numbers without a country code are from</label><select id="country"></select></div>
    <div class="stack"><label for="paste">Or type them, one person on a line</label><textarea id="paste" placeholder="Aline 0780 000 111&#10;Eric 0780 000 121" spellcheck="false" autocapitalize="off"></textarea>
    <button class="btn" id="b-read" type="button">Find my pairs</button></div>
+  </div>
+ </div>
+</div></section>
+
+<section id="till"><div class="in">
+ <h2>Paying in a shop</h2>
+ <p class="sub">A shop code has no name in your contacts, so the check happens at the till.</p>
+ <div class="own">
+  <div>
+   <h3>Before the PIN</h3>
+   <ol class="till">
+    <li><div><p><b>Read the code back to the seller.</b></p><p lang="rw">Subiriramo umucuruzi kode wanditse.</p></div></li>
+    <li><div><p><b>Read the name on your screen. No name, or one the seller does not know? Cancel.</b></p><p lang="rw">Soma izina riri kuri telefone. Niba umucuruzi atarizi, hagarika.</p></div></li>
+    <li><div><p><b>Read the amount again, zeros included.</b></p><p lang="rw">Ongera usome umubare w'amafaranga.</p></div></li>
+    <li><div><p><b>Paid the wrong code? Keep the message, tell the shop that got the money, and call your operator (MTN: 100).</b></p><p lang="rw">Wishyuye kode itari yo? Bika ubutumwa, uhite uhamagara 100 (MTN).</p></div></li>
+   </ol>
+  </div>
+  <div>
+   <div class="stack"><label for="shops">Shops you pay often, one on a line</label><textarea id="shops" spellcheck="false" autocapitalize="off" placeholder="Grocery 003 416&#10;Pharmacy 008 205"></textarea>
+   <button class="btn" id="b-shops" type="button">Check my shops</button></div>
+   <p class="safe" style="margin-top:12px">Not uploaded, not saved. Close the page and the list is gone.</p>
+   <p class="status" id="sstatus" role="status" aria-live="polite" hidden></p>
+   <p class="kick" style="margin-top:18px;color:var(--dim)"><span class="flag" data-shop-sample>Sample</span><span id="shop-s"></span></p>
+   <ul class="rows two" id="srows"></ul>
   </div>
  </div>
 </div></section>
@@ -255,19 +300,24 @@ footer p{margin:0 0 4px} footer b{color:var(--ink)} footer a{display:inline-bloc
  <div class="how">
   <div>
    <h3>The steps</h3>
-   <p><b>One form for every number.</b> 0780 003 412, 250780003412 and +250 780-003-412 become the same number. Short codes are left aside.</p>
+   <p><b>One form for every number.</b> 0780 003 412, 250780003412 and +250 780-003-412 become the same number. Short codes in a contacts file are left aside.</p>
    <p><b>Every possible slip is tried.</b> For each saved number it changes one digit at a time, then swaps two digits that stand side by side, and looks whether the result is someone else you saved.</p>
    <p><b>Likely slips come up top.</b> Keys that share a side (3 and 6, 0 and 8) come before keys that don't, then swapped digits. That order is a rule of thumb, not a measured chance.</p>
    <p><b>Names.</b> Two names are paired when they are the same, the same words in another order, one letter apart, or told apart only by an initial.</p>
    <p><b>One person, two numbers.</b> "Grace MTN" and "Grace Airtel" are taken as one person and listed apart, so that you can see what was left out.</p>
+   <p><b>Shop codes.</b> For the code you type, it lists the ones a slip would give: a neighbouring key, two digits swapped, a doubled digit pressed once. Shops on your own list are also compared for any wrong, missing or extra digit, and come up on top.</p>
    <h3 style="margin-top:22px">What it can't tell</h3>
    <p>It only knows the numbers in your file. A slip can also land on a stranger. The name your wallet shows before the PIN is the last check, so read it.</p>
+   <p>It holds no list of merchants, so it can't say who has a shop code, or whether anyone does. No operator page we found says that a shop's name always shows before the PIN. If you see none, ask before you pay.</p>
   </div>
   <div>
    <h3>Where the facts come from</h3>
    <p>In interviews with 30 business owners, managers and staff in Rwanda, about 70% said they had made a payment mistake (wrong person or wrong amount). 95% of those mistakes went to the wrong person. The sample is small. The same paper describes how the payer sees the account holder's full name after entering a number, and can still cancel. <a href="https://www.usenix.org/system/files/usenixsecurity26-adewusi.pdf" target="_blank" rel="noopener">Adewusi and others, USENIX Security, August 2026</a></p>
    <p>In Kenya, 80% of the payment service users in a survey of 1,000 had at some time sent money to a wrong number, and 68% of them could not get it back. The survey does not stand for the whole country. <a href="https://poverty-action.org/sites/default/files/2025-11/Kenya-2025-Financial-Consumer-Protection-Survey-FCPS-Updated.pdf" target="_blank" rel="noopener">Innovations for Poverty Action, 2025</a></p>
    <p>In a count of 12,112 errors in written codes, 79% were one wrong digit and 10% were two neighbours swapped. Those were codes copied by hand, not typed on a phone. <a href="https://en.wikipedia.org/wiki/Verhoeff_algorithm" target="_blank" rel="noopener">Verhoeff, 1969, as given on Wikipedia</a></p>
+   <p>Since July 2026 one string, *182*8*1*code#, pays any merchant code in Rwanda from MTN and from Airtel, whether the money lands in a wallet or a bank account. <a href="https://ictd.ac/general/rwandas-ekash-rollout-tax-rethink/" target="_blank" rel="noopener">International Centre for Tax and Development, November 2026</a></p>
+   <p>One guide gives merchant codes 5 or 6 digits. No operator page we found settles it, so any length from 3 to 14 is read here. <a href="https://kigalinewcomers.com/mtn-momopay/" target="_blank" rel="noopener">Kigali Newcomers</a></p>
+   <p>MTN Rwanda's terms tell merchants to reverse a payment clearly made in error. They also say MTN is not liable when the customer typed wrong details. <a href="https://www.mtn.co.rw/wp-content/uploads/2023/08/22022021-MOMOPAY-TIER2-TCS-EXECUTION-VERSION.pdf" target="_blank" rel="noopener">MoMoPay merchant terms, 2021 version</a></p>
    <p>Saving your contacts as a file: <a href="https://support.google.com/contacts/answer/7199294?hl=en&amp;co=GENIE.Platform%3DAndroid" target="_blank" rel="noopener">Google's help page</a> and <a href="https://macreports.com/how-to-export-your-entire-iphone-contacts-list/" target="_blank" rel="noopener">Macreports for iPhone, 2023</a>. Menus can differ on your phone.</p>
   </div>
  </div>
@@ -281,7 +331,7 @@ footer p{margin:0 0 4px} footer b{color:var(--ink)} footer a{display:inline-bloc
 "use strict";
 var C=window.CORE,$=function(i){return document.getElementById(i)},SUN='<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>',MOON='<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>',DEL='<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5a2 2 0 0 0-1.344.519l-6.328 5.74a1 1 0 0 0 0 1.481l6.328 5.741A2 2 0 0 0 10 19h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z"/><path d="m12 9 6 6"/><path d="m18 9-6 6"/></svg>';
 var LET={2:"ABC",3:"DEF",4:"GHI",5:"JKL",6:"MNO",7:"PQRS",8:"TUV",9:"WXYZ"},ORDER=["1","2","3","4","5","6","7","8","9","+","0","del"];
-var S={book:null,R:null,i:0,mode:"pairs",sample:true,shown:40,words:{}};
+var S={book:null,R:null,i:0,mode:"pairs",sample:true,shown:40,words:{},shops:[],shopSample:true,typed:false,c:null,ci:0};
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function many(n,a,b){return n.toLocaleString("en-US")+" "+(n===1?a:b)}
 
@@ -295,10 +345,11 @@ function center(d){var a=ORDER.indexOf(String(d));return [(a%3+.5)/3*100,(Math.f
 function keypad(m){ /* m: {meant,slip,tagM,tagS,thumb} */
   m=m||{};
   var h=ORDER.map(function(k){
+    if(k==="+"&&S.mode==="shop")k="*";
     var c=k===m.meant?" meant":k===m.slip?" slip":"",sub=k===m.meant?m.tagM:k===m.slip?m.tagS:LET[k]||"&nbsp;";
     if(k==="del")return '<button type="button" class="key" data-k="del" aria-label="Delete a digit">'+DEL+'</button>';
-    return '<button type="button" class="key'+c+'" data-k="'+k+'" aria-label="'+(k==="+"?"plus":k)+(c?", "+sub:"")+'"><b>'+k+'</b><small>'+sub+'</small></button>'}).join("");
-  var t=""; if(m.thumb){var a=center(m.meant),b=center(m.slip),n=C.beside(m.meant,m.slip),v=a[0]===b[0],x=n?(a[0]+b[0])/2+(v?9:0):b[0]+9,y=n?(a[1]+b[1])/2+(v?0:7):b[1]+6;t='<div class="thumb" style="left:'+x.toFixed(1)+'%;top:'+y.toFixed(1)+'%">'+THUMB+'</div>'}
+    return '<button type="button" class="key'+c+'" data-k="'+k+'" aria-label="'+(k==="+"?"plus":k==="*"?"star":k)+(c?", "+sub:"")+'"><b>'+k+'</b><small>'+sub+'</small></button>'}).join("");
+  var t=""; if(m.thumb&&m.slip){var a=center(m.meant),b=center(m.slip),n=C.beside(m.meant,m.slip),v=a[0]===b[0],x=n?(a[0]+b[0])/2+(v?9:0):b[0]+9,y=n?(a[1]+b[1])/2+(v?0:7):b[1]+6;t='<div class="thumb" style="left:'+x.toFixed(1)+'%;top:'+y.toFixed(1)+'%">'+THUMB+'</div>'}
   $("padbox").innerHTML='<div class="pad" role="group" aria-label="Keypad">'+h+'</div>'+t;
 }
 function phonebook(p){
@@ -358,9 +409,50 @@ function liveView(){
   if(S.mode==="live"){var f=document.activeElement&&document.activeElement.getAttribute&&document.activeElement.getAttribute("data-k");
     keypad(m?{meant:m.saved[0],slip:m.typed[0],tagM:"saved",tagS:"typed"}:null); if(f){var b=document.querySelector('.key[data-k="'+f+'"]');if(b)b.focus()}}
 }
+/* shop codes */
+function codeLine(name,tag,c,at,bad){
+  return '<p class="who"><span>'+esc(name)+'</span><small>'+tag+'</small></p><p class="num" aria-label="'+C.group(c)+'">'+c.split("").map(function(d,i){var x=at.indexOf(i)>-1;return '<i class="'+(i&&i%3===0?"g ":"")+(x?"x ":"")+(x&&bad?"bad":"")+'">'+d+'</i>'}).join("")+'</p>';
+}
+function shopView(keep){
+  var f=document.activeElement&&document.activeElement.getAttribute&&document.activeElement.getAttribute("data-k"),mine=!S.shopSample||!S.typed?S.shops:[],r=C.checkCode($("code").value,mine,S.book.iso),o="",q=null,n,m=null;
+  if(r.pin){$("code").value="*182*8*1*"+r.code+"*"+r.amount+"#";r.wiped=1}
+  S.c=r; if(!keep)S.ci=0; n=r.slips?r.slips.length:0;
+  if(r.bad==="empty")o='<p class="big">'+(r.dial?"The shop's code comes next.":"Type it here, or press the keys.")+'</p>';
+  else if(r.bad==="menu")o='<p class="big">That is another menu, not a shop code.</p><p>In Rwanda a shop is paid with *182*8*1*code#.</p>';
+  else if(r.bad==="short")o='<p class="big">Keep going, the code is longer than that.</p>';
+  else if(r.bad==="long")o='<p class="big">That is too long for a shop code.</p>';
+  else{
+    q=r.slips[S.ci];
+    if(r.crossed)o='<p class="big">The amount and the code changed places. '+C.group(r.amount)+' is '+esc(r.crossed)+'.</p>';
+    else if(r.shop.length)o='<p class="big">This is '+esc(r.shop.slice(0,2).join(" or "))+'.</p>';
+    else if(r.phone)o='<p class="big">That looks like a phone number. It pays a person\'s wallet.</p><p>Ask the seller whose it is, or check it under A number.</p>';
+    else if(r.hits.length)o='<p class="big">Not on your list, and one slip from '+esc(r.hits[0].name)+' ('+C.group(r.hits[0].code)+').</p><p>If that is the shop you are in, read the sign again.</p>';
+    if(r.amount&&!r.crossed)o+='<p>Amount: '+Number(r.amount).toLocaleString("en-US")+' RWF. Does the seller agree?</p>';
+    if(r.wiped)o='<p class="big">Your PIN was in there. It is wiped from this page.</p><p>Type it only when your wallet asks for it.</p>'+o;
+  }
+  $("cv").innerHTML=o; $("cv").className="verdict slim";
+  $("cslip").innerHTML=q?'<p class="say">'+esc(C.sayCode(q))+'</p><div class="lines">'+codeLine(r.shop[0]||"On the sign","you mean",r.code,q.at,false)+codeLine(q.name||"One slip away",q.name?"gets the money":"wrong code",q.code,q.to,true)+'</div><p class="why">'+C.whyCode(q)+'</p>':"";
+  $("cnav").hidden=n<2; $("cwhere").innerHTML=n?'<b>'+(S.ci+1)+' of '+n+'</b> easy slips':"";
+  var can=!!q&&!r.phone&&!r.crossed&&S.book.iso==="RW"; $("ccopy").hidden=!can; if(can)$("b-dial").textContent="Copy "+C.dialString(r.code);
+  document.querySelector("#v-shop [data-shop-sample]").hidden=!S.shopSample||S.typed;
+  $("cagainst").textContent=mine.length?(S.shopSample?"Invented codes, checked against ":"Checked against your ")+many(mine.length,"shop","shops"):"Add the shops you pay often further down, and they are checked too.";
+  if(S.mode!=="shop")return;
+  if(q)m=q.kind==="swap"?{meant:q.x[0],slip:q.y[0],tagM:"comes next",tagS:"pressed early"}:q.kind==="drop"?{meant:q.x,tagM:"twice"}:q.kind==="miss"?{meant:q.x,tagM:"left out"}:q.kind==="extra"?{slip:q.y,tagS:q.twice?"twice":"extra"}:{meant:q.x,slip:q.y,tagM:"you mean",tagS:"you press",thumb:1};
+  keypad(m); if(f){var b=document.querySelector('.key[data-k="'+f+'"]');if(b)b.focus()}
+}
+function loadShops(text,sample){
+  var r=C.readShops(text); if(!r.shops.length)return r;
+  S.shops=r.shops;S.shopSample=!!sample;S.typed=false; var P=C.findShops(r.shops);
+  [].forEach.call(document.querySelectorAll("[data-shop-sample]"),function(e){e.hidden=!sample});
+  $("shop-s").textContent=(P.length?many(P.length,"pair","pairs")+" one slip apart in ":"No two codes one slip apart in ")+many(r.shops.length,"shop","shops");
+  function nb(c,at){var g="",i;for(i=0;i<c.length;i++)g+=(i&&i%3===0?" ":"")+(at.indexOf(i)>-1?"<u>"+c[i]+"</u>":c[i]);return g.replace(/<\/u><u>/g,"")}
+  $("srows").innerHTML=P.slice(0,40).map(function(p){return '<li><span class="k" aria-hidden="true">'+(p.kind==="same"?"=":p.kind==="swap"?p.x:p.x&&p.y?p.x+" "+p.y:p.x||p.y)+'</span><div class="p"><div><span>'+esc(p.a.name)+'</span><i>'+nb(p.a.code,p.at)+'</i></div><div><span>'+esc(p.b.name)+'</span><i>'+nb(p.b.code,p.to)+'</i></div></div><p class="t">'+C.whyCode(p)+'</p></li>'}).join("");
+  shopView(); return r;
+}
+function sstatus(t,err){$("sstatus").textContent=t;$("sstatus").hidden=!t;$("sstatus").className="status"+(err?" err":"")}
 function mode(m){
-  S.mode=m; ["pairs","live"].forEach(function(k){$("t-"+k).setAttribute("aria-selected",k===m);$("t-"+k).tabIndex=k===m?0:-1;$("v-"+k).hidden=k!==m});
-  if(m==="live")liveView();else showPair();
+  S.mode=m; ["pairs","live","shop"].forEach(function(k){$("t-"+k).setAttribute("aria-selected",k===m);$("t-"+k).tabIndex=k===m?0:-1;$("v-"+k).hidden=k!==m});
+  if(m==="live")liveView();else if(m==="shop")shopView(true);else showPair();
 }
 function load(text,iso,sample){
   var b=C.read(text,iso); if(!b.people.length)return b;
@@ -386,23 +478,35 @@ function own(text){
 $("country").innerHTML=Object.keys(C.COUNTRIES).map(function(k){return '<option value="'+k+'">'+esc(C.COUNTRIES[k][0])+' (+'+C.COUNTRIES[k][1]+')</option>'}).join("");
 $("prev").addEventListener("click",function(){var n=S.R.pairs.length;S.i=(S.i+n-1)%n;showPair()});
 $("next").addEventListener("click",function(){S.i=(S.i+1)%S.R.pairs.length;showPair()});
-["pairs","live"].forEach(function(k){$("t-"+k).addEventListener("click",function(){mode(k)});$("t-"+k).addEventListener("keydown",function(e){if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var o=k==="pairs"?"live":"pairs";mode(o);$("t-"+o).focus()}})});
-$("padbox").addEventListener("click",function(e){var b=e.target.closest(".key");if(!b)return;var k=b.getAttribute("data-k"),d=$("dial"),fresh=S.mode==="pairs"; if(fresh){d.value="";mode("live")}
-  d.value=k==="del"?d.value.replace(/\s*.$/,""):k==="+"?(d.value?d.value:"+"):d.value+k; liveView(); if(fresh){var n=document.querySelector('.key[data-k="'+k+'"]');if(n)n.focus()}});
+["pairs","live","shop"].forEach(function(k,i,T){$("t-"+k).addEventListener("click",function(){mode(k)});$("t-"+k).addEventListener("keydown",function(e){if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var o=T[(i+(e.key==="ArrowRight"?1:2))%3];mode(o);$("t-"+o).focus()}})});
+$("padbox").addEventListener("click",function(e){var b=e.target.closest(".key");if(!b)return;var k=b.getAttribute("data-k"),shop=S.mode==="shop",d=$(shop?"code":"dial"),fresh=S.mode==="pairs"; if(fresh){d.value="";mode("live")} if(shop&&!S.typed){d.value="";S.typed=true}
+  d.value=k==="del"?d.value.replace(/\s*.$/,""):k==="+"?(d.value?d.value:"+"):d.value+k; if(shop)shopView();else liveView(); if(fresh){var n=document.querySelector('.key[data-k="'+k+'"]');if(n)n.focus()}});
 $("dial").addEventListener("input",liveView);
+$("code").addEventListener("input",function(){S.typed=true;shopView()});
+$("code").addEventListener("focus",function(){if(!S.typed)this.select()});
+$("cprev").addEventListener("click",function(){var n=S.c.slips.length;S.ci=(S.ci+n-1)%n;shopView(true)});
+$("cnext").addEventListener("click",function(){S.ci=(S.ci+1)%S.c.slips.length;shopView(true)});
+$("b-dial").addEventListener("click",function(){var b=this;copy(C.dialString(S.c.code),function(ok){b.textContent=ok?"Copied":"Select it in the box above and copy";setTimeout(function(){shopView(true)},2000)})});
+$("b-shops").addEventListener("click",function(){var t=$("shops").value,r;if(!t.trim()){sstatus("Type at least one shop, its name and its code.",true);$("shops").focus();return}
+  r=loadShops(t,false); if(!r.shops.length){sstatus("No code found. Put the shop's name first, then its code.",true);return}
+  if(S.shops.length){$("code").value=C.group(S.shops[0].code);shopView()}
+  sstatus("Read "+many(r.shops.length,"shop","shops")+"."+(r.unread.length?" Not read: "+r.unread.slice(0,3).join("; ")+".":"")+" The keypad above now checks against them.")});
 $("hide").addEventListener("change",function(){showAll();showPair()});
 $("more").addEventListener("click",function(){S.shown+=200;showAll()});
 $("twins").addEventListener("input",function(e){var i=e.target.getAttribute("data-i");if(i==null)return;S.words[i]=e.target.value;$("o"+i).textContent=C.label(S.names[i].b.name,e.target.value)});
 $("b-copy").addEventListener("click",function(){
-  var t=C.list(S.R,S.book.iso,$("hide").checked),l=$("b-copy").querySelector("span"),done=function(){l.textContent="Copied";setTimeout(function(){l.textContent="Copy this list"},2000)};
-  function hand(){var a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.top="0";document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}a.remove();if(ok)done();else l.textContent="Select the list and copy it"}
-  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,hand);else hand()});
+  var l=$("b-copy").querySelector("span");
+  copy(C.list(S.R,S.book.iso,$("hide").checked),function(ok){l.textContent=ok?"Copied":"Select the list and copy it";if(ok)setTimeout(function(){l.textContent="Copy this list"},2000)})});
+function copy(t,then){
+  function hand(){var a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.top="0";document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}a.remove();then(ok)}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){then(true)},hand);else hand()}
 $("b-file").addEventListener("click",function(){$("file").click()});
 $("file").addEventListener("change",function(){var f=this.files&&this.files[0];if(!f)return;var me=this;
   if(f.size>8e7){status("This file is over 80 MB, too large for a contacts file. Save it again without photos.",true);return}
   status("Reading your contacts…");var r=new FileReader();r.onload=function(){own(C.bytesToText(r.result))};r.onerror=function(){status("The file could not be opened. Try saving it again.",true)};r.readAsArrayBuffer(f);try{me.value=""}catch(e){}});
 $("b-read").addEventListener("click",function(){var t=$("paste").value;if(!t.trim()){status("Type at least two people, with a name and a number on each line.",true);$("paste").focus();return}own(t)});
-paintTheme();$("dial").value="0780 003 712";load(C.sample(),"RW",true);
+paintTheme();$("dial").value="0780 003 712";load(C.sample(),"RW",true);$("code").value="003 416";loadShops(C.sampleShops(),true);
+if(/^#shop/.test(location.hash))mode("shop"); window.addEventListener("hashchange",function(){if(/^#shop/.test(location.hash))mode("shop")});
 })();
 </script>
 <script src="/visits.js" defer></script>
