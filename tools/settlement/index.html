@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="light">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="worker-src 'self' blob:; script-src 'self' 'sha256-aW8QK25sZcW8yL9RlqQc6XtIbuo9ND7w+8ff1w6RHh8=' 'sha256-gHSlwtirXLo1G6vLrCVwFDZfB66/3ZK5j0Pv5jsBv8g=' 'sha256-z/rcIKi3m4hPgaHMsqPoFKdlpdr4NmM+sfrK089xXD8=' 'sha256-IToLeBPVeZzK8s285lwgzbFgt4YUDNX2/XQPQkcbUic=' 'sha256-RV9Qox0lCAX3ZSMJSK7exVja8a4CgA2J/qECgq3UZg8=' 'sha256-NBPWyWnfWsVN72IvnlHRRI09dtn3McxACncjzfRG5LI=' 'sha256-OE6oQeuZmmrcm01WVv61PWFJjyeTYn6ilw4yx4KYPOw=' 'sha256-F+IXjqalHeSva+MnIMg6MOW++Ypr2mUbU0jXdXZnLLE=' 'sha256-fSUICCK/l4SBSge+/1B76aLG/4nb0ezTvKrR4WFOXLE='"><link rel="preload" as="font" type="font/woff2" crossorigin href="/f/archivo-cd2b3d51.woff2"><script>(function(r,t){try{if(localStorage.getItem("saano_theme")==="dark")t="dark"}catch(e){}r.setAttribute("data-theme",t);addEventListener("beforeprint",function(){t=r.getAttribute("data-theme");r.setAttribute("data-theme","light")});addEventListener("afterprint",function(){r.setAttribute("data-theme",t)})})(document.documentElement,"light")</script>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="worker-src 'self' blob:; script-src 'self' 'sha256-aW8QK25sZcW8yL9RlqQc6XtIbuo9ND7w+8ff1w6RHh8=' 'sha256-gHSlwtirXLo1G6vLrCVwFDZfB66/3ZK5j0Pv5jsBv8g=' 'sha256-yDVQQzlmhY4AUBWyBR6rudNAF0dkUgBjJms93a1I3kM=' 'sha256-F4RDgvYw2pcTKIzQH5r17H/O5ocJsSsp0mn4atmgOxo=' 'sha256-RV9Qox0lCAX3ZSMJSK7exVja8a4CgA2J/qECgq3UZg8=' 'sha256-NBPWyWnfWsVN72IvnlHRRI09dtn3McxACncjzfRG5LI=' 'sha256-OE6oQeuZmmrcm01WVv61PWFJjyeTYn6ilw4yx4KYPOw=' 'sha256-F+IXjqalHeSva+MnIMg6MOW++Ypr2mUbU0jXdXZnLLE=' 'sha256-fSUICCK/l4SBSge+/1B76aLG/4nb0ezTvKrR4WFOXLE='"><link rel="preload" as="font" type="font/woff2" crossorigin href="/f/archivo-cd2b3d51.woff2"><script>(function(r,t){try{if(localStorage.getItem("saano_theme")==="dark")t="dark"}catch(e){}r.setAttribute("data-theme",t);addEventListener("beforeprint",function(){t=r.getAttribute("data-theme");r.setAttribute("data-theme","light")});addEventListener("afterprint",function(){r.setAttribute("data-theme",t)})})(document.documentElement,"light")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Settlement Checker · SAANO</title>
 <meta property="og:type" content="website">
@@ -222,7 +222,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
         <p class="brandline">Interconnect &amp; interoperability</p>
         <h1 class="title">Settlement Checker</h1>
         <p class="dec">What do we and our partner disagree on, and what is it worth?</p>
-        <p class="subtitle">Match your records against your partner's or the switch's, day by day and route by route, and see exactly what is in dispute and what it is worth.</p>
+        <p class="subtitle">Match your records against your partner's or the switch's, day by day and route by route, or payment by payment when both files carry the reference, and see exactly what is in dispute and what it is worth.</p>
         <p class="why"><span class="why-k">Why now</span>As reported on 9 October 2026, eKash carried 28.9 million transactions a month and the central bank is working with sending and receiving institutions to resolve transfers that stalled between them. <a href="https://www.ktpress.rw/2026/10/bnr-moves-to-tackle-delayed-ekash-transfers/" target="_blank" rel="noopener">KT Press, 9 Oct 2026 ↗</a></p>
       </div>
       <button class="theme" id="theme" type="button" aria-label="Theme: light or dark">◐ Theme</button>
@@ -238,9 +238,10 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
   </section>
   <section class="intake" id="intake">
     <div class="intake-in">
-      <div class="drops two"><div class="drop" id="drop0"><h2>Your records</h2><p>Your daily totals per route, partner or counterparty, as CSV.</p><div class="btns"><button class="btn" id="pick0" type="button">Choose a CSV file</button></div><input id="file0" type="file" accept=".csv,text/csv" hidden><p class="fname" id="fn0"></p></div><div class="drop" id="drop1"><h2>Their records</h2><p>The partner's or the switch's report for the same days, as CSV.</p><div class="btns"><button class="btn" id="pick1" type="button">Choose a CSV file</button></div><input id="file1" type="file" accept=".csv,text/csv" hidden><p class="fname" id="fn1"></p></div></div><div class="runrow"><button class="btn" id="runbtn" type="button" disabled>Compare</button><button class="btn ghost" id="sample" type="button">Run the sample again</button></div>
+      <div class="drops two"><div class="drop" id="drop0"><h2>Your records</h2><p>Your daily totals per route, partner or counterparty, or one row per payment, as CSV.</p><div class="btns"><button class="btn" id="pick0" type="button">Choose a CSV file</button></div><input id="file0" type="file" accept=".csv,text/csv" hidden><p class="fname" id="fn0"></p></div><div class="drop" id="drop1"><h2>Their records</h2><p>The partner's or the switch's report for the same days, as CSV.</p><div class="btns"><button class="btn" id="pick1" type="button">Choose a CSV file</button></div><input id="file1" type="file" accept=".csv,text/csv" hidden><p class="fname" id="fn1"></p></div></div><div class="runrow"><button class="btn" id="runbtn" type="button" disabled>Compare</button><button class="btn ghost" id="sample" type="button">Run the sample again</button><button class="btn ghost" id="sample2" type="button">Sample payment by payment</button></div>
       <p class="hint">Expected columns in both files, matched loosely: <b>date</b>, <b>route</b> (or partner, counterparty, participant), and <b>minutes</b>, <b>transactions</b> or another count, with an optional <b>amount</b>. Rows are summed per date and route, then matched; a difference counts when it is above your threshold or one side has no figure. Both files are read in your browser and never leave this page.</p>
-      <div class="assume"><label>Dispute threshold, %<input data-in="tol" type="number" step="any" value="1"></label><label>Value per unit, RWF, if no amount<input data-in="rate" type="number" step="any" value=""></label></div>
+      <p class="hint">One row per payment works too: <b>transaction reference</b>, <b>time</b> and <b>amount</b>, with an optional <b>settlement date</b> and <b>status</b>. The shared reference is matched first. A repeat of the same reference and amount counts once, a payment on two dates is marked as midnight or as a late record, and the settlement date stays apart from the payment date.</p>
+      <div class="assume"><label>Dispute threshold, %<input data-in="tol" type="number" step="any" value="1"></label><label>Value per unit, RWF, if no amount<input data-in="rate" type="number" step="any" value=""></label><label>Hours their clock runs ahead, if times carry no zone<input data-in="ahead" type="number" step="any" value="0"></label></div>
       <div class="runs" id="runs" aria-live="polite"></div>
       <div class="unlock" id="unlock" hidden>
         <button class="uclose" id="uclose" type="button" aria-label="Close">×</button>
@@ -272,8 +273,66 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
   <p class="foot"><a href="/privacy/" style="color:inherit">Privacy</a></p>
 </main>
 <script>
+/* Payment by payment: used when both files carry a transaction reference. The reference is matched first; days are compared after. */
+var PAY=(function(){
+ var MIN=60000, DAY=86400000, NEAR=5*MIN, REF=/^(transaction_(id|ref|reference|no|number)|trans(action)?_?id|txn_?(id|ref|reference)|trx_?id|tx_?id|payment_(id|ref|reference)|receipt(_(no|number|id))?|external_(id|ref|reference)|shared_ref(erence)?|end_to_end_id|rrn|reference(_(no|number|id))?|ref(_(no|number|id))?)$/,
+  WHEN=/^(transaction|payment|txn|trx|event|created|initiated|paid|completed|posted|local|recorded)?_?(date_?time|timestamp|time|at|date|on|utc)(_(utc|local))?$/, SETT=/^(settle(ment|d)?|value|clearing)_?(date|day|on|at|time)$/, AMT=/^(amount|amt|value|total|paid|credit|transaction_amount|payment_amount)(_(rwf|kes|ugx|tzs|usd))?$/, STAT=/^(status|state|result|transaction_status|payment_status)$/, FAIL=/fail|reject|declin|cancel|expired|timed? ?out/i;
+ function find(H,re,not){ for(var i=0;i<H.length;i++) if(re.test(H[i])&&!(not&&not.test(H[i]))) return H[i]; return null; }
+ function cols(P){ var H=P.header, ts=H.filter(function(h){return WHEN.test(h)&&!SETT.test(h);}); ts.sort(function(a,b){ return (/time|_at$|utc/.test(b)?1:0)-(/time|_at$|utc/.test(a)?1:0); });
+  return {ref:find(H,REF),t:ts[0]||null,a:find(H,AMT),s:find(H,SETT),st:find(H,STAT)}; }
+ function filled(P,c){ var n=0; P.rows.forEach(function(r){ if(String(r[c]||"").trim()) n++; }); return P.rows.length&&n/P.rows.length>=0.5; }
+ function detect(ps){ var A=cols(ps[0]), B=cols(ps[1]); return A.ref&&B.ref&&A.t&&B.t&&A.a&&B.a&&filled(ps[0],A.ref)&&filled(ps[1],B.ref)?[A,B]:null; }
+ function z2(n){ return String(n).padStart(2,"0"); }
+ function ymd(ms){ var d=new Date(ms); return d.getUTCFullYear()+"-"+z2(d.getUTCMonth()+1)+"-"+z2(d.getUTCDate()); }
+ /* A time as that book wrote it (wall), its day, and the true moment when the file gives the zone */
+ function when(v,U){ var s=String(v==null?"":v).trim(), t=U.time(s); if(isNaN(t)) return null; var ep=/^\d{10}(\d{3})?$/.test(s), m=s.match(/\d{1,2}:\d{2}(?::\d{2}(?:\.\d+)?)?\s*(Z|[+-]\d{2}:?\d{2})$/), has=ep||/\d{1,2}:\d{2}/.test(s), wall, inst=null;
+  if(ep){ wall=inst=t; } else if(m){ inst=t; var o=0; if(m[1]!=="Z"){ var q=m[1].replace(":",""); o=(q[0]==="-"?-1:1)*(parseInt(q.slice(1,3),10)*60+parseInt(q.slice(3,5),10)); } wall=t+o*MIN; }
+  else { var d=new Date(t); wall=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),d.getHours(),d.getMinutes(),d.getSeconds()); }
+  return {wall:wall,inst:inst,day:ymd(wall),has:has}; }
+ function clock(w){ if(!w) return "—"; return w.has?w.day+" "+new Date(w.wall).toISOString().slice(11,16):w.day; }
+ function read(P,c,U){ var out=[], bad=0, failed=0, noref=0, raw={}; P.rows.forEach(function(r){ if(c.st&&FAIL.test(r[c.st]||"")){ failed++; return; } var w=when(r[c.t],U), a=U.num(r[c.a]), k=String(r[c.ref]||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+   if(!w||isNaN(a)){ bad++; return; } raw[w.day]=(raw[w.day]||0)+a; if(!k){ noref++; return; } var s=c.s?when(r[c.s],U):null; out.push({k:k,ref:String(r[c.ref]).trim(),w:w,a:a,s:s?s.day:null}); });
+  var m={}, reps=[]; out.sort(function(x,y){return x.w.wall-y.w.wall;}); out.forEach(function(x){ var g=m[x.k]; if(!g){ m[x.k]={k:x.k,ref:x.ref,w:x.w,a:x.a,s:x.s,n:1}; g=m[x.k]; g.one=x.a; return; }
+   if(Math.abs(x.a-g.one)<0.5){ g.n++; reps.push({ref:x.ref,a:x.a,first:g.w,again:x.w,over:x.w.day!==g.w.day}); } else { g.a+=x.a; g.mixed=true; } });
+  return {m:m,reps:reps,bad:bad,failed:failed,noref:noref,raw:raw}; }
+ function analyse(ps,c,inp,U){ var X=read(ps[0],c[0],U), Y=read(ps[1],c[1],U), ah=U.num(inp.ahead), R={pay:true,same:[],night:[],late:[],nowhy:[],amt:[],onlyA:[],onlyB:[],settled:[],setDiff:0,hasS:!!(c[0].s||c[1].s),A:X,B:Y,days:{}}; if(isNaN(ah)) ah=0;
+  function day(d){ return R.days[d]||(R.days[d]={ra:X.raw[d]||0,rb:Y.raw[d]||0,a:0,b:0}); } Object.keys(X.raw).concat(Object.keys(Y.raw)).forEach(day);
+  Object.keys(X.m).forEach(function(k){ var a=X.m[k], b=Y.m[k], d=day(a.w.day); d.a+=a.a; if(!b){ R.onlyA.push(a); return; } d.b+=b.a; var p={a:a,b:b};
+   if(a.w.has&&b.w.has) p.lag=(a.w.inst!==null&&b.w.inst!==null)?b.w.inst-a.w.inst:b.w.wall-ah*60*MIN-a.w.wall;
+   if(a.s&&a.s>a.w.day||b.s&&b.s>b.w.day) R.settled.push(p); if(a.s&&b.s&&a.s!==b.s) R.setDiff++;
+   if(Math.abs(a.a-b.a)>=0.5) R.amt.push(p); else if(a.w.day===b.w.day) R.same.push(p); else if(p.lag===undefined) R.nowhy.push(p); else if(Math.abs(p.lag)<=NEAR) R.night.push(p); else R.late.push(p); });
+  Object.keys(Y.m).forEach(function(k){ if(!X.m[k]){ var b=Y.m[k]; R.onlyB.push(b); day(b.w.day).b+=b.a; } });
+  R.matched=R.same.length+R.night.length+R.late.length+R.nowhy.length+R.amt.length; if(!R.matched&&!R.onlyA.length&&!R.onlyB.length) throw "No rows with a readable reference, time and amount."; if(!R.matched) throw "No transaction reference appears in both files. Check that both sides export the same shared reference, not each system's own number.";
+  R.gross=0; Object.keys(R.days).forEach(function(d){ R.gross+=Math.abs(R.days[d].ra-R.days[d].rb); });
+  R.open=0; R.amt.forEach(function(p){R.open+=Math.abs(p.a.a-p.b.a);}); R.onlyA.concat(R.onlyB).forEach(function(x){R.open+=Math.abs(x.a);}); R.nOpen=R.amt.length+R.onlyA.length+R.onlyB.length; return R; }
+ function apart(ms){ var m=Math.round(Math.abs(ms)/MIN); return m<1?"under 1 min":m<60?m+" min":Math.floor(m/60)+" h"+(m%60?" "+m%60+" min":""); }
+ function render(R,inp,U,ctx){ function pl(n,a,b){ return U.fmt(n)+" "+(n===1?a:b||a+"s"); } var reps=R.A.reps.concat(R.B.reps), over=reps.filter(function(r){return r.over;}).length, two=R.night.length+R.late.length+R.nowhy.length;
+  var why=[]; if(R.night.length) why.push("<b>"+pl(R.night.length,"payment")+"</b> at the same moment on either side of midnight"); if(R.late.length) why.push("<b>"+pl(R.late.length,"payment")+"</b> recorded late, on another day"); if(R.nowhy.length) why.push("<b>"+pl(R.nowhy.length,"payment")+"</b> on two different days"); if(reps.length) why.push("<b>"+pl(reps.length,"repeat")+"</b> of a reference already booked");
+  var v="Matched by transaction reference first, <b>"+U.fmt(R.matched)+"</b> payments are in both books. Compared day by day, the books differ by <b>"+U.rwf(R.gross)+"</b>, counted both ways. "+(R.nOpen?"Only <b>"+pl(R.nOpen,"payment")+"</b> need settling, worth <b>"+U.rwf(R.open)+"</b>.":"No payment needs settling.")+(why.length?" Not real gaps: "+(why.length>1?why.slice(0,-1).join(", ")+" and "+why[why.length-1]:why[0])+".":"");
+  if(!R.nOpen) v=v.replace("Not real gaps","What makes the days differ");
+  var tiles=[U.tile("Gap by daily total",U.rwf(R.gross),"both ways, "+pl(Object.keys(R.days).length,"day"),R.gross?"warn":"good"),U.tile("Really open",U.rwf(R.open),pl(R.nOpen,"payment"),R.nOpen?"bad":"good"),U.tile("On two dates",U.fmt(two),R.night.length+" midnight, "+R.late.length+" late",two?"warn":"good"),U.tile("Booked twice",U.fmt(reps.length),over?over+" after midnight":"same reference again",reps.length?"warn":"good")], S=[];
+  S.push({title:"Where each payment stands",cap:"Every reference once, after matching",html:U.stack([{label:"Same day, same amount",v:R.same.length,text:U.fmt(R.same.length),color:"var(--accent)"},{label:"Same moment, two dates",v:R.night.length,text:U.fmt(R.night.length),color:"var(--accent2)"},{label:"Recorded late",v:R.late.length,text:U.fmt(R.late.length),color:"var(--warn)"},{label:"Two dates, no time given",v:R.nowhy.length,text:U.fmt(R.nowhy.length),color:"var(--dim)"},{label:"Open",v:R.nOpen,text:U.fmt(R.nOpen),color:"var(--bad)"}])});
+  var ds=Object.keys(R.days).sort(), DD=ds.slice().sort(function(a,b){return Math.abs(R.days[b].ra-R.days[b].rb)-Math.abs(R.days[a].ra-R.days[a].rb);}).slice(0,14).sort();
+  S.push({title:"Day by day, before and after matching",cap:U.of("Before: each book's own date. After: every payment once, on your date",14,ds.length),html:U.table(["Date","Yours","Theirs","Gap before","Gap after"],DD.map(function(d){ var x=R.days[d], g=x.a-x.b; return [d,U.rwf(x.ra),U.rwf(x.rb),{t:U.rwf(x.ra-x.rb),cls:Math.abs(x.ra-x.rb)>=0.5?"flag":""},{t:U.rwf(g),cls:Math.abs(g)>=0.5?"flag":""}]; }),[1,2,3,4])});
+  var T=R.late.concat(R.night,R.nowhy); if(T.length) S.push({title:"One payment, two dates",cap:U.of("Late records first, then the ones that only cross midnight",14,T.length),html:U.table(["Reference","Your time","Their time","Amount","Why"],T.slice(0,14).map(function(p){ return [p.a.ref,clock(p.a.w),clock(p.b.w),U.rwf(p.a.a),p.lag===undefined?"no time in the file":Math.abs(p.lag)<=NEAR?"same moment, two clocks":(p.lag<0?"yours ":"theirs ")+apart(p.lag)+" later"]; }),[3])});
+  if(reps.length) S.push({title:"Booked twice",cap:U.of("The same reference and amount again. Counted once here",10,reps.length),html:U.table(["Reference","First","Again","Amount","Whose book"],reps.slice().sort(function(a,b){return (b.over-a.over)||b.a-a.a;}).slice(0,10).map(function(r){ return [r.ref,clock(r.first),clock(r.again),U.rwf(r.a),R.A.reps.indexOf(r)>=0?"yours":"theirs"]; }),[3])});
+  var O=R.onlyA.map(function(x){return [x.w.day,x.ref,U.rwf(x.a),"—",x.a,"not in their book"];}).concat(R.onlyB.map(function(x){return [x.w.day,x.ref,"—",U.rwf(x.a),x.a,"not in your book"];}),R.amt.map(function(p){return [p.a.w.day,p.a.ref,U.rwf(p.a.a),U.rwf(p.b.a),p.a.a-p.b.a,"amount differs by "+U.rwf(Math.abs(p.a.a-p.b.a))];}));
+  if(O.length) S.push({title:"Open payments, largest first",cap:U.of("These need a decision between the two sides",12,O.length),html:U.table(["Date","Reference","Yours","Theirs","Why"],O.sort(function(a,b){return Math.abs(b[4])-Math.abs(a[4]);}).slice(0,12).map(function(o){return [o[0],o[1],o[2],o[3],{t:o[5],cls:"flag"}];}),[2,3])});
+  if(R.hasS){ var sa=0; R.settled.forEach(function(p){sa+=p.a.a;}); S.push({title:"Payment date and settlement date",cap:"Kept apart: the days above use the payment date only",html:'<p class="note-s">'+U.fmt(R.settled.length)+" of "+U.fmt(R.matched)+" matched payments ("+U.rwf(sa)+") settled a day or more after the payment. "+(R.setDiff?U.fmt(R.setDiff)+" carry a different settlement date in each book.":"Where both books give a settlement date, it is the same.")+"</p>"}); }
+  var n=[], q=R.A, w=R.B; if(q.bad+w.bad) n.push(pl(q.bad+w.bad,"row")+" without a readable time or amount left out"); if(q.failed+w.failed) n.push(pl(q.failed+w.failed,"failed attempt")+" left out"); if(q.noref+w.noref) n.push(pl(q.noref+w.noref,"row")+" without a reference counted in the daily totals only"); if(n.length) S.push({title:"Left out",cap:"So the figures above can be checked",html:'<p class="note-s">'+n.join("; ")+".</p>"});
+  var L=["SETTLEMENT CHECK, PAYMENT BY PAYMENT — "+ctx.name.toUpperCase(),U.fmt(R.matched)+" payments in both books   |   Prepared by Frutos Kamanzi, Founder, SAANO AI NETWORKS","","FINDING","- Gap by daily total: "+U.rwf(R.gross)+", counted both ways","- Really open: "+pl(R.nOpen,"payment")+", "+U.rwf(R.open)+" ("+R.onlyA.length+" only yours, "+R.onlyB.length+" only theirs, "+R.amt.length+" with another amount)","- Same moment on two dates: "+R.night.length,"- Recorded late, on another day: "+R.late.length]; if(R.nowhy.length) L.push("- Two dates, no time in the file: "+R.nowhy.length); L.push("- Same reference booked again: "+reps.length+(over?", "+over+" of them after midnight":"")); if(R.hasS) L.push("- Settled a day or more after the payment: "+R.settled.length);
+  L.push("","NEXT STEP","- Agree one rule with the other side: match on the reference, book on the payment date of one named clock,","  and treat a repeat of the same reference as the same payment."); L.push("","Note: a trial read. Figures are indicative until run on your full records."); return {verdict:v,tiles:tiles,sections:S,summary:L.join("\n")}; }
+ /* Made-up sample: a wallet kept in Nairobi, shops in Kigali, three nights around New Year */
+ function sample(){ var s=20261231, r=function(){ s=(s*1103515245+12345)&0x7fffffff; return s/0x7fffffff; }, T0=Date.UTC(2026,11,29,22), A=[], B=[]; function iso(t,h){ return new Date(t+h*60*MIN).toISOString().slice(0,19)+"+0"+h+":00"; } function nx(t,h){ return ymd(t+h*60*MIN+DAY); }
+  for(var i=0;i<420;i++){ var h=r()<0.22?22.6+1.8*r():7+15.8*r(), t=T0+(Math.floor(r()*3)*24+h)*60*MIN+Math.floor(r()*59)*1000, a=Math.round((800+24000*r()*r())/100)*100, ref="MP"+String(7310000+i*37), g=(3+Math.floor(r()*35))*1000, late=i%83===5, sh=late?(70+Math.floor(r()*480))*MIN:g; if(late) t=T0+(Math.floor(i/83)%3*24+22.9-0.5*r())*60*MIN;
+   if(i%139!==60) A.push([t+sh,ref,a,2]); if(i%211!==100) B.push([t,ref,i===250?a+1500:a,3]); if(i%61===9) A.push([t+sh+(12+Math.floor(r()*95))*MIN,ref,a,2]); if(i===300) B.push([t+9*MIN,ref,a,3]); }
+  function csv(X){ X.sort(function(x,y){return x[0]-y[0];}); return "transaction_ref,transaction_time,amount,settlement_date\n"+X.map(function(x){ return [x[1],iso(x[0],x[3]),x[2],nx(x[0],x[3])].join(","); }).join("\n"); } return [csv(A),csv(B)]; }
+ return {detect:detect,analyse:analyse,render:render,sample:sample};
+})();
+
 var TOOL={
  analyse:function(ps,inp,U){
+  var pc=PAY.detect(ps); if(pc) return PAY.analyse(ps,pc,inp,U);
   function cols(P){ var H=P.header; return {d:U.pick(H,["date","day","traffic_date","settlement_date","value_date","period"]),
     r:U.pick(H,["route","partner","counterparty","participant","trunk","destination","operator","carrier","institution"]),
     u:U.pick(H,["minutes","transactions","calls","sms","messages","units","count","volume","quantity","events"]),
@@ -302,6 +361,7 @@ var TOOL={
   return R;
  },
  render:function(R,inp,U,ctx){
+  if(R.pay) return PAY.render(R,inp,U,ctx);
   var P=R.pairs, fl=P.filter(function(p){return p.flag;}), nd=Object.keys(R.days).length, rs=Object.keys(R.routes).map(function(k){return R.routes[k];});
   var gap=R.UA-R.UB, gp=Math.max(R.UA,R.UB)?gap/Math.max(R.UA,R.UB)*100:0, hasV=R.useA||(R.useU&&R.rate>0);
   var net=0, gross=0; P.forEach(function(p){ if(p.val!==null){ net+=p.val; if(p.flag) gross+=Math.abs(p.val); } });
@@ -603,6 +663,7 @@ for(var i=0;i<CFG.files;i++)(function(i){
 })(i);
 if(CFG.files===2){ $("runbtn").addEventListener("click",function(){ isSample=false; go([texts[0],texts[1]]); }); }
 $("sample").addEventListener("click",function(){ isSample=true; go(SAMPLES); });
+$("sample2").addEventListener("click",function(){ isSample=true; go(PAY.sample()); });
 
 function go(arr){
   errEl.hidden=true;
@@ -637,7 +698,7 @@ function gate(){
   $("gate").scrollIntoView({behavior:"smooth",block:"center"});
 }
 $("foot").textContent=CFG.foot;
-first=true; isSample=true; go(SAMPLES); first=false;
+first=true; isSample=true; go(location.hash==="#payments"?PAY.sample():SAMPLES); first=false;
 G.init();
 })();
 </script>
