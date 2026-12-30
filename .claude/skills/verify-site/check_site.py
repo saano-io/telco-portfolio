@@ -5,7 +5,10 @@
 
 Exit code 0 when every check passes, 1 when one fails.
 """
+import base64
+import hashlib
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -101,8 +104,9 @@ def main():
     report("title, description and canonical of listed pages", len(listed), wrong)
 
     tools = {rel: text for rel, text in pages.items() if rel.startswith("tools/")}
+    # Scripts packed into a page (data-from) are copies of files checked just below; the visit counter is read by hand
     wrong = [f"{rel}: {hit.group(0).strip()}" for rel, text in tools.items()
-             for _, body in SCRIPT.findall(text) for hit in SENDS.finditer(body.replace(KNOWN, ""))]
+             for attrs, body in SCRIPT.findall(text) if "data-from=" not in attrs for hit in SENDS.finditer(body.replace(KNOWN, ""))]
     code = [p for p in files if p.suffix == ".js" and p.relative_to(root).parts[0] == "tools"]  # the shared kit and each tool.js
     wrong += [f"{p.relative_to(root).as_posix()}: {hit.group(0).strip()}" for p in code for hit in SENDS.finditer(p.read_text(encoding="utf-8"))]
     report("tool pages and their scripts that could send data out", len(tools) + len(code), wrong)
@@ -114,6 +118,31 @@ def main():
             if src and urlsplit(urljoin(BASE + rel, unescape(src[1]))).netloc != HOST:
                 wrong.append(f"{rel}: {src[1]}")
     report("pages that load a script from another site", len(pages), wrong)
+
+    # Each page lists the fingerprints of the scripts it may run. A script without one would be refused by the browser.
+    count, wrong = 0, []
+    for rel, text in pages.items():
+        policy = re.search(r'<meta http-equiv="Content-Security-Policy" content="worker-src \'self\' blob:; script-src \'self\'([^"]*)">', text)
+        if not policy:
+            continue
+        for attrs, body in SCRIPT.findall(text):
+            if re.search(r"\bsrc=", attrs) or "json" in attrs:
+                continue
+            count += 1
+            if "'sha256-" + base64.b64encode(hashlib.sha256(body.encode()).digest()).decode() + "'" not in policy[1]:
+                wrong.append(f"{rel}: a script is not on the page's own list. Run scripts/pack.mjs")
+    report("scripts on their page's own list", count, wrong)
+
+    outside = [f"{rel}: {hit}" for rel, text in pages.items() if not rel.startswith("momo/")
+               for hit in re.findall(r"https://fonts\.(?:googleapis|gstatic)\.com", SCRIPT.sub("", text))]
+    report("pages that load fonts from another company", len(pages), outside)
+
+    pack = Path(__file__).resolve().parents[3] / "scripts/pack.mjs"
+    done = subprocess.run(["node", str(pack), str(root), "--check"], capture_output=True, text=True) if shutil.which("node") and os.environ.get("NODE_PATH") else None
+    if done is None or "Cannot find module" in done.stderr:
+        print("skip packed pages: set NODE_PATH to a folder with esbuild, so this was NOT checked")
+    else:
+        report("packed pages that match their sources", len(pages), [line for line in done.stdout.splitlines() if line.startswith("out of date")] or ([] if done.returncode == 0 else [done.stderr[:200]]))
 
     headers = (root / "_headers").read_text(encoding="utf-8").lower() if (root / "_headers").is_file() else ""
     needed = ["content-security-policy:", "x-frame-options:", "x-content-type-options:", "referrer-policy:", "permissions-policy:"]
@@ -129,7 +158,8 @@ def main():
         guarded += 1
         if not rel.endswith("/index.html") and rel != "tools/index.html" and "Content-Security-Policy" not in text[:1500]:
             wrong.append(f"{rel}: a page people download must carry its own Content-Security-Policy, high in the head")
-        if "/tools/kit/kit.js" in text or not re.search(r"FileReader|\.arrayBuffer\(\)|\.files\b", text):
+        own = SCRIPT.sub(lambda m: "" if "data-from=" in m[1] else m[0], text)
+        if "/tools/kit/kit.js" in text or not re.search(r"FileReader|\.arrayBuffer\(\)|\.files\b", own):
             continue
         if "U.pick=function" in text:
             good = "rep.appendChild(U.safe(H))" in text and "rep.innerHTML=" not in text and "f.size>" in text

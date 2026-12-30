@@ -9,19 +9,21 @@ Work from evidence: report what a command printed or a page showed, never what s
 
 `SITE` below is the folder with the checkout of the `site` branch (see `CLAUDE.md`).
 
-## 1. Site checks (about 15 seconds)
+## 1. Pack, then site checks (about 30 seconds)
 
 ```sh
+npm install --prefix /tmp/saano-verify jsdom esbuild
+export NODE_PATH=/tmp/saano-verify/node_modules
+node scripts/pack.mjs SITE
 python3 -I .claude/skills/verify-site/check_site.py SITE
 ```
 
-Covers internal links, short addresses, sitemap, titles and canonical addresses, structured data, script syntax, tool pages that could send data out, pages that don't open in the light theme, and files that look like they hold a key.
+Covers internal links, short addresses, sitemap, titles and canonical addresses, structured data, script syntax, tool pages that could send data out, pages that don't open in the light theme, scripts missing from their page's own list, packed copies older than their source, fonts from another company, and files that look like they hold a key.
 
 ## 2. Tool samples (about 4 minutes for all 265; run them in parts)
 
 ```sh
-npm install --prefix /tmp/saano-verify jsdom
-NODE_PATH=/tmp/saano-verify/node_modules node .claude/skills/verify-site/check_samples.mjs SITE
+node .claude/skills/verify-site/check_samples.mjs SITE
 ```
 
 Add tool names after `SITE` to run only those. After a change to `tools/kit/`, run all of them: split the names of `tools/checks.json` over four or more runs side by side. A changed finding is a failure until you can say why the new figure is right; only then update `expect` in `tools/checks.json`.

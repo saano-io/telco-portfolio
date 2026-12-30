@@ -6,7 +6,7 @@
 - Every page carries `<html lang="en" data-theme="light">` and the short theme script at the top of the head, so nothing flashes in the wrong colours while it loads. Copy both from a neighbouring page.
 - Text on a coloured chart area must be readable in both themes: use `--mix` as the second colour of a tint and `--lo` for the text on it.
 - Colours come from the variables at the top of each page (`--bg`, `--panel`, `--ink`, `--dim`, `--line`, `--accent`). Use those, not new hex values, and set both the light and the dark value.
-- Text is Archivo; labels and figures use the `--mono` stack.
+- Text is Archivo; labels and figures use the `--mono` stack. Write the list as `"Archivo",ArA,ArR,system-ui,...`: ArA and ArR hold the same width until Archivo has loaded, so nothing jumps. Weights 400 to 900, widths 78% and 100% to 125%.
 - Each tool and each subject page has its own layout and accent. Don't turn them into one template, and don't copy a neighbour's layout for a new page.
 
 ## Behaviour

@@ -1,6 +1,6 @@
 # SAANO site and browser tools
 
-Static HTML, CSS and JavaScript. No framework, no build step, no package file.
+Static HTML, CSS and JavaScript. No framework and no package file. One step before publishing: `scripts/pack.mjs`, below.
 
 ## Branches: read this first
 
@@ -19,15 +19,30 @@ If git answers that `origin/site` is unknown, the clone is of one branch only: r
 
 A push to `site` is a publication. Show the owner the change and get a yes first, unless they already said to publish it. To undo, `git revert` the commit and push.
 
+## Every page holds everything it needs
+
+Since 30 December 2026 a page carries its styles, its scripts and the tool's code inside its own HTML, so it opens in one request and a saved copy runs without a connection. The parts marked `data-from="/line.js"` and the like are smaller copies made by the pack step. Edit the source file they name, never the copy, then:
+
+```sh
+npm install --prefix /tmp/saano-verify jsdom esbuild
+NODE_PATH=/tmp/saano-verify/node_modules node scripts/pack.mjs SITE
+```
+
+- A new page may be written with ordinary `<link rel="stylesheet">` and `<script src defer>` lines. The pack step takes them in.
+- The step also writes the page's list of allowed scripts. Any change to a script inside a page, by hand too, needs it again, or the browser refuses the script.
+- Kept as files on purpose: the fonts in `f/` (one download serves every page), pictures, films, and the spreadsheet reader (950 kB, needed only for an Excel file).
+
 ## What is where on `site`
 
 - `index.html`: home page, with prices at `#prices`
 - `tools/<name>/index.html`: one tool per page, everything inline; `tools/checks.json` holds the finding each sample must give
-- The 234 catalogue tools (all but the Cause Decoder) are different: each folder holds a generated `index.html`, its own code in `tool.js` and a `thumb.webp`, and all share `tools/kit/kit.js` and `kit.css` for files, charts, downloads and trial runs. Fix one tool in its `tool.js`; fix the page parts or the list between `<!--cat-->` and `<!--/cat-->` in `tools/index.html` with the generator, which the owner keeps with the separate calculations in the project files under `saano/tools-235/src` (`README.md` there)
+- The 234 catalogue tools (all but the Cause Decoder) are different: each folder holds a generated `index.html`, its own code in `tool.js` and a `thumb.webp`, and all share `tools/kit/kit.js` and `kit.css` for files, charts, downloads and trial runs. Fix one tool in its `tool.js` and pack; fix the page parts or the list between `<!--cat-->` and `<!--/cat-->` in `tools/index.html` with the generator, which the owner keeps with the separate calculations in the project files under `saano/tools-235/src` (`README.md` there)
 - `stormkeel/`, `airkeel/`, `eir/`, `training/`: one page each for the two check suites, the phone register and the course. Pictures and plain text only. Their tools, PDFs and program are not published, and stay out of this repository
 - `answers/<subject>/index.html`: field answers; `llms.txt` and `llms-full.txt` repeat them as plain text
 - `_redirects`: short addresses used in posts. Posts already point at them, so never remove one
 - `visits.js` and `functions/visits.js`: visit totals; `/privacy/` tells visitors exactly what is counted
+- `reach.js`: lets the keyboard reach a wide table and names each chart for screen readers
+- `f/`: our own copies of the fonts, with their licence. A changed font gets a new file name
 - `sitemap.xml`: every page meant for search
 
 ## Rules
