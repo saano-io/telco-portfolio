@@ -54,6 +54,9 @@
 /5g/ /#prices 302
 /s/promo /s/ 302
 /s/promo/ /s/ 302
+# The portfolio under its earlier name.
+/Frutos_Kamanzi_Portfolio_v3.0_17Oct2026.pdf /Frutos_Kamanzi_Portfolio_v3.1_30Dec2026.pdf 302
+
 # Working files of the repository, not pages.
 /wrangler.toml / 302
 /README.md / 302
