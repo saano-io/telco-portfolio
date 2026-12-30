@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><script>(function(r,t){try{if(localStorage.getItem("saano_theme")==="dark")t="dark"}catch(e){}r.setAttribute("data-theme",t);addEventListener("beforeprint",function(){t=r.getAttribute("data-theme");r.setAttribute("data-theme","light")});addEventListener("afterprint",function(){r.setAttribute("data-theme",t)})})(document.documentElement,"light")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>District Warning Test: who missed the alert, and why</title>
+<meta name="description" content="After a test of phone warnings, set the operators' records beside what people in each district say. See who missed it, what stopped it, and who can fix it.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://saano-io.pages.dev/district-warning-test/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="District Warning Test">
+<meta property="og:description" content="After a test warning: who missed it in each district, why, and who can fix it.">
+<meta property="og:url" content="https://saano-io.pages.dev/district-warning-test/">
+<meta property="og:image" content="https://saano-io.pages.dev/district-warning-test/share.png">
+<meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="District Warning Test. A band narrows at each step where people miss a test warning">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B5C66">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M4 10L60 24V40L4 54Z' fill='%230B7480'/%3E%3Ccircle cx='22' cy='58' r='5' fill='%23C2470A'/%3E%3Ccircle cx='38' cy='54' r='5' fill='%233A4BD0'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Barlow"; src:url("fonts/barlow-400.woff2") format("woff2"); font-weight:400; font-display:swap}
+@font-face{font-family:"Barlow"; src:url("fonts/barlow-500.woff2") format("woff2"); font-weight:500; font-display:swap}
+@font-face{font-family:"Barlow"; src:url("fonts/barlow-600.woff2") format("woff2"); font-weight:600; font-display:swap}
+@font-face{font-family:"Barlow"; src:url("fonts/barlow-700.woff2") format("woff2"); font-weight:700; font-display:swap}
+@font-face{font-family:"Barlow Condensed"; src:url("fonts/barlow-condensed-600.woff2") format("woff2"); font-weight:600; font-display:swap}
+@font-face{font-family:"Barlow Condensed"; src:url("fonts/barlow-condensed-700.woff2") format("woff2"); font-weight:700; font-display:swap}
+/* One band: everyone asked enters on one side, and it narrows at each step where the warning was lost. */
+:root{color-scheme:light;
+  --bg:#F3F7F8; --panel:#FFFFFF; --ink:#0D2529; --dim:#48626A; --line:#CBD9DC; --band:#0B7480; --band2:#CFE6E8; --on:#FFFFFF;
+  --O:#3A4BD0; --R:#93348F; --E:#B8430A; --N:#5B6B70; --bad:#A8241C}
+:root[data-theme="dark"]{color-scheme:dark;
+  --bg:#08191C; --panel:#0F262A; --ink:#EAF4F5; --dim:#A3BDC2; --line:#28454B; --band:#3FB6C2; --band2:#17434A; --on:#06181B;
+  --O:#97A4FF; --R:#E59BE0; --E:#FFA067; --N:#A9B8BC; --bad:#FF9C92}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg); color:var(--ink); font:400 17px/1.5 "Barlow",system-ui,-apple-system,"Segoe UI",sans-serif; -webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+a{color:inherit; text-underline-offset:3px}
+h1,h2,h3,p,ol,ul,dl,dd{margin:0}
+button,input,select,textarea{font:inherit; font-size:16px; color:inherit}
+:focus-visible{outline:3px solid var(--band); outline-offset:3px; border-radius:4px}
+.in{max-width:1240px; margin:0 auto; padding:0 max(18px,env(safe-area-inset-right,0px)) 0 max(18px,env(safe-area-inset-left,0px))}
+.bar{display:flex; justify-content:space-between; align-items:center; min-height:56px; font-weight:600}
+.bar a{text-decoration:none; padding:10px 0}
+.plain{appearance:none; background:none; border:0; min-height:44px; padding:8px 0; font-weight:600; cursor:pointer; text-decoration:underline; text-underline-offset:4px; text-align:left}
+h1{font:700 clamp(44px,11.5vw,84px)/.94 "Barlow Condensed","Barlow",sans-serif; letter-spacing:-.012em; max-width:14ch}
+h2{font:700 clamp(30px,7vw,44px)/1.02 "Barlow Condensed","Barlow",sans-serif; letter-spacing:-.008em; max-width:34ch}
+h3{font-weight:700; font-size:19px; line-height:1.3}
+.top{display:grid; grid-template-columns:minmax(0,1fr); gap:22px 56px; padding-top:14px; padding-bottom:26px}
+.q{font-size:20px; line-height:1.4; margin-top:14px; max-width:36ch; color:var(--dim)}
+.tag{display:inline-block; font-weight:600; font-size:15px; padding:3px 10px; border-radius:4px; background:var(--ink); color:var(--bg)}
+.tag.mine{background:var(--band); color:var(--on)}
+.ans{font-size:clamp(21px,5.4vw,26px); line-height:1.34; font-weight:500; margin-top:12px; max-width:38ch}
+.ans b{font-weight:700}
+.go{display:flex; flex-wrap:wrap; gap:10px 14px; margin-top:20px}
+.btn{appearance:none; display:inline-block; min-height:48px; padding:12px 20px; border-radius:6px; border:2px solid var(--band); background:var(--band); color:var(--on); font-weight:600; line-height:1.3; cursor:pointer; text-decoration:none; text-align:center}
+.btn.o{background:transparent; color:var(--ink); border-color:var(--ink)}
+.small{font-size:15px; color:var(--dim)}
+section{padding:52px 0 0; scroll-margin-top:8px}
+.lead{color:var(--dim); margin-top:10px; max-width:66ch}
+
+/* the band */
+.stage{background:var(--panel); border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:18px 0 22px}
+.pick{display:flex; gap:4px 18px; overflow-x:auto; scrollbar-width:thin; margin:0 -4px; padding:0 4px}
+.pick button{appearance:none; background:none; border:0; border-bottom:4px solid transparent; min-height:46px; padding:8px 2px; font-weight:600; white-space:nowrap; cursor:pointer; color:var(--dim)}
+.pick button[aria-pressed="true"]{color:var(--ink); border-color:var(--band)}
+#fig svg{display:block; width:100%; height:auto; margin-top:12px}
+#fig text{font-family:"Barlow",sans-serif; fill:var(--ink)}
+#fig .d{fill:var(--dim)} #fig .big{font-family:"Barlow Condensed","Barlow",sans-serif; font-weight:700} #fig .w{fill:var(--on)}
+.key{display:flex; flex-wrap:wrap; gap:4px 22px; margin-top:12px; font-size:15.5px}
+.key i{display:inline-block; width:12px; height:12px; border-radius:6px; margin-right:7px; vertical-align:-1px}
+.said{margin-top:12px; max-width:80ch}
+
+/* two accounts of one test */
+.tb{overflow-x:auto; margin-top:20px}
+table{border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums}
+th{text-align:left; font-weight:600; font-size:15px; color:var(--dim); padding:0 14px 8px 0; vertical-align:bottom; border-bottom:2px solid var(--ink)}
+td{padding:12px 14px 12px 0; border-bottom:1px solid var(--line); vertical-align:middle}
+td.n,th.n{text-align:right; white-space:nowrap}
+#two td:first-child{font-weight:700; min-width:104px}
+#two td:nth-child(2){min-width:270px; width:38%}
+#two svg{display:block; width:100%; height:44px}
+#two td:nth-child(3){min-width:180px}
+.few{display:block; font-weight:500; font-size:14.5px; color:var(--bad)}
+
+.own{display:grid; grid-template-columns:minmax(0,1fr); gap:38px 44px; margin-top:26px}
+.own>div{border-top:6px solid var(--c); padding-top:14px; min-width:0}
+.own .h{display:flex; justify-content:space-between; align-items:baseline; gap:12px}
+.own .h b{font:700 40px/1 "Barlow Condensed","Barlow",sans-serif; color:var(--c)}
+.own ol{list-style:none; padding:0}
+.own li{padding:14px 0; border-bottom:1px solid var(--line)}
+.own li>p:first-child{display:flex; justify-content:space-between; gap:12px; font-weight:600; line-height:1.35}
+.own li .small{margin-top:4px}
+.sure{font-weight:600; font-size:14.5px; color:var(--dim)}
+.apart{display:grid; grid-template-columns:minmax(0,1fr); gap:26px 44px; margin-top:22px}
+.apart dt{font-weight:700} .apart dd{color:var(--dim)} .apart dd+dt{margin-top:18px}
+
+.slots{display:grid; grid-template-columns:minmax(0,1fr); gap:30px 40px; margin-top:24px}
+.slot h3 span{display:block; font-weight:500; font-size:15px; color:var(--dim)}
+.slot p{margin-top:6px} .slot .go{margin-top:12px}
+.slot .btn{padding:10px 16px}
+textarea,input[type=text],input[type=number],input[type=time],select{width:100%; min-height:48px; border:2px solid var(--line); border-radius:6px; background:var(--panel); padding:10px 12px}
+textarea{min-height:120px; margin-top:10px; font-size:15px; resize:vertical}
+label{display:block; font-weight:600; font-size:15.5px}
+label input,label select{margin-top:5px; font-weight:400}
+.ok{font-weight:600; color:var(--band)} .no{font-weight:600; color:var(--bad)}
+.set{display:grid; grid-template-columns:minmax(0,1fr); gap:16px 28px; margin-top:26px; max-width:820px}
+#say{margin-top:16px; max-width:76ch}
+details{border-top:1px solid var(--line); margin-top:18px} details+details{margin-top:0} details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer; font-weight:600; min-height:48px; padding:12px 0}
+details .b{padding:0 0 18px; color:var(--dim); max-width:78ch} details .b li{margin-bottom:8px} details .b b{color:var(--ink)}
+.b ul,.b ol{padding-left:20px}
+
+.field{background:var(--panel); border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:44px 0; margin-top:60px}
+.qs{display:grid; grid-template-columns:minmax(0,1fr); gap:24px 56px; margin-top:22px}
+.ask{display:grid; gap:18px}
+.ask fieldset{border:0; padding:0; margin:0; min-width:0} .ask legend{font-weight:600; padding:0; font-size:18px; line-height:1.35}
+.opt{display:flex; flex-wrap:wrap; gap:8px; margin-top:8px}
+.opt button{appearance:none; min-height:48px; min-width:84px; padding:8px 16px; border:2px solid var(--line); border-radius:6px; background:none; font-weight:600; cursor:pointer}
+.opt button[aria-pressed="true"]{border-color:var(--band); background:var(--band); color:var(--on)}
+.lang{display:flex; gap:18px; margin-top:12px}
+.lang button[aria-pressed="true"]{text-decoration-thickness:3px}
+.steps{list-style:none; padding:0; margin-top:22px}
+.steps li{display:grid; grid-template-columns:minmax(0,1fr); gap:2px 28px; padding:14px 0; border-top:1px solid var(--line)}
+.steps b{font-weight:700}
+.calc{margin-top:26px; display:grid; gap:14px; max-width:560px}
+.calc output{font:700 48px/1 "Barlow Condensed","Barlow",sans-serif}
+footer{margin-top:64px; border-top:1px solid var(--line); padding:20px 0 40px; font-size:15.5px; color:var(--dim)} footer a{display:inline-block; padding:8px 0}
+#paper{display:none}
+@media (max-width:759px){ #two thead{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)} #two table,#two tbody{display:block} #two tr{display:block; padding:16px 0; border-bottom:1px solid var(--line)} #two td{display:block; border:0; padding:0; min-width:0!important; width:auto!important} #two td.n{display:inline-block; width:32%!important; margin-top:8px; vertical-align:top; text-align:left; white-space:normal} #two td.n::before{content:attr(data-l); display:block; font-size:14px; color:var(--dim)} }
+@media (min-width:760px){ .slots{grid-template-columns:repeat(3,minmax(0,1fr))} .set{grid-template-columns:repeat(2,minmax(0,1fr))} .steps li{grid-template-columns:230px minmax(0,1fr)} .apart{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (min-width:980px){
+  .top{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr); align-items:end; padding-top:26px; padding-bottom:34px}
+  .own{grid-template-columns:repeat(3,minmax(0,1fr))} .qs{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)} section{padding-top:72px}
+}
+@media (prefers-reduced-motion:no-preference){ #fig .drop{animation:fall .7s ease-out both} @keyframes fall{from{opacity:0; transform:translateY(-14px)}} }
+@media print{
+  .noprint,.bar,footer,.pick,.go{display:none!important} body{font-size:12px; background:#fff} section{padding-top:18px} .stage{border:0}
+  body.sheet>*:not(#paper){display:none!important} body.sheet #paper{display:block}
+  #paper table{font-size:11px} #paper td,#paper th{border:1px solid #333; padding:5px 4px; height:26px} #paper p{margin:4px 0} #paper h2{font-size:22px}
+}
+</style>
+</head>
+<body>
+<div class="in"><div class="bar"><a href="/">SAANO</a><button class="plain" id="theme" type="button">Dark</button></div></div>
+<main>
+<div class="in top">
+ <div><h1>District Warning Test</h1><p class="q">A test warning went out. Who missed it, what stopped it, and who can fix that before a real one?</p></div>
+ <div><span class="tag" id="tag"></span><p class="ans" id="ans" aria-live="polite"></p>
+  <div class="go noprint"><a class="btn" href="#own">Use the records of our own test</a><a class="btn o" href="#before">Plan a first test</a></div>
+  <p class="small noprint" style="margin-top:12px">Your files are read in this browser and are not sent anywhere.</p></div>
+</div>
+<div class="stage"><div class="in">
+ <div class="pick" id="pick" role="group" aria-label="Choose a district"></div>
+ <div id="fig"></div>
+ <p class="key" id="key"></p>
+ <p class="said" id="said"></p>
+</div></div>
+<div class="in">
+ <section id="accounts"><h2>Two accounts of the same test</h2><p class="lead">The square is what the operators recorded: the share of cells that sent the warning. The bar is what people said: the share who got it. The thin line is the range the true share is likely to be in.</p><div class="tb" id="two"></div></section>
+ <section id="lists"><h2>What each side takes away</h2><p class="lead" id="ownlead"></p><div class="own" id="ownb"></div>
+  <div class="go noprint"><button class="btn o" id="dl-lists" type="button">Save the three lists</button><button class="btn o" id="dl-cells" type="button">Save the cells for the readiness check</button><button class="btn o" id="pr" type="button">Print this result</button></div></section>
+ <section id="apart"><h2>Where the records disagree</h2><div class="apart" id="apartb"></div></section>
+
+ <section id="own" class="noprint"><h2>Use the records of our own test</h2><p class="lead">Three short lists, one from each side. Leave out names and phone numbers: nothing here needs them. A list from one operator or one district is enough to start.</p>
+  <div class="slots" id="slots"></div>
+  <div class="set">
+   <label>How alike people in one place answer<select id="like"><option value="1">Not alike: each answer counts in full</option><option value="2" selected>Alike: two answers count as one</option><option value="3">Very alike: three answers count as one</option></select></label>
+   <label>Too few answers when the range is wider than<select id="wide"><option value="0.1">10 points either way</option><option value="0.15" selected>15 points either way</option><option value="0.2">20 points either way</option></select></label>
+  </div>
+  <p id="trial" style="margin-top:24px; max-width:76ch"></p>
+  <div class="go"><button class="btn" id="runb" type="button">Show our result</button><button class="btn o" id="samb" type="button">Back to the sample</button></div>
+  <div id="say" role="status" aria-live="polite"></div>
+  <div id="more" hidden><h3 style="margin-top:22px">Work out your next test</h3><p style="margin-top:6px; max-width:76ch">Your trial covered one test. Write to Frutos with the date and the districts of the next one. The sample, the forms, the questions and the answers you collected stay open.</p>
+   <div class="go"><a class="btn" id="more-wa" href="https://wa.me/250788312423?text=Hello%20Frutos%2C%20we%20used%20the%20trial%20of%20District%20Warning%20Test%20and%20want%20to%20work%20out%20our%20next%20test." target="_blank" rel="noopener">Write on WhatsApp</a><a class="btn o" href="mailto:saanoainetworks@gmail.com?subject=District%20Warning%20Test">Write by email</a></div>
+   <form id="codef" class="calc" autocomplete="off"><label for="code">If SAANO gave you a code<input id="code" type="text" spellcheck="false" autocapitalize="off" placeholder="FK1"></label><div><button class="btn o" type="submit">Open with the code</button></div><p id="code-say" class="no" role="alert"></p></form></div>
+ </section>
+</div>
+
+<div class="field noprint" id="ask"><div class="in">
+ <h2>Ask people on this phone</h2><p class="lead">For the volunteers. One person at a time, eight taps. The answers stay on this phone until you save the file or clear them. It works without internet once the page is open.</p>
+ <div class="lang" id="lang" role="group" aria-label="Language of the questions"></div>
+ <div class="qs"><div class="ask" id="form"></div>
+  <div><h3 id="cnt"></h3><p class="small" style="margin-top:6px">Don't write a name or a phone number anywhere.</p>
+   <div class="go"><button class="btn" id="c-save" type="button">Save the answers as a file</button><button class="btn o" id="c-use" type="button">Use them in the result</button></div>
+   <p class="small" style="margin-top:8px">Collecting and saving has no limit. Using them in the result here starts your one trial.</p>
+   <p style="margin-top:10px"><button class="plain" id="c-clear" type="button">Clear the answers on this phone</button></p>
+   <p style="margin-top:10px"><button class="plain" id="c-paper" type="button">Print a paper sheet instead</button></p><p id="c-say" class="ok" role="status" aria-live="polite"></p></div></div>
+</div></div>
+
+<div class="in">
+ <section id="before"><h2>Before the test</h2><p class="lead">This page does not send warnings. The country's alerting authority decides whether, when and where a test goes out.</p>
+  <ol class="steps">
+   <li><b>Regulator and operators</b><span>Run <a href="/tools/public-warning-readiness/">Public Warning Readiness</a> on the cell lists first. A cell that can't send will fail the test, and you would learn nothing new. The check also writes the operators' form for you.</span></li>
+   <li><b>Emergency services</b><span>Announce the day and the hour on radio and in the media, so that the test alarms nobody. Say the word "test" in the message in every language used.</span></li>
+   <li><b>All three</b><span>Agree on one clock, the message kind, and the places where people will be asked: town and village, near a mast and far from one.</span></li>
+   <li><b>Volunteers</b><span>Ask within three hours, while people remember. Ask everyone you meet at the place, those without a phone too. Asking only people who got it proves nothing.</span></li>
+   <li><b>Operators</b><span>Export what each cell in the test area did: sent, not sent or off air.</span></li>
+  </ol>
+  <div class="calc"><h3>How many people to ask in each district</h3>
+   <label>How close should the answer be?<select id="mar"><option value="0.05">Within 5 points</option><option value="0.1" selected>Within 10 points</option><option value="0.15">Within 15 points</option></select></label>
+   <p><output id="need" for="mar"></output> <span id="needt"></span></p></div>
+ </section>
+ <section id="how"><h2>How it decides, and what it can't prove</h2>
+  <details><summary>Why it asks people at all</summary><div class="b"><p>No network can say which phone showed a cell broadcast. The message goes out like radio and no phone answers back. The ITU says so in its 2026 report on mobile early warning, and notes that countries use surveys after a test to estimate the share reached. A cell's own confirmation shows that it sent, not that anyone saw it.</p></div></details>
+  <details><summary>How a missed warning gets its reason</summary><div class="b"><p>Each person who missed it is taken along the way the warning travels, and stops at the first thing that was in the way:</p><ol id="ladder"></ol><p style="margin-top:10px">"Two records agree" means the person missed it and the operator's record of that place explains it. "Their own answer" rests on the person alone. "Not settled" says that this data can't tell.</p></div></details>
+  <details><summary>What the result does not prove</summary><div class="b"><ul>
+   <li>It speaks for the people who were asked. It stands for a district only if they were picked fairly: different places, hours, ages, men and women.</li>
+   <li>People forget and guess. A phone's setting is what the volunteer saw on it, not a lab test of the model.</li>
+   <li>Place and operator are matched by name. A phone may have been served by a cell outside the place.</li>
+   <li>Answers of "not sure" are counted and left out of the share.</li>
+   <li>Don't set the share beside another country's figure. The questions and the way people were picked differ.</li>
+   <li>A good test does not promise that the next warning arrives. Power, masts and phones change.</li></ul></div></details>
+  <details><summary>Where it fits in Early Warnings for All</summary><div class="b"><p>Early Warnings for All is the United Nations initiative to protect everyone with early warnings. Its third pillar, warning dissemination and communication, is led by the ITU. The ITU's list of activities for that pillar includes drills with government staff, media and communities, and a feedback mechanism at national, sub-national and local levels. This page is one way to do the feedback part after a test, district by district.</p><p style="margin-top:10px">SAANO made this page on its own. It is not a product of the ITU, the United Nations or any government, and none of them has checked it.</p></div></details>
+  <details><summary>Sources</summary><div class="b"><ul>
+   <li><a href="https://www.itu.int/en/ITU-D/Emergency-Telecommunications/Documents/2026/EW4All/2602472E%20Turning%20digital%20networks%20into%20lifelines_final.pdf">ITU, Turning Digital Networks into Lifelines</a>, 2026, pages 7 and 8: no confirmation from the phone, surveys after a test, results that can't be compared between countries.</li>
+   <li><a href="https://www.itu.int/en/ITU-D/Emergency-Telecommunications/Pages/EW4ALL/Early-Warnings-For-All-Pillar-3-Toolkit.aspx">ITU, Early Warnings for All Pillar 3 Toolkit</a>, with the list of activities.</li>
+   <li><a href="https://www.itu.int/en/ITU-D/Emergency-Telecommunications/Documents/2024/Cell-Broadcast%20for%20EWS_GSMA%20publication.pdf">GSMA, Cell Broadcast for Early Warning Systems</a>, page 33: announce tests so that they don't cause alarm.</li>
+   <li><a href="https://docs.fcc.gov/public/attachments/DOC-392829A1.pdf">FCC, results of the 2022 local alert tests</a>: 37 local agencies asked volunteers inside each target area whether the alert arrived. Reports later than three hours were not used.</li>
+   <li><a href="https://www.etsi.org/deliver/etsi_ts/102900_102999/102900/01.03.01_60/ts_102900v010301p.pdf">ETSI TS 102 900</a>: which alert levels a user may switch off, and that test messages are ones a user chooses to receive.</li>
+   <li><a href="https://www.etsi.org/deliver/etsi_ts/123000_123099/123041/19.02.00_60/ts_123041v190200p.pdf">3GPP TS 23.041</a>: warnings are broadcast without acknowledgement by the phone.</li>
+   <li>The range around each share is a Wilson 95 % interval. The setting "alike" divides the number of answers before it is worked out.</li></ul></div></details>
+  <p class="lead">Preparing a first test in your district? <a href="https://wa.me/250788312423?text=Hello%20Frutos%2C%20we%20would%20like%20to%20prepare%20a%20district%20warning%20test." target="_blank" rel="noopener">Write to Frutos on WhatsApp</a>. SAANO prepares the cell check, the forms and the result with your operators, regulator and emergency services.</p>
+ </section>
+</div>
+</main>
+<footer><div class="in"><p>Made by Frutos Kamanzi, SAANO AI NETWORKS, Kigali</p><p><a href="/tools/public-warning-readiness/">Public Warning Readiness</a> · <a href="/tools/">All tools</a> · <a href="/privacy/">Privacy</a></p></div></footer>
+<div id="paper"></div>
+<script src="core.js"></script>
+<script>
+(function(){
+"use strict";
+var C=window.DWT, $=function(i){return document.getElementById(i);}, NS="http://www.w3.org/2000/svg", R=null, SEL="", MINE=false, IN={plan:null,cells:null,answers:null};
+function h(n,a){ var e=document.createElement(n),i; Object.keys(a||{}).forEach(function(k){ if(k==="text") e.textContent=a[k]; else if(k==="on") e.addEventListener("click",a[k]); else if(a[k]!==null&&a[k]!==false) e.setAttribute(k,a[k]===true?"":a[k]); }); for(i=2;i<arguments.length;i++) add(e,arguments[i]); return e; }
+function add(e,c){ if(c===null||c===undefined||c===false) return; if(Array.isArray(c)) c.forEach(function(x){add(e,x);}); else e.appendChild(typeof c==="object"?c:document.createTextNode(String(c))); }
+function s(n,a,t){ var e=document.createElementNS(NS,n); Object.keys(a||{}).forEach(function(k){ e.setAttribute(k,a[k]); }); if(t!==undefined) e.textContent=t; return e; }
+function clear(e){ while(e.firstChild) e.removeChild(e.firstChild); return e; }
+function f(n){ return Math.round(n).toLocaleString("en-US"); }
+function pc(x){ return Math.round(x*100)+" %"; }
+function pl(n,a,b){ return f(n)+" "+(n===1?a:b); }
+function b(t){ return h("b",{text:t}); }
+function join(a){ return a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1]; }
+var SURE=["Not settled","Their own answer","Two records agree"];
+/* gates of the picture, in the order a warning travels */
+var GATE=[["Has a phone",["nophone"]],["Phone is on",["off"]],["Has signal",["cellout","nosignal"]],["Cells there sent it",["notsent"]],["Phone can show it",["cannot"]],["Alert kind is on",["optout"]],["Not settled",["partsent","norecord","notasked","unsolved"]]];
+
+function pick(){ var o=clear($("pick")); [["","All districts"]].concat(R.d.map(function(d){return [d.name,d.name];})).forEach(function(x){ o.appendChild(h("button",{type:"button","aria-pressed":String(SEL===x[0]),text:x[1],on:function(){ SEL=x[0]; pick(); draw(); var q=[].filter.call($("pick").children,function(z){return z.getAttribute("aria-pressed")==="true";})[0]; if(q) q.focus(); }})); }); }
+function why(){ if(!SEL){ var o={}; R.why.forEach(function(x){o[x.w]=x.n;}); return {name:"All districts",n:R.n,yes:R.yes,no:R.no,unsure:R.unsure,why:o}; } return R.d.filter(function(d){return d.name===SEL;})[0]; }
+function draw(){
+  var d=why(), box=clear($("fig")); drawKey();
+  if(!d||!d.n){ box.appendChild(h("p",{class:"said",text:"No answers from this district yet."})); clear($("said")); return; }
+  var W=box.clientWidth||1200, wide=W>=820, left=d.n, per=Math.max(1,Math.ceil(d.no/ (wide?170:120))), per2=per<3?per:per<=5?5:Math.ceil(per/10)*10;
+  var g=GATE.map(function(x){ var parts=x[1].filter(function(w){return d.why[w];}).map(function(w){return {w:w,n:d.why[w]};}), n=parts.reduce(function(a,p){return a+p.n;},0); return {t:x[0],n:n,parts:parts}; });
+  var sv, i, desc=f(d.n)+" people asked. "+g.filter(function(x){return x.n;}).map(function(x){return f(x.n)+" missed it at the step: "+x.t.toLowerCase();}).join("; ")+". "+f(d.yes)+" got the warning.";
+  function dots(x,y,parts,cols,step){ var k=0, G=s("g",{class:"drop"}); parts.forEach(function(p){ var m=Math.max(1,Math.round(p.n/per2)); for(var j=0;j<m;j++,k++){ var c=C.WHY[p.w].o, un=["partsent","norecord","notasked","unsolved"].indexOf(p.w)>=0; G.appendChild(s("circle",{cx:(x+(k%cols)*step).toFixed(1),cy:(y+Math.floor(k/cols)*step).toFixed(1),r:step*.38,fill:un?"none":"var(--"+c+")",stroke:un?"var(--N)":"none","stroke-width":un?2:0})); } }); return {g:G,rows:Math.ceil(k/cols)}; }
+  if(wide){
+    var w=1200, top=64, H=118, seg=128, x0=88, y1=top+H, mx=0, items=[];
+    sv=s("svg",{viewBox:"0 0 1200 400",role:"img","aria-label":desc});
+    var pts=[[0,H],[x0,H]]; left=d.n;
+    g.forEach(function(q,k){ var x=x0+k*seg; left-=q.n; var hh=H*left/d.n; pts.push([x+26,hh]); pts.push([x+seg,hh]); items.push([x,q,left]); });
+    var xe=x0+7*seg; pts.push([1200,H*d.yes/d.n]);
+    sv.appendChild(s("path",{d:"M0 "+top+"H1200V"+(top+H*d.yes/d.n).toFixed(1)+pts.slice().reverse().map(function(p){return "L"+p[0]+" "+(top+p[1]).toFixed(1);}).join("")+"Z",fill:"var(--band)"}));
+    sv.appendChild(s("text",{x:12,y:top+H/2+2,class:"w big","font-size":34},f(d.n))); sv.appendChild(s("text",{x:12,y:top+H/2+24,class:"w","font-size":16,"font-weight":600},"asked"));
+    items.forEach(function(q){ var x=q[0]+30; q[1].t.split(" ").reduce(function(a,z){ var l=a[a.length-1]; if((l+" "+z).length>13) a.push(z); else a[a.length-1]=(l+" "+z).trim(); return a; },[""]).forEach(function(z,j,a){ sv.appendChild(s("text",{x:x,y:top-14-(a.length-1-j)*19,"font-size":17,"font-weight":600},z)); });
+      sv.appendChild(s("line",{x1:x-8,x2:x-8,y1:top-46,y2:top+H+64,stroke:"var(--line)","stroke-width":1.5}));
+      if(q[1].n){ var yy=top+H+34; sv.appendChild(s("text",{x:x,y:yy,class:"big","font-size":32},"−"+f(q[1].n))); var D=dots(x+6,yy+24,q[1].parts,8,13); sv.appendChild(D.g); mx=Math.max(mx,yy+24+D.rows*13); } else sv.appendChild(s("text",{x:x,y:top+H+34,class:"d","font-size":17},"none")); });
+    var ye=top+H*d.yes/d.n/2; sv.appendChild(s("text",{x:xe+34,y:ye+4,class:"w big","font-size":40},pc(d.yes/d.n))); sv.appendChild(s("text",{x:xe+34,y:ye+25,class:"w","font-size":17,"font-weight":600},f(d.yes)+" got it"));
+    if(H*d.yes/d.n<64){ sv.lastChild.setAttribute("class",""); sv.lastChild.setAttribute("y",top+H*d.yes/d.n+24); var pv=sv.lastChild.previousSibling; pv.setAttribute("class","big"); pv.setAttribute("y",top+H*d.yes/d.n+62); sv.lastChild.setAttribute("y",top+H*d.yes/d.n+84); }
+    sv.setAttribute("viewBox","0 0 1200 "+Math.max(mx+8,top+H+70));
+  } else {
+    var VW=390, BW=112, y=0, row=0, P=[[BW,0],[BW,56]], els=[]; left=d.n; y=56;
+    g.forEach(function(q){ left-=q.n; var bw=BW*left/d.n, nd=q.parts.reduce(function(a,p){return a+Math.max(1,Math.round(p.n/per2));},0), rows=Math.ceil(nd/18), ht=Math.max(58,40+rows*13+12); P.push([bw,y+20]); P.push([bw,y+ht]); els.push([y,q,rows]); y+=ht; });
+    P.push([BW*d.yes/d.n,y+64]); sv=s("svg",{viewBox:"0 0 390 "+(y+66),role:"img","aria-label":desc});
+    sv.appendChild(s("path",{d:"M0 0"+P.map(function(p){return "L"+p[0].toFixed(1)+" "+p[1];}).join("")+"L0 "+(y+64)+"Z",fill:"var(--band)"}));
+    sv.appendChild(s("text",{x:10,y:32,class:"w big","font-size":30},f(d.n))); sv.appendChild(s("text",{x:BW+14,y:30,"font-size":17,"font-weight":600},"people asked"));
+    els.forEach(function(q){ var yy=q[0]+30; sv.appendChild(s("text",{x:BW+14,y:yy,"font-size":17,"font-weight":600},q[1].t)); sv.appendChild(s("text",{x:384,y:yy,"text-anchor":"end",class:q[1].n?"big":"d","font-size":q[1].n?26:16},q[1].n?"−"+f(q[1].n):"none")); if(q[1].n) sv.appendChild(dots(BW+20,yy+17,q[1].parts,18,13).g); });
+    sv.appendChild(s("text",{x:BW+14,y:y+34,class:"big","font-size":34},pc(d.yes/d.n))); sv.appendChild(s("text",{x:BW+96,y:y+33,"font-size":17,"font-weight":600},f(d.yes)+" got it"));
+  }
+  box.appendChild(sv); $("key").appendChild(h("span",{class:"small"},per2===1?"One dot is one person.":"One dot is about "+per2+" people."));
+  var t=clear($("said")); if(!SEL){ add(t,["The band is everyone who was asked. It narrows where people missed the warning. ",R.unsure?pl(R.unsure,"more person was","more people were")+" not sure and "+(R.unsure===1?"is":"are")+" left out.":""]); }
+  else { var worst=d.placeList.filter(function(p){return p.yes+p.no>0;}); add(t,["In ",b(d.name),", by place: ",join(worst.map(function(p){return p.name+" "+pc(p.yes/(p.yes+p.no))+" of "+(p.yes+p.no);})),"."]); if(d.few) add(t,[" ",h("span",{class:"no",text:"Too few answers to compare this district with the others."})]); }
+}
+function drawKey(){ var k=clear($("key")); [["O","For the operators"],["R","For the regulator"],["E","For the emergency services"]].forEach(function(x){ k.appendChild(h("span",{},h("i",{style:"background:var(--"+x[0]+")"}),x[1])); }); k.appendChild(h("span",{},h("i",{style:"border:2px solid var(--N)"}),"Reason not settled")); }
+
+function answer(){
+  var a=clear($("ans")), low=R.low, w=R.why[0]; $("tag").textContent=MINE?"Your records":"Sample: a made-up test, not a real one"; $("tag").className="tag"+(MINE?" mine":"");
+  add(a,[b(f(R.no)+" of "+pl(R.n,"person","people"))," asked missed the warning. "]);
+  if(w) add(a,["The most common reason: ",b(WL(w.w)),", ",f(w.n),". "]);
+  if(low&&R.d.filter(function(d){return !d.few&&d.n;}).length>1) add(a,[b(low.name)," did worst: only ",b(pc(low.share))," got it",R.same.length?", though its range overlaps with "+join(R.same)+".":"."]);
+  else if(!low) add(a,["No district has enough answers yet to be compared."]);
+}
+var W1={nophone:"no phone",off:"a phone that was off",cellout:"cells off air",nosignal:"no signal",notsent:"cells that did not send it",cannot:"a phone with no setting for alerts",optout:"this kind of alert switched off",partsent:"some cells there not sending",norecord:"no record from the operator",notasked:"questions left open",unsolved:"no cause found"};
+function WL(w){ return W1[w]; }
+function two(){
+  var o=clear($("two")), body=h("tbody",{}); R.d.forEach(function(d){
+    var v=s("svg",{viewBox:"0 0 320 44",preserveAspectRatio:"none","aria-hidden":"true"}); v.setAttribute("preserveAspectRatio","xMinYMid meet");
+    v.appendChild(s("rect",{x:0,y:15,width:260,height:14,fill:"var(--band2)",rx:2}));
+    if(d.n){ v.appendChild(s("rect",{x:0,y:15,width:(260*d.share).toFixed(1),height:14,fill:"var(--band)",rx:2})); v.appendChild(s("line",{x1:(260*d.r[0]).toFixed(1),x2:(260*d.r[1]).toFixed(1),y1:36,y2:36,stroke:"var(--ink)","stroke-width":2.5})); }
+    if(d.cells){ var x=260*d.cellsSent/d.cells; v.appendChild(s("rect",{x:(x-6).toFixed(1),y:1,width:12,height:12,fill:"var(--O)"})); }
+    var u=d.undAsked?pc(d.und/d.undAsked):"not asked";
+    body.appendChild(h("tr",{},h("td",{},d.name,d.few?h("span",{class:"few",text:d.n?"too few answers":"no answers"}):null),h("td",{},v),
+      h("td",{},d.cells?["Operators: ",b(pc(d.cellsSent/d.cells))," of cells sent",h("br",{})]:["Operators: no record",h("br",{})],d.n?["People: ",b(pc(d.share))," got it, "+Math.round(d.r[0]*100)+" to "+pc(d.r[1])]:"People: not asked"),
+      h("td",{class:"n","data-l":"Asked"},d.n?f(d.n):"0"),h("td",{class:"n","data-l":"Half had it within"},d.delay===null?"not known":d.delay+" min"),h("td",{class:"n","data-l":"Understood it"},u))); });
+  o.appendChild(h("table",{},h("thead",{},h("tr",{},h("th",{scope:"col",text:"District"}),h("th",{scope:"col",text:"Cells that sent, people who got it"}),h("th",{scope:"col",text:"In figures"}),h("th",{scope:"col",class:"n",text:"Asked"}),h("th",{scope:"col",class:"n",text:"Half had it within"}),h("th",{scope:"col",class:"n",text:"Understood it"}))),body));
+}
+function lists(){
+  var l=clear($("ownlead")); add(l,["Each reason goes to the side that can act on it. ",R.phones&&R.phones<R.n?"Among people with a phone, "+pc(R.yes/R.phones)+" got the warning. ":"",R.weighted!==null&&R.d.length>1?"With each district counted by its people, the share is "+pc(R.weighted)+". ":"",R.people?"The figures for people are the answers scaled to each district. They hold only if those asked are typical.":""]);
+  var o=clear($("ownb")); ["O","R","E"].forEach(function(k){
+    var xs=R.why.filter(function(x){return C.WHY[x.w].o===k;}), li=xs.map(function(x){ return h("li",{},h("p",{},h("span",{text:C.WHY[x.w].t}),h("span",{text:f(x.n)})),h("p",{class:"sure",text:SURE[x.sure]+(x.est&&x.n>=10?", about "+f(Math.round(x.est/100)*100)+" people":"")}),h("p",{class:"small",text:C.WHY[x.w].fix}),h("p",{class:"small",text:"Most: "+x.where.slice(0,2).map(function(z){return z.t+" ("+z.n+")";}).join("; ")+"."})); });
+    var extra=null; if(k==="E"){ var ua=0,un=0; R.d.forEach(function(d){ua+=d.undAsked;un+=d.undAsked-d.und;}); if(un) { var wd=R.d.filter(function(d){return d.undAsked>=10;}).sort(function(p,q){return p.und/p.undAsked-q.und/q.undAsked;})[0]; extra=h("li",{},h("p",{},h("span",{text:"Got it but did not understand it"}),h("span",{text:f(un)})),h("p",{class:"sure",text:"Their own answer, of "+f(ua)+" asked"}),h("p",{class:"small",text:"Rewrite the text with people from the place, and add their language."}),wd?h("p",{class:"small",text:"Lowest: "+wd.name+", "+pc(wd.und/wd.undAsked)+" understood it."}):null); } }
+    o.appendChild(h("div",{style:"--c:var(--"+k+")"},h("div",{class:"h"},h("h3",{text:C.OWN[k]}),h("b",{text:f(R.own[k])})),li.length||extra?h("ol",{},li,extra):h("p",{class:"small",style:"margin-top:12px",text:"Nothing on this list."}))); });
+}
+function apart(){
+  var o=clear($("apartb")), a=h("dl",{}), c=h("dl",{});
+  function p(e,t,x){ add(e,[h("dt",{text:t}),h("dd",{text:x})]); }
+  function at(l,n){ return join(l.slice(0,n).map(function(x){return x.place+", "+x.d+" ("+x.op+", "+x.n+")";}))+(l.length>n?", and "+(l.length-n)+" more":""); }
+  var tot=function(l){return l.reduce(function(q,x){return q+x.n;},0);};
+  if(R.clash.length) p(a,"People got it where the operator recorded nothing sent",at(R.clash,3)+". The record may be wrong, or a cell outside the place reached them. Settle that before you trust the cell list."); else p(a,"People got it where the operator recorded nothing sent","None.");
+  if(R.still.length) p(a,"All was in order, and it still did not show",f(tot(R.still))+" "+(tot(R.still)===1?"person":"people")+" in "+pl(R.still.length,"place","places")+", most in "+at(R.still,2)+". Try those phones again with the operator."); else p(a,"All was in order, and it still did not show","Nobody.");
+  if(R.noRec.length) p(c,"No record from the operator",at(R.noRec,3)+" missed it there, and the operator's list has nothing for the place."); else if(R.cells.length) p(c,"No record from the operator","None. Every place where people were asked is in the operators' lists.");
+  if(R.badCells) p(c,"Cells that did not send",pl(R.badCells,"cell","cells")+". "+(R.known?f(R.known)+" "+(R.known===1?"was":"were")+" known before the test; the others failed on the day.":"None was marked as a problem before the test."));
+  R.notes.forEach(function(n){ p(c,"About the files",n); }); add(o,[a,c]);
+}
+function show(){ pick(); draw(); answer(); two(); lists(); apart(); }
+function opt(){ return {like:+$("like").value,wide:+$("wide").value}; }
+function sample(){ var x=C.sample(); MINE=false; SEL=""; R=C.run({plan:C.csv(x.plan),cells:C.csv(x.cells),answers:C.csv(x.answers)},opt()); show(); }
+
+/* own files */
+var SLOT={plan:["Test plan","from the regulator","District, number of people, time the warning was sent, and the message identifier if you know it. One line for each district.","district_test_plan"],
+ cells:["Operators' records","from each operator","Operator, district, place, cell, and what the cell did: sent, not sent or off air. Load one file for each operator, or all in one.","operator_records"],
+ answers:["People's answers","from the emergency services","One line for each person asked. The questions below write this file for you.","answers"]};
+function save(name,text){ var u=URL.createObjectURL(new Blob([text],{type:"text/csv;charset=utf-8"})), a=h("a",{href:u,download:name}); document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){URL.revokeObjectURL(u);},4000); }
+var X=null; function xlsx(){ return X||(X=new Promise(function(ok,no){ if(window.XLSX) return ok(window.XLSX); var e=h("script",{src:"/tools/kit/xlsx-0.20.3.full.min.js"}); e.onload=function(){ok(window.XLSX);}; e.onerror=function(){X=null;no(new Error("Excel files can't be opened here. Save the sheet as CSV and load that."));}; document.head.appendChild(e); })); }
+function read(file){ if(file.size>40e6) return Promise.reject(new Error(file.name+" is larger than 40 MB. Load one district at a time."));
+  if(/\.xls[xmb]?$/i.test(file.name)) return Promise.all([xlsx(),file.arrayBuffer()]).then(function(a){ var wb=a[0].read(a[1],{cellDates:false}), sh=wb.Sheets[wb.SheetNames[0]]; return C.csv(a[0].utils.sheet_to_csv(sh,{dateNF:"yyyy-mm-dd hh:mm"})); });
+  return file.text().then(C.csv); }
+function merge(list){ var o=list[0]; return list.slice(1).reduce(function(a,t){ var m=t.head.map(function(x){ return a.head.map(C.key).indexOf(C.key(x)); }); if(m.filter(function(i){return i>=0;}).length<Math.min(3,a.head.length)) throw new Error("The files have different headings. Use the same form for all of them."); return {head:a.head,rows:a.rows.concat(t.rows.map(function(r){ var z=a.head.map(function(){return "";}); m.forEach(function(i,j){ if(i>=0) z[i]=r[j]; }); return z; }))}; },o); }
+function slots(){ var o=$("slots"); Object.keys(SLOT).forEach(function(k){ var q=SLOT[k], st=h("p",{class:"small",id:"st-"+k,text:"Nothing loaded yet."}), inp=h("input",{type:"file",accept:".csv,.txt,.xlsx",multiple:k!=="plan",hidden:true,"aria-label":q[0]}), ta=h("textarea",{hidden:true,"aria-label":"Paste: "+q[0],placeholder:C.FORMS[k].trim()});
+  function got(t,from){ if(!t.rows.length){ st.className="no"; st.textContent="No rows under the headings."; IN[k]=null; return; } IN[k]=t; st.className="ok"; st.textContent=pl(t.rows.length,"line","lines")+" read"+(from?" from "+from:"")+"."; }
+  inp.addEventListener("change",function(){ var fs=[].slice.call(inp.files); if(!fs.length) return; Promise.all(fs.map(read)).then(merge).then(function(t){ got(t,fs.length>1?fs.length+" files":fs[0].name); }).catch(function(e){ st.className="no"; st.textContent=e.message||"This file could not be read."; IN[k]=null; }).then(function(){ inp.value=""; }); });
+  ta.addEventListener("input",function(){ if(ta.value.trim()) got(C.csv(ta.value),"what you pasted"); });
+  o.appendChild(h("div",{class:"slot"},h("h3",{},q[0],h("span",{text:q[1]})),h("p",{class:"small",text:q[2]}),st,h("div",{class:"go"},h("button",{class:"btn o",type:"button",text:"Choose a file",on:function(){inp.click();}}),inp,h("button",{class:"plain",type:"button",text:"Paste",on:function(){ta.hidden=!ta.hidden; if(!ta.hidden) ta.focus();}}),h("button",{class:"plain",type:"button",text:"Empty form",on:function(){save(q[3]+"_form.csv","\uFEFF"+C.FORMS[k]);}})),ta)); }); }
+/* one trial with own records: one test, for seven days from its first result. A code from SAANO opens it for longer. Nothing of this leaves the device. */
+var TKEY="saano_district_trial", TM=null, DAYS=7, OPEN={exp:0}, CMSG={bad:"That code is not valid. Check that it was copied in full.",scope:"That code is for another tool.",expired:"That code has ended.",early:"That code is not active yet. Check the date on this device.",ended:"That code has been withdrawn.",nocrypto:"This browser can't check codes. Open the page in Chrome, Edge, Safari or Firefox."};
+function tget(){ try{ var v=JSON.parse(localStorage.getItem(TKEY)||"null"); return v&&Array.isArray(v.d)&&v.t>0?v:TM; }catch(e){ return TM; } }
+function tset(v){ TM=v; try{ localStorage.setItem(TKEY,JSON.stringify(v)); }catch(e){} }
+function test(r){ var days=[]; r.d.forEach(function(d){ if(typeof d.sent==="number"){ var k=Math.floor(d.sent/1440); if(days.indexOf(k)<0) days.push(k); } }); return {d:r.d.map(function(d){return C.key(d.name);}),day:days}; }
+function hit(a,b){ return a.some(function(x){return b.indexOf(x)>=0;}); }
+function join2(a,b){ return a.concat(b.filter(function(x){return a.indexOf(x)<0;})); }
+function live(v){ return Date.now()<v.t+DAYS*864e5; }
+function may(r){ if(OPEN.exp*1000>Date.now()) return true; var v=tget(), n=test(r); if(!v){ tset({d:n.d,day:n.day,t:Date.now()}); trial(); return true; }
+  if(!live(v)||!hit(v.d,n.d)||(v.day.length&&n.day.length&&!hit(v.day,n.day))) return false;
+  tset({d:join2(v.d,n.d),day:join2(v.day,n.day),t:v.t}); return true; }
+function when(ms){ return new Date(ms).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}); }
+function trial(){ var v=tget(), t="With your own records you have one trial: one test, worked out as often as you need for "+DAYS+" days from its first result. Files that stop with an error don't use it.";
+  if(OPEN.exp*1000>Date.now()) t="Open with your code until "+when(OPEN.exp*1000)+"."; else if(v&&live(v)) t="Your trial is running for this test until "+when(v.t+DAYS*864e5)+". Add districts and lists to it as they come in."; else if(v) t="Your trial has ended. The sample, the forms and the questions stay open.";
+  $("trial").textContent=t; if(v&&!live(v)&&!(OPEN.exp*1000>Date.now())) $("more").hidden=false; }
+function blocked(o){ var v=tget(); o.appendChild(h("p",{class:"no",text:live(v)?"These records are from another test. Your one trial is running for the first test you loaded.":"Your one trial has ended, so these records were not worked out."})); trial(); $("more").hidden=false; }
+var K=null; function kit(){ return K||(K=new Promise(function(ok,no){ var e=h("script",{src:"/tools/kit/kit.js"}); e.onload=function(){ try{ ok(TK.gate); }catch(x){ no(x); } }; e.onerror=function(){K=null;no(new Error("kit"));}; document.head.appendChild(e); })); }
+function codes(){ try{ var v=JSON.parse(localStorage.getItem("fk_codes")||"[]"); return (Array.isArray(v)?v:[v]).filter(function(x){return x&&x.c;}); }catch(e){ return []; } }
+function use(c){ return kit().then(function(g){ var old=codes().filter(function(x){return x.c===c;})[0]; return g.check(c,old?old.f:null).then(function(r){ if(r.ok){ OPEN.exp=r.exp; try{ localStorage.setItem("fk_codes",JSON.stringify([{c:c,f:r.first||null}].concat(codes().filter(function(x){return x.c!==c;})).slice(0,6))); }catch(e){} $("more").hidden=true; trial(); } return r; }); }); }
+function mine(){ var o=clear($("say")); if(!IN.answers){ o.appendChild(h("p",{class:"no",text:"Load the people's answers first. The other two lists are welcome but not required."})); return; }
+  try{ var r=C.run({plan:IN.plan,cells:IN.cells,answers:IN.answers},opt()); if(!may(r)){ blocked(o); return; } R=r; MINE=true; SEL=""; show(); o.appendChild(h("p",{class:"ok",text:"Done. The result is at the top of the page."})); r.notes.forEach(function(n){o.appendChild(h("p",{class:"small",style:"margin-top:6px",text:n}));}); $("tag").scrollIntoView({block:"center"}); }
+  catch(e){ o.appendChild(h("p",{class:"no",text:e.plain?e.message:"These files could not be worked out. Start from the empty forms and keep their headings."})); } }
+function first(){ return MINE?"":"SAMPLE_not_a_real_test_"; }
+function listCsv(){ var rows=[["for","reason","certainty","people_missed","where","where_count","next_step"]]; if(!MINE) rows.push(["SAMPLE","Made-up test, not a real one","","","","",""]); ["O","R","E"].forEach(function(k){ R.why.filter(function(x){return C.WHY[x.w].o===k;}).forEach(function(x){ x.where.forEach(function(z){ rows.push([C.OWN[k],C.WHY[x.w].t,SURE[x.sure],x.n,z.t,z.n,C.WHY[x.w].fix]); }); }); }); return C.outCsv(rows); }
+
+/* the questions, one person at a time */
+var T={en:{n:"English",district:"District",place:"Place",operator:"Which network is the SIM from?",has:"Do you have a mobile phone?",on:"Was it switched on at the time of the test?",sig:"Did it have signal where you were?",got:"Did the test warning appear on your phone?",at:"At what time?",und:"Did you understand what it asked you to do?",set:"Look in the phone's settings: is this kind of alert switched on?",oth:"Did you hear of the warning another way, from radio or a neighbour?",yes:"Yes",no:"No",ns:"Not sure",none:"No such setting",nc:"Not checked",add:"Add this person",miss:"Fill in the district and the place, and say whether the warning appeared.",done:"Added."},
+rw:{n:"Kinyarwanda",district:"Akarere",place:"Aho turi",operator:"SIM kadi ni iy'uwuhe murongo?",has:"Ufite telefoni igendanwa?",on:"Yari yaka igihe cy'igerageza?",sig:"Aho wari uri, telefoni yari ifite rezo?",got:"Ubutumwa bw'igerageza bwageze kuri telefoni yawe?",at:"Bwahageze saa ngapi?",und:"Wumvise icyo bwagusabaga gukora?",set:"Reba mu igenamiterere rya telefoni: ubu butumwa bw'umuburo burafunguye?",oth:"Wabimenye mu bundi buryo, nko kuri radiyo cyangwa ku muturanyi?",yes:"Yego",no:"Oya",ns:"Simbizi neza",none:"Ntaho biri",nc:"Ntibyarebwe",add:"Ongeraho uyu muntu",miss:"Uzuza akarere n'aho turi, unavuge niba ubutumwa bwarahageze.",done:"Byongeweho."},
+fr:{n:"Français",district:"District",place:"Lieu",operator:"De quel opérateur est la carte SIM ?",has:"Avez-vous un téléphone mobile ?",on:"Était-il allumé au moment du test ?",sig:"Y avait-il du réseau là où vous étiez ?",got:"Le message de test est-il apparu sur votre téléphone ?",at:"À quelle heure ?",und:"Avez-vous compris ce qu'il demandait de faire ?",set:"Regardez dans les réglages du téléphone : ce type d'alerte est-il activé ?",oth:"Avez-vous appris l'alerte autrement, par la radio ou un voisin ?",yes:"Oui",no:"Non",ns:"Pas sûr",none:"Pas de réglage",nc:"Non vérifié",add:"Ajouter cette personne",miss:"Indiquez le district et le lieu, et dites si l'alerte est apparue.",done:"Ajouté."}};
+var L="en", KEY="saano_district_test", A={}, KEEP={district:"",place:"",operator:""}, HEAD=C.FORMS.answers.trim().split(",");
+function load(){ try{ var x=JSON.parse(localStorage.getItem(KEY)||"[]"); return Array.isArray(x)?x.filter(function(r){return Array.isArray(r)&&r.length===HEAD.length;}):[]; }catch(e){ return MEM; } } var MEM=[];
+function store(x){ MEM=x; try{ localStorage.setItem(KEY,JSON.stringify(x)); return true; }catch(e){ return false; } }
+function count(){ var n=load().length; $("cnt").textContent=n?pl(n,"person","people")+" on this phone":"No answers on this phone yet"; ["c-save","c-use","c-clear"].forEach(function(i){$(i).disabled=!n; $(i).style.opacity=n?1:.5;}); }
+function form(){ var t=T[L], o=clear($("form")); o.setAttribute("lang",L); o.setAttribute("aria-label","Questions");
+  ["district","place"].forEach(function(k){ var i=h("input",{type:"text",maxlength:60,autocomplete:"off"}); i.value=KEEP[k]; i.addEventListener("input",function(){KEEP[k]=i.value;}); o.appendChild(h("label",{},t[k],i)); });
+  function q(k,opts,when){ if(when===false) return; o.appendChild(h("fieldset",{},h("legend",{text:t[k]}),h("div",{class:"opt"},opts.map(function(x){ return h("button",{type:"button","data-k":k,"aria-pressed":String(A[k]===x[0]),text:t[x[1]],on:function(){ A[k]=x[0]; form(); var z=[].filter.call($("form").querySelectorAll("[data-k="+k+"]"),function(e){return e.getAttribute("aria-pressed")==="true";})[0]; if(z) z.focus({preventScroll:true}); }}); })))); }
+  var yn=[["yes","yes"],["no","no"]], ph=A.has!=="no"; q("has",yn);
+  if(ph){ var op=h("input",{type:"text",maxlength:40,autocomplete:"off"}); op.value=KEEP.operator; op.addEventListener("input",function(){KEEP.operator=op.value;}); o.appendChild(h("label",{},t.operator,op)); q("got",yn.concat([["not sure","ns"]])); }
+  if(ph&&A.got==="yes"){ var tm=h("input",{type:"time"}); tm.value=A.at||""; tm.addEventListener("input",function(){A.at=tm.value;}); o.appendChild(h("label",{},t.at,tm)); q("und",yn); }
+  if(ph&&A.got==="no"){ q("on",yn); q("sig",yn,A.on!=="no"); q("set",[["on","yes"],["off","no"],["no such setting","none"],["not checked","nc"]]); }
+  if(!ph||A.got==="no") q("oth",yn);
+  var m=h("p",{class:"no",role:"status"}); o.appendChild(h("div",{},h("button",{class:"btn",type:"button",text:t.add,on:function(){
+    if(!KEEP.district.trim()||!KEEP.place.trim()||(ph&&!A.got)){ m.textContent=t.miss; return; }
+    if(/\d[\d\s]{7,}\d/.test(KEEP.district+" "+KEEP.place+" "+KEEP.operator)){ m.textContent="That looks like a phone number. Take it out."; return; }
+    var y=A.got==="yes", row=[KEEP.district.trim(),KEEP.place.trim(),ph?KEEP.operator.trim():"",ph?"yes":"no",ph?(y?"yes":A.on||""):"",ph?(y?"yes":A.on==="no"?"":A.sig||""):"",ph?(y?"on":A.set||""):"",ph?A.got:"no",y?A.at||"":"",y?A.und||"":"",A.oth||""], x=load(); x.push(row); var ok=store(x); A={}; form(); count(); $("c-say").className=ok?"ok":"no"; $("c-say").textContent=ok?T[L].done:"Added, but this browser won't keep it. Save the file before you close the page."; }}),m)); }
+function lang(){ var o=clear($("lang")); Object.keys(T).forEach(function(k){ o.appendChild(h("button",{class:"plain",type:"button",lang:k,"aria-pressed":String(L===k),text:T[k].n,on:function(){L=k;lang();form();}})); }); }
+function rowsCsv(){ return C.outCsv([HEAD].concat(load())); }
+function paper(){ var t=T[L], o=clear($("paper")), cols=["#",t.has,t.operator,t.got,t.at,t.und,t.on,t.sig,t.set,t.oth], tb=h("tbody",{}); for(var i=1;i<=16;i++){ var tr=h("tr",{}); cols.forEach(function(c,j){tr.appendChild(h("td",{text:j?"":i}));}); tb.appendChild(tr); } add(o,[h("h2",{text:"District Warning Test"}),h("p",{text:t.district+": ____________________   "+t.place+": ____________________   ____ / ____ / ______"}),h("p",{text:"1 = "+t.yes+"   2 = "+t.no+"   3 = "+t.ns+" / "+t.none+"   4 = "+t.nc}),h("table",{},h("thead",{},h("tr",{},cols.map(function(c){return h("th",{text:c});}))),tb),h("p",{text:"saano-io.pages.dev/district-warning-test/"})]); document.body.classList.add("sheet"); window.print(); setTimeout(function(){document.body.classList.remove("sheet");},500); }
+
+function need(){ var m=+$("mar").value; $("need").textContent=f(C.ask(m,+$("like").value)); $("needt").textContent="people in each district, spread over several places. This allows for people in one place answering alike, as set above."; }
+function theme(){ var d=document.documentElement.getAttribute("data-theme")==="dark"; $("theme").textContent=d?"Light":"Dark"; }
+$("theme").addEventListener("click",function(){ var d=document.documentElement.getAttribute("data-theme")!=="dark"; document.documentElement.setAttribute("data-theme",d?"dark":"light"); try{localStorage.setItem("saano_theme",d?"dark":"light");}catch(e){} theme(); });
+$("runb").addEventListener("click",mine); $("samb").addEventListener("click",function(){ clear($("say")); sample(); $("tag").scrollIntoView({block:"center"}); });
+["like","wide"].forEach(function(i){ $(i).addEventListener("change",function(){ need(); if(MINE) mine(); else sample(); }); }); $("mar").addEventListener("change",need);
+$("codef").addEventListener("submit",function(e){ e.preventDefault(); var s=$("code-say"), m=/FK1\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{40,}/.exec($("code").value); s.textContent=""; if(!m){ s.textContent=CMSG.bad; return; } use(m[0]).then(function(r){ if(!r.ok){ s.textContent=CMSG[r.why]||CMSG.bad; return; } $("code").value=""; if(IN.answers) mine(); },function(){ s.textContent="The code could not be checked. Reload the page and try again."; }); });
+$("dl-lists").addEventListener("click",function(){ save(first()+"warning_test_lists.csv",listCsv()); });
+$("dl-cells").addEventListener("click",function(){ var x=C.backCells(R); save(first()+"cells_after_the_test.csv",C.outCsv(x)); });
+$("pr").addEventListener("click",function(){ window.print(); });
+$("c-save").addEventListener("click",function(){ save("answers.csv",rowsCsv()); $("c-say").className="ok"; $("c-say").textContent="Saved. The answers are still on this phone too."; });
+$("c-use").addEventListener("click",function(){ IN.answers=C.csv(rowsCsv()); var st=$("st-answers"); st.className="ok"; st.textContent=pl(load().length,"line","lines")+" taken from this phone."; mine(); if(!MINE) $("own").scrollIntoView(); });
+var sureClear=0; $("c-clear").addEventListener("click",function(){ if(Date.now()-sureClear<6000){ store([]); count(); sureClear=0; $("c-clear").textContent="Clear the answers on this phone"; $("c-say").className="ok"; $("c-say").textContent="Cleared."; } else { sureClear=Date.now(); $("c-clear").textContent="Press again to clear "+pl(load().length,"person","people"); } });
+$("c-paper").addEventListener("click",paper);
+C.ORDER.forEach(function(w){ $("ladder").appendChild(h("li",{},b(C.WHY[w].t)," goes to the "+C.OWN[C.WHY[w].o].toLowerCase()+". "+SURE[{nophone:1,off:1,cellout:2,nosignal:1,notsent:2,cannot:1,optout:1}[w]||0]+".")); });
+var rw=0; addEventListener("resize",function(){ var w=$("fig").clientWidth; if((w>=820)!==(rw>=820)) draw(); rw=w; });
+trial(); codes().reduce(function(p,x){ return p.then(function(d){ return d||use(x.c).then(function(r){return r.ok;}); }); },Promise.resolve(false)).catch(function(){}); theme(); slots(); lang(); form(); count(); need(); sample(); rw=$("fig").clientWidth;
+window.DWT_PAGE={mine:mine,IN:IN,pickDistrict:function(d){SEL=d;pick();draw();}};
+})();
+</script>
+<script src="/visits.js" defer></script>
+</body>
+</html>

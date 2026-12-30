@@ -2352,7 +2352,7 @@
    "paths": [
     "public-warning-readiness/index.html"
    ],
-   "expect": "A warning sent now would reach cells serving 65.1 % of the population in your list. The largest gap is cells without cell broadcast, 103,240 people."
+   "expect": "Cells that can send a warning today serve 65.1 % of the population in your list. The largest gap is cells without cell broadcast, 103,240 people."
   },
   {
    "slug": "local-language-sms-cost",

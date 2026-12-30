@@ -59,6 +59,7 @@
   <url><loc>https://saano-io.pages.dev/moto/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
   <url><loc>https://saano-io.pages.dev/clinic-trips/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
   <url><loc>https://saano-io.pages.dev/harvest/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
+  <url><loc>https://saano-io.pages.dev/district-warning-test/</loc><lastmod>2026-12-30</lastmod><priority>0.8</priority></url>
   <url><loc>https://saano-io.pages.dev/did-someone-bet/</loc><lastmod>2026-12-29</lastmod><priority>0.7</priority></url>
   <url><loc>https://saano-io.pages.dev/momo/</loc><lastmod>2026-11-23</lastmod><priority>0.5</priority></url>
   <url><loc>https://saano-io.pages.dev/privacy/</loc><lastmod>2026-12-24</lastmod><priority>0.3</priority></url>
@@ -277,7 +278,7 @@
   <url><loc>https://saano-io.pages.dev/tools/sms-firewall-gate-check/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
   <url><loc>https://saano-io.pages.dev/tools/charging-outage-leak-meter/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
   <url><loc>https://saano-io.pages.dev/tools/grey-route-detector/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
-  <url><loc>https://saano-io.pages.dev/tools/public-warning-readiness/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
+  <url><loc>https://saano-io.pages.dev/tools/public-warning-readiness/</loc><lastmod>2026-12-30</lastmod><priority>0.7</priority></url>
   <url><loc>https://saano-io.pages.dev/tools/local-language-sms-cost/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
   <url><loc>https://saano-io.pages.dev/tools/sms-ussd-kpi-coverage/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>
   <url><loc>https://saano-io.pages.dev/tools/festive-peak-storm-planner/</loc><lastmod>2026-12-24</lastmod><priority>0.7</priority></url>

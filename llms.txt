@@ -48,6 +48,10 @@ Official website: https://saano-io.pages.dev/ (short form: saano-io.pages.dev). 
 - [SIM-Box Finder](https://saano-io.pages.dev/tools/sim-box-finder/): bypassed routes and SIM-box lines to bar
 - [Site Energy Baseline](https://saano-io.pages.dev/tools/site-energy/): measured energy and emissions baseline per site
 
+## Public warning
+- [District Warning Test](https://saano-io.pages.dev/district-warning-test/): after a test of phone warnings, sets the operators' records beside what people in each district say, and shows who missed it, why, and whether operators, the regulator or emergency services can fix it. Runs in the browser. Not a product of the ITU or the United Nations
+- [Public Warning Readiness](https://saano-io.pages.dev/tools/public-warning-readiness/): before a test, the cells that can't send a warning and the people under them
+
 ## Everyday questions
 Eleven small pages for anyone with a phone. Each opens on a sample, then reads the visitor's own file or figures in the browser.
 - [Who Could I Pay by Mistake?](https://saano-io.pages.dev/mistake/): contacts one wrong key apart, found in your own contacts file, and the wrong merchant codes one slip away from the code on a shop's sign (https://saano-io.pages.dev/mistake/#shop)
