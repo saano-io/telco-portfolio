@@ -15,7 +15,7 @@ Official website: **https://saano-io.pages.dev/**
 
 Each tool opens on a worked example, so you see the answer before you bring a file. Then add your own export: it is read in your browser and never uploaded.
 
-**How to use:** open a tool → read the worked example → load your own file. Each tool takes your own files three times. After that, ask for a 3-day trial code ([on WhatsApp](https://wa.me/250788312423?text=Muraho%20Frutos.%20Please%20send%20me%20a%203-day%20trial%20code.)). All the tools open on the site cost RWF 300,000 a month per organisation, USD 200 outside Rwanda, cancel any month.
+**How to use:** open a tool → read the worked example → load your own file. All the tools open on the site cost RWF 300,000 a month per organisation, USD 200 outside Rwanda, cancel any month.
 
 <a href="https://saano-io.pages.dev/tools/"><img src="https://raw.githubusercontent.com/saano-io/saano-io/main/domains.svg" alt="235 telecom tools in 30 families" width="100%"></a>
 
@@ -481,7 +481,7 @@ Tested in the lab on samples and simulated switches, not yet on a live network. 
 
 # More checks
 
-The samples run free, and so do three runs on your own files. After that, a 3-day code is free too.
+Each opens with its answer on sample data.
 
 ## Telecom radio, core & quality
 

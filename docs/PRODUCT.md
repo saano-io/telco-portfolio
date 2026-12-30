@@ -35,3 +35,7 @@ Start with the smallest version that gives one person a correct answer, and see 
 ## Choosing between two options
 
 Pick the one that gets the visitor to a correct result sooner. If both do, pick the one with less to read.
+
+## Own files
+
+One run on a visitor's own file is free with every priced tool (30 Dec 2026). After it, the page shows the monthly price and the order step. The file box says so before the run; no other text promotes a trial or a code. Codes SAANO hands out keep working. The everyday tools with no price stay open.
