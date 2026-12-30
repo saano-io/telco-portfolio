@@ -352,15 +352,15 @@ function page() {
     hold2.observe(D.body); ["wheel", "touchstart", "keydown", "pointerdown"].forEach(function (n) { addEventListener(n, away, { once: true, passive: true }); }); setTimeout(away, 6000);
   }
 }
-/* ---------- the product card: a five-scene GIF (problem, how it works, business, customer, product) in place of the drawing. If the card cannot be loaded, the drawing is shown ---------- */
+/* ---------- the product card: a five-scene moving picture (problem, how it works, business, customer, product) in place of the drawing. If the card cannot be loaded, the drawing is shown ---------- */
 function card(slug) {
   var D = document, sec = D.getElementById("product"), box = sec.querySelector(".pr-in"), fig = sec.querySelector(".pr-fig"), stop = sec.querySelector(".pr-stop"), name = sec.querySelector("#prod-h");
   if (!box || !name) return page();
-  var gif = "/tools/kit/cards/" + slug + ".gif", jpg = "/tools/kit/cards/" + slug + ".jpg", still = matchMedia("(prefers-reduced-motion: reduce)").matches, test = new Image();
+  var gif = "/tools/kit/cards/" + slug + "-move.webp", jpg = "/tools/kit/cards/" + slug + ".webp", still = matchMedia("(prefers-reduced-motion: reduce)").matches, test = new Image();
   test.onerror = page;
   test.onload = function () {
     var img = D.createElement("img"), side = D.createElement("div"), b = stop || D.createElement("button"), play = false, txt = [].map.call(sec.querySelectorAll(".pr-s span"), function (s) { return s.textContent; });
-    img.width = 1080; img.height = 1350; img.src = jpg; img.alt = "Card for " + name.textContent + ". Today: " + (txt[0] || "") + " With it: " + (txt[1] || "");
+    img.width = 800; img.height = 1000; img.src = jpg; img.alt = "Card for " + name.textContent + ". Today: " + (txt[0] || "") + " With it: " + (txt[1] || "");
     var st = D.createElement("div"), cs = sec.querySelectorAll(".pr-s"); st.className = "pr-st"; [].forEach.call(cs, function (n) { st.appendChild(n); });
     [].forEach.call(sec.querySelectorAll(".pr-ctl,.pr-bar,.pr-tag,.pr-pair"), function (n) { n.remove(); });
     [].forEach.call(st.querySelectorAll("button.pr-s"), function (n) { var d = D.createElement("div"); d.className = "pr-s"; while (n.firstChild) d.appendChild(n.firstChild); n.replaceWith(d); });

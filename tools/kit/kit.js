@@ -1979,6 +1979,7 @@ TK.ui = {
       o.svg ? TK.h("button.btn.small", { onclick: async () => { try { const im = await TK.svgRaster(o.svg, "png"); const r = await TK.save(TK.fileName(o.png || title, "png"), im.bytes); TK.toast(r.ok ? "Saved " + r.name : r.msg); } catch (e) { TK.toast(e.message); } } }, "Save PNG") : null));
     const box = TK.h("div.card", head);
     if (typeof body === "string") box.appendChild(TK.h("div.vizbox", { html: body })); else if (body) box.appendChild(body);
+    box.querySelectorAll("svg[role=img]:not([aria-label])").forEach((s) => s.setAttribute("aria-label", title));
     if (o.note) box.appendChild(TK.h("p.note", o.note));
     return box;
   },
@@ -2216,7 +2217,7 @@ TK.boot = function () {
     if (all.length) log(`${all.length} file${all.length === 1 ? "" : "s"}, ${TK.fmt(TK.sum(all.map((f) => f.size)) / 1024, 0)} KB${S.sample ? " · made-up sample data" : ""}`);
     if (!boot) await new Promise((r) => setTimeout(r, 20));
     try {
-      const res = await d.run(ctx); S.res = res; S.lastSig = sig(); const el = TK.h("div.res"); d.render(res, el, ctx);
+      const res = await d.run(ctx); S.res = res; S.lastSig = sig(); const el = TK.h("div.res"); d.render(res, el, ctx); el.querySelectorAll("svg[role=img]:not([aria-label]):not([aria-labelledby])").forEach((s) => { let h = null; for (let p = s.parentElement; p && !h; p = p.parentElement) h = p.querySelector("h2,h3,h4"); s.setAttribute("aria-label", h ? h.textContent : "Picture of the result"); });
       let v = d.verdict ? d.verdict(res, ctx) : ""; if (!v) { const f = el.querySelector(".findings li .t"); v = f ? f.textContent : ""; }
       const vd = TK.h("div.verdict", { role: "status" }, TK.h("p.vh", S.sample && S.touched && hasFiles ? "The sample, worked out with your figure · made-up data" : S.sample || (!hasFiles && !S.touched) ? "What the sample shows · made-up data" : hasFiles ? "What your files show" : "What your figures show")); if (v) vd.appendChild(TK.h("p", { html: TK.esc(v).replace(/&lt;(\/?)b&gt;/g, "<$1b>") }));
       const ld = $("lead"); if (ld) { ld.innerHTML = ""; ld.append(vd); const tl = body.dataset.layout === "hero" && el.querySelector(".tiles"); if (tl) ld.append(tl); }
@@ -2457,7 +2458,7 @@ TK.kpi.sampleCsv = function (o) {
 
 /* KPI formula editor card: edits formulas in place and reruns */
 TK.ui.formulas = function (defs, counters, onApply) {
-  const rows = defs.map((d, i) => TK.h("tr", TK.h("td", d.name), TK.h("td", TK.h("input", { type: "text", id: "fx_" + i, value: d.formula, style: { width: "100%", fontFamily: "var(--font-mono)", fontSize: "12.5px", border: "1px solid var(--line)", borderRadius: "6px", padding: "4px 6px", background: "var(--surface)" } })), TK.h("td", TK.kpi.missing(d, counters).length ? TK.h("span.pill.amber", "missing: " + TK.kpi.missing(d, counters).join(", ")) : TK.h("span.pill.green", "all counters found"))));
+  const rows = defs.map((d, i) => TK.h("tr", TK.h("td", d.name), TK.h("td", TK.h("input", { type: "text", id: "fx_" + i, "aria-label": "Formula: " + d.name, value: d.formula, style: { width: "100%", fontFamily: "var(--font-mono)", fontSize: "12.5px", border: "1px solid var(--line)", borderRadius: "6px", padding: "4px 6px", background: "var(--surface)" } })), TK.h("td", TK.kpi.missing(d, counters).length ? TK.h("span.pill.amber", "missing: " + TK.kpi.missing(d, counters).join(", ")) : TK.h("span.pill.green", "all counters found"))));
   const tbl = TK.h("div.tbl", TK.h("table", TK.h("thead", TK.h("tr", TK.h("th", "KPI"), TK.h("th", "Formula on your counter names"), TK.h("th", "Check"))), TK.h("tbody", rows)));
   const btn = TK.h("button.btn.small", { onclick: () => { defs.forEach((d, i) => { const v = TK.$("#fx_" + i).value.trim(); if (v && v !== d.formula) { d.formula = v; d._c = null; d.edited = true; } }); onApply(defs); } }, "Recompute with these formulas");
   return TK.h("div", tbl, TK.h("div.actions", btn, TK.h("span.note", "Counter names are read from your files; edit a formula to match your KPI book.")));
