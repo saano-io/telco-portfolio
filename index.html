@@ -406,11 +406,13 @@ section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margi
 @media (max-aspect-ratio:3/5) and (min-height:791px){ .tour.live .tour-v{width:min(100vw,calc((var(--h) - 354px)*.8))} }
 @media (max-aspect-ratio:3/5) and (max-height:790px){ .tour.live .tour-v{width:min(100vw,calc((var(--h) - 292px)*.8))} .tour.live .tour-n,.tour.live .wrap strong{display:none} .tour.live .tour-h{margin-top:4px} }
 @media (max-aspect-ratio:3/5) and (max-height:700px){ .tour.live .tour-v{width:min(100vw,calc((var(--h) - 236px)*.8))} .tour.live .tour-l{font-size:13.5px; line-height:1.32; margin-top:4px} }
-@media (min-aspect-ratio:5/4) and (min-width:1180px){
-  .tour.live .wrap>div:not(.tour-v):not(.tour-go){display:block; position:absolute; left:16px; right:16px; bottom:76px; z-index:1; width:max-content; max-width:min(720px,60vw); padding:12px 18px 13px; border-radius:14px; background:rgba(8,24,48,.9)}
-  .tour.live .tour-h{display:block; font-size:27px; font-weight:800; font-stretch:125%; line-height:1.1; letter-spacing:-.015em; color:#fff} .tour.live .tour-h em{font-style:normal; color:#7FD0FF}
-  .tour.live .tour-l{display:block; margin:5px 0 0; font-size:16px; line-height:1.4; color:#D5E2F2} .tour.live .wrap strong{display:none}
+@media (min-aspect-ratio:5/4) and (min-width:1240px){
+  .tour.live .tour-go{padding:24px 20px; background:#081830} .tour.live .tour-c{bottom:24px; z-index:1}
+  .tour.live .wrap>div:not(.tour-v):not(.tour-go){display:flex; flex-direction:column; justify-content:center; position:absolute; left:448px; right:388px; bottom:0; height:92px; z-index:1; pointer-events:none}
+  .tour.live .tour-h{display:block; font-size:21px; font-weight:800; font-stretch:125%; line-height:1.1; letter-spacing:-.015em; color:#fff; white-space:nowrap} .tour.live .tour-h em{font-style:normal; color:#7FD0FF}
+  .tour.live .tour-l{display:block; margin:4px 0 0; font-size:14px; line-height:1.36; color:#D5E2F2; text-wrap:pretty} .tour.live .wrap strong{display:none}
 }
+@media (min-aspect-ratio:5/4) and (min-width:1600px){ .tour.live .tour-h{font-size:24px} .tour.live .tour-l{font-size:15.5px} }
 @media (min-width:921px){ .stage>.wrap{min-height:max(600px,min(860px,calc(100svh - 283px)))} }
 @media (max-width:620px){
   .tour .wrap{gap:0 14px; align-items:start} .tour-v{grid-row:1; width:116px} .tour p{font-size:14.5px; margin-top:6px} .tour-go{grid-column:1/-1} .tour-go .btn{flex:1 0 auto; justify-content:center}
