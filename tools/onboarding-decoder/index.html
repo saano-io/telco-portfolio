@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="light">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="worker-src 'self' blob:; script-src 'self' 'sha256-aW8QK25sZcW8yL9RlqQc6XtIbuo9ND7w+8ff1w6RHh8=' 'sha256-AhyfaJ9KNI3LIzVY7FLqYthUPcZj9d+zEdUqGXW3Zn0=' 'sha256-mt8KXIgc0jXQ/6bgxF9xF48fkUl8Ra3PZjAIETttO60=' 'sha256-t2Yeo9qDdYCSlwET4sGp1/pnXYsoL4CCSmYJBWhYFs8=' 'sha256-RV9Qox0lCAX3ZSMJSK7exVja8a4CgA2J/qECgq3UZg8=' 'sha256-NBPWyWnfWsVN72IvnlHRRI09dtn3McxACncjzfRG5LI=' 'sha256-OE6oQeuZmmrcm01WVv61PWFJjyeTYn6ilw4yx4KYPOw=' 'sha256-F+IXjqalHeSva+MnIMg6MOW++Ypr2mUbU0jXdXZnLLE=' 'sha256-fSUICCK/l4SBSge+/1B76aLG/4nb0ezTvKrR4WFOXLE='"><link rel="preload" as="font" type="font/woff2" crossorigin href="/f/archivo-cd2b3d51.woff2"><script>(function(r,t){try{if(localStorage.getItem("saano_theme")==="dark")t="dark"}catch(e){}r.setAttribute("data-theme",t);addEventListener("beforeprint",function(){t=r.getAttribute("data-theme");r.setAttribute("data-theme","light")});addEventListener("afterprint",function(){r.setAttribute("data-theme",t)})})(document.documentElement,"light")</script>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="worker-src 'self' blob:; script-src 'self' 'sha256-aW8QK25sZcW8yL9RlqQc6XtIbuo9ND7w+8ff1w6RHh8=' 'sha256-AhyfaJ9KNI3LIzVY7FLqYthUPcZj9d+zEdUqGXW3Zn0=' 'sha256-XYh+AMl7oeZGe4lYqeKeypsqmPoQ7YTx2wfmeJ17p1E=' 'sha256-t2Yeo9qDdYCSlwET4sGp1/pnXYsoL4CCSmYJBWhYFs8=' 'sha256-RV9Qox0lCAX3ZSMJSK7exVja8a4CgA2J/qECgq3UZg8=' 'sha256-NBPWyWnfWsVN72IvnlHRRI09dtn3McxACncjzfRG5LI=' 'sha256-OE6oQeuZmmrcm01WVv61PWFJjyeTYn6ilw4yx4KYPOw=' 'sha256-F+IXjqalHeSva+MnIMg6MOW++Ypr2mUbU0jXdXZnLLE=' 'sha256-fSUICCK/l4SBSge+/1B76aLG/4nb0ezTvKrR4WFOXLE='"><link rel="preload" as="font" type="font/woff2" crossorigin href="/f/archivo-cd2b3d51.woff2"><script>(function(r,t){try{if(localStorage.getItem("saano_theme")==="dark")t="dark"}catch(e){}r.setAttribute("data-theme",t);addEventListener("beforeprint",function(){t=r.getAttribute("data-theme");r.setAttribute("data-theme","light")});addEventListener("afterprint",function(){r.setAttribute("data-theme",t)})})(document.documentElement,"light")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SIM Onboarding Decoder · SAANO</title>
 <meta property="og:type" content="website">
@@ -881,6 +881,7 @@ var TOOL={
   L.push(""); L.push("NEXT STEP");
   L.push("- Send one day of SIM-swap SMS and entitlement logs; I return the root cause of each failing swap");
   L.push("  with the fix, in 3 working days, at a fixed price.");
+  L.push("  You get a first finding within 24 hours. Both times count from complete files.");
   L.push(""); L.push("Method: each row is decoded to 3GPP TS 23.040 (SMS), TS 31.115 (SIM over the air), OMA CP/DM and GSMA TS.43;");
   L.push("a swap starts at a handset-change report; it is stalled if no settings, SIM update or notice follows within "+win+" minutes.");
   L.push("Handset-change payloads are vendor formats: identifiers are found by pattern and checked (IMEI Luhn). Personal numbers are masked.");

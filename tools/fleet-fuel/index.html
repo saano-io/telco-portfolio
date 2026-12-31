@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="light">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="worker-src 'self' blob:; script-src 'self' 'sha256-aW8QK25sZcW8yL9RlqQc6XtIbuo9ND7w+8ff1w6RHh8=' 'sha256-2ZKaQLoeEBiSKmnCU4Kl0D55lIklqw0hsTjwmoUCAGg=' 'sha256-yUqdUt7Pjf9LCDEVgFvTIb74z1T/k4jqcNZC3wdNTS0=' 'sha256-I1XIn6NqsHpLNSvUIq9+K9WIe25utRYU9kfoaM5CRcc=' 'sha256-NBPWyWnfWsVN72IvnlHRRI09dtn3McxACncjzfRG5LI=' 'sha256-OE6oQeuZmmrcm01WVv61PWFJjyeTYn6ilw4yx4KYPOw=' 'sha256-F+IXjqalHeSva+MnIMg6MOW++Ypr2mUbU0jXdXZnLLE=' 'sha256-fSUICCK/l4SBSge+/1B76aLG/4nb0ezTvKrR4WFOXLE='"><link rel="preload" as="font" type="font/woff2" crossorigin href="/f/archivo-cd2b3d51.woff2"><script>(function(r,t){try{if(localStorage.getItem("saano_theme")==="dark")t="dark"}catch(e){}r.setAttribute("data-theme",t);addEventListener("beforeprint",function(){t=r.getAttribute("data-theme");r.setAttribute("data-theme","light")});addEventListener("afterprint",function(){r.setAttribute("data-theme",t)})})(document.documentElement,"light")</script>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="worker-src 'self' blob:; script-src 'self' 'sha256-aW8QK25sZcW8yL9RlqQc6XtIbuo9ND7w+8ff1w6RHh8=' 'sha256-2ZKaQLoeEBiSKmnCU4Kl0D55lIklqw0hsTjwmoUCAGg=' 'sha256-m+7/rcZjehxrNVzpH1eeMKPhzO6bQSKcVWCLOA1q5w0=' 'sha256-I1XIn6NqsHpLNSvUIq9+K9WIe25utRYU9kfoaM5CRcc=' 'sha256-NBPWyWnfWsVN72IvnlHRRI09dtn3McxACncjzfRG5LI=' 'sha256-OE6oQeuZmmrcm01WVv61PWFJjyeTYn6ilw4yx4KYPOw=' 'sha256-F+IXjqalHeSva+MnIMg6MOW++Ypr2mUbU0jXdXZnLLE=' 'sha256-fSUICCK/l4SBSge+/1B76aLG/4nb0ezTvKrR4WFOXLE='"><link rel="preload" as="font" type="font/woff2" crossorigin href="/f/archivo-cd2b3d51.woff2"><script>(function(r,t){try{if(localStorage.getItem("saano_theme")==="dark")t="dark"}catch(e){}r.setAttribute("data-theme",t);addEventListener("beforeprint",function(){t=r.getAttribute("data-theme");r.setAttribute("data-theme","light")});addEventListener("afterprint",function(){r.setAttribute("data-theme",t)})})(document.documentElement,"light")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fleet Fuel Leak Finder · SAANO</title>
 <meta property="og:type" content="website">
@@ -329,7 +329,8 @@ var TOOL={
   L.push("- Fill-ups that cannot be right: "+R.bad.length);
   L.push(""); L.push("NEXT STEP");
   L.push("- Share a year of fuel-card and trip data; I confirm each leak against routes and receipts and set up the");
-  L.push("  weekly check, in 10 working days, at a fixed price.");
+  L.push("  weekly check, in 5 working days, at a fixed price.");
+  L.push("  You get a first finding within 24 hours. Both times count from complete files.");
   L.push(""); L.push("Method: full-to-full; each vehicle is compared with the median of its type. Flags are reasons to check, not proof.");
   L.push("Note: a trial read. Figures are indicative until run on your full records.");
   return {verdict:v,tiles:tiles,sections:S,summary:L.join("\n")};

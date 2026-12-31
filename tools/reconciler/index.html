@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="light">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="worker-src 'self' blob:; script-src 'self' 'sha256-aW8QK25sZcW8yL9RlqQc6XtIbuo9ND7w+8ff1w6RHh8=' 'sha256-Dv6VHtCZSHlpAvzlfkZQ2/BFWu+g9dVzxjej+8HlmcQ=' 'sha256-AMksNQR5hnU5+KSCQnNMf2LquYE60ds6y0f1PsHGGWw=' 'sha256-fJD7b2oELd2GaSyTzZCMogjtV1Y+jOuErI3I8KRn22s=' 'sha256-RV9Qox0lCAX3ZSMJSK7exVja8a4CgA2J/qECgq3UZg8=' 'sha256-NBPWyWnfWsVN72IvnlHRRI09dtn3McxACncjzfRG5LI=' 'sha256-OE6oQeuZmmrcm01WVv61PWFJjyeTYn6ilw4yx4KYPOw=' 'sha256-F+IXjqalHeSva+MnIMg6MOW++Ypr2mUbU0jXdXZnLLE=' 'sha256-fSUICCK/l4SBSge+/1B76aLG/4nb0ezTvKrR4WFOXLE='"><link rel="preload" as="font" type="font/woff2" crossorigin href="/f/archivo-cd2b3d51.woff2"><script>(function(r,t){try{if(localStorage.getItem("saano_theme")==="dark")t="dark"}catch(e){}r.setAttribute("data-theme",t);addEventListener("beforeprint",function(){t=r.getAttribute("data-theme");r.setAttribute("data-theme","light")});addEventListener("afterprint",function(){r.setAttribute("data-theme",t)})})(document.documentElement,"light")</script>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="worker-src 'self' blob:; script-src 'self' 'sha256-aW8QK25sZcW8yL9RlqQc6XtIbuo9ND7w+8ff1w6RHh8=' 'sha256-Dv6VHtCZSHlpAvzlfkZQ2/BFWu+g9dVzxjej+8HlmcQ=' 'sha256-8JfUBOGdK6tdlJ/OmJ2MACobpRjRwXNESm6iGT+O0no=' 'sha256-fJD7b2oELd2GaSyTzZCMogjtV1Y+jOuErI3I8KRn22s=' 'sha256-RV9Qox0lCAX3ZSMJSK7exVja8a4CgA2J/qECgq3UZg8=' 'sha256-NBPWyWnfWsVN72IvnlHRRI09dtn3McxACncjzfRG5LI=' 'sha256-OE6oQeuZmmrcm01WVv61PWFJjyeTYn6ilw4yx4KYPOw=' 'sha256-F+IXjqalHeSva+MnIMg6MOW++Ypr2mUbU0jXdXZnLLE=' 'sha256-fSUICCK/l4SBSge+/1B76aLG/4nb0ezTvKrR4WFOXLE='"><link rel="preload" as="font" type="font/woff2" crossorigin href="/f/archivo-cd2b3d51.woff2"><script>(function(r,t){try{if(localStorage.getItem("saano_theme")==="dark")t="dark"}catch(e){}r.setAttribute("data-theme",t);addEventListener("beforeprint",function(){t=r.getAttribute("data-theme");r.setAttribute("data-theme","light")});addEventListener("afterprint",function(){r.setAttribute("data-theme",t)})})(document.documentElement,"light")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Collections Reconciler · SAANO</title>
 <meta property="og:type" content="website">
@@ -330,7 +330,8 @@ var TOOL={
   T.push("- Amount differs: "+U.fmt(R.mism.length)+" references, net "+U.rwf(md)); if(R.dL.length) T.push("- Duplicated in the ledger: "+pl(R.dL.length,"reference","references"));
   T.push(""); T.push("NEXT STEP");
   T.push("- I set up the daily reconciliation of every collection account, with exceptions sent to your finance");
-  T.push("  team each morning, in 10 working days, for a fixed setup fee and a monthly fee.");
+  T.push("  team each morning, in 5 working days, for a fixed setup fee and a monthly fee.");
+  T.push("  You get a first finding within 24 hours. Both times count from complete files.");
   T.push(""); T.push("Note: a trial read. Payer numbers are masked. Figures are indicative until run on your full records.");
   return {verdict:v,tiles:tiles,sections:S,summary:T.join("\n")};
  }

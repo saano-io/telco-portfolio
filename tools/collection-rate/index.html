@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="light">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="worker-src 'self' blob:; script-src 'self' 'sha256-aW8QK25sZcW8yL9RlqQc6XtIbuo9ND7w+8ff1w6RHh8=' 'sha256-QoNxYT0E6/lGSyCXJn+yccoICplvJ4WwF+XisPFkY10=' 'sha256-qW7Hpz9jGK9sEdHCKxPu/fSAwLJ5yIhvQ6qCyjxEo/o=' 'sha256-F4cVnAzCs180TpNDy1+Brf5SEglTCNu8Pnv+bkLOkcY=' 'sha256-NBPWyWnfWsVN72IvnlHRRI09dtn3McxACncjzfRG5LI=' 'sha256-OE6oQeuZmmrcm01WVv61PWFJjyeTYn6ilw4yx4KYPOw=' 'sha256-F+IXjqalHeSva+MnIMg6MOW++Ypr2mUbU0jXdXZnLLE=' 'sha256-fSUICCK/l4SBSge+/1B76aLG/4nb0ezTvKrR4WFOXLE='"><link rel="preload" as="font" type="font/woff2" crossorigin href="/f/archivo-cd2b3d51.woff2"><script>(function(r,t){try{if(localStorage.getItem("saano_theme")==="dark")t="dark"}catch(e){}r.setAttribute("data-theme",t);addEventListener("beforeprint",function(){t=r.getAttribute("data-theme");r.setAttribute("data-theme","light")});addEventListener("afterprint",function(){r.setAttribute("data-theme",t)})})(document.documentElement,"light")</script>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="worker-src 'self' blob:; script-src 'self' 'sha256-aW8QK25sZcW8yL9RlqQc6XtIbuo9ND7w+8ff1w6RHh8=' 'sha256-QoNxYT0E6/lGSyCXJn+yccoICplvJ4WwF+XisPFkY10=' 'sha256-8wbDvJqbNpTyDF3ejCXvq/mGMMPcmF4REibbrE2At5Y=' 'sha256-F4cVnAzCs180TpNDy1+Brf5SEglTCNu8Pnv+bkLOkcY=' 'sha256-NBPWyWnfWsVN72IvnlHRRI09dtn3McxACncjzfRG5LI=' 'sha256-OE6oQeuZmmrcm01WVv61PWFJjyeTYn6ilw4yx4KYPOw=' 'sha256-F+IXjqalHeSva+MnIMg6MOW++Ypr2mUbU0jXdXZnLLE=' 'sha256-fSUICCK/l4SBSge+/1B76aLG/4nb0ezTvKrR4WFOXLE='"><link rel="preload" as="font" type="font/woff2" crossorigin href="/f/archivo-cd2b3d51.woff2"><script>(function(r,t){try{if(localStorage.getItem("saano_theme")==="dark")t="dark"}catch(e){}r.setAttribute("data-theme",t);addEventListener("beforeprint",function(){t=r.getAttribute("data-theme");r.setAttribute("data-theme","light")});addEventListener("afterprint",function(){r.setAttribute("data-theme",t)})})(document.documentElement,"light")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Billing Collection Lens · SAANO</title>
 <meta property="og:type" content="website">
@@ -381,7 +381,8 @@ var TOOL={
   if(R.merged) L.push("- Rows repeating a bill number, read as further payments on that bill: "+U.fmt(R.merged));
   if(R.bad) L.push("- Rows without a readable amount or due date, left out: "+U.fmt(R.bad));
   L.push(""); L.push("NEXT STEP");
-  L.push("- Share 12 months of billing and payment records; I return the collection plan by group and the reminder schedule that lifts on-time payment, in 10 working days, at a fixed price.");
+  L.push("- Share 12 months of billing and payment records; I return the collection plan by group and the reminder schedule that lifts on-time payment, in 5 working days, at a fixed price.");
+  L.push("  You get a first finding within 24 hours. Both times count from complete files.");
   L.push(""); L.push("Method: collection rate = paid / billed for bills already due; ageing by days past due at the as-of date.");
   L.push("Note: a trial read. Figures are indicative until run on your full records.");
   return {verdict:v,tiles:tiles,sections:S,summary:L.join("\n")};

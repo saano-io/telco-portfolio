@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="light">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="worker-src 'self' blob:; script-src 'self' 'sha256-aW8QK25sZcW8yL9RlqQc6XtIbuo9ND7w+8ff1w6RHh8=' 'sha256-kXRCmAxeglTohuIMzgulNOdx90+KyRlb3dloLW5tiCA=' 'sha256-w80tXumPLqgrGH7ioi0FmP72IEQyI5lkO5QZ4au5I0I=' 'sha256-dW2g9iwIwXldcUj466KkqpSje7XAUVK6/5OPl2theOA=' 'sha256-OE6oQeuZmmrcm01WVv61PWFJjyeTYn6ilw4yx4KYPOw=' 'sha256-F+IXjqalHeSva+MnIMg6MOW++Ypr2mUbU0jXdXZnLLE=' 'sha256-fSUICCK/l4SBSge+/1B76aLG/4nb0ezTvKrR4WFOXLE='"><link rel="preload" as="font" type="font/woff2" crossorigin href="/f/archivo-cd2b3d51.woff2"><script>(function(r,t){try{if(localStorage.getItem("saano_theme")==="dark")t="dark"}catch(e){}r.setAttribute("data-theme",t);addEventListener("beforeprint",function(){t=r.getAttribute("data-theme");r.setAttribute("data-theme","light")});addEventListener("afterprint",function(){r.setAttribute("data-theme",t)})})(document.documentElement,"light")</script>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="worker-src 'self' blob:; script-src 'self' 'sha256-aW8QK25sZcW8yL9RlqQc6XtIbuo9ND7w+8ff1w6RHh8=' 'sha256-kXRCmAxeglTohuIMzgulNOdx90+KyRlb3dloLW5tiCA=' 'sha256-aHuEx0JyZAN5P2Im/FLm9W6llHxZ2wXEq/xDVRuTTgw=' 'sha256-dW2g9iwIwXldcUj466KkqpSje7XAUVK6/5OPl2theOA=' 'sha256-OE6oQeuZmmrcm01WVv61PWFJjyeTYn6ilw4yx4KYPOw=' 'sha256-F+IXjqalHeSva+MnIMg6MOW++Ypr2mUbU0jXdXZnLLE=' 'sha256-fSUICCK/l4SBSge+/1B76aLG/4nb0ezTvKrR4WFOXLE='"><link rel="preload" as="font" type="font/woff2" crossorigin href="/f/archivo-cd2b3d51.woff2"><script>(function(r,t){try{if(localStorage.getItem("saano_theme")==="dark")t="dark"}catch(e){}r.setAttribute("data-theme",t);addEventListener("beforeprint",function(){t=r.getAttribute("data-theme");r.setAttribute("data-theme","light")});addEventListener("afterprint",function(){r.setAttribute("data-theme",t)})})(document.documentElement,"light")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact Centre Staffing Lens</title>
 <meta name="description" content="A tool that computes the agents needed per interval to hit a service level, and compares them with your schedule. Prepared by Frutos Kamanzi, Founder, SAANO AI NETWORKS.">
@@ -315,7 +315,8 @@ var TOOL={
   L.push("FINDING"); L.push("- Rostered agents needed: "+low+" to "+peak+" per "+unit); sm.forEach(function(s){L.push(s);});
   L.push(""); L.push("NEXT STEP");
   L.push("- Share eight weeks of interval data from your call system; I return a forecast and an interval");
-  L.push("  roster that hits the target with the fewest agent-hours, within 10 working days, at a fixed price.");
+  L.push("  roster that hits the target with the fewest agent-hours, within 5 working days, at a fixed price.");
+  L.push("  You get a first finding within 24 hours. Both times count from complete files.");
   L.push(""); L.push("Method: Erlang C. It ignores callers who hang up, so it slightly overstates the agents needed.");
   L.push("Note: a trial read. Figures are indicative until run on your full records.");
   return {verdict:v,tiles:tiles,sections:S,summary:L.join("\n")};
