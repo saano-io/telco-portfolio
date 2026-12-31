@@ -54,7 +54,9 @@ Official website: https://saano-io.pages.dev/ (short form: saano-io.pages.dev). 
 - VoLTE and 3G switch-off readiness pilot, one cluster, 5 working days: RWF 2,500,000 (USD 1,700)
 - Network energy baseline and MRV, up to 50 sites, 10 working days: RWF 5,000,000 (USD 3,300)
 - 5G hands-on training, 2 days, up to 12 people: RWF 2,000,000 (USD 1,300)
+- The review, the root cause, the pilot and the energy baseline each give a first finding within 24 hours. All times count from the moment the files are complete.
 - Full version of the tools open on the website: RWF 300,000 a month (USD 200 outside Rwanda)
+- The full kit for one year, for one organisation: RWF 17,500,000 (USD 11,800 outside Rwanda). All 235 tools for 12 months, each of the five services once, and one product of the buyer's choice built as a first test. None of the products is built yet: this is a first test version, not a finished product. Bought one by one: RWF 19,600,000 (USD 13,100). Tax and travel are extra.
 - Order: WhatsApp +250 788 312 423 or email; prices on https://saano-io.pages.dev/#prices
 
 ## Company
@@ -116,7 +118,7 @@ After some rejects the UE stores the tracking area in its lists of forbidden tra
 - 3GPP TS 23.501: mobility restrictions (clause 5.3.4.1), network slicing (clause 5.15)
 - 3GPP TS 23.502: registration procedures  
 Frutos Kamanzi, founder of SAANO AI Networks (Kigali). 18+ years in Rwanda's mobile networks at MTN, Tigo and Airtel, mainly on Ericsson and ZTE equipment, with Nokia in managed services and adjacent Huawei exposure; contributor to the Open5GS 5G core and reporter of an Osmocom SIGTRAN defect (#7048). Updated 23 November 2026. 
-Send the evidence above to SAANO. You get a written root cause with the first deviation on a UTC timeline, the fix with its rollback, and the checks that prove it held, in 3 working days. Send it on WhatsAppEmail the files
+Send the evidence above to SAANO. You get a written root cause with the first deviation on a UTC timeline, the fix with its rollback, and the checks that prove it held, in 3 working days. The first finding comes within 24 hours of complete files. Send it on WhatsAppEmail the files
 
 ---
 
@@ -169,7 +171,7 @@ TS 38.413 defines the cause value "IMS voice EPS fallback or RAT fallback trigge
 - 3GPP TS 23.228: IMS, stage 2
 - GSMA NG.114: IMS profile for voice, video and messaging over 5GS  
 Frutos Kamanzi, founder of SAANO AI Networks (Kigali). 18+ years in Rwanda's mobile networks at MTN, Tigo and Airtel, mainly on Ericsson and ZTE equipment, with Nokia in managed services and adjacent Huawei exposure; contributor to the Open5GS 5G core and reporter of an Osmocom SIGTRAN defect (#7048). Updated 23 November 2026. 
-Send the evidence above to SAANO. You get a written root cause with the first deviation on a UTC timeline, the fix with its rollback, and the checks that prove it held, in 3 working days. Send it on WhatsAppEmail the files
+Send the evidence above to SAANO. You get a written root cause with the first deviation on a UTC timeline, the fix with its rollback, and the checks that prove it held, in 3 working days. The first finding comes within 24 hours of complete files. Send it on WhatsAppEmail the files
 
 ---
 
@@ -293,7 +295,7 @@ MINICT advises checking whether your phone and SIM support 4G. MTN users can dia
 - 3GPP TS 23.272: CS fallback in EPS
 - 3GPP TS 23.216: Single Radio Voice Call Continuity (SRVCC)  
 Frutos Kamanzi, founder of SAANO AI Networks (Kigali). 18+ years in Rwanda's mobile networks at MTN, Tigo and Airtel, mainly on Ericsson and ZTE equipment, with Nokia in managed services and adjacent Huawei exposure; contributor to the Open5GS 5G core and reporter of an Osmocom SIGTRAN defect (#7048). Updated 23 November 2026. 
-Send the evidence above to SAANO. You get a written root cause with the first deviation on a UTC timeline, the fix with its rollback, and the checks that prove it held, in 3 working days. Send it on WhatsAppEmail the files
+Send the evidence above to SAANO. You get a written root cause with the first deviation on a UTC timeline, the fix with its rollback, and the checks that prove it held, in 3 working days. The first finding comes within 24 hours of complete files. Send it on WhatsAppEmail the files
 
 ---
 
@@ -344,7 +346,7 @@ Sources often log in different time zones and drift apart. Converting all of the
 - 3GPP TS 32.450: KPIs for E-UTRAN: definitions
 - 3GPP TS 28.554: 5G end-to-end KPIs  
 Frutos Kamanzi, founder of SAANO AI Networks (Kigali). 18+ years in Rwanda's mobile networks at MTN, Tigo and Airtel, mainly on Ericsson and ZTE equipment, with Nokia in managed services and adjacent Huawei exposure; contributor to the Open5GS 5G core and reporter of an Osmocom SIGTRAN defect (#7048). Updated 23 November 2026. 
-Send the evidence above to SAANO. You get a written root cause with the first deviation on a UTC timeline, the fix with its rollback, and the checks that prove it held, in 3 working days. Send it on WhatsAppEmail the files
+Send the evidence above to SAANO. You get a written root cause with the first deviation on a UTC timeline, the fix with its rollback, and the checks that prove it held, in 3 working days. The first finding comes within 24 hours of complete files. Send it on WhatsAppEmail the files
 
 ---
 
@@ -408,7 +410,7 @@ When failures rise across many cells in the same window, a shared resource such 
 - 3GPP TS 36.413: S1AP
 - IETF RFC 3261 (SIP), RFC 3312 (preconditions), RFC 6733 (Diameter base)  
 Frutos Kamanzi, founder of SAANO AI Networks (Kigali). 18+ years in Rwanda's mobile networks at MTN, Tigo and Airtel, mainly on Ericsson and ZTE equipment, with Nokia in managed services and adjacent Huawei exposure; contributor to the Open5GS 5G core and reporter of an Osmocom SIGTRAN defect (#7048). Updated 23 November 2026. 
-Send the evidence above to SAANO. You get a written root cause with the first deviation on a UTC timeline, the fix with its rollback, and the checks that prove it held, in 3 working days. Send it on WhatsAppEmail the files
+Send the evidence above to SAANO. You get a written root cause with the first deviation on a UTC timeline, the fix with its rollback, and the checks that prove it held, in 3 working days. The first finding comes within 24 hours of complete files. Send it on WhatsAppEmail the files
 
 ## All 235 telecom tools
 
