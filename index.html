@@ -425,7 +425,20 @@ section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margi
 @media (max-width:370px){ .top .wrap{gap:0 6px} .mark{font-size:11.5px; letter-spacing:.02em} .star,.theme{font-size:11.5px; padding:5px 7px} .nav a,.top .nav a{font-size:11.5px; padding:12px 3px; letter-spacing:-.02em} }
 @media print{.tour{display:none!important}}
 @media (prefers-reduced-motion:reduce){.tour-v b{transition:none}}
-.early{display:flex;gap:18px;align-items:center;margin:14px 0 24px;padding:16px 18px;background:#ECE9E1;color:#15181C;text-decoration:none;border-left:5px solid #A3241B;max-width:74ch}.early svg{flex:none}.early b{display:block;font-size:20px;line-height:1.25;margin-bottom:3px}.early:hover b{text-decoration:underline}</style>
+.early{display:flex;gap:18px;align-items:center;margin:14px 0 24px;padding:16px 18px;background:#ECE9E1;color:#15181C;text-decoration:none;border-left:5px solid #A3241B;max-width:74ch}.early svg{flex:none}.early b{display:block;font-size:20px;line-height:1.25;margin-bottom:3px}.early:hover b{text-decoration:underline}
+/* The 3G film: a sunset card. The horizon in the picture runs on through the text beside it (63.7% of the height). */
+.dusk.ep{--p:#FFFAEC; --i:#2A1420; --d:#6B4A45; --a:#A63A12; --sky:#FFD9A0; --sun:#E5762B; container-type:normal; grid-template:"v t"/minmax(0,52%) minmax(0,1fr); margin:22px 0 14px; scroll-margin-top:80px; border:0; border-radius:6px; background:var(--p); font-size:16px}
+:root[data-theme="dark"] .dusk.ep{--p:#0D0A10; --i:#FFEFD9; --d:#D3B6A4; --a:#FFA25E; --sky:#43202A; --sun:#F0893C}
+.dusk .ep-v img{height:100%} .dusk .ep-v b{left:14px; top:14px; bottom:auto; min-height:44px; padding:0 17px 0 15px; font-size:15px}
+.dusk-t{grid-area:t; display:grid; grid-template-rows:63.7fr 36.3fr; min-width:0}
+.dusk-t>div{padding:18px 24px; min-width:0} .dusk-t>div:first-child{display:flex; flex-direction:column; justify-content:flex-end; background:linear-gradient(var(--p) 15%,var(--sky)); border-bottom:3px solid var(--sun)}
+.dusk-t h3{margin:0; font-stretch:122%; font-weight:800; font-size:clamp(22px,2.7vw,31px); line-height:1.08; color:var(--i); text-wrap:balance} .dusk-t p{margin:9px 0 0; line-height:1.45; color:var(--i)}
+.dusk .ep-w{grid-area:auto; display:flex; flex-wrap:wrap; align-content:center; align-items:center; gap:0 20px} .dusk .ep-w p{flex:1 0 100%; margin:0 0 2px; font-size:14.5px; color:var(--d)}
+.dusk.ep a.ep-s{min-height:44px; display:inline-flex; align-items:center; padding:0; margin:0!important}
+.dusk.ep.on{grid-template:"v" auto "t" auto/minmax(0,1fr)} .dusk.on .dusk-t{grid-template-rows:auto auto}
+@media (max-width:620px){ .dusk.ep{scroll-margin-top:116px} } @media (max-width:1020px){ .dusk.ep{grid-template:"v" auto "t" auto/minmax(0,1fr)} .dusk-t{grid-template-rows:auto auto} .dusk-t>div{padding:15px 16px} .dusk .ep-w{padding:10px 16px} }
+@media print{.dusk.ep{display:none}}
+</style>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -869,6 +882,13 @@ if(document.documentElement.classList.contains("film")) saanoWide(true);
     <div><h3>Payments, security and safety</h3><a href="tools/float-forecast/">Agents run out of float<small>Float Forecast</small></a><a href="tools/attack-surface-atlas/">A stranger reaches our systems<small>Attack Surface Atlas</small></a><a href="tools/interconnect-shield-check/">A partner network sends an attack<small>Interconnect Shield Check</small></a><a href="tools/emergency-path-readiness/">An emergency call does not get through<small>Emergency Path Readiness</small></a></div>
   </div>
   <div class="have"><a class="btn" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20We%20would%20like%20to%20order%3A%20Next%20Outage%20Review%20%28RWF%202%2C500%2C000%29.">Have SAANO check it for you</a><p><b>Next Outage Review:</b> 5 working days, read-only, RWF&nbsp;2,500,000 (USD 1,700 outside Rwanda). <a href="#prices">What it covers</a></p></div>
+  <div class="ep dusk" id="film-3g" role="region" aria-labelledby="dk-h">
+    <a class="ep-v" href="https://www.youtube.com/watch?v=edxTfGr69Oo" data-ep="edxTfGr69Oo" data-title="Who Still Talks on 3G?" rel="noopener"><img src="/ep/edxTfGr69Oo.webp" width="656" height="369" alt="" loading="lazy" decoding="async"><b>Play, 10:44<span style="position:absolute;clip-path:inset(50%)"> Who Still Talks on 3G?</span></b></a>
+    <div class="dusk-t">
+      <div><h3 id="dk-h">Who Still Talks on 3G?</h3><p>A grandfather in Nyamagabe owns a 4G phone, but his calls still travel on 3G. On switch-off night, nobody could reach him. His network has to find everyone like him before the date.</p></div>
+      <div class="ep-w"><p>Season 1, episode 12. The people are invented; the engineering is real.</p><a class="ep-s" href="https://www.youtube.com/@SAANOAINetworks" target="_blank" rel="noopener">SAANO's YouTube channel</a><a class="ep-s" href="answers/rwanda-3g-switch-off-readiness/">The 3G switch-off checklist</a></div>
+    </div>
+  </div>
   <p class="skipline">You run a mobile core? <a href="/stormkeel/">See the 25 checks to make before it fails</a></p>
   <p class="skipline">You update SIM cards or sell eSIMs? <a href="/airkeel/">See the 25 checks to make before you press Send</a></p>
   <p class="skipline">You need to stop stolen or copied phones? <a href="/eir/">See the phone register answer</a></p>
