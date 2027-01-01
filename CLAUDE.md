@@ -40,6 +40,7 @@ NODE_PATH=/tmp/saano-verify/node_modules node scripts/pack.mjs SITE
 - `stormkeel/`, `airkeel/`, `eir/`, `training/`: one page each for the two check suites, the phone register and the course. Pictures and plain text only. Their tools, PDFs and program are not published, and stay out of this repository
 - `answers/<subject>/index.html`: field answers; `llms.txt` and `llms-full.txt` repeat them as plain text
 - `_redirects`: short addresses used in posts. Posts already point at them, so never remove one
+- The box with one figure to change (`#tryit`, under the answer) is on 260 of the 273 tool pages. `data-id` names a setting of the tool, `data-at` names cells of the sample as `[input, file, line, place in the line, text there now]`, and `data-for` names a field on the older pages. If a sample changes, its `data-at` must change too: the box hides itself when the text is not there. `tools/next.js` runs the box on the older pages and shows what to do next (save, a related tool, follow) after a visitor's own figure, rows or file; `tools/next.css` is its look on the older pages, `kit.css` on the others
 - `visits.js` and `functions/visits.js`: visit totals; `/privacy/` tells visitors exactly what is counted
 - `reach.js`: lets the keyboard reach a wide table and names each chart for screen readers
 - `f/`: our own copies of the fonts, with their licence. A changed font gets a new file name

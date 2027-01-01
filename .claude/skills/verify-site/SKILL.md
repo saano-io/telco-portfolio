@@ -30,6 +30,14 @@ Add tool names after `SITE` to run only those. After a change to `tools/kit/`, r
 
 These tools have no finding on record, so run their sample in a browser: deal-sizer, fiscal-check, import-guard, isaano-cause-decoder, pusch-power, saano-fabric, site-check, vonr-loss.
 
+## 2b. The figure under the answer (about 5 minutes for all 260; split the names over four runs)
+
+```sh
+node .claude/skills/verify-site/check_figure.mjs SITE [tool ...]
+```
+
+Changes the figure on each page as a visitor would. The answer must move, say it uses the visitor's figure, show the line with what to do next, and come back with the first figure. Run it after a change to `tools/kit/`, `tools/next.js`, a `tool.js` or its sample.
+
 ## 3. Look at it
 
 Serve the folder with `python3 -m http.server 8000 --directory SITE` and open each changed page in a browser, if this session has one.
