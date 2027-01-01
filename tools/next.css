@@ -5,6 +5,8 @@
 .tryit[hidden],body[data-run="own"] .tryit[data-at]{display:none}.tryit input[type=text]{width:min(100%,22em);text-align:left;border-radius:9px;flex:1 1 16em}.tryit select{max-width:min(100%,26em)}
 /* what can be done next, once the visitor has an answer with a figure, rows or a file of their own */
 .nxt[hidden]{display:none}.nxt:not([hidden]){display:flex;flex-wrap:wrap;gap:6px 26px;align-items:baseline;margin:14px 0 0;padding:11px 0 0;border-top:1.5px solid var(--line);font-size:15px;line-height:1.4}.nxt p{margin:0;color:var(--dim);font-size:inherit;max-width:none}.nxt :is(a,button){font:inherit;font-weight:650;color:var(--accent);background:none;border:0;padding:9px 0;margin:0 10px 0 2px;text-decoration:underline;text-underline-offset:4px;cursor:pointer;text-align:left;display:inline-block}.nxt :is(a,button):last-child{margin-right:0}
+/* the box for own files stood against the answer: with something between them it gets its own top line */
+:is(.tryit,.nxt)~.ask{border-top:1.5px solid var(--ink);margin-top:14px}
 @media print{.nxt{display:none!important}}
 @media (max-width:560px){.tryit{gap:8px 12px}.tryit small{flex-basis:100%}}
 @media print{.tryit{display:none!important}}
