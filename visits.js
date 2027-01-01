@@ -21,8 +21,22 @@
     o.p = page; if (mode === "own") o.own = 1; if (N.webdriver) o.auto = 1;
     try { N.sendBeacon("/visits", new Blob([JSON.stringify(o)], { type: "application/json" })); } catch (e) {}
   }
-  function step(w) { if (!sent[w]) { sent[w] = 1; send({ k: "step", w: w }); } }
-  function click(w) { if (!sent["c" + w]) { sent["c" + w] = 1; send({ k: "click", w: w }); } }
+  function step(w) { if (!sent[w]) { sent[w] = 1; send({ k: "step", w: w }); if (/^own-|^code-read$/.test(w)) tried = true; if (w === "saved") kept = true; full(); } }
+  function click(w) { if (!sent["c" + w]) { sent["c" + w] = 1; send({ k: "click", w: w }); if (/^(download|linkedin-follow|youtube-subscribe|whatsapp|email|call)$/.test(w)) kept = true; full(); } }
+
+  /* A person or a program? Yes, a person, when the page was on the screen for 5 seconds and was touched, scrolled, typed in or pointed at.
+     A full visit: a person who tried something of their own and then kept it, followed SAANO or wrote. Both are worked out here; only the word goes out. */
+  var person = false, tried = false, kept = false, moved = 0, secs = 0;
+  function full() { if (person && tried && kept) step("full-visit"); }
+  function touch(e) { if (e.isTrusted) moved += e.type === "pointermove" ? 1 : 9; }
+  var acts = ["pointerdown", "pointermove", "touchstart", "keydown", "wheel"];
+  acts.forEach(function (a) { addEventListener(a, touch, { passive: true, capture: true }); });
+  var clock = setInterval(function () {
+    if (document.visibilityState === "visible") secs++;
+    if (secs < 5 || moved < 5) return;
+    clearInterval(clock); acts.forEach(function (a) { removeEventListener(a, touch, { capture: true }); });
+    person = true; send({ k: "person", s: from(), v: missing ? "" : via }); full();
+  }, 1000);
   function from() {
     try {
       if (!document.referrer) return "";

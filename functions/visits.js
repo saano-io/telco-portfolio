@@ -5,6 +5,8 @@ const STEPS = new Set(['half-read', 'end-read', 'prices-seen', 'sample', 'code-b
   'result-sample', 'result-own', 'error-sample', 'error-own', 'trial-ended', 'saved', 'list-kept', 'video-play', 'tour-play',
   /* tried with something of their own, without a file: a figure changed, rows typed or pasted, one failure code read; and the link sent to a computer */
   'own-figure', 'own-rows', 'code-read', 'to-computer',
+  /* in one page opening: a person tried something of their own, then saved it, followed SAANO or wrote */
+  'full-visit',
   /* the answer picked under "What is going wrong?", and the sector opened under "For you" */
   ...['calls', 'sunset', 'power', 'pay', 'otp', 'claims', 'water', 'app', 'bus', 'other'].map(x => 'need-' + x),
   ...['op', 'ven', 'bank', 'ins', 'util', 'gov', 'move', 'inv', 'start'].map(x => 'for-' + x)]);
@@ -70,6 +72,9 @@ export async function onRequestPost(context) {
         add(day.slice(0, 7), 'country', '', /^[A-Z]{2}$/.test(cc) ? cc : '??', ''));
       jobs.push(env.VISITS.prepare('DELETE FROM tally WHERE day < ?1').bind(back(KEEP_TOTALS_DAYS)),
         env.VISITS.prepare('DELETE FROM trial WHERE day < ?1').bind(back(KEEP_TRIAL_DAYS)));
+    } else if (e.k === 'person') {
+      /* the page was on the screen for 5 seconds and was touched, scrolled, typed in or pointed at */
+      jobs.push(add(day, 'person', p, /^[a-z0-9-]{1,24}$/.test(e.v || '') ? e.v : '', source(e.s)));
     } else if (e.k === 'step' && (STEPS.has(e.w) || /^script-error-\d{1,6}$/.test(e.w || ''))) {
       jobs.push(add(day, 'step', p, e.w, ''));
     } else if (e.k === 'click' && CLICKS.has(e.w)) {
