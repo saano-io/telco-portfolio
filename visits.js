@@ -62,7 +62,7 @@
   /* Home page: the problem picked, the sector opened and the introduction video started. Tools: a figure changed, rows typed or pasted, a failure code read,
      the page sent to a computer. Plain daily totals: never the figure, the rows or the code. */
   document.addEventListener("saano-step", function (e) {
-    if (!/^(need|for)-[a-z]{2,8}$|^list-kept$|^(video|tour)-play$|^own-(figure|rows)$|^code-read$|^to-computer$/.test(e.detail || "")) return;
+    if (!/^(need|for|night)-[a-z]{2,8}$|^list-kept$|^(video|tour)-play$|^own-(figure|rows)$|^code-read$|^to-computer$/.test(e.detail || "")) return;
     if (e.detail === "own-rows") run = "own";
     step(e.detail);
   });

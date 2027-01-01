@@ -2,7 +2,7 @@
 <html lang="en" data-theme="light">
 <head>
 <meta name="msvalidate.01" content="4688BDA8B9A409C7E361BBFE1CD6812C" />
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="worker-src 'self' blob:; script-src 'self' 'sha256-aW8QK25sZcW8yL9RlqQc6XtIbuo9ND7w+8ff1w6RHh8=' 'sha256-xeD5Dj6tMpTDg+cTRhp8dgXwOcVEn7w+AumY//gZ3TQ=' 'sha256-i/j6OL5B9kPY/qKlD+Orn/wCT2mz83JZfayf0Xemzog=' 'sha256-R4ipbW1znHmYKOX9T6GNgfMy2+4fbqaHCD0nwRE40oU=' 'sha256-thkfKigZ7nhjL6iJq1a95eX6s1ucgaRsrlnK5+13M0A=' 'sha256-RV9Qox0lCAX3ZSMJSK7exVja8a4CgA2J/qECgq3UZg8=' 'sha256-dKMjiKG0o2kbZVxv/Rn1lZ1EJw8VeMeiJGowFas/hG8=' 'sha256-F+IXjqalHeSva+MnIMg6MOW++Ypr2mUbU0jXdXZnLLE=' 'sha256-fSUICCK/l4SBSge+/1B76aLG/4nb0ezTvKrR4WFOXLE='"><link rel="preload" as="font" type="font/woff2" crossorigin href="/f/archivo-cd2b3d51.woff2"><script>(function(r,t){try{if(localStorage.getItem("saano_theme")==="dark")t="dark"}catch(e){}r.setAttribute("data-theme",t);addEventListener("beforeprint",function(){t=r.getAttribute("data-theme");r.setAttribute("data-theme","light")});addEventListener("afterprint",function(){r.setAttribute("data-theme",t)})})(document.documentElement,"light")</script>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="worker-src 'self' blob:; script-src 'self' 'sha256-aW8QK25sZcW8yL9RlqQc6XtIbuo9ND7w+8ff1w6RHh8=' 'sha256-NvV+m30L/gm3Nek1ygSWuXo2RdSE6X4eyu5V9dR7o9Q=' 'sha256-IpHQwYF7yW1WgH/c+fErDdgM1JbqMIiCnQtFgxPCZz4=' 'sha256-/zddEzmCNmp/XEWZbaPlhqX35KMMmijw03MA/M6Ak8I=' 'sha256-RV9Qox0lCAX3ZSMJSK7exVja8a4CgA2J/qECgq3UZg8=' 'sha256-dKMjiKG0o2kbZVxv/Rn1lZ1EJw8VeMeiJGowFas/hG8=' 'sha256-F+IXjqalHeSva+MnIMg6MOW++Ypr2mUbU0jXdXZnLLE=' 'sha256-fSUICCK/l4SBSge+/1B76aLG/4nb0ezTvKrR4WFOXLE='"><link rel="preload" as="font" type="font/woff2" crossorigin href="/f/archivo-cd2b3d51.woff2"><script>(function(r,t){try{if(localStorage.getItem("saano_theme")==="dark")t="dark"}catch(e){}r.setAttribute("data-theme",t);addEventListener("beforeprint",function(){t=r.getAttribute("data-theme");r.setAttribute("data-theme","light")});addEventListener("afterprint",function(){r.setAttribute("data-theme",t)})})(document.documentElement,"light")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SAANO AI Networks · Telecom weak points and root cause, radio to core · Frutos Kamanzi</title>
 <meta name="description" content="Your next outage, found first. SAANO (Kigali) finds the weak points in networks and payments, ranks them by money at risk and says what to change. 235 open tools.">
@@ -174,7 +174,51 @@ h2{font-stretch:125%; font-weight:800; font-size:clamp(24px,3.6vw,36px); line-he
 .foot a{color:inherit}
 button:focus-visible,a:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
 
-/* opening stage: one call crossing Kigali's hills; break a part and watch it get traced */
+
+/* first screen: one bad night, four messages, one guess; then the clock runs back to the first thing that broke */
+.opening{--nt:#0B1E3D; --nl:#F7F9FD; --ni:#0A1A33; --nd:#4A5F80; --nw:#FFC24A; --nr:#C5301F; position:relative; padding:0; background:var(--bg); overflow:hidden}
+.opening>.wrap{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.12fr); gap:20px clamp(28px,5vw,72px); align-items:start; padding-top:clamp(20px,5vh,60px); padding-bottom:clamp(26px,5vh,60px)}
+.opening .say1{padding-top:clamp(6px,3vh,34px)}
+.opening h1{font-size:clamp(33px,5vw,64px); line-height:1; text-wrap:balance}
+.opening .f-sub{margin:18px 0 0; max-width:34ch; font-size:clamp(16.5px,1.6vw,20px); line-height:1.42; text-wrap:pretty}
+.f-ways{display:flex; flex-wrap:wrap; gap:0 22px; margin:20px 0 0; font-size:15.5px} .f-ways a{display:inline-flex; align-items:center; min-height:44px; color:var(--accent); text-underline-offset:3px}
+.night{position:relative; overflow:hidden; scroll-margin-top:62px; border-radius:26px; padding:20px 22px 16px; background:var(--nt); color:#fff; box-shadow:0 24px 50px -28px rgba(11,30,61,.75)}
+:root[data-theme="dark"] .night{--nt:#102A52; box-shadow:0 0 0 1.5px #2A4875}
+.night svg{position:absolute; top:0; right:0; width:min(50%,300px); height:125px; pointer-events:none}
+.n-time,.n-what,.n-q{position:relative}
+.night svg .l circle{fill:#FFD08A; transition:fill .5s} .night[data-s="ask"] svg .l .o{fill:#3A4E70}
+.n-time{position:relative; margin:0; font-size:clamp(56px,6.4vw,84px); font-weight:800; font-stretch:125%; line-height:.92; letter-spacing:-.035em; font-variant-numeric:tabular-nums}
+.n-what{position:relative; margin:6px 0 0; font-size:clamp(20px,2.1vw,26px); font-weight:700; font-stretch:112%; line-height:1.15}
+.n-q{margin:16px 0 10px; font-size:clamp(19px,1.9vw,23px); font-weight:750; font-stretch:112%; line-height:1.2; color:var(--nw)}
+.n-q:focus{outline:none}
+.n-l{position:relative; list-style:none; margin:0; padding:0; display:grid; gap:8px}
+.n-l li{position:relative; will-change:transform}
+.n-l button{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:2px 12px; align-items:center; width:100%; min-height:52px; padding:9px 14px; border:0; border-radius:14px; background:var(--nl); color:var(--ni); font:650 16.5px/1.22 "Archivo",ArA,ArR,system-ui,sans-serif; text-align:left; cursor:pointer; transition:background .2s,transform .15s}
+.n-l button:hover:not(:disabled){background:#fff; transform:translateX(4px)} .n-l button:focus-visible{outline:3px solid var(--nw); outline-offset:2px}
+.n-l small{font-size:14px; font-weight:500; color:var(--nd); white-space:nowrap}
+.n-l button:disabled{cursor:default; grid-template-columns:78px minmax(0,1fr) auto; opacity:1}
+.n-l time{font-weight:700; font-size:14.5px; font-variant-numeric:tabular-nums; color:var(--nd)}
+.n-l .root button{background:var(--nw)} .n-l .root time,.n-l .root small{color:#3A2A00}
+.n-l em{font-style:normal; font-size:13px; font-weight:700; color:var(--nd)} .n-l .mine button{box-shadow:0 0 0 3px #7FD0FF}
+.n-a{margin:14px 0 0} .n-a[hidden]{display:none}
+.n-a h3{margin:0; font-size:clamp(20px,2vw,25px); font-weight:800; font-stretch:115%; line-height:1.15} .n-a h3:focus{outline:none}
+.n-a p{margin:7px 0 0; font-size:16px; line-height:1.45; color:#DCE7F6; text-wrap:pretty}
+.n-go{display:flex; flex-wrap:wrap; gap:8px 10px; margin:13px 0 6px}
+.n-go a,.n-go button{display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:10px 17px; border-radius:12px; border:0; text-align:center; font:700 16px/1.2 "Archivo",ArA,ArR,system-ui,sans-serif; text-decoration:none; cursor:pointer}
+.n-go a{background:#fff; color:var(--ni)} .n-go button{background:transparent; color:#fff; box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)} .n-go :focus-visible,.n-f button:focus-visible{outline:3px solid var(--nw); outline-offset:2px}
+.n-a .n-c{margin:0} .n-c a{display:inline-flex; align-items:center; min-height:44px; color:#fff; font-size:15.5px; text-underline-offset:3px}
+.n-f{display:flex; flex-wrap:wrap; gap:0 16px; align-items:center; margin:8px 0 0; font-size:13.5px; color:#B4C6E0} .n-f span:first-child{padding:6px 0}
+.n-f button{min-height:44px; padding:0 2px; border:0; background:none; color:#fff; font:600 14.5px/1.2 "Archivo",ArA,ArR,system-ui,sans-serif; text-decoration:underline; text-underline-offset:3px; cursor:pointer; margin-right:16px} .n-f button[hidden]{display:none} .night[data-s="told"] .n-f{display:none}
+@media (min-width:921px) and (max-height:740px){ .opening h1{font-size:clamp(33px,4.5vw,56px)} .n-time{font-size:62px} .night{padding:16px 20px 10px} .n-l button{min-height:48px; padding:7px 14px} .n-q{margin:12px 0 8px} .n-l{gap:7px} }
+@media (max-width:920px){ .opening>.wrap{grid-template-columns:minmax(0,1fr); min-height:0; gap:16px} .f-ways{display:none} .opening .f-sub{max-width:52ch; margin-top:10px} .f-ways.low{display:flex; margin:0} }
+@media (min-width:921px){ .f-ways.low{display:none} }
+@media (max-width:620px){ .opening>.wrap{padding:14px 0 8px} .opening .say1{padding:0 16px} .opening h1{font-size:clamp(28px,8.3vw,36px)} .opening .f-sub{font-size:16px; line-height:1.36; margin-top:8px}
+  .night{border-radius:22px; margin:0 8px; padding:14px 14px 8px} .night svg{width:47%; height:76px} .n-time{font-size:56px} .n-what{margin-top:3px} .n-q{margin:9px 0 8px} .n-l{gap:7px} .n-l button{min-height:48px; padding:7px 13px; font-size:16px} .n-l small{font-size:13.5px} .n-l button:disabled{grid-template-columns:66px minmax(0,1fr) auto} .n-l time{font-size:13.5px} .n-go a{flex:1 1 100%} .n-go button{flex:1 1 100%} .f-ways.low{padding:0 16px} }
+@media (max-width:620px){ .opening{scroll-margin-top:0!important} .night{scroll-margin-top:96px} .n-l button:disabled small{display:none} .n-l .root button small,.n-l .mine button small{display:block} }
+@media (prefers-reduced-motion:reduce){ .n-l button,.night svg .l circle{transition:none} }
+@media print{ .night{display:none} }
+
+/* second screen: one call crossing Kigali's hills; break a part and watch it get traced */
 /* light: a warm white evening sky, the hills already dark with their lights on; dark: full night */
 .stage{--hot:#C5301F; --line:#DDD2B4; --dim:#4C5A70; --accent:#0A6CA4; --amber:#8A5700; color:var(--ink);
   position:relative; isolation:isolate; overflow:hidden; padding:0; background:linear-gradient(#FEFBF1,#FCF1CF 60%,var(--bg))}
@@ -183,7 +227,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent); outline-of
 :root[data-theme="dark"] .parts button{background:color-mix(in srgb,var(--bg) 82%,transparent)} :root[data-theme="dark"] .find{background:color-mix(in srgb,var(--bg) 78%,transparent)}
 .stage canvas{position:absolute; inset:0; width:100%; height:100%; z-index:-1; display:block}
 .stage-in{display:grid; grid-template-columns:minmax(0,1.32fr) minmax(0,.68fr); gap:20px 40px; align-items:start; padding-top:clamp(20px,4.5vh,44px)}
-.stage h1{font-size:clamp(31px,4.1vw,50px); line-height:1.03; text-wrap:balance}
+.stage .say h2{font-size:clamp(31px,4.1vw,50px); line-height:1.03; text-wrap:balance}
 .stage .sub{text-wrap:pretty; margin:16px 0 0; max-width:46ch; font-size:clamp(16px,1.7vw,18.5px); color:var(--ink)}
 .stage .ctas{margin-top:20px}
 .scene-gap{flex:1 1 auto; min-height:210px}
@@ -211,7 +255,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent); outline-of
 .about{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr); gap:28px; align-items:center; padding:34px 0 10px}
 .about .lead{margin-top:0}
 @media (min-width:921px) and (max-height:780px){
-  .stage h1{font-size:40px} .stage .sub{margin-top:12px; font-size:17px} .stage .ctas{margin-top:16px} .scene-gap{min-height:190px} .find{padding:13px 16px} .find dl{gap:7px; margin-top:9px}
+  .stage .say h2{font-size:40px} .stage .sub{margin-top:12px; font-size:17px} .stage .ctas{margin-top:16px} .scene-gap{min-height:190px} .find{padding:13px 16px} .find dl{gap:7px; margin-top:9px}
 }
 @media (max-width:920px){
   .stage>.wrap{min-height:0}
@@ -225,7 +269,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent); outline-of
   .scene-gap{height:216px}
 }
 @media (max-width:400px){
-  .stage h1{font-size:29px} .stage .sub{font-size:15.5px} .parts button{font-size:12px} .scene-gap{height:196px}
+  .stage .say h2{font-size:29px} .stage .sub{font-size:15.5px} .parts button{font-size:12px} .scene-gap{height:196px}
 }
 @media print{.stage canvas,.parts,.find,.scene-gap{display:none}}
 
@@ -343,7 +387,7 @@ section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margi
 .fold summary{display:flex; align-items:center; justify-content:space-between; gap:14px; min-height:60px; padding:12px 2px; cursor:pointer; list-style:none; font-stretch:112%; font-weight:700; font-size:18px; line-height:1.25} .fold summary::-webkit-details-marker{display:none}
 .fold summary::after{content:""; flex:none; width:10px; height:10px; margin:-6px 6px 0 0; border:solid var(--accent); border-width:0 2.5px 2.5px 0; transform:rotate(45deg); transition:transform .2s} .fold[open] summary::after{transform:rotate(-135deg); margin-top:6px} .fold summary:hover{color:var(--accent)} .fold summary:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
 .fold-in{padding:0 0 26px} .fold-in>:first-child{margin-top:4px} .fold{scroll-margin-top:70px}
-.tour{position:relative; padding:0; background:var(--panel); border-bottom:1px solid var(--line)}
+.tour{position:relative; padding:0; background:var(--panel); border-bottom:1px solid var(--line); border-top:1px solid var(--line)}
 .tour .wrap{display:grid; grid-template:auto auto/auto minmax(0,1fr); gap:0 28px; align-items:end; padding-top:14px; padding-bottom:14px}
 .tour-v{grid-row:1/3; position:relative; display:block; width:160px; aspect-ratio:4/5; border-radius:12px; overflow:hidden; background:#0A1A33}
 .tour-v img,.tour-v video{display:block; width:100%; height:100%; object-fit:cover}
@@ -364,8 +408,8 @@ section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margi
   .tour-c b{grid-column:1; grid-row:auto; margin-top:6px}
 }
 .tour-a,.tour-x{display:none!important}
-/* the film as the first screen: it fills the window, the header waits underneath and the page starts right below */
-.film .top{position:fixed; left:0; right:0} .film .top:focus-within,.film.past .top{z-index:7} .film #top{scroll-margin-top:54px!important}
+/* the film once Play is pressed: it fills the window, and the header waits underneath */
+.film .top:focus-within,.film.past .top{z-index:7}
 .tour.live{--h:100vh; display:block; margin:0; padding:0; z-index:6; scroll-margin-top:0!important; overflow:hidden; background:#081830; color:#fff; border:0; cursor:pointer} @supports (height:1svh){ .tour.live{--h:100svh} }
 .tour.live .wrap{position:relative; box-sizing:border-box; width:100%; max-width:none; height:var(--h); padding:0 0 12px; display:grid; grid-template:auto 1fr auto auto auto/minmax(0,320px) minmax(0,320px); justify-content:center; align-items:center; gap:0 8px}
 .tour.live .tour-v{grid-area:1/1/2/3; justify-self:center; width:min(100vw,calc((var(--h) - 124px)*.8)); border-radius:0; background:none}
@@ -377,11 +421,9 @@ section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margi
 .tour.live .tour-v>b{display:none} .tour.live.ask .tour-v>b{display:block; width:76px; height:76px; margin:-38px 0 0 -38px} .tour.live.ask .tour-v>b::after{left:28px; top:22px; border-width:16px; border-left-width:26px; border-right:0}
 .tour-v picture{display:contents} .tour-v video+picture img{position:absolute; inset:0} .tour-go button.btn{border:0; font-family:inherit; line-height:1.4; cursor:pointer} .tour-go .btn[hidden]{display:none}
 .tour.live .tour-c{box-sizing:border-box; align-items:center; justify-content:center; min-height:44px; margin:8px 0 0; padding:9px 10px; border:0; border-radius:11px; background:#F6B93B; color:#0A1A33} .tour.live .tour-c b{display:inline; min-height:0; margin:0; padding:0; background:none; color:inherit; font-size:15.5px}
-@media (max-width:620px){ .film #top{scroll-margin-top:91px!important} }
 /* upright: whatever room the film leaves goes to the line, then to the catalogue */
 @media (max-aspect-ratio:3/5){ .tour.live .tour-v{width:min(100vw,calc((var(--h) - 172px)*.8))} .tour.live .wrap>div:not(.tour-v):not(.tour-go){display:block; grid-area:2/1/3/3; padding:4px 14px 0} }
 @media (max-aspect-ratio:53/100){ .tour.live .tour-v{width:min(100vw,calc((var(--h) - 226px)*.8))} .tour.live .tour-c{display:flex; grid-area:3/1/4/3; margin:4px 12px 0} }
-.film .stage>.wrap{min-height:max(600px,min(860px,calc(100svh - 54px)))!important}
 /* wide: the wide film from edge to edge, the buttons in one row low on the picture; where the window is much wider or less wide
    than the film, the film's own edges are carried on into the space that is left */
 @media (min-aspect-ratio:5/4){
@@ -413,7 +455,6 @@ section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margi
   .tour.live .tour-l{display:block; margin:4px 0 0; font-size:14px; line-height:1.36; color:#D5E2F2; text-wrap:pretty} .tour.live .wrap strong{display:none}
 }
 @media (min-aspect-ratio:5/4) and (min-width:1600px){ .tour.live .tour-h{font-size:24px} .tour.live .tour-l{font-size:15.5px} }
-@media (min-width:921px){ .stage>.wrap{min-height:max(600px,min(860px,calc(100svh - 283px)))} }
 @media (max-width:620px){
   .tour .wrap{gap:0 14px; align-items:start} .tour-v{grid-row:1; width:116px} .tour p{font-size:14.5px; margin-top:6px} .tour-go{grid-column:1/-1} .tour-go .btn{flex:1 0 auto; justify-content:center}
   .tour-c{grid-template-columns:minmax(0,1fr); margin-top:12px} .tour-c b{grid-column:1; grid-row:auto; margin-top:7px} .tour-c strong{font-size:18.5px}
@@ -793,41 +834,44 @@ section[id]:not(.tour),.leg,#g-send{scroll-margin-top:70px} #prices{scroll-margi
 <style data-from="/codes.css">.codes h2,.codes h3{margin:0 0 6px}.codes form{margin:0}.codes label{display:block;font-size:15px;line-height:1.45;margin:0 0 9px;max-width:64ch}.cd-r{display:flex;gap:9px;max-width:520px}.cd-r input{flex:1 1 auto;min-width:0;min-height:48px;border:1.5px solid var(--ink);border-radius:10px;background:var(--panel);color:var(--ink);padding:8px 13px;font-family:var(--mono,monospace);font-size:17px}.cd-r button{flex:none;min-height:48px;border:0;cursor:pointer;font-family:inherit}.cd-e{margin:6px 0 0;font-size:14.5px;color:var(--dim)}.cd-e button{font:inherit;color:var(--accent);background:none;border:0;padding:10px 5px;min-height:44px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.codes ul{list-style:none;margin:10px 0 0;padding:0;max-width:78ch}.codes li{border-top:1.5px solid var(--line);padding:11px 0}.codes li b{display:block;font-size:17px;line-height:1.35}.codes li span{display:block;font-size:15.5px;line-height:1.5;margin-top:2px}.codes li small{display:block;font-size:13.5px;color:var(--dim);margin-top:3px}.codes [role=status] p{margin:12px 0 0;font-size:15.5px;line-height:1.5}.codes [role=status] a{color:var(--accent);text-underline-offset:3px}@media print{.codes{display:none!important}}</style><style>.guide .codes{margin-top:16px}.guide .codes h3,.g-or{margin:0 0 6px;font-size:19px}.g-or{margin-top:26px}.g-or+div .intro{margin-top:0}</style></head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="mark" href="#tour">SAANO <b>AI Networks</b></a>
+  <a class="mark" href="#top">SAANO <b>AI Networks</b></a>
   <nav class="nav" aria-label="Main">
     <a href="#prevent">Start here</a><a href="tools/#catalogue">Catalogue</a><a href="#prices">Prices</a><a href="answers/">Answers</a><a href="#saano">About</a>
   </nav>
   <a class="star" href="https://wa.me/250788312423?text=Muraho%20Frutos.%20I%20am%20on%20the%20SAANO%20website%20and%20I%20have%20a%20question.">WhatsApp</a>
   <button class="theme" id="theme" type="button" aria-label="Light / dark theme">Light / dark</button>
 </div><div class="way" aria-hidden="true"><b></b><i style="left:10%"></i><i style="left:30%"></i><i style="left:50%"></i><i style="left:70%"></i><i style="left:90%"></i></div></header>
-
-<section class="tour" id="tour" aria-label="Introduction video"><script>
-/* Decided before the first paint, so nothing jumps: the film starts by itself when the site is opened from outside, but not for
-   someone who asked for less motion or less data, is on a very slow line, or comes back here from another page of the site. */
-(function(){ var c=navigator.connection||{}, n=(performance.getEntriesByType&&performance.getEntriesByType("navigation")[0]||{}).type, m=window.matchMedia||function(){return {};};
-  if(c.saveData||/2g/.test(c.effectiveType||"")||m("(prefers-reduced-motion:reduce)").matches||m("(prefers-reduced-data:reduce)").matches) return;
-  if(n!=="reload"&&(n==="back_forward"||document.referrer.indexOf(location.origin+"/")===0)) return;
-  if(!document.createElement("video").canPlayType("video/mp4")) return;
-  document.getElementById("tour").className="tour live"; document.documentElement.classList.add("film"); })();
-</script><canvas class="tour-a" width="32" height="24" aria-hidden="true"></canvas><div class="wrap">
-  <a class="tour-v" href="/watch/" data-tour aria-label="Play the introduction video, 1 minute 35 seconds"><picture><img src="/watch/tour-small.webp" srcset="/watch/tour-small.webp 432w, /watch/tour.webp 1080w" sizes="(max-width:620px) 92vw, 540px" width="432" height="540" alt="" fetchpriority="high"></picture><b></b></a><script>
-/* a wide window gets the wide picture; put here, before it is drawn */
-function saanoWide(on){ var p=document.querySelector("#tour picture"), s=p.querySelector("source"); if(!on){ if(s) s.remove(); return; } if(s) return; s=document.createElement("source"); s.media="(min-aspect-ratio:5/4)"; s.srcset="/watch/wide-small.webp 960w, /watch/wide.webp 1920w"; s.sizes="100vw"; p.insertBefore(s,p.firstChild); }
-if(document.documentElement.classList.contains("film")) saanoWide(true);
-</script>
-  <div><b class="tour-n">SAANO AI Networks</b><b class="tour-h">Your next outage, <em>found first</em>.</b><span class="tour-l">SAANO finds the weak points in networks and payments before customers notice, and the cause when something has failed.</span><strong>Watch this first, then browse with ease</strong><p>SAANO finds the weak points in a network or service, and the cause when one has failed. This 95-second film shows you round.</p></div>
-  <div class="tour-go"><a class="btn ghost" href="/watch/" data-tour>Play the video</a><button class="btn" type="button" id="tour-s" hidden>Turn the sound on</button><button class="btn ghost" type="button" id="tour-p" hidden>Pause</button><button class="btn ghost" type="button" id="tour-f" hidden>Full screen</button><a class="btn tour-x" href="#top">Go to the site</a></div>
-  <a class="tour-c" href="tools/#catalogue"><strong>All 235 tools and their products</strong><span>Every tool is open to run. Products are concepts, not built yet.</span><b>Open the full catalogue</b></a>
+<canvas id="line" aria-hidden="true"></canvas>
+<section class="opening" id="top" aria-labelledby="h1"><div class="wrap">
+  <div class="say1">
+    <h1 id="h1">Your next outage, <span class="hl">found first</span>.</h1>
+    <p class="f-sub">SAANO finds the weak point in your network or your payments, before your customers do.</p>
+    <p class="f-ways"><a href="#decide">For executives</a><a href="#guide">Something has failed</a><a href="tools/#catalogue">All 235 tools</a></p>
+  </div>
+  <div class="night" id="night" data-s="ask"><svg viewBox="0 0 360 150" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><path d="M0 150C50 120 92 74 150 62S236 30 268 46S332 70 360 40V150Z" fill="#1B3A68"/><path d="M30 150C90 132 130 112 186 104S276 78 312 96S348 98 360 88V150Z" fill="#142E56"/><g class="l"><circle class="o" cx="273" cy="121" r="2.5"/><circle class="o" cx="342" cy="121" r="2.5"/><circle cx="146" cy="99" r="1.6"/><circle class="o" cx="279" cy="134" r="1.6"/><circle class="o" cx="220" cy="131" r="2"/><circle class="o" cx="256" cy="108" r="1.6"/><circle class="o" cx="296" cy="95" r="1.6"/><circle class="o" cx="336" cy="123" r="1.6"/><circle class="o" cx="272" cy="98" r="1.6"/><circle cx="140" cy="132" r="1.6"/><circle class="o" cx="306" cy="139" r="1.6"/><circle class="o" cx="327" cy="85" r="1.6"/><circle class="o" cx="255" cy="116" r="1.6"/><circle cx="179" cy="139" r="1.6"/><circle class="o" cx="347" cy="133" r="2"/><circle cx="145" cy="95" r="1.6"/><circle cx="196" cy="89" r="2.5"/><circle class="o" cx="265" cy="110" r="2.5"/><circle cx="212" cy="87" r="2"/><circle class="o" cx="243" cy="87" r="2"/><circle class="o" cx="241" cy="76" r="2"/><circle class="o" cx="300" cy="130" r="1.6"/><circle class="o" cx="258" cy="96" r="2"/><circle cx="150" cy="76" r="1.6"/><circle cx="165" cy="82" r="2"/><circle cx="214" cy="90" r="2.5"/><circle cx="194" cy="99" r="2.5"/><circle class="o" cx="300" cy="126" r="2"/><circle cx="148" cy="138" r="1.6"/><circle cx="185" cy="103" r="2"/><circle class="o" cx="336" cy="89" r="2.5"/><circle class="o" cx="257" cy="87" r="2"/><circle cx="206" cy="126" r="2.5"/><circle cx="172" cy="117" r="2"/><circle class="o" cx="351" cy="105" r="2"/><circle cx="147" cy="121" r="2"/><circle class="o" cx="317" cy="98" r="2"/><circle cx="171" cy="140" r="2.5"/></g></svg>
+    <p class="n-time" id="n-time">20:14</p>
+    <h2 class="n-what" id="n-what">Nobody can pay.</h2>
+    <p class="n-q" id="n-q">Which broke first? Pick one.</p>
+    <ol class="n-l" id="n-l" aria-labelledby="n-q">
+      <li><button type="button">Payments time out<small>6,120 failed</small></button></li>
+      <li><button type="button">Database slows down<small>38 alarms</small></button></li>
+      <li><button type="button">A certificate expires<small>1 log line</small></button></li>
+      <li><button type="button">Bank link refuses connections<small>4 alarms</small></button></li>
+    </ol>
+    <div class="n-a" id="n-a" aria-live="polite" hidden><h3 id="n-h" tabindex="-1"></h3><p id="n-p"></p><div class="n-go"><a id="n-tool" href="before/"></a><button type="button" id="n-next"></button></div><p class="n-c"><a href="tools/outage-cost/">What would an hour of this cost you?</a></p></div>
+    <p class="n-f"><span>A made-up night. Two more:</span><span><button type="button" data-n="1">Calls go silent</button><button type="button" data-n="2">17 sites go dark</button><button type="button" data-n="0" hidden>Nobody can pay</button></span></p>
+    <noscript><p>The certificate did, 14 minutes before the first failed payment. <a href="before/" style="color:#fff">Read the report before the outage</a></p></noscript>
+  </div>
+  <p class="f-ways low"><a href="#decide">For executives</a><a href="#guide">Something has failed</a><a href="tools/#catalogue">All 235 tools</a></p>
 </div></section>
 
-<canvas id="line" aria-hidden="true"></canvas>
-<div class="open"><section class="stage" id="top" aria-labelledby="h1">
+<div class="open"><section class="stage" id="call" aria-labelledby="st-h">
 <canvas id="hills" aria-hidden="true"></canvas>
 <div class="wrap">
   <div class="stage-in">
     <div class="say">
-      <h1 id="h1">Your next outage, <span class="hl">found first</span>.</h1>
-      <p class="sub">SAANO finds the weak points in your networks and payments, ranks them by the money at risk, and writes down what to change before your customers notice. If something still fails, the cause, the fix and its rollback come in 3 working days.</p>
+      <h2 id="st-h">Now break a call yourself.</h2>
+      <p class="sub">Press a part of the network and follow the call to the first thing that went wrong. If something of yours still fails, the cause, the fix and its rollback come in 3 working days.</p>
       <div class="ctas"><a class="btn" href="#prevent">What could fail next?</a><a class="btn ghost" href="#guide">What is going wrong?</a><a class="btn ghost" href="#decide">For executives</a></div>
     </div>
     <div class="find" id="find" data-s="ok">
@@ -849,6 +893,17 @@ if(document.documentElement.classList.contains("film")) saanoWide(true);
   </div>
 </div>
 </section></div>
+
+<section class="tour" id="tour" aria-label="Introduction video">
+<canvas class="tour-a" width="32" height="24" aria-hidden="true"></canvas><div class="wrap">
+  <a class="tour-v" href="/watch/" data-tour aria-label="Play the introduction video, 1 minute 35 seconds"><picture><img src="/watch/tour-small.webp" srcset="/watch/tour-small.webp 432w, /watch/tour.webp 1080w" sizes="(max-width:620px) 92vw, 540px" width="432" height="540" alt="" loading="lazy" decoding="async"></picture><b></b></a><script>
+/* a wide window gets the wide picture once the film is asked for */
+function saanoWide(on){ var p=document.querySelector("#tour picture"), s=p.querySelector("source"); if(!on){ if(s) s.remove(); return; } if(s) return; s=document.createElement("source"); s.media="(min-aspect-ratio:5/4)"; s.srcset="/watch/wide-small.webp 960w, /watch/wide.webp 1920w"; s.sizes="100vw"; p.insertBefore(s,p.firstChild); }
+</script>
+  <div><b class="tour-n">SAANO AI Networks</b><b class="tour-h">Your next outage, <em>found first</em>.</b><span class="tour-l">SAANO finds the weak points in networks and payments before customers notice, and the cause when something has failed.</span><strong>Rather watch? 95 seconds</strong><p>A short film that shows you round: the tools at work on sample data, and what you receive.</p></div>
+  <div class="tour-go"><a class="btn ghost" href="/watch/" data-tour>Play the video</a><button class="btn" type="button" id="tour-s" hidden>Turn the sound on</button><button class="btn ghost" type="button" id="tour-p" hidden>Pause</button><button class="btn ghost" type="button" id="tour-f" hidden>Full screen</button><a class="btn tour-x" href="#decide">Go to the site</a></div>
+  <a class="tour-c" href="tools/#catalogue"><strong>All 235 tools and their products</strong><span>Every tool is open to run. Products are concepts, not built yet.</span><b>Open the full catalogue</b></a>
+</div></section>
 
 <main class="wrap">
 <section class="decide" id="decide" aria-labelledby="d-h">
@@ -1248,6 +1303,45 @@ if(document.documentElement.classList.contains("film")) saanoWide(true);
   var pick=document.getElementById("t-"+h);
   if(pick){ show(pick,false); var sec=document.getElementById("for"); if(sec) sec.scrollIntoView(); }
 })();
+
+/* Which one broke first? Three made-up nights. A guess puts the four messages in order of time, and the clock runs back to the first. */
+(function(){
+  var $=function(i){ return document.getElementById(i); }, box=$("night"), list=$("n-l"); if(!box||!list) return;
+  /* each night: clock, what people notice, the messages as shown [text, how loud, time, place in time], the answer, where to go next */
+  var N=[
+   {k:"pay",s:"nobody can pay",t:"20:14",w:"Nobody can pay.",c:"Everyone can still pay.",b:"20:00",m:[["Payments time out","6,120 failed","20:14:02",4],["Database slows down","38 alarms","20:06:40",3],["A certificate expires","1 log line","20:00:00",1],["Bank link refuses connections","4 alarms","20:00:09",2]],
+    h:"The quietest line broke first.",p:"A certificate is the digital ID of the bank link. Without it, new connections were refused, payments queued, and 14 minutes later nobody could pay. Its end date was inside it from day one.",a:["tools/countdown-board/","What runs out next in yours?"]},
+   {k:"call",s:"calls go silent",t:"18:31",w:"Calls connect, then silence.",c:"Every call still sounds fine.",b:"17:52",m:[["Voice packets go missing","212 alarms","18:27:30",3],["A link setting changes","1 log line","17:52:00",1],["Customers complain","940 calls","18:31:10",4],["That link fills up","6 alarms","18:24:15",2]],
+    h:"It broke 39 minutes earlier.",p:"The change took away the priority for voice. Nothing happened until the evening traffic came. Then calls connected, and nobody could hear.",a:["tools/change-matcher/","Was every change in yours approved?"]},
+   {k:"power",s:"17 sites go dark",t:"02:40",w:"17 sites go dark.",c:"All 17 sites are still on air.",b:"22:51",m:[["The hub site shuts down","3 alarms","02:40:00",3],["17 sites leave the air","17 alarms","02:40:06",4],["The hub battery runs low","1 alarm","02:11:00",2],["The generator stays off","1 alarm","22:51:00",1]],
+    h:"Sixteen of them still had power.",p:"The grid failed at one hub, and its generator did not start. The battery held for almost four hours. Then the 16 sites behind the hub went with it.",a:["tools/backup-autonomy/","Which of your sites go dark first?"]}];
+  var ORD=["","first","second","third","last"], still=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches, at=0, done=[0,0,0], right=0, run=0;
+  function count(w){ try{ document.dispatchEvent(new CustomEvent("saano-step",{detail:w})); }catch(e){} }
+  function el(t,x){ var e=document.createElement(t); e.textContent=x; return e; }
+  function mins(t){ var p=t.split(":"); return p[0]*60+ +p[1]; }
+  function clock(m){ m=(m+1440)%1440; return ("0"+Math.floor(m/60)).slice(-2)+":"+("0"+Math.floor(m%60)).slice(-2); }
+  function back(n){ var a=mins(n.t), b=mins(n.b), id=++run, t0=0; if(b>a) b-=1440; if(still){ $("n-time").textContent=n.b; return; }
+    requestAnimationFrame(function f(ts){ if(id!==run) return; t0=t0||ts; var q=Math.min(1,(ts-t0)/1100), e=1-Math.pow(1-q,3); $("n-time").textContent=clock(Math.round(a+(b-a)*e)); if(q<1) requestAnimationFrame(f); }); }
+  function show(i,user){ var n=N[at=i]; run++; box.setAttribute("data-s","ask"); $("n-time").textContent=n.t; $("n-what").textContent=n.w; $("n-q").textContent="Which broke first? Pick one."; $("n-a").hidden=true; list.textContent="";
+    n.m.forEach(function(m,k){ var li=document.createElement("li"), b=el("button",m[0]); b.type="button"; b.appendChild(el("small",m[1])); li.appendChild(b); list.appendChild(li); });
+    wire(); others(); if(user){ $("n-q").setAttribute("tabindex","-1"); $("n-q").focus({preventScroll:true}); near(); } }
+  function others(){ [].forEach.call(box.querySelectorAll(".n-f button"),function(b){ b.hidden=+b.getAttribute("data-n")===at; }); }
+  function near(){ var r=box.getBoundingClientRect(), low=document.querySelector(".top").getBoundingClientRect().bottom; if(r.top<low||r.bottom>innerHeight) box.scrollIntoView({block:"start",behavior:still?"auto":"smooth"}); }
+  function wire(){ [].forEach.call(list.children,function(li,k){ li.firstChild.addEventListener("click",function(){ guess(k); }); }); }
+  function guess(k){ var n=N[at], li=[].slice.call(list.children), top=li.map(function(e){ return e.offsetTop; }), place=n.m[k][3];
+    if(!done[at]){ done[at]=1; if(place===1) right++; count("night-"+n.k); }
+    li.forEach(function(e,i){ var m=n.m[i], b=e.firstChild, t=el("time",m[2]); b.disabled=true; b.insertBefore(t,b.firstChild); var s=document.createElement("span"); s.textContent=m[0]; b.replaceChild(s,b.childNodes[1]); if(m[3]===1) e.className="root"; if(i===k){ e.className+=" mine"; b.lastChild.textContent="Your pick"; } });
+    li.slice().sort(function(a,b){ return n.m[li.indexOf(a)][3]-n.m[li.indexOf(b)][3]; }).forEach(function(e){ list.appendChild(e); });
+    if(!still) li.forEach(function(e,i){ var d=top[i]-e.offsetTop; if(d&&e.animate) e.animate([{transform:"translateY("+d+"px)"},{transform:"none"}],{duration:620,easing:"cubic-bezier(.2,.8,.2,1)"}); });
+    box.setAttribute("data-s","told"); $("n-what").textContent=n.c; back(n); $("n-q").textContent=place===1?"You found it.":"Yours broke "+ORD[place]+".";
+    $("n-h").textContent=n.h; $("n-p").textContent=n.p; $("n-tool").textContent=n.a[1]; $("n-tool").href=n.a[0];
+    var left=[1,2].map(function(d){ return (at+d)%3; }).filter(function(x){ return !done[x]; }), nx=$("n-next");
+    if(left.length){ nx.textContent="Next: "+N[left[0]].s; nx.onclick=function(){ show(left[0],true); }; }
+    else { nx.textContent="You found "+right+" of 3. Now yours"; nx.onclick=function(){ location.hash="#prevent"; }; }
+    $("n-a").hidden=false; $("n-h").focus({preventScroll:true}); near(); }
+  [].forEach.call(box.querySelectorAll(".n-f button"),function(b){ b.addEventListener("click",function(){ show(+b.getAttribute("data-n"),true); }); });
+  wire();
+})();
 (function(){
   var cv=document.getElementById("hills"), g=cv&&cv.getContext&&cv.getContext("2d"); if(!g) return;
   var stage=cv.parentNode, gap=document.getElementById("gap"), find=document.getElementById("find");
@@ -1423,7 +1517,7 @@ if(document.documentElement.classList.contains("film")) saanoWide(true);
     theme(); var sc=window.pageYOffset, r, w=wrap.getBoundingClientRect(), pad=16, k; vw=root.clientWidth; vh=window.innerHeight; small=vw<700; docH=root.scrollHeight;
     D=Math.min(window.devicePixelRatio||1,small?1.75:1.6); cv.width=Math.round(vw*D); cv.height=Math.round(vh*D); cv.style.width=vw+"px"; cv.style.height=vh+"px";
     var L=w.left+pad,R=w.right-pad, gl=small?7:Math.max(9,L-34), gr=small?vw-7:Math.min(vw-9,R+34);
-    X=[];Y=[];U=[];A=[];st=[]; var y0=open.getBoundingClientRect().bottom+sc, p=[J.x||vw*.2,y0-2]; var l0=legs[0].getBoundingClientRect().top+sc; bez(p,[p[0],y0+26],[gl,y0+4],[gl,y0+46],p[1],y0+46); bez([gl,y0+46],[gl,y0+120],[gl,l0-60],[gl,l0+8],y0+46,l0+8); p=[gl,l0+8]; pin=Math.max(0,open.offsetHeight-open.firstElementChild.offsetHeight); up=document.getElementById("tour").offsetHeight;
+    X=[];Y=[];U=[];A=[];st=[]; var y0=open.getBoundingClientRect().bottom+sc, p=[J.x||vw*.2,y0-2]; var l0=legs[0].getBoundingClientRect().top+sc; bez(p,[p[0],y0+26],[gl,y0+4],[gl,y0+46],p[1],y0+46); bez([gl,y0+46],[gl,y0+120],[gl,l0-60],[gl,l0+8],y0+46,l0+8); p=[gl,l0+8]; pin=Math.max(0,open.offsetHeight-open.firstElementChild.offsetHeight); up=open.offsetTop;
     legs.forEach(function(el,i){ r=el.getBoundingClientRect(); var t=r.top+sc,h=r.height,b=t+h, out=i%2?gr:gl, wide=i===2||i===4, sx, sy, dir=i%2?1:-1;
       var hs=small?Math.min(h*.6,230):h; /* height of the drawing */
       sx=wide?vw/2:small?vw*(i%2?.66:.34):L+(R-L)*(i%2?.74:.24); if(i===3&&!small) sx=L+(R-L)*.72;
@@ -1478,7 +1572,7 @@ if(document.documentElement.classList.contains("film")) saanoWide(true);
 
   function draw(){
     var sc=window.pageYOffset, left=docH-vh-sc, head=sc+vh*(.64+.42*Math.max(0,1-left/500)), k, i; H=still||Math.abs(head-H)>vh*2?head:H+(head-H)*.16;
-    g.setTransform(D,0,0,D,0,0); g.clearRect(0,0,vw,vh); if(sc+vh<st[0].t-200&&sc<open.offsetHeight-vh*.98) return;
+    g.setTransform(D,0,0,D,0,0); g.clearRect(0,0,vw,vh); if(sc+vh<st[0].t-200&&sc<open.offsetTop+open.offsetHeight-vh*.98) return;
     var gx=vw*(.12+.76*Math.min(1,sc/Math.max(1,docH-vh))), q=g.createRadialGradient(gx,vh*.16,0,gx,vh*.16,vw*(small?.9:.5)); q.addColorStop(0,DAY?"rgba(255,214,112,.26)":"rgba(63,140,220,.16)"); q.addColorStop(1,DAY?"rgba(255,226,150,0)":"rgba(63,140,220,0)"); g.fillStyle=q; g.fillRect(0,0,vw,vh);
     g.translate(0,-sc);
     var brk=J.armed>=0?J.armed:still&&!J.touched?-1:J.s>=0&&J.s<5?J.f:-1, hi=find(U,H), cut=brk>=0?st[brk].i:1e9;
@@ -1513,7 +1607,7 @@ if(document.documentElement.classList.contains("film")) saanoWide(true);
   function move(e){ ox=e.clientX; oy=e.clientY; px=ox; py=oy+window.pageYOffset; touchT=clock; }
   addEventListener("pointermove",move,{passive:true}); addEventListener("touchmove",function(e){ if(e.touches[0]) move(e.touches[0]); },{passive:true});
   legs.forEach(function(l,i){ TXT[i].b.addEventListener("click",function(){ J.touched=true; J.hit(i); tell(); TXT[i].now.setAttribute("aria-live","polite"); if(still) draw(); }); });
-  if(window.ResizeObserver){ var ro=new ResizeObserver(again); ro.observe(document.querySelector("main")); ro.observe(open); ro.observe(document.getElementById("tour")); } addEventListener("resize",again); addEventListener("load",again);
+  if(window.ResizeObserver){ var ro=new ResizeObserver(again); ro.observe(document.querySelector("main")); ro.observe(open); var fo=document.querySelector(".opening"); if(fo) ro.observe(fo); ro.observe(document.getElementById("tour")); } addEventListener("resize",again); addEventListener("load",again);
   new MutationObserver(function(){ theme(); if(still) draw(); }).observe(root,{attributes:true,attributeFilter:["data-theme"]});
   J.redraw=function(){ said=""; draw(); tell(); };
   layout(); light(); psc=window.pageYOffset; H=psc+vh*.64; if(still){ draw(); tell(); } else requestAnimationFrame(function(t){ last=t; loop(t); });
@@ -1587,7 +1681,7 @@ if(document.documentElement.classList.contains("film")) saanoWide(true);
     function old(){ var a=el("textarea"); a.value=t; a.style.cssText="position:fixed;opacity:0"; document.body.appendChild(a); a.select(); try{ document.execCommand("copy"); done("Copied"); }catch(e){} a.remove(); b.focus({preventScroll:true}); }
     if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function(){ done("Copied"); },old); else old(); });
   /* one next step, on screen only while neither the question nor the prices are */
-  var hideFor=[$("guide"),$("work"),document.querySelector(".contact"),document.querySelector(".open")], seen=[], dt=$("dock-t"), db=$("dock-b");
+  var hideFor=[$("guide"),$("work"),document.querySelector(".contact"),document.querySelector(".open"),document.querySelector(".opening")], seen=[], dt=$("dock-t"), db=$("dock-b");
   function dockit(){ var g=G[cur], hide=gone||!g||seen.some(function(x){ return x; }); dock.hidden=hide; document.body.classList.toggle("docked",!hide); if(!g) return;
     dt.textContent=g.q; if(ran||!g.tool[0]){ db.textContent="See the message"; db.href="#g-send"; } else { db.textContent="Run the sample"; db.href="tools/"+g.tool[0]+"/"; } }
   db.addEventListener("click",function(){ if(/^tools/.test(db.getAttribute("href"))){ ran=true; setTimeout(dockit,400); } });
@@ -1600,9 +1694,7 @@ if(document.documentElement.classList.contains("film")) saanoWide(true);
 
 
 <script>
-/* Introduction video. It starts with sound where the browser allows that. Most refuse it before the first tap, so then it starts
-   silent at once and the first tap, click or key press on the page turns the sound on. The first tap or click on the film also asks for the whole screen:
-   browsers give that only after a tap, and an iPhone gives it to the film alone, in its own player. "Sound off" is kept.
+/* Introduction video. It starts only when somebody presses Play, and then fills the window, with sound unless "Sound off" was kept.
    The first source is cut in short pieces, because this host sends whole files only and iPhones refuse a whole MP4; the second is
    for browsers that cannot read the first. Phones get a lighter copy. A wide window gets the film made for wide screens, an upright one
    the upright film; both run on the same clock, so when a phone is turned the other one goes on from the same moment. Only the one in
@@ -1680,7 +1772,7 @@ if(document.documentElement.classList.contains("film")) saanoWide(true);
   t.addEventListener("click",function(e){ if(!v||e.target.closest("a,button")) return;
     if(whole()&&!v.ended){ if(held||v.paused){ held=false; go(); } else { held=true; v.pause(); } draw(); return; }
     if(held||v.paused||v.ended){ if(v.ended) v.currentTime=0; held=false; if(sound) hush(false); go(); count(); draw(); } grow(); });
-  X.addEventListener("click",function(e){ if(!v||!whole()) return; e.preventDefault(); var q=shrink(), on=function(){ setTimeout(function(){ document.getElementById("top").scrollIntoView(); },60); }; if(q&&q.then) q.then(on,on); else on(); });
+  X.addEventListener("click",function(e){ if(!v||!whole()) return; e.preventDefault(); var q=shrink(), on=function(){ setTimeout(function(){ document.getElementById("decide").scrollIntoView(); },60); }; if(q&&q.then) q.then(on,on); else on(); });
   ["fullscreenchange","webkitfullscreenchange"].forEach(function(n){ document.addEventListener(n,draw); });
   if(!(t.requestFullscreen||t.webkitRequestFullscreen||document.createElement("video").webkitEnterFullscreen)) t.classList.add("nofull");
   function wait(){ if(v&&!v.paused&&!full()) v.pause(); }
@@ -1690,7 +1782,7 @@ if(document.documentElement.classList.contains("film")) saanoWide(true);
   document.addEventListener("visibilitychange",function(){ if(document.hidden) wait(); else if(seen) go(); });
   function press(e){
     if(v||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!document.createElement("video").canPlayType("video/mp4")) return;
-    e.preventDefault(); e.stopPropagation(); saanoWide(true); t.classList.add("live"); document.documentElement.classList.add("film"); held=false; open(); hush(!sound); go(); scrollTo({top:0,behavior:"instant"}); P.focus({preventScroll:true}); grow(); count();
+    e.preventDefault(); e.stopPropagation(); saanoWide(true); t.classList.add("live"); document.documentElement.classList.add("film"); held=false; open(); hush(!sound); go(); scrollTo({top:t.getBoundingClientRect().top+pageYOffset,behavior:"instant"}); P.focus({preventScroll:true}); grow(); count();
   }
   [].forEach.call(links,function(x){ x.addEventListener("click",press); });
 })();

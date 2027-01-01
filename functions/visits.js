@@ -3,6 +3,8 @@
 const KEEP_TOTALS_DAYS = 365, KEEP_TRIAL_DAYS = 90;
 const STEPS = new Set(['half-read', 'end-read', 'prices-seen', 'sample', 'code-box', 'own-file',
   'result-sample', 'result-own', 'error-sample', 'error-own', 'trial-ended', 'saved', 'list-kept', 'video-play', 'tour-play',
+  /* the made-up nights on the front page, once somebody has picked what broke first */
+  'night-pay', 'night-call', 'night-power',
   /* tried with something of their own, without a file: a figure changed, rows typed or pasted, one failure code read; and the link sent to a computer */
   'own-figure', 'own-rows', 'code-read', 'to-computer',
   /* in one page opening: a person tried something of their own, then saved it, followed SAANO or wrote */
